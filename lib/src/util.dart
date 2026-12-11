@@ -120,7 +120,7 @@ Helix find_closest_helix(
   return closest_helix!;
 }
 
-/// Return closest offset in a helix group where click event occured.
+/// Return closest offset in a helix group where click event occurred.
 int find_closest_offset(
   MouseEvent event,
   Iterable<Helix> helices_in_group,
