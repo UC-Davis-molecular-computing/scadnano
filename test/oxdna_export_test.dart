@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:scadnano_state_actions/src/state/grid_position.dart';
@@ -802,6 +803,65 @@ main() {
         num sqr_dist2 = sum([for (var x in diff2) x * x]);
         expect(sqr_dist2, closeTo(EXPECTED_ADJ_NUC_CM_DIST2, eps));
       }
+    });
+  });
+
+  // https://github.com/UC-Davis-molecular-computing/scadnano/issues/1150
+  group('circular strands', () {
+    late Design design;
+
+    // 5' and 3' neighbor (null if none) that each nucleotide should have, in order of nucleotide ID
+    // strand 1 is circular with IDs 0-15 (including a loopout), strand 2 is linear with IDs 16-23,
+    // and strand 3 is circular with IDs 24-39, so that a circular strand is tested both
+    // when its IDs start at 0 and when they do not
+    var expected_n5 = <int?>[
+      15, for (int i = 1; i < 16; i++) i - 1, //
+      null, for (int i = 17; i < 24; i++) i - 1, //
+      39, for (int i = 25; i < 40; i++) i - 1, //
+    ];
+    var expected_n3 = <int?>[
+      for (int i = 0; i < 15; i++) i + 1, 0, //
+      for (int i = 16; i < 23; i++) i + 1, null, //
+      for (int i = 24; i < 39; i++) i + 1, 24, //
+    ];
+
+    setUp(() {
+      var helices = [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 40, grid: Grid.square)];
+      design = Design(helices: helices, grid: Grid.square);
+      design = design.draw_strand(0, 0).move(6).loopout(1, 4).move(-6).as_circular().commit();
+      design = design.draw_strand(0, 10).move(8).commit();
+      design = design.draw_strand(0, 20).move(8).cross(1).move(-8).as_circular().commit();
+    });
+
+    test('oxview_export_circular_strands', () {
+      var oxview = jsonDecode(to_oxview_format(design, design.strands.toList()));
+      List<dynamic> strands = oxview['systems'][0]['strands'];
+      expect(strands.length, 3);
+
+      // oxView looks up the monomers with IDs end5 and end3 to find the ends of a circular strand,
+      // so they must be the IDs of the first and last monomers of the strand
+      expect([for (var strand in strands) strand['end5']], [0, 16, 24]);
+      expect([for (var strand in strands) strand['end3']], [15, 23, 39]);
+
+      var monomers = [for (var strand in strands) ...strand['monomers']];
+      expect([for (var monomer in monomers) monomer['id']], [for (int i = 0; i < 40; i++) i]);
+      expect([for (var monomer in monomers) monomer['n5']], expected_n5);
+      expect([for (var monomer in monomers) monomer['n3']], expected_n3);
+
+      // oxView distinguishes a missing key from a null value, so the ends of a linear strand must lack the key
+      expect(monomers[16].containsKey('n5'), false);
+      expect(monomers[23].containsKey('n3'), false);
+    });
+
+    test('oxdna_export_circular_strands', () {
+      var (_, top) = to_oxdna_format(design);
+      var top_lines = top.trim().split('\n');
+      expect(split_ws(top_lines.first), ['40', '3']);
+
+      // each line is: strand, base, 3' neighbor, 5' neighbor, where -1 means no neighbor
+      var nucleotides = [for (var line in top_lines.skip(1)) split_ws(line)];
+      expect([for (var nuc in nucleotides) int.parse(nuc[2])], [for (var n3 in expected_n3) n3 ?? -1]);
+      expect([for (var nuc in nucleotides) int.parse(nuc[3])], [for (var n5 in expected_n5) n5 ?? -1]);
     });
   });
 }
