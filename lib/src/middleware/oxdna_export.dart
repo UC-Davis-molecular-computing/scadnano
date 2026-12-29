@@ -145,11 +145,15 @@ String to_oxview_format(Design design, List<Strand> strands_to_export) {
     strand_count += 1;
     List<Map<String, dynamic>> oxvnucs = [];
     strand_nuc_start.add(nuc_count);
+    int nuc_id_5p = nuc_count;
+    int nuc_id_3p = nuc_count + oxdna_strand.nucleotides.length - 1;
     Map<String, dynamic> oxv_strand = {
       'id': strand_count,
       'class': 'NucleicAcidStrand',
-      'end5': nuc_count,
-      'end3': nuc_count + system.strands[i].nucleotides.length,
+      // oxView needs these to be exactly the IDs of the first and last nucleotides; for linear strands it can
+      // also find the ends by a missing n5/n3, but in a circular strand no nucleotide is missing those
+      'end5': nuc_id_5p,
+      'end3': nuc_id_3p,
       'monomers': oxvnucs,
     };
     oxview_strand_map[sc_strand.id] = oxv_strand;
@@ -169,9 +173,13 @@ String to_oxview_format(Design design, List<Strand> strands_to_export) {
       };
       if (index_in_strand != 0) {
         oxvnuc['n5'] = nuc_count - 1;
+      } else if (oxdna_strand.circular) {
+        oxvnuc['n5'] = nuc_id_3p;
       }
       if (index_in_strand != oxdna_strand.nucleotides.length - 1) {
         oxvnuc['n3'] = nuc_count + 1;
+      } else if (oxdna_strand.circular) {
+        oxvnuc['n3'] = nuc_id_5p;
       }
       // if (scolor != null) {
       oxvnuc['color'] = scolor;
@@ -311,9 +319,12 @@ class OxdnaNucleotide {
 class OxdnaStrand {
   List<OxdnaNucleotide> nucleotides = [];
 
-  OxdnaStrand();
+  /// whether the last nucleotide is bonded to the first
+  final bool circular;
 
-  OxdnaStrand join(OxdnaStrand other) => OxdnaStrand()..nucleotides = nucleotides + other.nucleotides;
+  OxdnaStrand({this.circular = false});
+
+  OxdnaStrand join(OxdnaStrand other) => OxdnaStrand(circular: circular)..nucleotides = nucleotides + other.nucleotides;
 }
 
 /// represents an oxDNA system and contains a list of strands
@@ -365,14 +376,16 @@ class OxdnaSystem {
     for (var strand in strands) {
       strand_count += 1;
 
+      int nuc_id_5p = nuc_count;
+      int nuc_id_3p = nuc_count + strand.nucleotides.length - 1;
       int nuc_index = 0;
       for (var nuc in strand.nucleotides) {
         int n5 = nuc_count - 1;
         int n3 = nuc_count + 1;
         nuc_count += 1;
 
-        if (nuc_index == 0) n5 = -1;
-        if (nuc_index == strand.nucleotides.length - 1) n3 = -1;
+        if (nuc_index == 0) n5 = strand.circular ? nuc_id_3p : -1;
+        if (nuc_index == strand.nucleotides.length - 1) n3 = strand.circular ? nuc_id_5p : -1;
         nuc_index += 1;
 
         top_list.add('${strand_count} ${nuc.base} ${n3} ${n5}');
@@ -608,7 +621,7 @@ OxdnaSystem convert_design_to_oxdna_system(Design design, [List<Strand>? strands
       }
     }
 
-    var sstrand = OxdnaStrand();
+    var sstrand = OxdnaStrand(circular: strand.circular);
     // process loopouts and join strands
     for (int i = 0; i < strand_domains.length; i++) {
       var (dstrand, is_loopout) = strand_domains[i]; // (OxdnaStrand, bool)
