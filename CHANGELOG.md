@@ -5,6 +5,54 @@ This file is generated automatically from the project's
 by [changelog-from-release](https://github.com/rhysd/changelog-from-release).
 Do not edit it manually; edit the release notes instead.
 
+<a id="v0.22.0"></a>
+## [v0.22.0](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v0.22.0) - 2026-12-29
+
+Bugfixes.
+
+## Commits
+
+- 8cb52092: Merge pull request [#1168](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1168) from UC-Davis-molecular-computing/dev (David Doty)
+- 0c377d51: bumped version to 0.22.0 to match Python package (David Doty)
+- d392833c: Merge pull request [#1167](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1167) from UC-Davis-molecular-computing/dev (David Doty)
+- 7b9824a7: bumped version (David Doty)
+- 7f8f10d8: Merge pull request [#1166](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1166) from UC-Davis-molecular-computing/1150-circular-strands-dont-translate-into-oxview (David Doty)
+- 06ce32b4: fixes [#1150](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1150): Circular strands don't translate into oxview (David Doty)
+- 0d157324: run CI on Dart 3.13; take build_web_compilers 4.8.5 and webdev 4.0.2 (David Doty)
+- 24e704c9: add PR gate that installs the standalone npm dependencies (David Doty)
+- c1382b5f: downgrade @electron/fuses to ^1.8.0 to fix standalone build (David Doty)
+- 9fc124e9: Update pubspec.lock (David Doty)
+- 6a7e97ae: Merge pull request [#1139](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1139) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/dev/electron-44.0.0 (David Doty)
+- 5d5135fc: Merge pull request [#1138](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1138) from UC-Davis-molecular-computing/dependabot/pub/dev/melos-8.6.0 (David Doty)
+- 51a16f5f: Merge pull request [#1137](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1137) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/fast-uri-3.1.7 (David Doty)
+- e486bd64: Merge remote-tracking branch 'origin/dev' into tmp-fix-1137 (David Doty)
+- 3031d93d: Bump electron from 43.2.0 to 44.0.0 in /standalone (dependabot[bot])
+- 6f0b4f56: Bump melos from 8.2.2 to 8.6.0 (dependabot[bot])
+- e69c1f8a: Update action.yml (David Doty)
+- e4b8935a: Bump fast-uri from 3.1.5 to 3.1.7 in /standalone (dependabot[bot])
+- 7be92bfe: Merge pull request [#1127](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1127) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/dev/electron-forge/plugin-auto-unpack-natives-7.11.2 (David Doty)
+- 29232993: Bump @electron-forge/plugin-auto-unpack-natives in /standalone (dependabot[bot])
+- f60c3ad9: Merge pull request [#1128](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1128) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/dev/electron-forge/maker-zip-7.11.2 (David Doty)
+- a3b08a95: Merge pull request [#1122](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1122) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/ip-address-10.4.0 (David Doty)
+- 597831ff: Merge pull request [#1125](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1125) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/dev/electron-forge/plugin-fuses-7.11.2 (David Doty)
+- 1e6d5f3c: Merge pull request [#1126](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1126) from UC-Davis-molecular-computing/dependabot/npm_and_yarn/standalone/dev/electron-43.2.0 (David Doty)
+- 69d5cc63: Bump @electron-forge/maker-zip from 7.8.0 to 7.11.2 in /standalone (dependabot[bot])
+- 0fdc376f: Bump electron from 39.8.10 to 43.2.0 in /standalone (dependabot[bot])
+- ba9d1c32: Bump @electron-forge/plugin-fuses from 7.8.0 to 7.11.2 in /standalone (dependabot[bot])
+- 65c22baf: Merge pull request [#1124](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1124) from UC-Davis-molecular-computing/1123-replace-unmaintained-packagednd-with-a-small-native-pointer-events-drag-handler (David Doty)
+- ae0d8cfb: formatting (David Doty)
+- 7b9ada74: fixes [#1123](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1123) replace unmaintained package dnd (David Doty)
+- 4db77dd0: cleaned up a few dart:html refs (David Doty)
+- eb0fa33c: Update PACKAGE_WEB_MIGRATION.md (David Doty)
+- e7f24700: removed dead imports (David Doty)
+- 92f550a2: Bump ip-address from 10.2.0 to 10.4.0 in /standalone (dependabot[bot])
+- e4619efa: raised some package lower bounds (David Doty)
+
+
+
+[Changes][v0.22.0]
+
+
 <a id="v0.21.2"></a>
 ## [v0.21.2](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v0.21.2) - 2026-08-03
 
@@ -2993,6 +3041,7 @@ See https://github.com/UC-Davis-molecular-computing/scadnano/blob/master/README.
 [Changes][v0.8.0]
 
 
+[v0.22.0]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.2...v0.22.0
 [v0.21.2]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.1...v0.21.2
 [v0.21.1]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.0...v0.21.1
 [v0.21.0]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.20.5...v0.21.0
