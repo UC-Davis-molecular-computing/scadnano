@@ -69,13 +69,9 @@ class DesignSideHelixComponent extends UiComponent2<DesignSideHelixProps> with P
       grid_position_str = position_str.replaceAll(' ', '');
     }
 
-    // these aren't defined if slice bar is not showing, so check for null
-    var forward_angle = props.slice_bar_offset != null
-        ? props.helix.backbone_angle_at_offset(props.slice_bar_offset!, true, props.geometry)
-        : null;
-    var reverse_angle = props.slice_bar_offset != null
-        ? props.helix.backbone_angle_at_offset(props.slice_bar_offset!, false, props.geometry)
-        : null;
+    // rotation_data is null if slice bar is not showing, or is at an offset not on this helix
+    double? forward_angle = props.rotation_data?.roll_forward;
+    double? reverse_angle = forward_angle != null ? (forward_angle + props.geometry.minor_groove_angle) % 360 : null;
     var tooltip =
         '''\
 position:  ${position_str}

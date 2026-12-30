@@ -1,4 +1,5 @@
 import 'package:color/color.dart';
+import 'package:scadnano_reducers/src/reducers/app_state_reducer.dart';
 import 'package:scadnano_reducers/src/reducers/change_loopout_ext_properties.dart';
 import 'package:scadnano_reducers/src/reducers/delete_reducer.dart';
 import 'package:scadnano_reducers/src/reducers/nick_ligate_join_by_crossover_reducers.dart';
@@ -21,6 +22,8 @@ import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
 import 'package:scadnano_view_middleware/src/util.dart' as util;
 import 'package:scadnano_state_actions/src/constants.dart' as constants;
 import 'package:scadnano_state_actions/src/util_state.dart' as util_state;
+
+import 'utils.dart';
 
 main() {
   group('HelixRollRelax', () {
@@ -406,6 +409,52 @@ main() {
 
       expect(exp_h0_roll, design2h.helices[0]!.roll);
       expect(exp_h1_roll, design2h.helices[1]!.roll);
+    });
+
+    group('insertions_deletions_min_offset', () {
+      /*
+        min_offset is 2 on both helices; helix 0 has a deletion (X) at 4 and 3 insertions (I) at 6
+          0123456789
+        0   [-X-I--+
+                   |
+        1   <------+
+      */
+      Design design = Design(helices: [], grid: Grid.square);
+      // from offset 2 up to offset 9 there are 7 - 1 + 3 = 9 bases on helix 0, and 7 on helix 1
+      var exp_h0_roll = (180 - 9 * 360 / 10.5) % 360;
+      var exp_h1_roll = (0 - 150 - 7 * 360 / 10.5) % 360;
+
+      setUp(() {
+        design = Design(
+          helices: [
+            for (int i = 0; i < 2; i++)
+              Helix(min_offset: 2, max_offset: 20, grid: Grid.square, idx: i, grid_position: GridPosition(0, i)),
+          ],
+          grid: Grid.square,
+        );
+        design = design.draw_strand(0, 2).move(8).with_deletion(4).with_insertion(6, 3).cross(1).move(-8).commit();
+      });
+
+      test('relax_design_method', () {
+        var relaxed = design.relax_helix_rolls();
+        expect(relaxed.helices[0]!.roll % 360, closeTo(exp_h0_roll, epsilon));
+        expect(relaxed.helices[1]!.roll % 360, closeTo(exp_h1_roll, epsilon));
+        // backbones point at each other: helix 1 is below helix 0
+        expect(relaxed.helix_rotation_forward(0, 9), closeTo(180, epsilon));
+      });
+
+      test('relax_action_agrees_with_unstrain_backbone', () {
+        var state = app_state_from_design(design);
+
+        var relaxed = app_state_reducer(state, actions.RelaxHelixRolls(only_selected: false)).design;
+        expect(relaxed.helices[0]!.roll % 360, closeTo(exp_h0_roll, epsilon));
+        expect(relaxed.helices[1]!.roll % 360, closeTo(exp_h1_roll, epsilon));
+
+        var unstrained0 = app_state_reducer(state, actions.HelixRollSetAtOther(0, 1, true, 9)).design;
+        var unstrained1 = app_state_reducer(state, actions.HelixRollSetAtOther(1, 0, false, 9)).design;
+        expect(relaxed.helices[0]!.roll % 360, closeTo(unstrained0.helices[0]!.roll, epsilon));
+        expect(relaxed.helices[1]!.roll % 360, closeTo(unstrained1.helices[1]!.roll, epsilon));
+      });
     });
 
     test('helix_crossover_addresses_3_helix_3_strand', () {
