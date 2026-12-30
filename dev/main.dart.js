@@ -14011,6 +14011,314 @@
     compute_domain_name_complements_for_bound_domains_closure0: function compute_domain_name_complements_for_bound_domains_closure0(t0) {
       this.substrands = t0;
     },
+    remove_dna_reducer(strands, action) {
+      var strand, t1, t2, idx, idxs, strand_idx, i, other_strand, strands_builder, _i, t3;
+      type$.BuiltList_Strand._as(strands);
+      type$.RemoveDNA._as(action);
+      strand = action.strand;
+      t1 = type$.JSArray_int;
+      if (action.remove_all) {
+        t1 = A._setArrayType([], t1);
+        for (t2 = strands._list, idx = 0; idx < t2.length; ++idx)
+          t1.push(idx);
+        idxs = t1;
+      } else {
+        t2 = strands._list;
+        strand_idx = B.JSArray_methods.indexOf$2(t2, strands.$ti._precomputed1._as(strand), 0);
+        idxs = A._setArrayType([strand_idx], t1);
+        if (action.remove_complements)
+          for (i = 0; i < t2.length; ++i) {
+            other_strand = t2[i];
+            if (i !== strand_idx && other_strand.overlaps$1(strand))
+              B.JSArray_methods.add$1(idxs, i);
+          }
+      }
+      t1 = strands.$ti;
+      strands_builder = new A.CopyOnWriteList(true, strands._list, t1._eval$1("CopyOnWriteList<1>"));
+      for (t2 = idxs.length, t1 = t1._precomputed1, _i = 0; _i < idxs.length; idxs.length === t2 || (0, A.throwConcurrentModificationError)(idxs), ++_i) {
+        idx = idxs[_i];
+        t3 = t1._as(J.$index$asx(strands_builder._copy_on_write_list$_list, idx).remove_dna_sequence$0());
+        strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
+        J.$indexSet$ax(strands_builder._copy_on_write_list$_list, idx, t3);
+      }
+      return A.BuiltList_BuiltList$of(strands_builder, type$.Strand);
+    },
+    assign_dna_reducer_complement_from_bound_strands(strands, state, action) {
+      var t1, t2, all_strands, t3, t4, t5, strand_to_assign, strand_to_assign_idx, t6, strand_changed, t7;
+      type$.BuiltList_Strand._as(strands);
+      type$.AppState._as(state);
+      t1 = strands._list;
+      t2 = strands.$ti;
+      all_strands = new A.CopyOnWriteList(true, t1, t2._eval$1("CopyOnWriteList<1>"));
+      for (t3 = type$.AssignDNAComplementFromBoundStrands._as(action).strands._list, t4 = A._arrayInstanceType(t3), t3 = new J.ArrayIterator(t3, t3.length, t4._eval$1("ArrayIterator<1>")), t2 = t2._precomputed1, t4 = t4._precomputed1; t3.moveNext$0();) {
+        t5 = t3.__interceptors$_current;
+        strand_to_assign = t5 == null ? t4._as(t5) : t5;
+        strand_to_assign_idx = B.JSArray_methods.indexOf$2(t1, t2._as(strand_to_assign), 0);
+        t5 = state.get$design();
+        t6 = t5.__strands_overlapping;
+        t5 = (t6 == null ? t5.__strands_overlapping = A.Design.prototype.get$strands_overlapping.call(t5) : t6)._map$_map.$index(0, strand_to_assign)._list;
+        t6 = A._arrayInstanceType(t5);
+        t5 = new J.ArrayIterator(t5, t5.length, t6._eval$1("ArrayIterator<1>"));
+        t6 = t6._precomputed1;
+        strand_changed = false;
+        while (t5.moveNext$0()) {
+          t7 = t5.__interceptors$_current;
+          if (t7 == null)
+            t7 = t6._as(t7);
+          if (!t7.___dna_sequence) {
+            t7.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(t7);
+            t7.___dna_sequence = true;
+          }
+          if (t7.__dna_sequence != null) {
+            if (!(strand_to_assign_idx >= 0 && strand_to_assign_idx < t1.length))
+              return A.ioore(t1, strand_to_assign_idx);
+            strand_to_assign = strand_to_assign.set_dna_sequence$1(t7.$eq(0, t1[strand_to_assign_idx]) ? A.compute_dna_complement_from_itself(state.get$design(), strand_to_assign) : A.compute_dna_complement_from(state.get$design(), strand_to_assign, t7, false, null));
+            strand_changed = true;
+          }
+        }
+        if (strand_changed) {
+          t2._as(strand_to_assign);
+          all_strands._copy_on_write_list$_maybeCopyBeforeWrite$0();
+          J.$indexSet$ax(all_strands._copy_on_write_list$_list, strand_to_assign_idx, strand_to_assign);
+        }
+      }
+      return A._BuiltList$of(all_strands, type$.Strand);
+    },
+    assign_dna_reducer(strands, state, action) {
+      var strand, t1, t2, t3, strand_idx, t4, t5, seq, t6, sequence, strands_builder, strand_with_new_sequence, i, other_strand, new_dna;
+      type$.BuiltList_Strand._as(strands);
+      type$.AppState._as(state);
+      type$.AssignDNA._as(action);
+      strand = action.strand;
+      t1 = strands.$ti;
+      t2 = t1._precomputed1;
+      t3 = strands._list;
+      strand_idx = B.JSArray_methods.indexOf$2(t3, t2._as(strand), 0);
+      if (strand.get$dna_sequence() != null)
+        strand = strand.remove_dna_sequence$0();
+      t4 = action.dna_assign_options;
+      t5 = A.RegExp_RegExp("\\s+", true);
+      seq = A.stringReplaceAllUnchecked(t4.dna_sequence, t5, "").toUpperCase();
+      t5 = strand.get$dna_length();
+      t6 = seq.length;
+      if (t6 > t5)
+        sequence = B.JSString_methods.substring$2(seq, 0, t5);
+      else
+        sequence = t6 < t5 ? seq + B.JSString_methods.$mul("?", t5 - t6) : seq;
+      seq = A.merge_sequences_if_necessary(strand, sequence);
+      strands_builder = new A.CopyOnWriteList(true, t3, t1._eval$1("CopyOnWriteList<1>"));
+      strand_with_new_sequence = strand.set_dna_sequence$1(seq);
+      t2._as(strand_with_new_sequence);
+      strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
+      J.$indexSet$ax(strands_builder._copy_on_write_list$_list, strand_idx, strand_with_new_sequence);
+      if (t4.assign_complements)
+        for (t1 = t4.disable_change_sequence_bound_strand, i = 0; i < J.get$length$asx(strands_builder._copy_on_write_list$_list); ++i) {
+          other_strand = J.$index$asx(strands_builder._copy_on_write_list$_list, i);
+          if (i === strand_idx) {
+            if (A.stringContainsUnchecked(seq, "?", 0) && other_strand.overlaps$1(other_strand)) {
+              t3 = t2._as(other_strand.set_dna_sequence$1(A.merge_wildcards_favor_first(seq, A.compute_dna_complement_from(state.get$design(), other_strand, other_strand, false, null), "?")));
+              strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
+              J.$indexSet$ax(strands_builder._copy_on_write_list$_list, i, t3);
+            }
+            continue;
+          }
+          if (other_strand.overlaps$1(strand)) {
+            new_dna = A.compute_dna_complement_from(state.get$design(), other_strand, strand_with_new_sequence, t1, null);
+            if (!other_strand.___dna_sequence) {
+              other_strand.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(other_strand);
+              other_strand.___dna_sequence = true;
+            }
+            if (new_dna !== other_strand.__dna_sequence) {
+              t3 = t2._as(other_strand.set_dna_sequence$1(new_dna));
+              strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
+              J.$indexSet$ax(strands_builder._copy_on_write_list$_list, i, t3);
+            }
+          }
+        }
+      return A.BuiltList_BuiltList$of(strands_builder, type$.Strand);
+    },
+    compare_overlap(o1, o2) {
+      var t1 = type$.Record_2_Record_2_int_and_int_and_Domain,
+        _0_0 = t1._as(o1)._0,
+        o1_start = _0_0._0,
+        _1_0 = t1._as(o2)._0,
+        o2_start = _1_0._0;
+      if (o1_start !== o2_start)
+        return o1_start - o2_start;
+      else
+        return _0_0._1 - _1_0._1;
+    },
+    compute_dna_complement_from(design, strand_to, strand_from, error_on_change, only_substrand_idx) {
+      var new_dna_sequence, dom_to, dom_from, msg, t3, t4, t5, t6, ss_idx, substrand_to, substrand_to_dna_sequence, unpaired_addresses, first_unpaired_address, helix_idx, t7, domains_on_helix_from, overlaps, t8, t9, t10, substrand_complement_builder, start_idx, _i, overlap, _0_0, overlap_left, overlap_right, wildcards, overlap_complement, existing_substrand_to_dna_sequence, exception, _s1_ = "?",
+        t1 = strand_to.get$dna_sequence(),
+        t2 = type$.JSArray_String,
+        strand_complement_builder = A._setArrayType([], t2);
+      if (t1 != null)
+        for (t1 = strand_to.substrands._list, t3 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t3._eval$1("ArrayIterator<1>")), t3 = t3._precomputed1; t1.moveNext$0();) {
+          t4 = t1.__interceptors$_current;
+          t4 = (t4 == null ? t3._as(t4) : t4).get$dna_sequence();
+          t4.toString;
+          B.JSArray_methods.add$1(strand_complement_builder, t4);
+        }
+      else
+        for (t1 = strand_to.substrands._list, t3 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t3._eval$1("ArrayIterator<1>")), t3 = t3._precomputed1; t1.moveNext$0();) {
+          t4 = t1.__interceptors$_current;
+          B.JSArray_methods.add$1(strand_complement_builder, B.JSString_methods.$mul(_s1_, (t4 == null ? t3._as(t4) : t4).dna_length$0()));
+        }
+      for (t1 = strand_to.substrands._list, t3 = type$.JSArray_Record_2_Record_2_int_and_int_and_Domain, t4 = type$.JSArray_Domain, t5 = type$.ReversedListIterable_String, t6 = t5._eval$1("ListIterable.E"), ss_idx = 0; ss_idx < t1.length; ++ss_idx) {
+        if (only_substrand_idx != null && ss_idx !== only_substrand_idx)
+          continue;
+        substrand_to = t1[ss_idx];
+        if (substrand_to instanceof A._$Loopout || substrand_to instanceof A._$Extension)
+          substrand_to_dna_sequence = B.JSString_methods.$mul(_s1_, substrand_to.dna_length$0());
+        else if (substrand_to instanceof A._$Domain) {
+          unpaired_addresses = design.find_unpaired_insertion_deletions_on_domain$2(substrand_to, true);
+          if (unpaired_addresses.length !== 0) {
+            first_unpaired_address = B.JSArray_methods.get$first(unpaired_addresses);
+            throw A.wrapException(A.ArgumentError$("I cannot assign DNA complements when there is an unpaired deletion or insertion, but I found one at this address:\nhelix idx=" + first_unpaired_address.helix_idx + ", offset=" + first_unpaired_address.offset + "\nTo view all of them in the design, go to View-->Show unpaired deletions/insertions.", null));
+          }
+          helix_idx = substrand_to.helix;
+          t7 = strand_from.__domains_on_helix;
+          t7 = (t7 == null ? strand_from.__domains_on_helix = A.Strand.prototype.get$domains_on_helix.call(strand_from) : t7)._map$_map.$index(0, helix_idx);
+          domains_on_helix_from = t7 == null ? null : new A.CopyOnWriteList(true, t7._list, t7.$ti._eval$1("CopyOnWriteList<1>"));
+          if (domains_on_helix_from == null)
+            domains_on_helix_from = A._setArrayType([], t4);
+          overlaps = A._setArrayType([], t3);
+          for (t7 = J.get$iterator$ax(domains_on_helix_from), t8 = substrand_to.forward; t7.moveNext$0();) {
+            t9 = t7.get$current(t7);
+            if (!substrand_to.$eq(0, t9) && helix_idx === t9.helix && t8 === !t9.forward && substrand_to.compute_overlap$1(t9) != null) {
+              t10 = substrand_to.compute_overlap$1(t9);
+              t10.toString;
+              B.JSArray_methods.add$1(overlaps, new A._Record_2(t10, t9));
+            }
+          }
+          B.JSArray_methods.sort$1(overlaps, A.assign_or_remove_dna_reducer__compare_overlap$closure());
+          substrand_complement_builder = A._setArrayType([], t2);
+          start_idx = substrand_to.start;
+          for (t7 = overlaps.length, _i = 0; _i < overlaps.length; overlaps.length === t7 || (0, A.throwConcurrentModificationError)(overlaps), ++_i, start_idx = overlap_right) {
+            overlap = overlaps[_i];
+            _0_0 = overlap._0;
+            overlap_left = _0_0._0;
+            overlap_right = _0_0._1;
+            wildcards = B.JSString_methods.$mul(_s1_, substrand_to.dna_length_in$2(start_idx, overlap_left - 1));
+            t9 = overlap._1.dna_sequence_in$2(overlap_left, overlap_right - 1);
+            t9.toString;
+            overlap_complement = A.wc(t9);
+            B.JSArray_methods.add$1(substrand_complement_builder, wildcards);
+            B.JSArray_methods.add$1(substrand_complement_builder, overlap_complement);
+          }
+          B.JSArray_methods.add$1(substrand_complement_builder, B.JSString_methods.$mul(_s1_, substrand_to.dna_length_in$2(start_idx, substrand_to.end - 1)));
+          if (!t8)
+            substrand_complement_builder = A.List_List$_of(new A.ReversedListIterable(substrand_complement_builder, t5), t6);
+          substrand_to_dna_sequence = B.JSArray_methods.join$1(substrand_complement_builder, "");
+        } else
+          substrand_to_dna_sequence = "NO DNA SEQUENCE YET";
+        if (!(ss_idx < strand_complement_builder.length))
+          return A.ioore(strand_complement_builder, ss_idx);
+        existing_substrand_to_dna_sequence = strand_complement_builder[ss_idx];
+        B.JSArray_methods.$indexSet(strand_complement_builder, ss_idx, (error_on_change ? A.util_state__merge_wildcards$closure() : A.util_state__merge_wildcards_favor_first$closure()).call$3(substrand_to_dna_sequence, existing_substrand_to_dna_sequence, _s1_));
+      }
+      new_dna_sequence = B.JSArray_methods.join$1(strand_complement_builder, "");
+      if (strand_to.get$dna_sequence() != null)
+        if (!error_on_change) {
+          t1 = new_dna_sequence;
+          t2 = strand_to.get$dna_sequence();
+          t2.toString;
+          new_dna_sequence = A.merge_wildcards_favor_first(t1, t2, _s1_);
+        } else
+          try {
+            t1 = strand_to.get$dna_sequence();
+            t1.toString;
+            new_dna_sequence = A.merge_wildcards(t1, new_dna_sequence, _s1_);
+          } catch (exception) {
+            if (A.unwrapException(exception) instanceof A.ArgumentError) {
+              dom_to = strand_to.get$first_domain();
+              dom_from = strand_from.get$first_domain();
+              msg = "strand starting at helix " + dom_to.helix + ", offset " + dom_to.get$offset_5p() + " has length " + strand_to.get$dna_length() + " and already has a partial DNA sequence assignment of length " + strand_to.get$dna_sequence().length + ", which is \n" + A.S(strand_to.get$dna_sequence()) + ", but you tried to assign sequence of length " + J.get$length$asx(new_dna_sequence) + " to it, which is\n" + A.S(new_dna_sequence) + " (this assignment was indirect, since you assigned directly to a strand bound to this one). This occurred while directly assigning a DNA sequence to the strand whose 5' end is at helix " + dom_from.helix + ", and is of length " + strand_from.get$dna_length() + ".";
+              throw A.wrapException(A.IllegalDesignError$(msg));
+            } else
+              throw exception;
+          }
+      return new_dna_sequence;
+    },
+    compute_dna_complement_from_itself(design, strand) {
+      var t1, t2, i, t3, t4, domain, t5, earlier, new_dna, start, new_dna_domain, complement, _box_0 = {};
+      _box_0.strand = strand;
+      for (t1 = type$.void_Function_StrandBuilder, t2 = type$.nullable_void_Function_StrandBuilder, i = 0; t3 = _box_0.strand, t4 = t3.substrands._list, i < t4.length; ++i) {
+        domain = t4[i];
+        if (domain instanceof A._$Domain) {
+          t4 = t3.__domains;
+          t3 = t4 == null ? t3.__domains = A.Strand.prototype.get$domains.call(t3) : t4;
+          t4 = t3._list;
+          t5 = A._arrayInstanceType(t4);
+          t5 = !new A.TakeWhileIterable(t4, t5._eval$1("bool(1)")._as(t3.$ti._eval$1("bool(1)")._as(new A.compute_dna_complement_from_itself_closure(domain))), t5._eval$1("TakeWhileIterable<1>")).any$1(0, new A.compute_dna_complement_from_itself_closure0(domain));
+          t3 = t5;
+        } else
+          t3 = true;
+        if (t3)
+          continue;
+        t3 = _box_0.strand;
+        t4 = t1._as(new A.compute_dna_complement_from_itself_closure1(_box_0, i));
+        t5 = new A.StrandBuilder();
+        t5._strand$_$v = t3;
+        t2._as(t4).call$1(t5);
+        earlier = t5._strand$_build$0();
+        new_dna = A.compute_dna_complement_from(design, _box_0.strand, earlier, false, i);
+        t3 = _box_0.strand;
+        t4 = t3.substrands._list;
+        if (!(i < t4.length))
+          return A.ioore(t4, i);
+        start = t3.get_seq_start_idx$1(t4[i]);
+        t4 = _box_0.strand.substrands._list;
+        if (!(i < t4.length))
+          return A.ioore(t4, i);
+        new_dna_domain = B.JSString_methods.substring$2(new_dna, start, start + t4[i].dna_length$0());
+        t4 = _box_0.strand;
+        t3 = t1._as(new A.compute_dna_complement_from_itself_closure2(_box_0, i, new_dna_domain));
+        t5 = new A.StrandBuilder();
+        t5._strand$_$v = t4;
+        t2._as(t3).call$1(t5);
+        _box_0.strand = t5._strand$_build$0();
+      }
+      complement = A.compute_dna_complement_from(design, t3, t3, false, null);
+      t1 = _box_0.strand.get$dna_sequence();
+      t1.toString;
+      return A.merge_wildcards_favor_first(t1, complement, "?");
+    },
+    merge_sequences_if_necessary(strand, seq) {
+      var first_ss, msg, t1, t2, exception;
+      seq = seq;
+      if (strand.get$dna_sequence() != null)
+        try {
+          t1 = seq;
+          t2 = strand.get$dna_sequence();
+          t2.toString;
+          seq = A.merge_wildcards(t1, t2, "?");
+        } catch (exception) {
+          if (A.unwrapException(exception) instanceof A.ArgumentError) {
+            first_ss = strand.get$first_domain();
+            msg = "strand starting at helix " + first_ss.helix + ", offset " + first_ss.get$offset_5p() + " has length " + strand.get$dna_length() + " and already has a DNA sequence assignment of length " + strand.get$dna_sequence().length + ", which is \n" + A.S(strand.get$dna_sequence()) + ", but you tried to assign a different sequence of length " + J.get$length$asx(seq) + " to it, which is\n{" + A.S(seq) + "}.";
+            throw A.wrapException(A.IllegalDesignError$(msg));
+          } else
+            throw exception;
+        }
+      return seq;
+    },
+    compute_dna_complement_from_itself_closure: function compute_dna_complement_from_itself_closure(t0) {
+      this.domain = t0;
+    },
+    compute_dna_complement_from_itself_closure0: function compute_dna_complement_from_itself_closure0(t0) {
+      this.domain = t0;
+    },
+    compute_dna_complement_from_itself_closure1: function compute_dna_complement_from_itself_closure1(t0, t1) {
+      this._box_0 = t0;
+      this.i = t1;
+    },
+    compute_dna_complement_from_itself_closure2: function compute_dna_complement_from_itself_closure2(t0, t1, t2) {
+      this._box_0 = t0;
+      this.i = t1;
+      this.new_dna_domain = t2;
+    },
     convert_crossover_to_loopout_reducer(strand, action) {
       var t1, loopout_new, t2, substrands, first_dom, i, _box_0 = {};
       type$.Strand._as(strand);
@@ -40500,254 +40808,6 @@
         throw exception;
       }
     },
-    remove_dna_reducer(strands, action) {
-      var strand, t1, t2, idx, idxs, strand_idx, i, other_strand, strands_builder, _i, t3;
-      type$.BuiltList_Strand._as(strands);
-      type$.RemoveDNA._as(action);
-      strand = action.strand;
-      t1 = type$.JSArray_int;
-      if (action.remove_all) {
-        t1 = A._setArrayType([], t1);
-        for (t2 = strands._list, idx = 0; idx < t2.length; ++idx)
-          t1.push(idx);
-        idxs = t1;
-      } else {
-        t2 = strands._list;
-        strand_idx = B.JSArray_methods.indexOf$2(t2, strands.$ti._precomputed1._as(strand), 0);
-        idxs = A._setArrayType([strand_idx], t1);
-        if (action.remove_complements)
-          for (i = 0; i < t2.length; ++i) {
-            other_strand = t2[i];
-            if (i !== strand_idx && other_strand.overlaps$1(strand))
-              B.JSArray_methods.add$1(idxs, i);
-          }
-      }
-      t1 = strands.$ti;
-      strands_builder = new A.CopyOnWriteList(true, strands._list, t1._eval$1("CopyOnWriteList<1>"));
-      for (t2 = idxs.length, t1 = t1._precomputed1, _i = 0; _i < idxs.length; idxs.length === t2 || (0, A.throwConcurrentModificationError)(idxs), ++_i) {
-        idx = idxs[_i];
-        t3 = t1._as(J.$index$asx(strands_builder._copy_on_write_list$_list, idx).remove_dna_sequence$0());
-        strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
-        J.$indexSet$ax(strands_builder._copy_on_write_list$_list, idx, t3);
-      }
-      return A.BuiltList_BuiltList$of(strands_builder, type$.Strand);
-    },
-    assign_dna_reducer_complement_from_bound_strands(strands, state, action) {
-      var t1, t2, all_strands, t3, t4, t5, strand_to_assign, strand_to_assign_idx, t6, strand_changed, t7;
-      type$.BuiltList_Strand._as(strands);
-      type$.AppState._as(state);
-      t1 = strands._list;
-      t2 = strands.$ti;
-      all_strands = new A.CopyOnWriteList(true, t1, t2._eval$1("CopyOnWriteList<1>"));
-      for (t3 = type$.AssignDNAComplementFromBoundStrands._as(action).strands._list, t4 = A._arrayInstanceType(t3), t3 = new J.ArrayIterator(t3, t3.length, t4._eval$1("ArrayIterator<1>")), t2 = t2._precomputed1, t4 = t4._precomputed1; t3.moveNext$0();) {
-        t5 = t3.__interceptors$_current;
-        strand_to_assign = t5 == null ? t4._as(t5) : t5;
-        strand_to_assign_idx = B.JSArray_methods.indexOf$2(t1, t2._as(strand_to_assign), 0);
-        t5 = state.get$design();
-        t6 = t5.__strands_overlapping;
-        t5 = (t6 == null ? t5.__strands_overlapping = A.Design.prototype.get$strands_overlapping.call(t5) : t6)._map$_map.$index(0, strand_to_assign)._list;
-        t6 = A._arrayInstanceType(t5);
-        t5 = new J.ArrayIterator(t5, t5.length, t6._eval$1("ArrayIterator<1>"));
-        t6 = t6._precomputed1;
-        strand_changed = false;
-        while (t5.moveNext$0()) {
-          t7 = t5.__interceptors$_current;
-          if (t7 == null)
-            t7 = t6._as(t7);
-          if (!t7.___dna_sequence) {
-            t7.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(t7);
-            t7.___dna_sequence = true;
-          }
-          if (t7.__dna_sequence != null) {
-            strand_to_assign = strand_to_assign.set_dna_sequence$1(A.compute_dna_complement_from(state.get$design(), strand_to_assign, t7, false));
-            strand_changed = true;
-          }
-        }
-        if (strand_changed) {
-          t2._as(strand_to_assign);
-          all_strands._copy_on_write_list$_maybeCopyBeforeWrite$0();
-          J.$indexSet$ax(all_strands._copy_on_write_list$_list, strand_to_assign_idx, strand_to_assign);
-        }
-      }
-      return A._BuiltList$of(all_strands, type$.Strand);
-    },
-    assign_dna_reducer(strands, state, action) {
-      var strand, t1, t2, t3, strand_idx, t4, t5, seq, t6, sequence, strands_builder, strand_with_new_sequence, i, other_strand, new_dna;
-      type$.BuiltList_Strand._as(strands);
-      type$.AppState._as(state);
-      type$.AssignDNA._as(action);
-      strand = action.strand;
-      t1 = strands.$ti;
-      t2 = t1._precomputed1;
-      t3 = strands._list;
-      strand_idx = B.JSArray_methods.indexOf$2(t3, t2._as(strand), 0);
-      if (strand.get$dna_sequence() != null)
-        strand = strand.remove_dna_sequence$0();
-      t4 = action.dna_assign_options;
-      t5 = A.RegExp_RegExp("\\s+", true);
-      seq = A.stringReplaceAllUnchecked(t4.dna_sequence, t5, "").toUpperCase();
-      t5 = strand.get$dna_length();
-      t6 = seq.length;
-      if (t6 > t5)
-        sequence = B.JSString_methods.substring$2(seq, 0, t5);
-      else
-        sequence = t6 < t5 ? seq + B.JSString_methods.$mul("?", t5 - t6) : seq;
-      strands_builder = new A.CopyOnWriteList(true, t3, t1._eval$1("CopyOnWriteList<1>"));
-      strand_with_new_sequence = strand.set_dna_sequence$1(A.merge_sequences_if_necessary(strand, sequence));
-      t2._as(strand_with_new_sequence);
-      strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
-      J.$indexSet$ax(strands_builder._copy_on_write_list$_list, strand_idx, strand_with_new_sequence);
-      if (t4.assign_complements)
-        for (t1 = t4.disable_change_sequence_bound_strand, i = 0; i < J.get$length$asx(strands_builder._copy_on_write_list$_list); ++i) {
-          other_strand = J.$index$asx(strands_builder._copy_on_write_list$_list, i);
-          if (strand.$eq(0, other_strand)) {
-            if (!strand.___dna_sequence) {
-              strand.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(strand);
-              strand.___dna_sequence = true;
-            }
-            t3 = strand.__dna_sequence;
-            t3.toString;
-            t3 = !A.stringContainsUnchecked(t3, "?", 0);
-          } else
-            t3 = false;
-          if (t3)
-            continue;
-          if (other_strand.overlaps$1(strand)) {
-            new_dna = A.compute_dna_complement_from(state.get$design(), other_strand, strand_with_new_sequence, t1);
-            if (!other_strand.___dna_sequence) {
-              other_strand.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(other_strand);
-              other_strand.___dna_sequence = true;
-            }
-            if (new_dna !== other_strand.__dna_sequence) {
-              t3 = t2._as(other_strand.set_dna_sequence$1(new_dna));
-              strands_builder._copy_on_write_list$_maybeCopyBeforeWrite$0();
-              J.$indexSet$ax(strands_builder._copy_on_write_list$_list, i, t3);
-            }
-          }
-        }
-      return A.BuiltList_BuiltList$of(strands_builder, type$.Strand);
-    },
-    compare_overlap(o1, o2) {
-      var t1 = type$.Record_2_Record_2_int_and_int_and_Domain,
-        _0_0 = t1._as(o1)._0,
-        o1_start = _0_0._0,
-        _1_0 = t1._as(o2)._0,
-        o2_start = _1_0._0;
-      if (o1_start !== o2_start)
-        return o1_start - o2_start;
-      else
-        return _0_0._1 - _1_0._1;
-    },
-    compute_dna_complement_from(design, strand_to, strand_from, error_on_change) {
-      var new_dna_sequence, dom_to, dom_from, msg, t3, t4, t5, t6, ss_idx, substrand_to, substrand_to_dna_sequence, unpaired_addresses, first_unpaired_address, helix_idx, t7, domains_on_helix_from, overlaps, t8, t9, t10, substrand_complement_builder, start_idx, _i, overlap, _0_0, overlap_left, overlap_right, wildcards, overlap_complement, existing_substrand_to_dna_sequence, exception, _s1_ = "?",
-        t1 = strand_to.get$dna_sequence(),
-        t2 = type$.JSArray_String,
-        strand_complement_builder = A._setArrayType([], t2);
-      if (t1 != null)
-        for (t1 = strand_to.substrands._list, t3 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t3._eval$1("ArrayIterator<1>")), t3 = t3._precomputed1; t1.moveNext$0();) {
-          t4 = t1.__interceptors$_current;
-          t4 = (t4 == null ? t3._as(t4) : t4).get$dna_sequence();
-          t4.toString;
-          B.JSArray_methods.add$1(strand_complement_builder, t4);
-        }
-      else
-        for (t1 = strand_to.substrands._list, t3 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t3._eval$1("ArrayIterator<1>")), t3 = t3._precomputed1; t1.moveNext$0();) {
-          t4 = t1.__interceptors$_current;
-          B.JSArray_methods.add$1(strand_complement_builder, B.JSString_methods.$mul(_s1_, (t4 == null ? t3._as(t4) : t4).dna_length$0()));
-        }
-      for (t1 = strand_to.substrands._list, t3 = type$.JSArray_Record_2_Record_2_int_and_int_and_Domain, t4 = type$.JSArray_Domain, t5 = type$.ReversedListIterable_String, t6 = t5._eval$1("ListIterable.E"), ss_idx = 0; ss_idx < t1.length; ++ss_idx) {
-        substrand_to = t1[ss_idx];
-        if (substrand_to instanceof A._$Loopout || substrand_to instanceof A._$Extension)
-          substrand_to_dna_sequence = B.JSString_methods.$mul(_s1_, substrand_to.dna_length$0());
-        else if (substrand_to instanceof A._$Domain) {
-          unpaired_addresses = design.find_unpaired_insertion_deletions_on_domain$2(substrand_to, true);
-          if (unpaired_addresses.length !== 0) {
-            first_unpaired_address = B.JSArray_methods.get$first(unpaired_addresses);
-            throw A.wrapException(A.ArgumentError$("I cannot assign DNA complements when there is an unpaired deletion or insertion, but I found one at this address:\nhelix idx=" + first_unpaired_address.helix_idx + ", offset=" + first_unpaired_address.offset + "\nTo view all of them in the design, go to View-->Show unpaired deletions/insertions.", null));
-          }
-          helix_idx = substrand_to.helix;
-          t7 = strand_from.__domains_on_helix;
-          t7 = (t7 == null ? strand_from.__domains_on_helix = A.Strand.prototype.get$domains_on_helix.call(strand_from) : t7)._map$_map.$index(0, helix_idx);
-          domains_on_helix_from = t7 == null ? null : new A.CopyOnWriteList(true, t7._list, t7.$ti._eval$1("CopyOnWriteList<1>"));
-          if (domains_on_helix_from == null)
-            domains_on_helix_from = A._setArrayType([], t4);
-          overlaps = A._setArrayType([], t3);
-          for (t7 = J.get$iterator$ax(domains_on_helix_from), t8 = substrand_to.forward; t7.moveNext$0();) {
-            t9 = t7.get$current(t7);
-            if (!substrand_to.$eq(0, t9) && helix_idx === t9.helix && t8 === !t9.forward && substrand_to.compute_overlap$1(t9) != null) {
-              t10 = substrand_to.compute_overlap$1(t9);
-              t10.toString;
-              B.JSArray_methods.add$1(overlaps, new A._Record_2(t10, t9));
-            }
-          }
-          B.JSArray_methods.sort$1(overlaps, A.assign_or_remove_dna_reducer__compare_overlap$closure());
-          substrand_complement_builder = A._setArrayType([], t2);
-          start_idx = substrand_to.start;
-          for (t7 = overlaps.length, _i = 0; _i < overlaps.length; overlaps.length === t7 || (0, A.throwConcurrentModificationError)(overlaps), ++_i, start_idx = overlap_right) {
-            overlap = overlaps[_i];
-            _0_0 = overlap._0;
-            overlap_left = _0_0._0;
-            overlap_right = _0_0._1;
-            wildcards = B.JSString_methods.$mul(_s1_, substrand_to.dna_length_in$2(start_idx, overlap_left - 1));
-            t9 = overlap._1.dna_sequence_in$2(overlap_left, overlap_right - 1);
-            t9.toString;
-            overlap_complement = A.wc(t9);
-            B.JSArray_methods.add$1(substrand_complement_builder, wildcards);
-            B.JSArray_methods.add$1(substrand_complement_builder, overlap_complement);
-          }
-          B.JSArray_methods.add$1(substrand_complement_builder, B.JSString_methods.$mul(_s1_, substrand_to.dna_length_in$2(start_idx, substrand_to.end - 1)));
-          if (!t8)
-            substrand_complement_builder = A.List_List$_of(new A.ReversedListIterable(substrand_complement_builder, t5), t6);
-          substrand_to_dna_sequence = B.JSArray_methods.join$1(substrand_complement_builder, "");
-        } else
-          substrand_to_dna_sequence = "NO DNA SEQUENCE YET";
-        if (!(ss_idx < strand_complement_builder.length))
-          return A.ioore(strand_complement_builder, ss_idx);
-        existing_substrand_to_dna_sequence = strand_complement_builder[ss_idx];
-        B.JSArray_methods.$indexSet(strand_complement_builder, ss_idx, (error_on_change ? A.util_state__merge_wildcards$closure() : A.util_state__merge_wildcards_favor_first$closure()).call$3(substrand_to_dna_sequence, existing_substrand_to_dna_sequence, _s1_));
-      }
-      new_dna_sequence = B.JSArray_methods.join$1(strand_complement_builder, "");
-      if (strand_to.get$dna_sequence() != null)
-        if (!error_on_change) {
-          t1 = new_dna_sequence;
-          t2 = strand_to.get$dna_sequence();
-          t2.toString;
-          new_dna_sequence = A.merge_wildcards_favor_first(t1, t2, _s1_);
-        } else
-          try {
-            t1 = strand_to.get$dna_sequence();
-            t1.toString;
-            new_dna_sequence = A.merge_wildcards(t1, new_dna_sequence, _s1_);
-          } catch (exception) {
-            if (A.unwrapException(exception) instanceof A.ArgumentError) {
-              dom_to = strand_to.get$first_domain();
-              dom_from = strand_from.get$first_domain();
-              msg = "strand starting at helix " + dom_to.helix + ", offset " + dom_to.get$offset_5p() + " has length " + strand_to.get$dna_length() + " and already has a partial DNA sequence assignment of length " + strand_to.get$dna_sequence().length + ", which is \n" + A.S(strand_to.get$dna_sequence()) + ", but you tried to assign sequence of length " + J.get$length$asx(new_dna_sequence) + " to it, which is\n" + A.S(new_dna_sequence) + " (this assignment was indirect, since you assigned directly to a strand bound to this one). This occurred while directly assigning a DNA sequence to the strand whose 5' end is at helix " + dom_from.helix + ", and is of length " + strand_from.get$dna_length() + ".";
-              throw A.wrapException(A.IllegalDesignError$(msg));
-            } else
-              throw exception;
-          }
-      return new_dna_sequence;
-    },
-    merge_sequences_if_necessary(strand, seq) {
-      var first_ss, msg, t1, t2, exception;
-      seq = seq;
-      if (strand.get$dna_sequence() != null)
-        try {
-          t1 = seq;
-          t2 = strand.get$dna_sequence();
-          t2.toString;
-          seq = A.merge_wildcards(t1, t2, "?");
-        } catch (exception) {
-          if (A.unwrapException(exception) instanceof A.ArgumentError) {
-            first_ss = strand.get$first_domain();
-            msg = "strand starting at helix " + first_ss.helix + ", offset " + first_ss.get$offset_5p() + " has length " + strand.get$dna_length() + " and already has a DNA sequence assignment of length " + strand.get$dna_sequence().length + ", which is \n" + A.S(strand.get$dna_sequence()) + ", but you tried to assign a different sequence of length " + J.get$length$asx(seq) + " to it, which is\n{" + A.S(seq) + "}.";
-            throw A.wrapException(A.IllegalDesignError$(msg));
-          } else
-            throw exception;
-        }
-      return seq;
-    },
     context_menu_show_reducer(__wc0_formal, action) {
       type$.nullable_ContextMenu._as(__wc0_formal);
       return type$.ContextMenuShow._as(action).context_menu;
@@ -45660,7 +45720,7 @@
       B.JSArray_methods.add$1(this.$arguments, argument);
       ++t1.argumentCount;
     },
-    $signature: 31
+    $signature: 33
   };
   A.SafeToStringHook.prototype = {};
   A.TypeErrorDecoder.prototype = {
@@ -46897,7 +46957,7 @@
       t2 = this.span;
       t1.firstChild ? t1.removeChild(t2) : t1.appendChild(t2);
     },
-    $signature: 870
+    $signature: 874
   };
   A._AsyncRun__scheduleImmediateJsOverride_internalCallback.prototype = {
     call$0() {
@@ -54015,7 +54075,7 @@
       t1.toString;
       return t1;
     },
-    $signature: 520
+    $signature: 491
   };
   A.HttpRequest_request_closure.prototype = {
     call$1(e) {
@@ -54215,13 +54275,13 @@
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.keys, k);
     },
-    $signature: 31
+    $signature: 33
   };
   A.MidiInputMap_values_closure.prototype = {
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.values, type$.Map_dynamic_dynamic._as(v));
     },
-    $signature: 31
+    $signature: 33
   };
   A.MidiOutputMap.prototype = {
     containsKey$1(receiver, key) {
@@ -54283,13 +54343,13 @@
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.keys, k);
     },
-    $signature: 31
+    $signature: 33
   };
   A.MidiOutputMap_values_closure.prototype = {
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.values, type$.Map_dynamic_dynamic._as(v));
     },
-    $signature: 31
+    $signature: 33
   };
   A.MimeType.prototype = {$isMimeType: 1};
   A.MimeTypeArray.prototype = {
@@ -54898,13 +54958,13 @@
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.keys, k);
     },
-    $signature: 31
+    $signature: 33
   };
   A.RtcStatsReport_values_closure.prototype = {
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.values, type$.Map_dynamic_dynamic._as(v));
     },
-    $signature: 31
+    $signature: 33
   };
   A.SelectElement.prototype = {
     get$length(receiver) {
@@ -56180,7 +56240,7 @@
     call$1(attr) {
       return "TEMPLATE::" + A._asString(attr);
     },
-    $signature: 26
+    $signature: 27
   };
   A.FixedSizeListIterator.prototype = {
     moveNext$0() {
@@ -57839,13 +57899,13 @@
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.keys, k);
     },
-    $signature: 31
+    $signature: 33
   };
   A.AudioParamMap_values_closure.prototype = {
     call$2(k, v) {
       return B.JSArray_methods.add$1(this.values, type$.Map_dynamic_dynamic._as(v));
     },
-    $signature: 31
+    $signature: 33
   };
   A.AudioScheduledSourceNode.prototype = {};
   A.AudioTrackList.prototype = {
@@ -63665,7 +63725,7 @@
     call$2(h, i) {
       return A._combine(A._asInt(h), J.get$hashCode$(i));
     },
-    $signature: 438
+    $signature: 430
   };
   A.BuiltList.prototype = {
     rebuild$1(updates) {
@@ -65013,7 +65073,7 @@
       var t1 = type$.Object;
       return A.ListMultimapBuilder_ListMultimapBuilder(t1, t1);
     },
-    $signature: 460
+    $signature: 453
   };
   A.Serializers_Serializers_closure1.prototype = {
     call$0() {
@@ -65026,7 +65086,7 @@
     call$0() {
       return A.SetBuilder_SetBuilder(B.List_empty, type$.Object);
     },
-    $signature: 464
+    $signature: 463
   };
   A.Serializers_Serializers_closure3.prototype = {
     call$0() {
@@ -69136,7 +69196,7 @@
     call$1(line) {
       return B.JSString_methods.trimRight$0("  " + A._asString(line));
     },
-    $signature: 26
+    $signature: 27
   };
   A._prettyObj_closure.prototype = {
     call$1(items) {
@@ -69179,13 +69239,13 @@
       A._asString(subkey);
       return subkey + ": " + A._prettyObj(J.$index$asx(this.obj, this.namespace + subkey));
     },
-    $signature: 26
+    $signature: 27
   };
   A._prettyObj__closure.prototype = {
     call$1(pair) {
       return A._asString(pair) + ",\n";
     },
-    $signature: 26
+    $signature: 27
   };
   A._prettyObj_closure2.prototype = {
     call$1(key) {
@@ -72211,6 +72271,53 @@
     },
     $signature: 1
   };
+  A.compute_dna_complement_from_itself_closure.prototype = {
+    call$1(d) {
+      return !type$.Domain._as(d).$eq(0, this.domain);
+    },
+    $signature: 15
+  };
+  A.compute_dna_complement_from_itself_closure0.prototype = {
+    call$1(d) {
+      return type$.Domain._as(d).overlaps$1(this.domain);
+    },
+    $signature: 15
+  };
+  A.compute_dna_complement_from_itself_closure1.prototype = {
+    call$1(b) {
+      var t3, t4, j, t5, t6,
+        t1 = b.get$substrands(),
+        t2 = [];
+      for (t3 = this._box_0, t4 = this.i, j = 0; t5 = t3.strand.substrands._list, t6 = t5.length, j < t6; ++j) {
+        if (j < t4) {
+          if (!(j < t6))
+            return A.ioore(t5, j);
+          t5 = t5[j];
+        } else {
+          t5 = t5[j];
+          t5 = t5.set_dna_sequence$1(B.JSString_methods.$mul("?", t5.dna_length$0()));
+        }
+        t2.push(t5);
+      }
+      t1.replace$1(0, t2);
+      return b;
+    },
+    $signature: 1
+  };
+  A.compute_dna_complement_from_itself_closure2.prototype = {
+    call$1(b) {
+      var t1 = b.get$substrands(),
+        t2 = this.i,
+        t3 = this._box_0.strand.substrands._list;
+      if (!(t2 < t3.length))
+        return A.ioore(t3, t2);
+      t3 = t1.$ti._precomputed1._as(t3[t2].set_dna_sequence$1(this.new_dna_domain));
+      $.$get$isSoundMode();
+      B.JSArray_methods.$indexSet(t1.get$_safeList(), t2, t3);
+      return b;
+    },
+    $signature: 1
+  };
   A.convert_crossover_to_loopout_reducer_closure.prototype = {
     call$1(s) {
       s.get$substrands().replace$1(0, this._box_0.substrands);
@@ -72223,7 +72330,7 @@
       var t1 = type$.Crossover;
       return t1._as(c1).prev_domain_idx - t1._as(c2).prev_domain_idx;
     },
-    $signature: 430
+    $signature: 437
   };
   A.convert_crossovers_to_loopouts_reducer_closure0.prototype = {
     call$1(s) {
@@ -72238,7 +72345,7 @@
       var t1 = type$.Loopout;
       return t1._as(c1).prev_domain_idx - t1._as(c2).prev_domain_idx;
     },
-    $signature: 437
+    $signature: 438
   };
   A.loopouts_length_change_reducer_closure0.prototype = {
     call$1(l) {
@@ -72259,7 +72366,7 @@
       b.get$_extension$_$this()._num_bases = this.action.num_bases;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.extensions_num_bases_change_reducer_closure0.prototype = {
     call$1(s) {
@@ -72288,7 +72395,7 @@
       l.get$_extension$_$this()._num_bases = this.action.num_bases;
       return l;
     },
-    $signature: 18
+    $signature: 16
   };
   A.extension_num_bases_change_reducer_closure0.prototype = {
     call$1(s) {
@@ -72305,7 +72412,7 @@
       b.get$_extension$_$this()._display_angle = t1.display_angle;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.extension_display_length_angle_change_reducer_closure0.prototype = {
     call$1(s) {
@@ -72319,25 +72426,25 @@
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$Strand;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure0.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$Crossover;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure1.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$Loopout;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure2.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$DNAEnd;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure3.prototype = {
     call$1(end) {
@@ -72347,37 +72454,37 @@
       t1.toString;
       return t1;
     },
-    $signature: 453
+    $signature: 460
   };
   A.delete_all_reducer_closure4.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$Domain;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure5.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$SelectableDeletion;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure6.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$SelectableInsertion;
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure7.prototype = {
     call$1(item) {
       return type$.SelectableModification._is(type$.Selectable._as(item));
     },
-    $signature: 10
+    $signature: 11
   };
   A.delete_all_reducer_closure8.prototype = {
     call$1(item) {
       return type$.Selectable._as(item) instanceof A._$Extension;
     },
-    $signature: 10
+    $signature: 11
   };
   A._remove_strands_closure.prototype = {
     call$1(b) {
@@ -72393,7 +72500,7 @@
     call$1(strand) {
       return this.strands_to_remove.contains$1(0, type$.Strand._as(strand));
     },
-    $signature: 11
+    $signature: 10
   };
   A.remove_linkers_from_strand_closure.prototype = {
     call$2(l1, l2) {
@@ -72402,7 +72509,7 @@
       t1._as(l2);
       return B.JSInt_methods.compareTo$1(l1.get$prev_domain_idx(), l2.get$prev_domain_idx());
     },
-    $signature: 463
+    $signature: 464
   };
   A.remove_linkers_from_strand_closure0.prototype = {
     call$1(b) {
@@ -72456,7 +72563,7 @@
     call$1(insertion) {
       return this.insertions_offsets_to_remove.contains$1(0, type$.Insertion._as(insertion).offset);
     },
-    $signature: 33
+    $signature: 30
   };
   A.remove_deletions_and_insertions_closure1.prototype = {
     call$1(b) {
@@ -72519,13 +72626,13 @@
     call$1(s) {
       return B.JSArray_methods.contains$1(type$.Strand._as(s).get$extensions(0)._list, this.extension1);
     },
-    $signature: 11
+    $signature: 10
   };
   A._convert_extensions_to_bound_domains_closure0.prototype = {
     call$1(s) {
       return B.JSArray_methods.contains$1(type$.Strand._as(s).get$extensions(0)._list, this.extension2);
     },
-    $signature: 11
+    $signature: 10
   };
   A._convert_extensions_to_bound_domains_closure1.prototype = {
     call$2(a, b) {
@@ -72576,7 +72683,7 @@
       b.get$_dna_ends_move$_$this()._dna_ends_move$_current_offset = this.action.offset;
       return b;
     },
-    $signature: 491
+    $signature: 495
   };
   A.dna_extensions_move_adjust_reducer_closure.prototype = {
     call$1(b) {
@@ -72584,13 +72691,13 @@
       b.get$_dna_extensions_move$_$this().set$_dna_extensions_move$_current_point(t1);
       return b;
     },
-    $signature: 495
+    $signature: 520
   };
   A.domains_move_start_selected_domains_reducer_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Domain;
     },
-    $signature: 10
+    $signature: 11
   };
   A.domains_adjust_address_reducer_closure.prototype = {
     call$1(b) {
@@ -72610,7 +72717,7 @@
     call$1(dom) {
       return this.delta_forward !== (type$.Domain._as(dom).forward === this.forward);
     },
-    $signature: 16
+    $signature: 15
   };
   A.is_allowable_closure4.prototype = {
     call$1(dom) {
@@ -72625,7 +72732,7 @@
     call$1(dom) {
       return type$.Domain._as(dom).forward === this.forward;
     },
-    $signature: 16
+    $signature: 15
   };
   A.is_allowable_closure6.prototype = {
     call$1(dom) {
@@ -72716,7 +72823,7 @@
       b.get$_group$_$this()._group$_grid = this.action.grid;
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.geometry_helix_group_set_reducer_closure.prototype = {
     call$2($name, group) {
@@ -72733,7 +72840,7 @@
       b.get$geometry(0)._geometry$_$v = this.action.geometry;
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.group_add_reducer_closure.prototype = {
     call$1(b) {
@@ -72766,14 +72873,14 @@
       b.get$helices_view_order().replace$1(0, this.new_from_helices_group_order);
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.move_helices_to_group_groups_reducer_closure0.prototype = {
     call$1(b) {
       b.get$helices_view_order().replace$1(0, this.new_helices_view_order);
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.helix_idx_change_reducer_closure.prototype = {
     call$2(key, __wc0_formal) {
@@ -72802,14 +72909,14 @@
       b.get$adjacent_domain()._domain$_$v = this._box_0.domain;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.helix_idx_change_reducer_closure3.prototype = {
     call$1(b) {
       b.get$adjacent_domain()._domain$_$v = this._box_0.domain;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.helix_idx_change_reducer_closure4.prototype = {
     call$1(b) {
@@ -72832,7 +72939,7 @@
       b.get$helices_view_order().replace$1(0, this.helices_view_order_new);
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A._change_offset_one_helix_closure.prototype = {
     call$1(b) {
@@ -73059,7 +73166,7 @@
       b.get$helices_view_order().replace$1(0, this.new_helices_view_order);
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.helix_add_design_reducer_closure0.prototype = {
     call$1(d) {
@@ -73074,7 +73181,7 @@
       b.get$helices_view_order().replace$1(0, this.new_helices_view_order);
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.helix_remove_design_global_reducer_closure0.prototype = {
     call$1(d) {
@@ -73090,7 +73197,7 @@
       b.get$helices_view_order().replace$1(0, this.new_helices_view_order);
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.helix_remove_all_selected_design_global_reducer_closure0.prototype = {
     call$1(d) {
@@ -73181,7 +73288,7 @@
       b.get$position(0)._position3d$_$v = this.helix_group_move.get$current_position();
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.helix_group_move_commit_global_reducer_closure0.prototype = {
     call$1(b) {
@@ -73237,13 +73344,13 @@
     call$1(ss) {
       return type$.Domain._as(ss).forward;
     },
-    $signature: 16
+    $signature: 15
   };
   A._inline_deletions_insertions_on_helix_closure3.prototype = {
     call$1(ss) {
       return !type$.Domain._as(ss).forward;
     },
-    $signature: 16
+    $signature: 15
   };
   A._inline_deletions_insertions_on_helix_closure4.prototype = {
     call$2(ss1, ss2) {
@@ -73426,7 +73533,7 @@
     call$1(i) {
       return type$.Insertion._as(i).offset < this.nick_offset;
     },
-    $signature: 33
+    $signature: 30
   };
   A.nick_reducer_closure1.prototype = {
     call$1(d) {
@@ -73438,7 +73545,7 @@
     call$1(i) {
       return type$.Insertion._as(i).offset >= this.nick_offset;
     },
-    $signature: 33
+    $signature: 30
   };
   A.nick_reducer_closure3.prototype = {
     call$1(b) {
@@ -73531,7 +73638,7 @@
         return t1 ? -1 : 1;
       return end1.get$offset_inclusive() - end2.get$offset_inclusive();
     },
-    $signature: 871
+    $signature: 875
   };
   A._join_strands_with_crossover_closure.prototype = {
     call$1(b) {
@@ -73563,13 +73670,13 @@
       p.get$_potential_crossover$_$this().set$_potential_crossover$_current_point(t1);
       return p;
     },
-    $signature: 932
+    $signature: 936
   };
   A.select_all_selectables_reducer_closure.prototype = {
     call$1(domain) {
       return !type$.Domain._as(domain).is_first;
     },
-    $signature: 16
+    $signature: 15
   };
   A.select_all_selectables_reducer_closure0.prototype = {
     call$1(domain) {
@@ -73582,7 +73689,7 @@
     call$1(domain) {
       return !type$.Domain._as(domain).is_last;
     },
-    $signature: 16
+    $signature: 15
   };
   A.select_all_selectables_reducer_closure2.prototype = {
     call$1(domain) {
@@ -73765,7 +73872,7 @@
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Strand;
     },
-    $signature: 10
+    $signature: 11
   };
   A.strands_adjust_address_reducer_closure.prototype = {
     call$1(b) {
@@ -73785,7 +73892,7 @@
     call$1(dom) {
       return this.delta_forward !== (type$.Domain._as(dom).forward === this.forward);
     },
-    $signature: 16
+    $signature: 15
   };
   A.is_allowable_closure0.prototype = {
     call$1(dom) {
@@ -73800,7 +73907,7 @@
     call$1(dom) {
       return type$.Domain._as(dom).forward === this.forward;
     },
-    $signature: 16
+    $signature: 15
   };
   A.is_allowable_closure2.prototype = {
     call$1(dom) {
@@ -73828,7 +73935,7 @@
       b.get$_extension$_$this()._extension$_name = this.action.name;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.substrand_name_set_reducer_closure2.prototype = {
     call$1(s) {
@@ -73856,7 +73963,7 @@
       b.get$_extension$_$this()._extension$_label = this.action.label;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.substrand_label_set_reducer_closure2.prototype = {
     call$1(s) {
@@ -73937,7 +74044,7 @@
     call$1(i) {
       return type$.Insertion._as(i).offset === this.offset;
     },
-    $signature: 33
+    $signature: 30
   };
   A.strands_dna_extensions_move_commit_reducer_closure.prototype = {
     call$1(b) {
@@ -73946,7 +74053,7 @@
       b.get$_extension$_$this()._display_angle = t1._1;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.strands_dna_extensions_move_commit_reducer_closure0.prototype = {
     call$1(s) {
@@ -73974,7 +74081,7 @@
     call$1(i) {
       return !B.JSArray_methods.contains$1(this.remaining_insertions, type$.Insertion._as(i));
     },
-    $signature: 33
+    $signature: 30
   };
   A.single_strand_dna_ends_commit_stop_reducer_closure1.prototype = {
     call$1(i) {
@@ -74023,7 +74130,7 @@
         t2 = type$.Insertion._as(i).offset;
       return this.substrand.get$dnaend_start().$eq(0, this.dnaend) ? t1 < t2 : t1 > t2;
     },
-    $signature: 33
+    $signature: 30
   };
   A.strand_create_closure.prototype = {
     call$1(s) {
@@ -74056,14 +74163,14 @@
       m.get$vendor_fields()._vendor_fields$_$v = this.action.vendor_fields;
       return null;
     },
-    $signature: 30
+    $signature: 31
   };
   A.scale_purification_vendor_fields_assign_reducer_closure.prototype = {
     call$1(m) {
       m.get$vendor_fields()._vendor_fields$_$v = this.action.vendor_fields;
       return null;
     },
-    $signature: 30
+    $signature: 31
   };
   A.strand_name_set_reducer_closure.prototype = {
     call$1(b) {
@@ -74103,14 +74210,14 @@
       m.get$modification_3p()._modification$_$v = this.mod;
       return null;
     },
-    $signature: 30
+    $signature: 31
   };
   A.modification_add_reducer_closure1.prototype = {
     call$1(m) {
       m.get$modification_5p()._modification$_$v = this.mod;
       return null;
     },
-    $signature: 30
+    $signature: 31
   };
   A.modification_remove_reducer_closure.prototype = {
     call$1(m) {
@@ -74147,14 +74254,14 @@
       m.get$modification_3p()._modification$_$v = this.mod;
       return null;
     },
-    $signature: 30
+    $signature: 31
   };
   A.modification_edit_reducer_closure1.prototype = {
     call$1(m) {
       m.get$modification_5p()._modification$_$v = this.mod;
       return null;
     },
-    $signature: 30
+    $signature: 31
   };
   A.scaffold_set_reducer_closure.prototype = {
     call$1(b) {
@@ -74190,7 +74297,7 @@
       b.get$_extension$_$this()._extension$_color = this.action.color;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.strand_or_substrand_color_set_reducer_closure3.prototype = {
     call$1(s) {
@@ -74217,7 +74324,7 @@
     call$1(b) {
       return b.get$modifications_int().replace$1(0, this.mods_int);
     },
-    $signature: 30
+    $signature: 31
   };
   A.create_new_state_with_new_design_and_undo_redo_closure.prototype = {
     call$1(m) {
@@ -75534,7 +75641,7 @@
     call$1(i) {
       return type$.Insertion._as(i).offset === this.$this.insertion.offset;
     },
-    $signature: 33
+    $signature: 30
   };
   A.InsertionLengthChange_InsertionLengthChange_closure.prototype = {
     call$1(b) {
@@ -75615,7 +75722,7 @@
     call$1(i) {
       return type$.Insertion._as(i).offset === this.$this.insertion.offset;
     },
-    $signature: 33
+    $signature: 30
   };
   A.InsertionRemove_InsertionRemove_closure.prototype = {
     call$1(b) {
@@ -98817,7 +98924,7 @@
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure20.prototype = {
     call$0() {
@@ -98914,25 +99021,25 @@
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure36.prototype = {
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure37.prototype = {
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure38.prototype = {
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure39.prototype = {
     call$0() {
@@ -98944,13 +99051,13 @@
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure41.prototype = {
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure42.prototype = {
     call$0() {
@@ -98975,7 +99082,7 @@
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure46.prototype = {
     call$0() {
@@ -98994,7 +99101,7 @@
     call$0() {
       return A.ListBuilder_ListBuilder(B.List_empty, type$.Strand);
     },
-    $signature: 34
+    $signature: 32
   };
   A._$serializers_closure49.prototype = {
     call$0() {
@@ -105101,7 +105208,7 @@
     call$1(strand) {
       return this.strands_to_remove_set.contains$1(0, type$.Strand._as(strand));
     },
-    $signature: 11
+    $signature: 10
   };
   A.Design_has_nondefault_min_offset_closure.prototype = {
     call$1(ss) {
@@ -105173,19 +105280,19 @@
     call$1(domain) {
       return type$.Domain._as(domain).forward === this.forward;
     },
-    $signature: 16
+    $signature: 15
   };
   A.Design_domains_on_helix_overlapping_closure.prototype = {
     call$1(other_domain) {
       return !this.domain.overlaps$1(type$.Domain._as(other_domain));
     },
-    $signature: 16
+    $signature: 15
   };
   A.Design_domain_name_mismatches_closure.prototype = {
     call$1(domain) {
       return type$.Domain._as(domain).name == null;
     },
-    $signature: 16
+    $signature: 15
   };
   A.Design_base_pairs_with_domain_strand_closure.prototype = {
     call$1(s) {
@@ -105258,7 +105365,7 @@
         t1 = true;
       return t1;
     },
-    $signature: 16
+    $signature: 15
   };
   A.Design__get_strand_sets_for_helix_closure0.prototype = {
     call$1(d) {
@@ -105271,7 +105378,7 @@
         t1 = true;
       return t1;
     },
-    $signature: 16
+    $signature: 15
   };
   A.Design_potential_crossover_list_closure.prototype = {
     call$1(x) {
@@ -105299,13 +105406,13 @@
     call$1(s) {
       return !type$.Strand._as(s).is_scaffold;
     },
-    $signature: 11
+    $signature: 10
   };
   A.Design_autostaple_closure1.prototype = {
     call$1(s) {
       return !type$.Strand._as(s).is_scaffold;
     },
-    $signature: 11
+    $signature: 10
   };
   A.Design_add_half_crossover_closure.prototype = {
     call$1(b) {
@@ -109093,7 +109200,7 @@
       var t1 = type$.Insertion._as(i).offset;
       return this.left <= t1 && t1 <= this.right;
     },
-    $signature: 33
+    $signature: 30
   };
   A.Domain_dna_sequence_deletions_insertions_to_spaces_closure.prototype = {
     call$1(insertion) {
@@ -110815,7 +110922,7 @@
       ext.get$_extension$_$this()._dna_sequence = this.seq;
       return ext;
     },
-    $signature: 18
+    $signature: 16
   };
   A._$ExtensionSerializer.prototype = {
     serialize$3$specifiedType(serializers, object, specifiedType) {
@@ -115511,37 +115618,37 @@
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Strand;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_crossovers_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Crossover;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_loopouts_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Loopout;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_extensions_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Extension;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_domains_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$Domain;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_dna_ends_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$DNAEnd;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_dna_ends_on_domains_closure.prototype = {
     call$1(end) {
@@ -115559,19 +115666,19 @@
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$SelectableDeletion;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_insertions_closure.prototype = {
     call$1(s) {
       return type$.Selectable._as(s) instanceof A._$SelectableInsertion;
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_selected_modifications_closure.prototype = {
     call$1(s) {
       return type$.SelectableModification._is(type$.Selectable._as(s));
     },
-    $signature: 10
+    $signature: 11
   };
   A.SelectablesStore_select_closure.prototype = {
     call$1(s) {
@@ -118137,7 +118244,7 @@
       b.get$_strand$_$this().set$_strand$_unused_fields(t1);
       return b;
     },
-    $signature: 30
+    $signature: 31
   };
   A.Strand__finalizeBuilder_closure.prototype = {
     call$1(b) {
@@ -118165,7 +118272,7 @@
       b.get$_extension$_$this()._strand_id = this.id;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.Strand__rebuild_substrands_with_new_fields_based_on_strand_closure.prototype = {
     call$1(s) {
@@ -118208,13 +118315,13 @@
       b.get$_extension$_$this()._is_5p = _this.is_5p;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.Strand__rebuild_substrands_with_new_dna_sequences_based_on_strand_closure.prototype = {
     call$1(b) {
       return b.get$substrands().replace$1(0, this.new_substrands);
     },
-    $signature: 30
+    $signature: 31
   };
   A.Strand__at_least_one_substrand_has_dna_sequence_closure.prototype = {
     call$1(ss) {
@@ -118253,14 +118360,14 @@
       b.get$_extension$_$this()._is_5p = this.is_5p;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.Strand_from_json_closure0.prototype = {
     call$1(b) {
       b.get$adjacent_domain()._domain$_$v = this.adjacent_domain;
       return b;
     },
-    $signature: 18
+    $signature: 16
   };
   A.Strand_from_json_closure1.prototype = {
     call$1(b) {
@@ -119816,7 +119923,7 @@
     call$1($content) {
       return A._asString($content);
     },
-    $signature: 26
+    $signature: 27
   };
   A.get_binary_file_content_closure.prototype = {
     call$1(request) {
@@ -119845,7 +119952,7 @@
     call$1(base) {
       return A.wc_base(A._asString(base));
     },
-    $signature: 26
+    $signature: 27
   };
   A.FixedList.prototype = {
     _util_state$_set$2(index, value) {
@@ -120500,7 +120607,7 @@
     call$1(ss) {
       return type$.Domain._as(ss).forward === this.substrand.forward;
     },
-    $signature: 16
+    $signature: 15
   };
   A.find_allowable_offset_closure1.prototype = {
     call$1(o) {
@@ -120515,13 +120622,13 @@
     call$1(strand) {
       return type$.Strand._as(strand).is_scaffold;
     },
-    $signature: 11
+    $signature: 10
   };
   A.export_dna_sequences_middleware_closure0.prototype = {
     call$1(strand) {
       return type$.Strand._as(strand).is_scaffold;
     },
-    $signature: 11
+    $signature: 10
   };
   A.export_dna_sequences_middleware_closure1.prototype = {
     call$1(response) {
@@ -122192,7 +122299,7 @@
           $.__app._readField$0().dispatch$1(A.StrandOrSubstrandColorPickerHide_StrandOrSubstrandColorPickerHide());
       }
     },
-    $signature: 32
+    $signature: 34
   };
   A.DesignViewComponent_handle_keyboard_mouse_events_closure0.prototype = {
     call$1(__wc0_formal) {
@@ -122212,7 +122319,7 @@
         $.__app._readField$0().dispatch$1(A._$MousePositionSideClear__$MousePositionSideClear());
       return null;
     },
-    $signature: 32
+    $signature: 34
   };
   A.DesignViewComponent_handle_keyboard_mouse_events_closure1.prototype = {
     call$1($event) {
@@ -122226,7 +122333,7 @@
       t1.side_view_mouse_position = A.from_point_num(new A.Point(t2, t3, type$.Point_num));
       t1.side_view_update_position$1$event($event);
     },
-    $signature: 32
+    $signature: 34
   };
   A.DesignViewComponent_handle_keyboard_mouse_events_closure2.prototype = {
     call$1($event) {
@@ -122235,7 +122342,7 @@
         return;
       self.set_allow_pan(type$.SvgSvgElement._is(A._convertNativeToDart_EventTarget($event.target)));
     },
-    $signature: 32
+    $signature: 34
   };
   A.DesignViewComponent_handle_keyboard_mouse_events_closure3.prototype = {
     call$1($event) {
@@ -122649,7 +122756,7 @@
         $.__app._readField$0().dispatch$1(new A._$StrandCreateAdjustOffset(offset));
       }
     },
-    $signature: 32
+    $signature: 34
   };
   A.DesignViewComponent_handle_keyboard_mouse_events_closure4.prototype = {
     call$1(ev) {
@@ -122842,7 +122949,7 @@
       if (left_click)
         new A.AttributeClassSet(this.svg_elt).add$1(0, "dragging");
     },
-    $signature: 32
+    $signature: 34
   };
   A.DesignViewComponent_handle_keyboard_mouse_events_closure8.prototype = {
     call$1($event) {
@@ -122851,7 +122958,7 @@
       if (t1 === 0)
         new A.AttributeClassSet(this.svg_elt).remove$1(0, "dragging");
     },
-    $signature: 32
+    $signature: 34
   };
   A.paste_strands_manually_closure.prototype = {
     call$1($content) {
@@ -123050,7 +123157,7 @@
       $.__app._readField$0().dispatch$1(A._$ContextMenuHide__$ContextMenuHide());
       this.item.on_click.call$0();
     },
-    $signature: 17
+    $signature: 18
   };
   A.$DesignContextMenuComponentFactory_closure.prototype = {
     call$0() {
@@ -123603,7 +123710,7 @@
       if (t2.get$dialog() != null && t1.___$DesignDialogFormComponent__cachedTypedProps_A.get$dialog().on_submit != null)
         t1.___$DesignDialogFormComponent__cachedTypedProps_A.get$dialog().on_submit.call$1(null);
     },
-    $signature: 17
+    $signature: 18
   };
   A.DesignDialogFormComponent_dialog_for_closure.prototype = {
     call$1(e) {
@@ -128469,13 +128576,13 @@
     call$1(element) {
       return type$.Strand._as(element).vendor_fields == null;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_context_menu_strand_closure2.prototype = {
     call$1(element) {
       return type$.Strand._as(element).vendor_fields != null;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_context_menu_strand_closure3.prototype = {
     call$0() {
@@ -128493,7 +128600,7 @@
         t1 = false;
       return t1;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_context_menu_strand_closure5.prototype = {
     call$0() {
@@ -128726,13 +128833,13 @@
       t2 = element.vendor_fields;
       return t1 == (t2 == null ? null : t2.scale);
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure0.prototype = {
     call$1(element) {
       return type$.Strand._as(element).vendor_fields == null;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_custom_scale_value_closure.prototype = {
     call$1(element) {
@@ -128746,7 +128853,7 @@
       t2 = element.vendor_fields;
       return t1 == (t2 == null ? null : t2.scale);
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_custom_purification_value_closure.prototype = {
     call$1(element) {
@@ -128760,7 +128867,7 @@
       t2 = element.vendor_fields;
       return t1 == (t2 == null ? null : t2.purification);
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure.prototype = {
     call$1(element) {
@@ -128774,13 +128881,13 @@
       t2 = element.vendor_fields;
       return t1 == (t2 == null ? null : t2.purification);
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure0.prototype = {
     call$1(element) {
       return type$.Strand._as(element).vendor_fields == null;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_select_plate_number_closure.prototype = {
     call$1(element) {
@@ -128794,19 +128901,19 @@
       t2 = element.vendor_fields;
       return t1 == (t2 == null ? null : t2.plate);
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure.prototype = {
     call$1(element) {
       return type$.Strand._as(element).vendor_fields == null;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure0.prototype = {
     call$1(element) {
       return type$.Strand._as(element).vendor_fields == null;
     },
-    $signature: 11
+    $signature: 10
   };
   A.DesignMainStrandComponent_ask_for_domain_names_closure.prototype = {
     call$1(d) {
@@ -129887,7 +129994,7 @@
       t2.set$mouse_hover(true);
       t1.setState$1(0, t2);
     },
-    $signature: 17
+    $signature: 18
   };
   A.DesignMainStrandCrossoverComponent_render_closure0.prototype = {
     call$1(__wc0_formal) {
@@ -129898,7 +130005,7 @@
       t2.set$mouse_hover(false);
       t1.setState$1(0, t2);
     },
-    $signature: 17
+    $signature: 18
   };
   A.DesignMainStrandCrossoverComponent_render_closure1.prototype = {
     call$1(ev) {
@@ -130211,7 +130318,7 @@
         t1.dispatch$1(A.DeletionRemove_DeletionRemove(t3.get$selectable_deletion().domain, t2.___$DesignMainStrandDeletionComponent__cachedTypedProps_A.get$selectable_deletion().offset));
       }
     },
-    $signature: 17
+    $signature: 18
   };
   A.DesignMainStrandDeletionComponent_render_closure2.prototype = {
     call$1(__wc1_formal) {
@@ -130229,7 +130336,7 @@
         t1.dispatch$1(A.DeletionRemove_DeletionRemove(t3.get$selectable_deletion().domain, t2.___$DesignMainStrandDeletionComponent__cachedTypedProps_A.get$selectable_deletion().offset));
       }
     },
-    $signature: 17
+    $signature: 18
   };
   A.$DesignMainStrandDeletionComponentFactory_closure.prototype = {
     call$0() {
@@ -132702,7 +132809,7 @@
         t1.dispatch$1(A.InsertionRemove_InsertionRemove(t3.get$selectable_insertion().domain, t2.___$DesignMainStrandInsertionComponent__cachedTypedProps_A.get$selectable_insertion().insertion));
       }
     },
-    $signature: 17
+    $signature: 18
   };
   A.$DesignMainStrandInsertionComponentFactory_closure.prototype = {
     call$0() {
@@ -133035,7 +133142,7 @@
       t2.set$mouse_hover(true);
       t1.setState$1(0, t2);
     },
-    $signature: 17
+    $signature: 18
   };
   A.DesignMainLoopoutComponent_render_closure0.prototype = {
     call$1(__wc0_formal) {
@@ -133046,7 +133153,7 @@
       t2.set$mouse_hover(false);
       t1.setState$1(0, t2);
     },
-    $signature: 17
+    $signature: 18
   };
   A.DesignMainLoopoutComponent_render_closure1.prototype = {
     call$1(ev) {
@@ -136327,7 +136434,7 @@
       $.__app._readField$0().dispatch$1(A.EditModeToggle_EditModeToggle(this.mode));
       $.__app._readField$0().dispatch$1(A.SelectionsClear_SelectionsClear());
     },
-    $signature: 17
+    $signature: 18
   };
   A.$EditModeComponentFactory_closure.prototype = {
     call$0() {
@@ -137047,7 +137154,7 @@
       b.get$position(0)._position3d$_$v = this.new_position;
       return b;
     },
-    $signature: 27
+    $signature: 26
   };
   A.$HelixGroupMovingComponentFactory_closure.prototype = {
     call$0() {
@@ -138209,7 +138316,7 @@
     call$1(ext) {
       return "." + A._asString(ext);
     },
-    $signature: 26
+    $signature: 27
   };
   A.MenuComponent_file_menu_closure1.prototype = {
     call$1(e) {
@@ -138261,7 +138368,7 @@
       if (B.Window_methods.confirm$1(t1, "WARNING! This will reset all local settings stored in your browser, \nincluding the current design.\n\nAre you sure you want to continue?"))
         $.__app._readField$0().dispatch$1(new A._$ResetLocalStorage());
     },
-    $signature: 17
+    $signature: 18
   };
   A.MenuComponent_file_menu_closure7.prototype = {
     call$1(__wc5_formal) {
@@ -138418,7 +138525,7 @@
         t1.dispatchEvent(A.KeyEvent_KeyEvent("keydown", true, 67).wrapped).toString;
       }
     },
-    $signature: 17
+    $signature: 18
   };
   A.MenuComponent_edit_menu_copy_paste_closure0.prototype = {
     call$1(__wc1_formal) {
@@ -138430,7 +138537,7 @@
       if (t1.get$isNotEmpty(t1))
         $.__app._readField$0().dispatch$1(A._$CopySelectedStandsToClipboardImage__$CopySelectedStandsToClipboardImage());
     },
-    $signature: 17
+    $signature: 18
   };
   A.MenuComponent_edit_menu_copy_paste_closure1.prototype = {
     call$1(__wc2_formal) {
@@ -138552,7 +138659,7 @@
       self.fit_and_center();
       $.__app._readField$0().dispatch$1(A.SetIsZoomAboveThreshold_SetIsZoomAboveThreshold(true));
     },
-    $signature: 17
+    $signature: 18
   };
   A.MenuComponent_view_menu_autofit_closure0.prototype = {
     call$1(__wc1_formal) {
@@ -141313,7 +141420,7 @@
       t1.toString;
       B.DataTransfer_methods.set$dropEffect(t1, "copy");
     },
-    $signature: 32
+    $signature: 34
   };
   A.setup_file_drag_and_drop_listener_closure0.prototype = {
     call$1($event) {
@@ -141373,13 +141480,13 @@
         B.Window_methods.alert$1(t1, 'scadnano does not support "' + ext + '" type files. Please drop a ' + extensions_str + " file.");
       }
     },
-    $signature: 32
+    $signature: 34
   };
   A.setup_file_drag_and_drop_listener__closure.prototype = {
     call$1(ext) {
       return "." + A._asString(ext);
     },
-    $signature: 26
+    $signature: 27
   };
   A.setup_file_drag_and_drop_listener__closure0.prototype = {
     call$1(__wc0_formal) {
@@ -142501,7 +142608,7 @@
       t3.$indexSet(0, t1, node);
       t2._parseTable$2(node, t1);
     },
-    $signature: 15
+    $signature: 17
   };
   A.OdsDecoder__parseStyles_closure.prototype = {
     call$1(style) {
@@ -142518,7 +142625,7 @@
       t2.toString;
       B.JSArray_methods.add$1(t2, t1);
     },
-    $signature: 15
+    $signature: 17
   };
   A.OdsDecoder__parseTable_closure.prototype = {
     call$1(row) {
@@ -142551,7 +142658,7 @@
     call$1(child) {
       this.$this._parseRow$2(type$.XmlElement._as(child), this.table);
     },
-    $signature: 15
+    $signature: 17
   };
   A.OdsDecoder__parseRow_closure.prototype = {
     call$1(cell) {
@@ -142563,13 +142670,13 @@
     call$1(child) {
       this.$this._parseCell$3(type$.XmlElement._as(child), this.table, this.row);
     },
-    $signature: 15
+    $signature: 17
   };
   A.OdsDecoder__readCell_closure.prototype = {
     call$1(child) {
       B.JSArray_methods.add$1(this.list, this.$this._readString$1(type$.XmlElement._as(child)));
     },
-    $signature: 15
+    $signature: 17
   };
   A.SpreadsheetDecoder.prototype = {
     _checkSheetArguments$1(sheet) {
@@ -142962,14 +143069,14 @@
       t1.value = B.JSInt_methods.toString$0(rIndex);
       A.filterElements(row.XmlHasChildren_children, "c", null).forEach$1(0, new A.XlsxDecoder_insertRow__closure(rIndex));
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder_insertRow__closure.prototype = {
     call$1(cell) {
       var attr = type$.XmlElement._as(cell).getAttributeNode$1("r");
       attr.value = A.numericToLetters(A.cellCoordsFromCellId(attr.value)[0]) + this.rIndex;
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseRelations_closure.prototype = {
     call$1(node) {
@@ -142993,7 +143100,7 @@
           break;
       }
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseStyles_closure.prototype = {
     call$1(node) {
@@ -143004,13 +143111,13 @@
       else
         B.JSArray_methods.add$1(t1, 0);
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseSharedStrings_closure.prototype = {
     call$1(node) {
       this.$this._parseSharedString$1(type$.XmlElement._as(node));
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseSharedString_closure.prototype = {
     call$1(node) {
@@ -143022,25 +143129,25 @@
       else if (t1.get$local() === "r")
         B.JSArray_methods.add$1(_this.list, _this.$this._parseValue$1(A.filterElements(node.XmlHasChildren_children, "t", null).get$first(0)));
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseContent_closure.prototype = {
     call$1(node) {
       this.$this._parseTable$1(type$.XmlElement._as(node));
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseTable_closure.prototype = {
     call$1(child) {
       this.$this._parseRow$2(type$.XmlElement._as(child), this.table);
     },
-    $signature: 15
+    $signature: 17
   };
   A.XlsxDecoder__parseRow_closure.prototype = {
     call$1(child) {
       this.$this._parseCell$3(type$.XmlElement._as(child), this.table, this.row);
     },
-    $signature: 15
+    $signature: 17
   };
   A.StringScannerException.prototype = {
     get$source(_) {
@@ -145317,7 +145424,7 @@
     _instance_0_u(_, "get$_onResume", "_onResume$0", 0);
     _instance(A._Completer.prototype, "get$completeError", 0, 1, function() {
       return [null];
-    }, ["call$2", "call$1"], ["completeError$2", "completeError$1"], 947, 0, 0);
+    }, ["call$2", "call$1"], ["completeError$2", "completeError$1"], 951, 0, 0);
     _instance_2_u(A._Future.prototype, "get$_completeError", "_completeError$2", 100);
     _instance_0_u(_ = A._ControllerSubscription.prototype, "get$_onPause", "_onPause$0", 0);
     _instance_0_u(_, "get$_onResume", "_onResume$0", 0);
@@ -145339,7 +145446,7 @@
     _instance_0_i(_, "get$close", "close$0", 0);
     _static_1(A, "core__identityHashCode$closure", "identityHashCode", 68);
     _static_2(A, "core__identical$closure", "identical", 53);
-    _static_1(A, "core_Uri_decodeComponent$closure", "Uri_decodeComponent", 26);
+    _static_1(A, "core_Uri_decodeComponent$closure", "Uri_decodeComponent", 27);
     _instance_1_i(A.StringBuffer.prototype, "get$write", "write$1", 64);
     _static(A, "html__Html5NodeValidator__standardAttributeValidator$closure", 4, null, ["call$4"], ["_Html5NodeValidator__standardAttributeValidator"], 157, 0);
     _static(A, "html__Html5NodeValidator__uriAttributeValidator$closure", 4, null, ["call$4"], ["_Html5NodeValidator__uriAttributeValidator"], 157, 0);
@@ -145360,7 +145467,7 @@
     _instance_2_u(_ = A.DeepCollectionEquality.prototype, "get$equals", "equals$2", 53);
     _instance_1_i(_, "get$hash", "hash$1", 68);
     _instance_1_u(_, "get$isValidKey", "isValidKey$1", 59);
-    _static_1(A, "case_insensitive_map_CaseInsensitiveMap__canonicalizer$closure", "CaseInsensitiveMap__canonicalizer", 26);
+    _static_1(A, "case_insensitive_map_CaseInsensitiveMap__canonicalizer$closure", "CaseInsensitiveMap__canonicalizer", 27);
     _static(A, "error_boundary___$ErrorBoundary$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$ErrorBoundary", function() {
@@ -145507,154 +145614,158 @@
     _static_2(A, "app_ui_state_reducer__selection_box_intersection_reducer$closure", "selection_box_intersection_reducer", 722);
     _static(A, "assign_domain_names_reducer__assign_domain_name_complement_from_bound_strands_reducer$closure", 3, null, ["call$3"], ["assign_domain_name_complement_from_bound_strands_reducer"], 723, 0);
     _static(A, "assign_domain_names_reducer__assign_domain_name_complement_from_bound_domains_reducer$closure", 3, null, ["call$3"], ["assign_domain_name_complement_from_bound_domains_reducer"], 724, 0);
-    _static_2(A, "change_loopout_ext_properties__convert_crossover_to_loopout_reducer$closure", "convert_crossover_to_loopout_reducer", 725);
-    _static(A, "change_loopout_ext_properties__convert_crossovers_to_loopouts_reducer$closure", 3, null, ["call$3"], ["convert_crossovers_to_loopouts_reducer"], 726, 0);
-    _static(A, "change_loopout_ext_properties__loopouts_length_change_reducer$closure", 3, null, ["call$3"], ["loopouts_length_change_reducer"], 727, 0);
-    _static(A, "change_loopout_ext_properties__extensions_num_bases_change_reducer$closure", 3, null, ["call$3"], ["extensions_num_bases_change_reducer"], 728, 0);
-    _static_2(A, "change_loopout_ext_properties__loopout_length_change_reducer$closure", "loopout_length_change_reducer", 729);
-    _static_2(A, "change_loopout_ext_properties__extension_num_bases_change_reducer$closure", "extension_num_bases_change_reducer", 730);
-    _static_2(A, "change_loopout_ext_properties__extension_display_length_angle_change_reducer$closure", "extension_display_length_angle_change_reducer", 731);
-    _static(A, "delete_reducer__delete_all_reducer$closure", 3, null, ["call$3"], ["delete_all_reducer"], 732, 0);
-    _static_2(A, "design_reducer__design_error_message_set_reducer$closure", "design_error_message_set_reducer", 733);
-    _static(A, "design_reducer__design_geometry_set_reducer$closure", 3, null, ["call$3"], ["design_geometry_set_reducer"], 734, 0);
-    _static_2(A, "design_reducer__new_design_set_reducer$closure", "new_design_set_reducer", 735);
-    _static(A, "design_reducer__convert_extensions_to_bound_domains_reducer$closure", 3, null, ["call$3"], ["convert_extensions_to_bound_domains_reducer"], 736, 0);
-    _static_2(A, "dna_ends_move_reducer__dna_ends_move_set_selected_ends_reducer$closure", "dna_ends_move_set_selected_ends_reducer", 737);
-    _static_2(A, "dna_ends_move_reducer__dna_ends_move_adjust_reducer$closure", "dna_ends_move_adjust_reducer", 738);
-    _static_2(A, "dna_ends_move_reducer__dna_ends_move_stop_reducer$closure", "dna_ends_move_stop_reducer", 739);
-    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_set_selected_extension_ends_reducer$closure", "dna_extensions_move_set_selected_extension_ends_reducer", 740);
-    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_adjust_reducer$closure", "dna_extensions_move_adjust_reducer", 741);
-    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_stop_reducer$closure", "dna_extensions_move_stop_reducer", 742);
-    _static(A, "domains_move_reducer__domains_move_start_selected_domains_reducer$closure", 3, null, ["call$3"], ["domains_move_start_selected_domains_reducer"], 743, 0);
-    _static_2(A, "domains_move_reducer__domains_move_stop_reducer$closure", "domains_move_stop_reducer", 744);
-    _static(A, "domains_move_reducer__domains_adjust_address_reducer$closure", 3, null, ["call$3"], ["domains_adjust_address_reducer"], 745, 0);
-    _static_2(A, "edit_modes_reducer__toggle_edit_mode_reducer$closure", "toggle_edit_mode_reducer", 746);
-    _static_2(A, "edit_modes_reducer__set_edit_modes_reducer$closure", "set_edit_modes_reducer", 747);
-    _static_2(A, "groups_reducer__grid_change_reducer$closure", "grid_change_reducer", 748);
-    _static_2(A, "groups_reducer__geometry_helix_group_set_reducer$closure", "geometry_helix_group_set_reducer", 749);
-    _static_2(A, "groups_reducer__group_add_reducer$closure", "group_add_reducer", 750);
-    _static_2(A, "groups_reducer__group_remove_reducer$closure", "group_remove_reducer", 751);
-    _static_2(A, "groups_reducer__group_change_reducer$closure", "group_change_reducer", 752);
-    _static(A, "groups_reducer__move_helices_to_group_groups_reducer$closure", 3, null, ["call$3"], ["move_helices_to_group_groups_reducer"], 753, 0);
-    _static(A, "helices_reducer__helix_individual_reducer$closure", 3, null, ["call$3"], ["helix_individual_reducer"], 754, 0);
-    _static(A, "helices_reducer__helix_idx_change_reducer$closure", 3, null, ["call$3"], ["helix_idx_change_reducer"], 755, 0);
-    _static(A, "helices_reducer__helix_offset_change_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_reducer"], 756, 0);
-    _static(A, "helices_reducer__helix_offset_change_all_with_moving_strands_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_with_moving_strands_reducer"], 757, 0);
-    _static(A, "helices_reducer__helix_offset_change_all_while_creating_strand_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_while_creating_strand_reducer"], 758, 0);
-    _static(A, "helices_reducer__first_replace_strands_reducer$closure", 3, null, ["call$3"], ["first_replace_strands_reducer"], 759, 0);
-    _static(A, "helices_reducer__reset_helices_offsets_after_selections_clear$closure", 3, null, ["call$3"], ["reset_helices_offsets_after_selections_clear"], 760, 0);
-    _static(A, "helices_reducer__helix_offset_change_all_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_reducer"], 761, 0);
-    _static(A, "helices_reducer__helix_min_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_reducer"], 762, 0);
-    _static(A, "helices_reducer__helix_max_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_reducer"], 763, 0);
-    _static(A, "helices_reducer__helix_min_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_all_reducer"], 764, 0);
-    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_reducer"], 765, 0);
-    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_same_max_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_same_max_reducer"], 766, 0);
-    _static_2(A, "helices_reducer__helix_major_tick_distance_change_all_reducer$closure", "helix_major_tick_distance_change_all_reducer", 767);
-    _static_2(A, "helices_reducer__helix_major_ticks_change_all_reducer$closure", "helix_major_ticks_change_all_reducer", 768);
-    _static_2(A, "helices_reducer__helix_major_tick_start_change_all_reducer$closure", "helix_major_tick_start_change_all_reducer", 769);
-    _static_2(A, "helices_reducer__helix_major_tick_periodic_distances_change_all_reducer$closure", "helix_major_tick_periodic_distances_change_all_reducer", 770);
-    _static(A, "helices_reducer__helix_major_tick_distance_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_distance_change_reducer"], 771, 0);
-    _static(A, "helices_reducer__helix_major_tick_periodic_distances_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_periodic_distances_change_reducer"], 772, 0);
-    _static(A, "helices_reducer__helix_major_tick_start_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_start_change_reducer"], 773, 0);
-    _static(A, "helices_reducer__helix_major_ticks_change_reducer$closure", 3, null, ["call$3"], ["helix_major_ticks_change_reducer"], 774, 0);
-    _static(A, "helices_reducer__helix_roll_set_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_reducer"], 775, 0);
-    _static(A, "helices_reducer__helix_roll_set_at_other_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_at_other_reducer"], 776, 0);
-    _static(A, "helices_reducer__helix_add_design_reducer$closure", 3, null, ["call$3"], ["helix_add_design_reducer"], 777, 0);
-    _static(A, "helices_reducer__helix_remove_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_design_global_reducer"], 778, 0);
-    _static(A, "helices_reducer__helix_remove_all_selected_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_all_selected_design_global_reducer"], 779, 0);
-    _static(A, "helices_reducer__helix_grid_change_reducer$closure", 3, null, ["call$3"], ["helix_grid_change_reducer"], 780, 0);
-    _static(A, "helices_reducer__relax_helix_rolls_reducer$closure", 3, null, ["call$3"], ["relax_helix_rolls_reducer"], 781, 0);
-    _static(A, "helices_reducer__helix_group_change_reducer$closure", 3, null, ["call$3"], ["helix_group_change_reducer"], 782, 0);
-    _static(A, "helices_reducer__helix_grid_position_set_reducer$closure", 3, null, ["call$3"], ["helix_grid_position_set_reducer"], 783, 0);
-    _static(A, "helices_reducer__helix_position_set_reducer$closure", 3, null, ["call$3"], ["helix_position_set_reducer"], 784, 0);
-    _static_2(A, "helices_reducer__move_helices_to_group_helices_reducer$closure", "move_helices_to_group_helices_reducer", 785);
-    _static_2(A, "helix_group_move_reducer__helix_group_move_create_translation_reducer$closure", "helix_group_move_create_translation_reducer", 786);
-    _static_2(A, "helix_group_move_reducer__helix_group_move_adjust_translation_reducer$closure", "helix_group_move_adjust_translation_reducer", 787);
-    _static_2(A, "helix_group_move_reducer__helix_group_move_stop_translation_reducer$closure", "helix_group_move_stop_translation_reducer", 788);
-    _static(A, "helix_group_move_reducer__helix_group_move_commit_global_reducer$closure", 3, null, ["call$3"], ["helix_group_move_commit_global_reducer"], 789, 0);
-    _static_2(A, "inline_insertions_deletions_reducer__inline_insertions_deletions_reducer$closure", "inline_insertions_deletions_reducer", 790);
-    _static_2(A, "insertion_deletion_reducer__insertion_deletion_reducer$closure", "insertion_deletion_reducer", 791);
-    _static_2(A, "insertion_deletion_reducer__insertion_add_reducer$closure", "insertion_add_reducer", 792);
-    _static_2(A, "insertion_deletion_reducer__insertion_remove_reducer$closure", "insertion_remove_reducer", 793);
-    _static_2(A, "insertion_deletion_reducer__deletion_add_reducer$closure", "deletion_add_reducer", 794);
-    _static_2(A, "insertion_deletion_reducer__deletion_remove_reducer$closure", "deletion_remove_reducer", 795);
-    _static_2(A, "insertion_deletion_reducer__insertion_length_change_reducer$closure", "insertion_length_change_reducer", 796);
-    _static(A, "insertion_deletion_reducer__insertions_length_change_reducer$closure", 3, null, ["call$3"], ["insertions_length_change_reducer"], 797, 0);
-    _static_2(A, "mouseover_datas_reducer__mouseover_data_clear_reducer$closure", "mouseover_data_clear_reducer", 798);
-    _static(A, "mouseover_datas_reducer__mouseover_data_update_reducer$closure", 3, null, ["call$3"], ["mouseover_data_update_reducer"], 799, 0);
-    _static(A, "mouseover_datas_reducer__helix_rotation_set_at_other_mouseover_reducer$closure", 3, null, ["call$3"], ["helix_rotation_set_at_other_mouseover_reducer"], 800, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__move_linker_reducer$closure", 3, null, ["call$3"], ["move_linker_reducer"], 801, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__nick_reducer$closure", 3, null, ["call$3"], ["nick_reducer"], 802, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__ligate_reducer$closure", 3, null, ["call$3"], ["ligate_reducer"], 803, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_multiple_crossovers_reducer$closure", 3, null, ["call$3"], ["join_strands_by_multiple_crossovers_reducer"], 804, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_crossover_reducer$closure", 3, null, ["call$3"], ["join_strands_by_crossover_reducer"], 805, 0);
-    _static_2(A, "potential_crossover_reducer__potential_crossover_create_reducer$closure", "potential_crossover_create_reducer", 806);
-    _static_2(A, "potential_crossover_reducer__potential_crossover_move_reducer$closure", "potential_crossover_move_reducer", 807);
-    _static_2(A, "potential_crossover_reducer__potential_crossover_remove_reducer$closure", "potential_crossover_remove_reducer", 808);
-    _static(A, "selection_reducer__select_reducer$closure", 3, null, ["call$3"], ["select_reducer"], 809, 0);
-    _static(A, "selection_reducer__select_all_selectables_reducer$closure", 3, null, ["call$3"], ["select_all_selectables_reducer"], 810, 0);
-    _static(A, "selection_reducer__select_or_toggle_items_reducer$closure", 3, null, ["call$3"], ["select_or_toggle_items_reducer"], 811, 0);
-    _static_2(A, "selection_reducer__design_changing_action_reducer$closure", "design_changing_action_reducer", 812);
-    _static_2(A, "selection_reducer__select_all_reducer$closure", "select_all_reducer", 813);
-    _static_2(A, "selection_reducer__selections_clear_reducer$closure", "selections_clear_reducer", 814);
-    _static(A, "selection_reducer__select_all_with_same_reducer$closure", 3, null, ["call$3"], ["select_all_with_same_reducer"], 815, 0);
-    _static(A, "selection_reducer__helix_selections_adjust_reducer$closure", 3, null, ["call$3"], ["helix_selections_adjust_reducer"], 816, 0);
-    _static_2(A, "selection_reducer__helix_select_reducer$closure", "helix_select_reducer", 817);
-    _static_2(A, "selection_reducer__helices_selected_clear_reducer$closure", "helices_selected_clear_reducer", 818);
-    _static_2(A, "selection_reducer__helices_remove_all_selected_reducer$closure", "helices_remove_all_selected_reducer", 819);
-    _static_2(A, "selection_reducer__helix_remove_selected_reducer$closure", "helix_remove_selected_reducer", 820);
-    _static_2(A, "selection_reducer__selection_box_create_reducer$closure", "selection_box_create_reducer", 821);
-    _static_2(A, "selection_reducer__selection_box_size_changed_reducer$closure", "selection_box_size_changed_reducer", 822);
-    _static_2(A, "selection_reducer__selection_box_remove_reducer$closure", "selection_box_remove_reducer", 823);
-    _static_2(A, "selection_reducer__selection_rope_create_reducer$closure", "selection_rope_create_reducer", 824);
-    _static_2(A, "selection_reducer__selection_rope_mouse_move_reducer$closure", "selection_rope_mouse_move_reducer", 825);
-    _static_2(A, "selection_reducer__selection_rope_add_point_reducer$closure", "selection_rope_add_point_reducer", 826);
-    _static_2(A, "selection_reducer__selection_rope_remove_reducer$closure", "selection_rope_remove_reducer", 827);
-    _static(A, "strand_creation_reducer__strand_create_start_reducer$closure", 3, null, ["call$3"], ["strand_create_start_reducer"], 828, 0);
-    _static(A, "strand_creation_reducer__strand_create_adjust_offset_reducer$closure", 3, null, ["call$3"], ["strand_create_adjust_offset_reducer"], 829, 0);
-    _static(A, "strand_creation_reducer__strand_create_stop_reducer$closure", 3, null, ["call$3"], ["strand_create_stop_reducer"], 830, 0);
-    _static(A, "strands_copy_info_reducer__copy_selected_strands_reducer$closure", 3, null, ["call$3"], ["copy_selected_strands_reducer"], 831, 0);
-    _static(A, "strands_copy_info_reducer__manual_paste_initiate_reducer$closure", 3, null, ["call$3"], ["manual_paste_initiate_reducer"], 832, 0);
-    _static(A, "strands_copy_info_reducer__autopaste_initiate_reducer$closure", 3, null, ["call$3"], ["autopaste_initiate_reducer"], 833, 0);
-    _static(A, "strands_copy_info_reducer__manual_paste_copy_info_reducer$closure", 3, null, ["call$3"], ["manual_paste_copy_info_reducer"], 834, 0);
-    _static(A, "strands_move_reducer__strands_move_start_reducer$closure", 3, null, ["call$3"], ["strands_move_start_reducer"], 835, 0);
-    _static(A, "strands_move_reducer__strands_move_start_selected_strands_reducer$closure", 3, null, ["call$3"], ["strands_move_start_selected_strands_reducer"], 836, 0);
-    _static_2(A, "strands_move_reducer__strands_move_stop_reducer$closure", "strands_move_stop_reducer", 837);
-    _static(A, "strands_move_reducer__strands_adjust_address_reducer$closure", 3, null, ["call$3"], ["strands_adjust_address_reducer"], 838, 0);
-    _static_2(A, "strands_move_reducer__interval_comparator$closure", "interval_comparator", 839);
-    _static_2(A, "strands_reducer__replace_strands_reducer$closure", "replace_strands_reducer", 840);
-    _static(A, "strands_reducer__strands_part_reducer$closure", 3, null, ["call$3"], ["strands_part_reducer"], 841, 0);
-    _static_2(A, "strands_reducer__substrand_name_set_reducer$closure", "substrand_name_set_reducer", 842);
-    _static_2(A, "strands_reducer__substrand_label_set_reducer$closure", "substrand_label_set_reducer", 843);
-    _static(A, "strands_reducer__strands_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_move_commit_reducer"], 844, 0);
-    _static(A, "strands_reducer__domains_move_commit_reducer$closure", 3, null, ["call$3"], ["domains_move_commit_reducer"], 845, 0);
-    _static(A, "strands_reducer__strands_dna_ends_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_ends_move_commit_reducer"], 846, 0);
-    _static(A, "strands_reducer__strands_dna_extensions_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_extensions_move_commit_reducer"], 847, 0);
-    _static(A, "strands_reducer__strand_create$closure", 3, null, ["call$3"], ["strand_create"], 848, 0);
-    _static_2(A, "strands_reducer__strands_single_strand_reducer$closure", "strands_single_strand_reducer", 849);
-    _static_2(A, "strands_reducer__vendor_fields_remove_reducer$closure", "vendor_fields_remove_reducer", 850);
-    _static_2(A, "strands_reducer__plate_well_vendor_fields_remove_reducer$closure", "plate_well_vendor_fields_remove_reducer", 851);
-    _static_2(A, "strands_reducer__plate_well_vendor_fields_assign_reducer$closure", "plate_well_vendor_fields_assign_reducer", 852);
-    _static_2(A, "strands_reducer__scale_purification_vendor_fields_assign_reducer$closure", "scale_purification_vendor_fields_assign_reducer", 853);
-    _static_2(A, "strands_reducer__strand_name_set_reducer$closure", "strand_name_set_reducer", 854);
-    _static_2(A, "strands_reducer__strand_label_set_reducer$closure", "strand_label_set_reducer", 855);
-    _static_2(A, "strands_reducer__extension_add_reducer$closure", "extension_add_reducer", 856);
-    _static_2(A, "strands_reducer__modification_add_reducer$closure", "modification_add_reducer", 857);
-    _static_2(A, "strands_reducer__modification_remove_reducer$closure", "modification_remove_reducer", 858);
-    _static_2(A, "strands_reducer__modification_edit_reducer$closure", "modification_edit_reducer", 859);
-    _static_2(A, "strands_reducer__scaffold_set_reducer$closure", "scaffold_set_reducer", 860);
-    _static_2(A, "strands_reducer__strand_or_substrand_color_set_reducer$closure", "strand_or_substrand_color_set_reducer", 861);
-    _static(A, "strands_reducer__modifications_5p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_5p_edit_reducer"], 862, 0);
-    _static(A, "strands_reducer__modifications_3p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_3p_edit_reducer"], 863, 0);
-    _static(A, "strands_reducer__modifications_int_edit_reducer$closure", 3, null, ["call$3"], ["modifications_int_edit_reducer"], 864, 0);
-    _static_2(A, "undo_redo_reducer__undo_reducer$closure", "undo_reducer", 865);
-    _static_2(A, "undo_redo_reducer__redo_reducer$closure", "redo_reducer", 866);
-    _static_2(A, "undo_redo_reducer__undo_redo_clear_reducer$closure", "undo_redo_clear_reducer", 867);
-    _static_2(A, "undo_redo_reducer__undoable_action_typed_reducer$closure", "undoable_action_typed_reducer", 868);
+    _static_2(A, "assign_or_remove_dna_reducer__remove_dna_reducer$closure", "remove_dna_reducer", 725);
+    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer_complement_from_bound_strands$closure", 3, null, ["call$3"], ["assign_dna_reducer_complement_from_bound_strands"], 726, 0);
+    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer$closure", 3, null, ["call$3"], ["assign_dna_reducer"], 727, 0);
+    _static_2(A, "assign_or_remove_dna_reducer__compare_overlap$closure", "compare_overlap", 728);
+    _static_2(A, "change_loopout_ext_properties__convert_crossover_to_loopout_reducer$closure", "convert_crossover_to_loopout_reducer", 729);
+    _static(A, "change_loopout_ext_properties__convert_crossovers_to_loopouts_reducer$closure", 3, null, ["call$3"], ["convert_crossovers_to_loopouts_reducer"], 730, 0);
+    _static(A, "change_loopout_ext_properties__loopouts_length_change_reducer$closure", 3, null, ["call$3"], ["loopouts_length_change_reducer"], 731, 0);
+    _static(A, "change_loopout_ext_properties__extensions_num_bases_change_reducer$closure", 3, null, ["call$3"], ["extensions_num_bases_change_reducer"], 732, 0);
+    _static_2(A, "change_loopout_ext_properties__loopout_length_change_reducer$closure", "loopout_length_change_reducer", 733);
+    _static_2(A, "change_loopout_ext_properties__extension_num_bases_change_reducer$closure", "extension_num_bases_change_reducer", 734);
+    _static_2(A, "change_loopout_ext_properties__extension_display_length_angle_change_reducer$closure", "extension_display_length_angle_change_reducer", 735);
+    _static(A, "delete_reducer__delete_all_reducer$closure", 3, null, ["call$3"], ["delete_all_reducer"], 736, 0);
+    _static_2(A, "design_reducer__design_error_message_set_reducer$closure", "design_error_message_set_reducer", 737);
+    _static(A, "design_reducer__design_geometry_set_reducer$closure", 3, null, ["call$3"], ["design_geometry_set_reducer"], 738, 0);
+    _static_2(A, "design_reducer__new_design_set_reducer$closure", "new_design_set_reducer", 739);
+    _static(A, "design_reducer__convert_extensions_to_bound_domains_reducer$closure", 3, null, ["call$3"], ["convert_extensions_to_bound_domains_reducer"], 740, 0);
+    _static_2(A, "dna_ends_move_reducer__dna_ends_move_set_selected_ends_reducer$closure", "dna_ends_move_set_selected_ends_reducer", 741);
+    _static_2(A, "dna_ends_move_reducer__dna_ends_move_adjust_reducer$closure", "dna_ends_move_adjust_reducer", 742);
+    _static_2(A, "dna_ends_move_reducer__dna_ends_move_stop_reducer$closure", "dna_ends_move_stop_reducer", 743);
+    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_set_selected_extension_ends_reducer$closure", "dna_extensions_move_set_selected_extension_ends_reducer", 744);
+    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_adjust_reducer$closure", "dna_extensions_move_adjust_reducer", 745);
+    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_stop_reducer$closure", "dna_extensions_move_stop_reducer", 746);
+    _static(A, "domains_move_reducer__domains_move_start_selected_domains_reducer$closure", 3, null, ["call$3"], ["domains_move_start_selected_domains_reducer"], 747, 0);
+    _static_2(A, "domains_move_reducer__domains_move_stop_reducer$closure", "domains_move_stop_reducer", 748);
+    _static(A, "domains_move_reducer__domains_adjust_address_reducer$closure", 3, null, ["call$3"], ["domains_adjust_address_reducer"], 749, 0);
+    _static_2(A, "edit_modes_reducer__toggle_edit_mode_reducer$closure", "toggle_edit_mode_reducer", 750);
+    _static_2(A, "edit_modes_reducer__set_edit_modes_reducer$closure", "set_edit_modes_reducer", 751);
+    _static_2(A, "groups_reducer__grid_change_reducer$closure", "grid_change_reducer", 752);
+    _static_2(A, "groups_reducer__geometry_helix_group_set_reducer$closure", "geometry_helix_group_set_reducer", 753);
+    _static_2(A, "groups_reducer__group_add_reducer$closure", "group_add_reducer", 754);
+    _static_2(A, "groups_reducer__group_remove_reducer$closure", "group_remove_reducer", 755);
+    _static_2(A, "groups_reducer__group_change_reducer$closure", "group_change_reducer", 756);
+    _static(A, "groups_reducer__move_helices_to_group_groups_reducer$closure", 3, null, ["call$3"], ["move_helices_to_group_groups_reducer"], 757, 0);
+    _static(A, "helices_reducer__helix_individual_reducer$closure", 3, null, ["call$3"], ["helix_individual_reducer"], 758, 0);
+    _static(A, "helices_reducer__helix_idx_change_reducer$closure", 3, null, ["call$3"], ["helix_idx_change_reducer"], 759, 0);
+    _static(A, "helices_reducer__helix_offset_change_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_reducer"], 760, 0);
+    _static(A, "helices_reducer__helix_offset_change_all_with_moving_strands_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_with_moving_strands_reducer"], 761, 0);
+    _static(A, "helices_reducer__helix_offset_change_all_while_creating_strand_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_while_creating_strand_reducer"], 762, 0);
+    _static(A, "helices_reducer__first_replace_strands_reducer$closure", 3, null, ["call$3"], ["first_replace_strands_reducer"], 763, 0);
+    _static(A, "helices_reducer__reset_helices_offsets_after_selections_clear$closure", 3, null, ["call$3"], ["reset_helices_offsets_after_selections_clear"], 764, 0);
+    _static(A, "helices_reducer__helix_offset_change_all_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_reducer"], 765, 0);
+    _static(A, "helices_reducer__helix_min_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_reducer"], 766, 0);
+    _static(A, "helices_reducer__helix_max_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_reducer"], 767, 0);
+    _static(A, "helices_reducer__helix_min_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_all_reducer"], 768, 0);
+    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_reducer"], 769, 0);
+    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_same_max_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_same_max_reducer"], 770, 0);
+    _static_2(A, "helices_reducer__helix_major_tick_distance_change_all_reducer$closure", "helix_major_tick_distance_change_all_reducer", 771);
+    _static_2(A, "helices_reducer__helix_major_ticks_change_all_reducer$closure", "helix_major_ticks_change_all_reducer", 772);
+    _static_2(A, "helices_reducer__helix_major_tick_start_change_all_reducer$closure", "helix_major_tick_start_change_all_reducer", 773);
+    _static_2(A, "helices_reducer__helix_major_tick_periodic_distances_change_all_reducer$closure", "helix_major_tick_periodic_distances_change_all_reducer", 774);
+    _static(A, "helices_reducer__helix_major_tick_distance_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_distance_change_reducer"], 775, 0);
+    _static(A, "helices_reducer__helix_major_tick_periodic_distances_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_periodic_distances_change_reducer"], 776, 0);
+    _static(A, "helices_reducer__helix_major_tick_start_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_start_change_reducer"], 777, 0);
+    _static(A, "helices_reducer__helix_major_ticks_change_reducer$closure", 3, null, ["call$3"], ["helix_major_ticks_change_reducer"], 778, 0);
+    _static(A, "helices_reducer__helix_roll_set_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_reducer"], 779, 0);
+    _static(A, "helices_reducer__helix_roll_set_at_other_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_at_other_reducer"], 780, 0);
+    _static(A, "helices_reducer__helix_add_design_reducer$closure", 3, null, ["call$3"], ["helix_add_design_reducer"], 781, 0);
+    _static(A, "helices_reducer__helix_remove_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_design_global_reducer"], 782, 0);
+    _static(A, "helices_reducer__helix_remove_all_selected_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_all_selected_design_global_reducer"], 783, 0);
+    _static(A, "helices_reducer__helix_grid_change_reducer$closure", 3, null, ["call$3"], ["helix_grid_change_reducer"], 784, 0);
+    _static(A, "helices_reducer__relax_helix_rolls_reducer$closure", 3, null, ["call$3"], ["relax_helix_rolls_reducer"], 785, 0);
+    _static(A, "helices_reducer__helix_group_change_reducer$closure", 3, null, ["call$3"], ["helix_group_change_reducer"], 786, 0);
+    _static(A, "helices_reducer__helix_grid_position_set_reducer$closure", 3, null, ["call$3"], ["helix_grid_position_set_reducer"], 787, 0);
+    _static(A, "helices_reducer__helix_position_set_reducer$closure", 3, null, ["call$3"], ["helix_position_set_reducer"], 788, 0);
+    _static_2(A, "helices_reducer__move_helices_to_group_helices_reducer$closure", "move_helices_to_group_helices_reducer", 789);
+    _static_2(A, "helix_group_move_reducer__helix_group_move_create_translation_reducer$closure", "helix_group_move_create_translation_reducer", 790);
+    _static_2(A, "helix_group_move_reducer__helix_group_move_adjust_translation_reducer$closure", "helix_group_move_adjust_translation_reducer", 791);
+    _static_2(A, "helix_group_move_reducer__helix_group_move_stop_translation_reducer$closure", "helix_group_move_stop_translation_reducer", 792);
+    _static(A, "helix_group_move_reducer__helix_group_move_commit_global_reducer$closure", 3, null, ["call$3"], ["helix_group_move_commit_global_reducer"], 793, 0);
+    _static_2(A, "inline_insertions_deletions_reducer__inline_insertions_deletions_reducer$closure", "inline_insertions_deletions_reducer", 794);
+    _static_2(A, "insertion_deletion_reducer__insertion_deletion_reducer$closure", "insertion_deletion_reducer", 795);
+    _static_2(A, "insertion_deletion_reducer__insertion_add_reducer$closure", "insertion_add_reducer", 796);
+    _static_2(A, "insertion_deletion_reducer__insertion_remove_reducer$closure", "insertion_remove_reducer", 797);
+    _static_2(A, "insertion_deletion_reducer__deletion_add_reducer$closure", "deletion_add_reducer", 798);
+    _static_2(A, "insertion_deletion_reducer__deletion_remove_reducer$closure", "deletion_remove_reducer", 799);
+    _static_2(A, "insertion_deletion_reducer__insertion_length_change_reducer$closure", "insertion_length_change_reducer", 800);
+    _static(A, "insertion_deletion_reducer__insertions_length_change_reducer$closure", 3, null, ["call$3"], ["insertions_length_change_reducer"], 801, 0);
+    _static_2(A, "mouseover_datas_reducer__mouseover_data_clear_reducer$closure", "mouseover_data_clear_reducer", 802);
+    _static(A, "mouseover_datas_reducer__mouseover_data_update_reducer$closure", 3, null, ["call$3"], ["mouseover_data_update_reducer"], 803, 0);
+    _static(A, "mouseover_datas_reducer__helix_rotation_set_at_other_mouseover_reducer$closure", 3, null, ["call$3"], ["helix_rotation_set_at_other_mouseover_reducer"], 804, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__move_linker_reducer$closure", 3, null, ["call$3"], ["move_linker_reducer"], 805, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__nick_reducer$closure", 3, null, ["call$3"], ["nick_reducer"], 806, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__ligate_reducer$closure", 3, null, ["call$3"], ["ligate_reducer"], 807, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_multiple_crossovers_reducer$closure", 3, null, ["call$3"], ["join_strands_by_multiple_crossovers_reducer"], 808, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_crossover_reducer$closure", 3, null, ["call$3"], ["join_strands_by_crossover_reducer"], 809, 0);
+    _static_2(A, "potential_crossover_reducer__potential_crossover_create_reducer$closure", "potential_crossover_create_reducer", 810);
+    _static_2(A, "potential_crossover_reducer__potential_crossover_move_reducer$closure", "potential_crossover_move_reducer", 811);
+    _static_2(A, "potential_crossover_reducer__potential_crossover_remove_reducer$closure", "potential_crossover_remove_reducer", 812);
+    _static(A, "selection_reducer__select_reducer$closure", 3, null, ["call$3"], ["select_reducer"], 813, 0);
+    _static(A, "selection_reducer__select_all_selectables_reducer$closure", 3, null, ["call$3"], ["select_all_selectables_reducer"], 814, 0);
+    _static(A, "selection_reducer__select_or_toggle_items_reducer$closure", 3, null, ["call$3"], ["select_or_toggle_items_reducer"], 815, 0);
+    _static_2(A, "selection_reducer__design_changing_action_reducer$closure", "design_changing_action_reducer", 816);
+    _static_2(A, "selection_reducer__select_all_reducer$closure", "select_all_reducer", 817);
+    _static_2(A, "selection_reducer__selections_clear_reducer$closure", "selections_clear_reducer", 818);
+    _static(A, "selection_reducer__select_all_with_same_reducer$closure", 3, null, ["call$3"], ["select_all_with_same_reducer"], 819, 0);
+    _static(A, "selection_reducer__helix_selections_adjust_reducer$closure", 3, null, ["call$3"], ["helix_selections_adjust_reducer"], 820, 0);
+    _static_2(A, "selection_reducer__helix_select_reducer$closure", "helix_select_reducer", 821);
+    _static_2(A, "selection_reducer__helices_selected_clear_reducer$closure", "helices_selected_clear_reducer", 822);
+    _static_2(A, "selection_reducer__helices_remove_all_selected_reducer$closure", "helices_remove_all_selected_reducer", 823);
+    _static_2(A, "selection_reducer__helix_remove_selected_reducer$closure", "helix_remove_selected_reducer", 824);
+    _static_2(A, "selection_reducer__selection_box_create_reducer$closure", "selection_box_create_reducer", 825);
+    _static_2(A, "selection_reducer__selection_box_size_changed_reducer$closure", "selection_box_size_changed_reducer", 826);
+    _static_2(A, "selection_reducer__selection_box_remove_reducer$closure", "selection_box_remove_reducer", 827);
+    _static_2(A, "selection_reducer__selection_rope_create_reducer$closure", "selection_rope_create_reducer", 828);
+    _static_2(A, "selection_reducer__selection_rope_mouse_move_reducer$closure", "selection_rope_mouse_move_reducer", 829);
+    _static_2(A, "selection_reducer__selection_rope_add_point_reducer$closure", "selection_rope_add_point_reducer", 830);
+    _static_2(A, "selection_reducer__selection_rope_remove_reducer$closure", "selection_rope_remove_reducer", 831);
+    _static(A, "strand_creation_reducer__strand_create_start_reducer$closure", 3, null, ["call$3"], ["strand_create_start_reducer"], 832, 0);
+    _static(A, "strand_creation_reducer__strand_create_adjust_offset_reducer$closure", 3, null, ["call$3"], ["strand_create_adjust_offset_reducer"], 833, 0);
+    _static(A, "strand_creation_reducer__strand_create_stop_reducer$closure", 3, null, ["call$3"], ["strand_create_stop_reducer"], 834, 0);
+    _static(A, "strands_copy_info_reducer__copy_selected_strands_reducer$closure", 3, null, ["call$3"], ["copy_selected_strands_reducer"], 835, 0);
+    _static(A, "strands_copy_info_reducer__manual_paste_initiate_reducer$closure", 3, null, ["call$3"], ["manual_paste_initiate_reducer"], 836, 0);
+    _static(A, "strands_copy_info_reducer__autopaste_initiate_reducer$closure", 3, null, ["call$3"], ["autopaste_initiate_reducer"], 837, 0);
+    _static(A, "strands_copy_info_reducer__manual_paste_copy_info_reducer$closure", 3, null, ["call$3"], ["manual_paste_copy_info_reducer"], 838, 0);
+    _static(A, "strands_move_reducer__strands_move_start_reducer$closure", 3, null, ["call$3"], ["strands_move_start_reducer"], 839, 0);
+    _static(A, "strands_move_reducer__strands_move_start_selected_strands_reducer$closure", 3, null, ["call$3"], ["strands_move_start_selected_strands_reducer"], 840, 0);
+    _static_2(A, "strands_move_reducer__strands_move_stop_reducer$closure", "strands_move_stop_reducer", 841);
+    _static(A, "strands_move_reducer__strands_adjust_address_reducer$closure", 3, null, ["call$3"], ["strands_adjust_address_reducer"], 842, 0);
+    _static_2(A, "strands_move_reducer__interval_comparator$closure", "interval_comparator", 843);
+    _static_2(A, "strands_reducer__replace_strands_reducer$closure", "replace_strands_reducer", 844);
+    _static(A, "strands_reducer__strands_part_reducer$closure", 3, null, ["call$3"], ["strands_part_reducer"], 845, 0);
+    _static_2(A, "strands_reducer__substrand_name_set_reducer$closure", "substrand_name_set_reducer", 846);
+    _static_2(A, "strands_reducer__substrand_label_set_reducer$closure", "substrand_label_set_reducer", 847);
+    _static(A, "strands_reducer__strands_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_move_commit_reducer"], 848, 0);
+    _static(A, "strands_reducer__domains_move_commit_reducer$closure", 3, null, ["call$3"], ["domains_move_commit_reducer"], 849, 0);
+    _static(A, "strands_reducer__strands_dna_ends_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_ends_move_commit_reducer"], 850, 0);
+    _static(A, "strands_reducer__strands_dna_extensions_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_extensions_move_commit_reducer"], 851, 0);
+    _static(A, "strands_reducer__strand_create$closure", 3, null, ["call$3"], ["strand_create"], 852, 0);
+    _static_2(A, "strands_reducer__strands_single_strand_reducer$closure", "strands_single_strand_reducer", 853);
+    _static_2(A, "strands_reducer__vendor_fields_remove_reducer$closure", "vendor_fields_remove_reducer", 854);
+    _static_2(A, "strands_reducer__plate_well_vendor_fields_remove_reducer$closure", "plate_well_vendor_fields_remove_reducer", 855);
+    _static_2(A, "strands_reducer__plate_well_vendor_fields_assign_reducer$closure", "plate_well_vendor_fields_assign_reducer", 856);
+    _static_2(A, "strands_reducer__scale_purification_vendor_fields_assign_reducer$closure", "scale_purification_vendor_fields_assign_reducer", 857);
+    _static_2(A, "strands_reducer__strand_name_set_reducer$closure", "strand_name_set_reducer", 858);
+    _static_2(A, "strands_reducer__strand_label_set_reducer$closure", "strand_label_set_reducer", 859);
+    _static_2(A, "strands_reducer__extension_add_reducer$closure", "extension_add_reducer", 860);
+    _static_2(A, "strands_reducer__modification_add_reducer$closure", "modification_add_reducer", 861);
+    _static_2(A, "strands_reducer__modification_remove_reducer$closure", "modification_remove_reducer", 862);
+    _static_2(A, "strands_reducer__modification_edit_reducer$closure", "modification_edit_reducer", 863);
+    _static_2(A, "strands_reducer__scaffold_set_reducer$closure", "scaffold_set_reducer", 864);
+    _static_2(A, "strands_reducer__strand_or_substrand_color_set_reducer$closure", "strand_or_substrand_color_set_reducer", 865);
+    _static(A, "strands_reducer__modifications_5p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_5p_edit_reducer"], 866, 0);
+    _static(A, "strands_reducer__modifications_3p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_3p_edit_reducer"], 867, 0);
+    _static(A, "strands_reducer__modifications_int_edit_reducer$closure", 3, null, ["call$3"], ["modifications_int_edit_reducer"], 868, 0);
+    _static_2(A, "undo_redo_reducer__undo_reducer$closure", "undo_reducer", 869);
+    _static_2(A, "undo_redo_reducer__redo_reducer$closure", "redo_reducer", 870);
+    _static_2(A, "undo_redo_reducer__undo_redo_clear_reducer$closure", "undo_redo_clear_reducer", 871);
+    _static_2(A, "undo_redo_reducer__undoable_action_typed_reducer$closure", "undoable_action_typed_reducer", 872);
     _instance(A.TypedGlobalReducer.prototype, "get$$call", 0, 3, null, ["call$3"], ["call$3"], "1(Object?,Object?,@)", 0, 0);
     _instance_1_u(A.Replacer.prototype, "get$default_encode", "default_encode$1", 13);
     _static_1(A, "dialog_Dialog_identity_function$closure", "Dialog_identity_function", 141);
-    _static_1(A, "grid_Grid_valueOf$closure", "Grid_valueOf", 869);
+    _static_1(A, "grid_Grid_valueOf$closure", "Grid_valueOf", 873);
     _static_1(A, "util_state__unwrap_from_noindent$closure", "unwrap_from_noindent", 13);
     _static(A, "util_state__merge_wildcards$closure", 3, null, ["call$3"], ["merge_wildcards"], 101, 0);
     _static(A, "util_state__merge_wildcards_favor_first$closure", 3, null, ["call$3"], ["merge_wildcards_favor_first"], 101, 0);
@@ -145664,7 +145775,7 @@
     _static(A, "export_dna_sequences__export_dna_sequences_middleware$closure", 3, null, ["call$3"], ["export_dna_sequences_middleware"], 3, 0);
     _static_0(A, "export_dna_sequences__export_dna$closure", "export_dna", 5);
     _static(A, "export_svg__export_svg_middleware$closure", 3, null, ["call$3"], ["export_svg_middleware"], 3, 0);
-    _static_1(A, "export_svg__clone_and_apply_style$closure", "clone_and_apply_style", 872);
+    _static_1(A, "export_svg__clone_and_apply_style$closure", "clone_and_apply_style", 876);
     _static(A, "forbid_create_circular_strand_no_crossovers_middleware__forbid_create_circular_strand_no_crossovers_middleware$closure", 3, null, ["call$3"], ["forbid_create_circular_strand_no_crossovers_middleware"], 3, 0);
     _static(A, "helices_positions_set_based_on_crossovers__helix_positions_set_based_on_crossovers_middleware$closure", 3, null, ["call$3"], ["helix_positions_set_based_on_crossovers_middleware"], 3, 0);
     _static(A, "helix_idxs_change__helix_idxs_change_middleware$closure", 3, null, ["call$3"], ["helix_idxs_change_middleware"], 3, 0);
@@ -145673,146 +145784,146 @@
     _instance_0_i(A.OxdnaVector.prototype, "get$length", "length$0", 65);
     _static(A, "periodic_save_design_local_storage__periodic_design_save_local_storage_middleware$closure", 3, null, ["call$3"], ["periodic_design_save_local_storage_middleware"], 3, 0);
     _static(A, "save_file__save_file_middleware$closure", 3, null, ["call$3"], ["save_file_middleware"], 3, 0);
-    _static_1(A, "util__dispatch_set_zoom_threshold$closure", "dispatch_set_zoom_threshold", 873);
+    _static_1(A, "util__dispatch_set_zoom_threshold$closure", "dispatch_set_zoom_threshold", 877);
     _static_0(A, "util__svg_to_png_data$closure", "svg_to_png_data", 0);
     _static(A, "lib_3p_end___$End3Prime$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$End3Prime", function() {
       return A._$End3Prime(null);
-    }], 874, 0);
+    }], 878, 0);
     _static(A, "lib_5p_end___$End5Prime$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$End5Prime", function() {
       return A._$End5Prime(null);
-    }], 875, 0);
+    }], 879, 0);
     _static(A, "axis_arrows_main___$AxisArrowsMain$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$AxisArrowsMain", function() {
       return A._$AxisArrowsMain(null);
-    }], 876, 0);
+    }], 880, 0);
     _static(A, "axis_arrows_side___$AxisArrowsSide$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$AxisArrowsSide", function() {
       return A._$AxisArrowsSide(null);
-    }], 877, 0);
-    _static_1(A, "design__main_view_pointer_up$closure", "main_view_pointer_up", 878);
+    }], 881, 0);
+    _static_1(A, "design__main_view_pointer_up$closure", "main_view_pointer_up", 882);
     _static(A, "design_context_menu___$DesignContextMenu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignContextMenu", function() {
       return A._$DesignContextMenu(null);
-    }], 879, 0);
+    }], 883, 0);
     _static(A, "design_context_menu___$DesignContextSubmenu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignContextSubmenu", function() {
       return A._$DesignContextSubmenu(null);
-    }], 880, 0);
+    }], 884, 0);
     _static(A, "design_dialog_form___$DesignDialogForm$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignDialogForm", function() {
       return A._$DesignDialogForm(null);
-    }], 881, 0);
+    }], 885, 0);
     _instance_1_u(A.DesignDialogFormComponent.prototype, "get$submit_form", "submit_form$1", 4);
     _static(A, "design_footer___$DesignFooter$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignFooter", function() {
       return A._$DesignFooter(null);
-    }], 882, 0);
+    }], 886, 0);
     _static(A, "design_loading_dialog___$DesignLoadingDialog$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignLoadingDialog", function() {
       return A._$DesignLoadingDialog(null);
-    }], 883, 0);
+    }], 887, 0);
     _static(A, "design_main___$DesignMain$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMain", function() {
       return A._$DesignMain(null);
-    }], 884, 0);
+    }], 888, 0);
     _static(A, "design_main_base_pair_lines___$DesignMainBasePairLines$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainBasePairLines", function() {
       return A._$DesignMainBasePairLines(null);
-    }], 885, 0);
+    }], 889, 0);
     _static(A, "design_main_base_pair_rectangle___$DesignMainBasePairRectangle$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainBasePairRectangle", function() {
       return A._$DesignMainBasePairRectangle(null);
-    }], 886, 0);
+    }], 890, 0);
     _static(A, "design_main_dna_mismatches___$DesignMainDNAMismatches$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNAMismatches", function() {
       return A._$DesignMainDNAMismatches(null);
-    }], 887, 0);
+    }], 891, 0);
     _static(A, "design_main_dna_sequence___$DesignMainDNASequence$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNASequence", function() {
       return A._$DesignMainDNASequence(null);
-    }], 888, 0);
+    }], 892, 0);
     _static(A, "design_main_dna_sequences___$DesignMainDNASequences$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNASequences", function() {
       return A._$DesignMainDNASequences(null);
-    }], 889, 0);
+    }], 893, 0);
     _static(A, "design_main_domain_moving___$DesignMainDomainMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomainMoving", function() {
       return A._$DesignMainDomainMoving(null);
-    }], 890, 0);
+    }], 894, 0);
     _static(A, "design_main_domain_name_mismatches___$DesignMainDomainNameMismatches$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomainNameMismatches", function() {
       return A._$DesignMainDomainNameMismatches(null);
-    }], 891, 0);
+    }], 895, 0);
     _static(A, "design_main_domains_moving___$DesignMainDomainsMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomainsMoving", function() {
       return A._$DesignMainDomainsMoving(null);
-    }], 892, 0);
+    }], 896, 0);
     _static(A, "design_main_error_boundary___$DesignMainErrorBoundary$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainErrorBoundary", function() {
       return A._$DesignMainErrorBoundary(null);
-    }], 893, 0);
+    }], 897, 0);
     _static(A, "design_main_helices___$DesignMainHelices$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainHelices", function() {
       return A._$DesignMainHelices(null);
-    }], 894, 0);
+    }], 898, 0);
     _static(A, "design_main_helix___$DesignMainHelix$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainHelix", function() {
       return A._$DesignMainHelix(null);
-    }], 895, 0);
+    }], 899, 0);
     _instance_1_u(A.DesignMainHelixComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _static(A, "design_main_loopout_extension_length___$DesignMainLoopoutExtensionLength$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainLoopoutExtensionLength", function() {
       return A._$DesignMainLoopoutExtensionLength(null);
-    }], 896, 0);
+    }], 900, 0);
     _static(A, "design_main_loopout_extension_lengths___$DesignMainLoopoutExtensionLengths$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainLoopoutExtensionLengths", function() {
       return A._$DesignMainLoopoutExtensionLengths(null);
-    }], 897, 0);
+    }], 901, 0);
     _static(A, "design_main_potential_vertical_crossover___$DesignMainPotentialVerticalCrossover$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainPotentialVerticalCrossover", function() {
       return A._$DesignMainPotentialVerticalCrossover(null);
-    }], 898, 0);
+    }], 902, 0);
     _static(A, "design_main_potential_vertical_crossovers___$DesignMainPotentialVerticalCrossovers$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainPotentialVerticalCrossovers", function() {
       return A._$DesignMainPotentialVerticalCrossovers(null);
-    }], 899, 0);
+    }], 903, 0);
     _static(A, "design_main_slice_bar___$DesignMainSliceBar$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainSliceBar", function() {
       return A._$DesignMainSliceBar(null);
-    }], 900, 0);
+    }], 904, 0);
     _static(A, "design_main_strand___$DesignMainStrand$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrand", function() {
       return A._$DesignMainStrand(null);
-    }], 901, 0);
+    }], 905, 0);
     _instance_1_u(_ = A.DesignMainStrandComponent.prototype, "get$handle_click_down", "handle_click_down$1", 37);
     _instance_1_u(_, "get$handle_click_up", "handle_click_up$1", 37);
     _instance_0_u(_, "get$assign_dna", "assign_dna$0", 8);
@@ -145832,17 +145943,17 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandAndDomainTexts", function() {
       return A._$DesignMainStrandAndDomainTexts(null);
-    }], 902, 0);
+    }], 906, 0);
     _static(A, "design_main_strand_creating___$DesignMainStrandCreating$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandCreating", function() {
       return A._$DesignMainStrandCreating(null);
-    }], 903, 0);
+    }], 907, 0);
     _static(A, "design_main_strand_crossover___$DesignMainStrandCrossover$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandCrossover", function() {
       return A._$DesignMainStrandCrossover(null);
-    }], 904, 0);
+    }], 908, 0);
     _instance_1_u(_ = A.DesignMainStrandCrossoverComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _instance_0_u(_, "get$unstrain_backbone_at_crossover", "unstrain_backbone_at_crossover$0", 8);
     _instance_0_u(_, "get$convert_crossover_to_loopout", "convert_crossover_to_loopout$0", 8);
@@ -145850,12 +145961,12 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandDeletion", function() {
       return A._$DesignMainStrandDeletion(null);
-    }], 905, 0);
+    }], 909, 0);
     _static(A, "design_main_strand_dna_end___$DesignMainDNAEnd$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNAEnd", function() {
       return A._$DesignMainDNAEnd(null);
-    }], 906, 0);
+    }], 910, 0);
     _instance_1_u(_ = A.DesignMainDNAEndComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _instance_1_u(_, "get$handle_end_click_select_and_or_move_start", "handle_end_click_select_and_or_move_start$1", 37);
     _instance_1_u(_, "get$handle_end_pointer_up_select", "handle_end_pointer_up_select$1", 37);
@@ -145867,17 +145978,17 @@
       return [null];
     }, ["call$1", "call$0"], ["_$EndMoving", function() {
       return A._$EndMoving(null);
-    }], 907, 0);
+    }], 911, 0);
     _static(A, "design_main_strand_dna_extension_end_moving___$ExtensionEndMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$ExtensionEndMoving", function() {
       return A._$ExtensionEndMoving(null);
-    }], 908, 0);
+    }], 912, 0);
     _static(A, "design_main_strand_domain___$DesignMainDomain$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomain", function() {
       return A._$DesignMainDomain(null);
-    }], 909, 0);
+    }], 913, 0);
     _instance_1_u(_ = A.DesignMainDomainComponent.prototype, "get$_handle_click_for_nick_insertion_deletion", "_handle_click_for_nick_insertion_deletion$1", 2);
     _instance_1_u(_, "get$handle_click_down", "handle_click_down$1", 37);
     _instance_1_u(_, "get$handle_click_up", "handle_click_up$1", 37);
@@ -145886,13 +145997,13 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandDomainText", function() {
       return A._$DesignMainStrandDomainText(null);
-    }], 910, 0);
+    }], 914, 0);
     _instance_1_u(A.DesignMainStrandDomainTextComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _static(A, "design_main_strand_extension___$DesignMainExtension$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainExtension", function() {
       return A._$DesignMainExtension(null);
-    }], 911, 0);
+    }], 915, 0);
     _instance_1_u(_ = A.DesignMainExtensionComponent.prototype, "get$handle_click_down", "handle_click_down$1", 37);
     _instance_1_u(_, "get$handle_click_up", "handle_click_up$1", 37);
     _instance_1_u(_, "get$on_context_menu", "on_context_menu$1", 25);
@@ -145907,19 +146018,19 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandExtensionText", function() {
       return A._$DesignMainStrandExtensionText(null);
-    }], 912, 0);
+    }], 916, 0);
     _static(A, "design_main_strand_insertion___$DesignMainStrandInsertion$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandInsertion", function() {
       return A._$DesignMainStrandInsertion(null);
-    }], 913, 0);
+    }], 917, 0);
     _instance_1_u(_ = A.DesignMainStrandInsertionComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _instance_0_u(_, "get$change_insertion_length", "change_insertion_length$0", 8);
     _static(A, "design_main_strand_loopout___$DesignMainLoopout$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainLoopout", function() {
       return A._$DesignMainLoopout(null);
-    }], 914, 0);
+    }], 918, 0);
     _instance_1_u(_ = A.DesignMainLoopoutComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _instance_0_u(_, "get$loopout_length_change", "loopout_length_change$0", 8);
     _instance_0_u(_, "get$set_loopout_name", "set_loopout_name$0", 8);
@@ -145929,159 +146040,159 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandLoopoutText", function() {
       return A._$DesignMainStrandLoopoutText(null);
-    }], 915, 0);
+    }], 919, 0);
     _static(A, "design_main_strand_modification___$DesignMainStrandModification$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandModification", function() {
       return A._$DesignMainStrandModification(null);
-    }], 916, 0);
+    }], 920, 0);
     _instance_1_u(_ = A.DesignMainStrandModificationComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _instance_0_u(_, "get$remove_modification", "remove_modification$0", 8);
     _static(A, "design_main_strand_modifications___$DesignMainStrandModifications$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandModifications", function() {
       return A._$DesignMainStrandModifications(null);
-    }], 917, 0);
+    }], 921, 0);
     _static(A, "design_main_strand_moving___$DesignMainStrandMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandMoving", function() {
       return A._$DesignMainStrandMoving(null);
-    }], 918, 0);
+    }], 922, 0);
     _static(A, "design_main_strand_paths___$DesignMainStrandPaths$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandPaths", function() {
       return A._$DesignMainStrandPaths(null);
-    }], 919, 0);
+    }], 923, 0);
     _static(A, "design_main_strands___$DesignMainStrands$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrands", function() {
       return A._$DesignMainStrands(null);
-    }], 920, 0);
+    }], 924, 0);
     _static(A, "design_main_strands_moving___$DesignMainStrandsMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandsMoving", function() {
       return A._$DesignMainStrandsMoving(null);
-    }], 921, 0);
+    }], 925, 0);
     _static(A, "design_main_unpaired_insertion_deletions___$DesignMainUnpairedInsertionDeletions$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainUnpairedInsertionDeletions", function() {
       return A._$DesignMainUnpairedInsertionDeletions(null);
-    }], 922, 0);
+    }], 926, 0);
     _static(A, "design_main_warning_star___$DesignMainWarningStar$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainWarningStar", function() {
       return A._$DesignMainWarningStar(null);
-    }], 923, 0);
+    }], 927, 0);
     _static(A, "design_side___$DesignSide$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSide", function() {
       return A._$DesignSide(null);
-    }], 924, 0);
+    }], 928, 0);
     _static(A, "design_side_helix___$DesignSideHelix$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSideHelix", function() {
       return A._$DesignSideHelix(null);
-    }], 925, 0);
+    }], 929, 0);
     _instance_1_u(A.DesignSideHelixComponent.prototype, "get$on_context_menu", "on_context_menu$1", 25);
     _static(A, "design_side_potential_helix___$DesignSidePotentialHelix$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSidePotentialHelix", function() {
       return A._$DesignSidePotentialHelix(null);
-    }], 926, 0);
+    }], 930, 0);
     _instance_1_u(A.DesignSidePotentialHelixComponent.prototype, "get$_design_side_potential_helix$_handle_click", "_design_side_potential_helix$_handle_click$1", 2);
     _static(A, "design_side_rotation___$DesignSideRotation$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSideRotation", function() {
       return A._$DesignSideRotation(null);
-    }], 927, 0);
+    }], 931, 0);
     _static(A, "design_side_rotation_arrow___$DesignSideRotationArrow$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSideRotationArrow", function() {
       return A._$DesignSideRotationArrow(null);
-    }], 928, 0);
+    }], 932, 0);
     _static(A, "edit_and_select_modes___$EditAndSelectModes$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$EditAndSelectModes", function() {
       return A._$EditAndSelectModes(null);
-    }], 929, 0);
+    }], 933, 0);
     _static(A, "edit_mode0___$EditMode$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$EditMode", function() {
       return A._$EditMode(null);
-    }], 930, 0);
+    }], 934, 0);
     _static(A, "helix_group_moving___$HelixGroupMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$HelixGroupMoving", function() {
       return A._$HelixGroupMoving(null);
-    }], 931, 0);
+    }], 935, 0);
     _static_2(A, "menu__scadnano_file_loaded$closure", "scadnano_file_loaded", 164);
     _static_2(A, "menu__cadnano_file_loaded$closure", "cadnano_file_loaded", 164);
     _static(A, "menu___$Menu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$Menu", function() {
       return A._$Menu(null);
-    }], 933, 0);
+    }], 937, 0);
     _instance_0_u(A.MenuComponent.prototype, "get$load_example_dialog", "load_example_dialog$0", 5);
     _static(A, "menu_boolean___$MenuBoolean$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuBoolean", function() {
       return A._$MenuBoolean(null);
-    }], 934, 0);
+    }], 938, 0);
     _static(A, "menu_dropdown_item___$MenuDropdownItem$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuDropdownItem", function() {
       return A._$MenuDropdownItem(null);
-    }], 935, 0);
+    }], 939, 0);
     _static(A, "menu_dropdown_right___$MenuDropdownRight$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuDropdownRight", function() {
       return A._$MenuDropdownRight(null);
-    }], 936, 0);
+    }], 940, 0);
     _static(A, "menu_form_file___$MenuFormFile$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuFormFile", function() {
       return A._$MenuFormFile(null);
-    }], 937, 0);
+    }], 941, 0);
     _static(A, "menu_number___$MenuNumber$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuNumber", function() {
       return A._$MenuNumber(null);
-    }], 938, 0);
+    }], 942, 0);
     _static(A, "menu_side___$SideMenu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SideMenu", function() {
       return A._$SideMenu(null);
-    }], 939, 0);
+    }], 943, 0);
     _static(A, "potential_crossover_view___$PotentialCrossoverView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$PotentialCrossoverView", function() {
       return A._$PotentialCrossoverView(null);
-    }], 940, 0);
+    }], 944, 0);
     _static(A, "potential_extensions_view___$PotentialExtensionsView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$PotentialExtensionsView", function() {
       return A._$PotentialExtensionsView(null);
-    }], 941, 0);
+    }], 945, 0);
     _static(A, "select_mode0___$SelectMode$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SelectMode", function() {
       return A._$SelectMode(null);
-    }], 942, 0);
+    }], 946, 0);
     _static(A, "selection_box_view___$SelectionBoxView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SelectionBoxView", function() {
       return A._$SelectionBoxView(null);
-    }], 943, 0);
+    }], 947, 0);
     _static(A, "selection_rope_view___$SelectionRopeView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SelectionRopeView", function() {
       return A._$SelectionRopeView(null);
-    }], 944, 0);
+    }], 948, 0);
     _static(A, "strand_color_picker___$StrandOrSubstrandColorPicker$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$StrandOrSubstrandColorPicker", function() {
       return A._$StrandOrSubstrandColorPicker(null);
-    }], 945, 0);
+    }], 949, 0);
     _instance_2_u(_ = A.StrandOrSubstrandColorPickerComponent.prototype, "get$handleOnChangeComplete", "handleOnChangeComplete$2", 547);
     _instance_1_u(_, "get$handleOnCancel", "handleOnCancel$1", 38);
     _instance_1_u(_, "get$handleOnOK", "handleOnOK$1", 38);
@@ -146124,7 +146235,7 @@
     _instance_0_u(_, "get$nameStartChar", "nameStartChar$0", 47);
     _instance_0_u(_, "get$nameChar", "nameChar$0", 47);
     _instance_1_u(A.XmlEventVisitor.prototype, "get$visit", "visit$1", 603);
-    _static_2(A, "equality__propsOrStateMapsEqual$closure", "propsOrStateMapsEqual", 946);
+    _static_2(A, "equality__propsOrStateMapsEqual$closure", "propsOrStateMapsEqual", 950);
     _static_2(A, "failure_joiner__selectFirst$closure", "selectFirst", 86);
     _static_2(A, "failure_joiner__selectLast$closure", "selectLast", 86);
     _static_2(A, "failure_joiner__selectFarthest$closure", "selectFarthest", 86);
@@ -146132,11 +146243,7 @@
       return {bridgeFactory: null, skipMethods: B.List_XD8};
     }, ["call$3$bridgeFactory$skipMethods", "call$1"], ["registerComponent20", function(componentFactory) {
       return A.registerComponent20(componentFactory, null, B.List_XD8);
-    }], 948, 0);
-    _static_2(A, "assign_or_remove_dna_reducer__remove_dna_reducer$closure", "remove_dna_reducer", 949);
-    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer_complement_from_bound_strands$closure", 3, null, ["call$3"], ["assign_dna_reducer_complement_from_bound_strands"], 950, 0);
-    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer$closure", 3, null, ["call$3"], ["assign_dna_reducer"], 951, 0);
-    _static_2(A, "assign_or_remove_dna_reducer__compare_overlap$closure", "compare_overlap", 952);
+    }], 952, 0);
     _static_2(A, "context_menu_reducer__context_menu_show_reducer$closure", "context_menu_show_reducer", 953);
     _static_2(A, "context_menu_reducer__context_menu_hide_reducer$closure", "context_menu_hide_reducer", 954);
     _static_2(A, "dialog_reducer__dialog_show_reducer$closure", "dialog_show_reducer", 955);
@@ -146196,7 +146303,7 @@
     _inheritMany(A._CastIterableBase, [A.CastIterable, A.__CastListBase__CastIterableBase_ListMixin]);
     _inherit(A._EfficientLengthCastIterable, A.CastIterable);
     _inherit(A._CastListBase, A.__CastListBase__CastIterableBase_ListMixin);
-    _inheritMany(A.Closure, [A.Closure2Args, A._CastListBase_removeWhere_closure, A.Closure0Args, A.Instantiation, A.TearOffClosure, A.initHooks_closure, A.initHooks_closure1, A._AsyncRun__initializeScheduleImmediate_internalCallback, A._AsyncRun__initializeScheduleImmediate_closure, A._awaitOnObject_closure, A.Future_wait_closure, A._Future__propagateToListeners_handleWhenCompleteCallback_closure, A.Stream_length_closure, A._RootZone_bindUnaryCallbackGuarded_closure, A._HashMap_values_closure, A._CustomHashMap_closure, A._LinkedCustomHashMap_closure, A._JsonMap_values_closure, A._BigIntImpl_hashCode_finish, A.DateTime_parse_parseIntOrZero, A.DateTime_parse_parseMilliAndMicroseconds, A.CanvasElement_toBlob_closure, A.Element_Element$html_closure, A.HttpRequest_getString_closure, A.HttpRequest_request_closure, A._EventStreamSubscription_closure, A.NodeValidatorBuilder_allowsElement_closure, A.NodeValidatorBuilder_allowsAttribute_closure, A._SimpleNodeValidator_closure, A._SimpleNodeValidator_closure0, A._TemplatingNodeValidator_closure, A._convertDartToNative_Value_closure, A.CssClassSetImpl_add_closure, A.CssClassSetImpl_removeAll_closure, A.FilteredElementList__iterable_closure, A.FilteredElementList__iterable_closure0, A.FilteredElementList_removeRange_closure, A._completeRequest_closure, A._convertToJS_closure, A._convertToJS_closure0, A._wrapToDart_closure, A._wrapToDart_closure0, A._wrapToDart_closure1, A.jsify__convert, A.promiseToFuture_closure, A.promiseToFuture_closure0, A.BuiltListMultimap_BuiltListMultimap_closure, A.BuiltListMultimap_hashCode_closure, A.ListMultimapBuilder_replace_closure, A.BuiltMap_BuiltMap_closure, A.BuiltMap_BuiltMap$from_closure, A.BuiltMap_BuiltMap$of_closure, A.BuiltMap_hashCode_closure, A.BuiltSet_hashCode_closure, A.BuiltSetMultimap_hashCode_closure, A.SetMultimapBuilder_replace_closure, A.newBuiltValueToStringHelper_closure, A.BuiltListMultimapSerializer_serialize_closure, A.BuiltListMultimapSerializer_deserialize_closure, A.BuiltListSerializer_serialize_closure, A.BuiltListSerializer_deserialize_closure, A.BuiltSetMultimapSerializer_serialize_closure, A.BuiltSetMultimapSerializer_deserialize_closure, A.BuiltSetSerializer_serialize_closure, A.BuiltSetSerializer_deserialize_closure, A.ListSerializer_serialize_closure, A.SetSerializer_serialize_closure, A.StandardJsonPlugin__toList_closure, A.StandardJsonPlugin__toListUsingDiscriminator_closure, A.CanonicalizedMap_keys_closure, A.CanonicalizedMap_values_closure, A.post_closure, A.BaseRequest_closure0, A.BrowserClient_send_closure, A._bodyToStream_closure, A.ByteStream_toBytes_closure, A.MediaType_toString__closure, A.expectQuotedString_closure, A.UiProps_call_closure, A._AccessorMetaCollection_keys_closure, A.UiComponent2_addUnconsumedProps_closure, A.connect_closure, A.connect_closure0, A.connect_wrapWithConnect, A.connect_wrapWithConnect_jsMapFromProps, A.connect_wrapWithConnect_jsPropsToTProps, A.connect_wrapWithConnect_allowInteropWithArgCount, A.connect_wrapWithConnect_handleMapStateToProps, A.connect_wrapWithConnect_handleMakeMapStateToProps_handleMakeMapStateToPropsFactory, A.connect_wrapWithConnect_handleMapDispatchToProps, A.connect_wrapWithConnect_handleMakeMapDispatchToProps_handleMakeMapDispatchToPropsFactory, A.connect_wrapWithConnect_connectedFactory, A._reduxifyStore_closure0, A._reduxifyStore__closure, A._reduxifyStore_closure1, A._$ReduxProviderConfig_closure, A._$ReduxProviderConfig_closure0, A.uiJsComponent__uiFactory, A._indentString_closure, A._prettyObj_closure, A._prettyObj_closure0, A._prettyObj_closure1, A._prettyObj_closure_renderSubKey, A._prettyObj__closure, A._prettyObj_closure2, A._prettyObj_closure3, A.Context_joinAll_closure, A.Context_split_closure, A._validateArgList_closure, A.ParsedPath__splitExtension_closure, A.pattern_closure, A._createParser_closure, A._createParser_closure0, A.toReadableString_closure, A.optimizedString_closure, A.RecordParserExtension2_map2_closure, A.RecordParserExtension3_map3_closure, A.RecordParserExtension4_map4_closure, A.RecordParserExtension5_map5_closure, A.RecordParserExtension8_map8_closure, A.string_closure, A.string_closure0, A.Browser_getCurrentBrowser_closure, A.Browser_UnknownBrowser_closure, A.Browser_UnknownBrowser_closure0, A.OperatingSystem_getCurrentOperatingSystem_closure, A.OperatingSystem_UnknownOS_closure, A.linux_closure, A.mac_closure, A.unix_closure, A.windows_closure, A.chrome_closure, A.Version__splitParts_closure, A.zip_closure, A.zip_closure0, A.zip_closure1, A.ReactComponentFactoryProxy_call_closure, A.ReactJsContextComponentFactoryProxy_build_closure, A.JsBackedMap__values_closure, A._convertDataTree__convert, A.convertRefValue2_closure, A.Store__createReduceAndNotify_closure, A.Store__createDispatchers_closure, A.app_state_reducer_closure, A.app_state_reducer_closure0, A.ui_state_local_reducer_closure, A.example_designs_idx_set_reducer_closure, A.app_ui_state_storable_global_reducer_closure, A.app_ui_state_storable_global_reducer_closure0, A.app_ui_state_storable_global_reducer_closure1, A.app_ui_state_storable_local_reducer_closure, A.ui_state_global_reducer_closure, A.compute_domain_name_complements_closure, A.compute_domain_name_complements_closure0, A.compute_domain_name_complements_for_bound_domains_closure, A.compute_domain_name_complements_for_bound_domains_closure0, A.convert_crossover_to_loopout_reducer_closure, A.convert_crossovers_to_loopouts_reducer_closure0, A.loopouts_length_change_reducer_closure0, A.loopouts_length_change_reducer_closure1, A.extensions_num_bases_change_reducer_closure, A.extensions_num_bases_change_reducer_closure0, A.loopout_length_change_reducer_closure, A.loopout_length_change_reducer_closure0, A.extension_num_bases_change_reducer_closure, A.extension_num_bases_change_reducer_closure0, A.extension_display_length_angle_change_reducer_closure, A.extension_display_length_angle_change_reducer_closure0, A.delete_all_reducer_closure, A.delete_all_reducer_closure0, A.delete_all_reducer_closure1, A.delete_all_reducer_closure2, A.delete_all_reducer_closure3, A.delete_all_reducer_closure4, A.delete_all_reducer_closure5, A.delete_all_reducer_closure6, A.delete_all_reducer_closure7, A.delete_all_reducer_closure8, A._remove_strands_closure, A._remove_strands__closure, A.remove_linkers_from_strand_closure0, A.create_new_strands_from_substrand_lists_closure, A.create_new_strands_from_substrand_lists_closure0, A.create_new_strands_from_substrand_lists_closure1, A._remove_extension_from_strand_closure, A._remove_domains_from_strand_closure, A.remove_deletions_and_insertions_closure, A.remove_deletions_and_insertions_closure0, A.remove_deletions_and_insertions_closure1, A.remove_deletions_and_insertions_closure2, A.remove_modifications_closure, A.design_composed_local_reducer_closure, A.design_composed_global_reducer_closure, A.design_geometry_set_reducer_closure, A._convert_extensions_to_bound_domains_closure, A._convert_extensions_to_bound_domains_closure0, A._convert_extensions_to_bound_domains_closure2, A._replace_extension_with_domain_closure, A.dna_ends_move_adjust_reducer_closure, A.dna_extensions_move_adjust_reducer_closure, A.domains_move_start_selected_domains_reducer_closure, A.domains_adjust_address_reducer_closure, A.domains_adjust_address_reducer_closure0, A.is_allowable_closure3, A.is_allowable_closure4, A.is_allowable_closure5, A.is_allowable_closure6, A.move_domain_closure, A.move_domain__closure, A.move_domain__closure0, A.move_domain___closure, A.toggle_edit_mode_reducer_closure, A.toggle_edit_mode_reducer_closure0, A.grid_change_reducer__closure, A.geometry_helix_group_set_reducer__closure, A.group_add_reducer_closure, A.group_remove_reducer_closure, A.group_change_reducer_closure, A.move_helices_to_group_groups_reducer_closure, A.move_helices_to_group_groups_reducer_closure0, A.helix_idx_change_reducer_closure0, A.helix_idx_change_reducer_closure1, A.helix_idx_change_reducer_closure2, A.helix_idx_change_reducer_closure3, A.helix_idx_change_reducer_closure4, A.helix_idx_change_reducer_closure5, A.change_groups_closure, A._change_offset_one_helix_closure, A.helix_offset_change_all_with_moving_strands_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure0, A.helix_offset_change_all_while_creating_strand_reducer_closure1, A.helix_offset_change_all_while_creating_strand_reducer_closure2, A.first_replace_strands_reducer_closure, A.first_replace_strands_reducer_closure0, A.reset_helices_offsets_closure, A.reset_helices_offsets_closure0, A._min_offset_set_by_domains_one_helix_closure, A._max_offset_set_by_domains_one_helix_closure, A.helix_max_offset_set_by_domains_all_same_max_reducer__closure, A._change_major_tick_distance_one_helix_closure, A._change_major_tick_start_one_helix_closure, A._change_major_tick_periodic_distances_one_helix_closure, A._change_major_ticks_one_helix_closure, A.helix_roll_set_reducer_closure, A.helix_roll_set_at_other_reducer_closure, A.helix_add_design_reducer_closure, A.helix_add_design_reducer_closure0, A.helix_remove_design_global_reducer_closure, A.helix_remove_design_global_reducer_closure0, A.helix_remove_all_selected_design_global_reducer_closure, A.helix_remove_all_selected_design_global_reducer_closure0, A.remove_helix_assuming_no_domains_closure, A.remove_helices_assuming_no_domains_closure, A.helix_group_change_reducer__closure, A.helix_individual_grid_position_set_reducer_closure, A.helix_individual_position_set_reducer_closure, A.move_helices_to_group_helices_reducer_closure, A.helix_group_move_adjust_translation_reducer_closure, A.helix_group_move_commit_global_reducer_closure, A.helix_group_move_commit_global_reducer_closure0, A.inline_insertions_deletions_reducer_closure, A.inline_insertions_deletions_reducer_closure0, A.inline_insertions_deletions_reducer_closure1, A._inline_deletions_insertions_on_helix_closure0, A._inline_deletions_insertions_on_helix_closure1, A._inline_deletions_insertions_on_helix_closure2, A._inline_deletions_insertions_on_helix_closure3, A._inline_deletions_insertions_on_helix_closure5, A.insertion_deletion_reducer_closure, A.insertion_add_reducer_closure0, A.insertion_remove_reducer_closure, A.deletion_add_reducer_closure, A.deletion_remove_reducer_closure, A.insertion_length_change_reducer_closure, A.insertion_length_change_reducer_closure0, A.insertions_length_change_reducer_closure, A.insertions_length_change_reducer_closure0, A.insertions_length_change_reducer_closure1, A.load_dna_file_reducer_closure, A.load_dna_file_reducer_closure0, A.load_dna_file_reducer__closure0, A.load_dna_file_reducer_closure1, A.load_dna_file_reducer_closure2, A.load_dna_file_reducer__closure, A._update_mouseover_datas_with_helix_rotation_closure, A._update_mouseover_datas_with_helix_rotation_closure0, A.nick_reducer_closure, A.nick_reducer_closure0, A.nick_reducer_closure1, A.nick_reducer_closure2, A.nick_reducer_closure3, A.nick_reducer_closure4, A.nick_reducer_closure8, A.ligate_reducer_closure, A._join_strands_with_crossover_closure, A._join_strands_with_crossover_closure0, A._join_strands_with_crossover_closure1, A.potential_crossover_move_reducer_closure, A.select_all_selectables_reducer_closure, A.select_all_selectables_reducer_closure0, A.select_all_selectables_reducer_closure1, A.select_all_selectables_reducer_closure2, A.select_all_with_same_reducer_closure, A.helix_selections_adjust_reducer_closure, A.helix_selections_adjust_reducer_closure0, A.helix_select_reducer_closure, A.helix_select_reducer_closure0, A.helix_remove_selected_reducer_closure, A.selection_box_size_changed_reducer_closure, A.selection_rope_mouse_move_reducer_closure, A.selection_rope_mouse_move_reducer_closure0, A.selection_rope_add_point_reducer_closure, A.selection_rope_add_point_reducer_closure0, A.strand_create_adjust_offset_reducer_closure, A.strand_create_adjust_offset_reducer_closure0, A.parse_strands_and_helices_view_order_from_clipboard_closure, A.compute_default_next_address_closure, A.compute_default_next_address_closure0, A.compute_default_next_address_closure1, A.compute_default_next_address_closure2, A.manual_paste_copy_info_reducer_closure, A.manual_paste_copy_info_reducer_closure0, A.strands_move_start_selected_strands_reducer_closure, A.strands_adjust_address_reducer_closure, A.strands_adjust_address_reducer_closure0, A.is_allowable_closure, A.is_allowable_closure0, A.is_allowable_closure1, A.is_allowable_closure2, A.substrand_name_set_reducer_closure, A.substrand_name_set_reducer_closure0, A.substrand_name_set_reducer_closure1, A.substrand_name_set_reducer_closure2, A.substrand_label_set_reducer_closure, A.substrand_label_set_reducer_closure0, A.substrand_label_set_reducer_closure1, A.substrand_label_set_reducer_closure2, A.one_strand_strands_move_copy_commit_reducer_closure, A.move_strand_closure, A.move_strand__closure, A.move_strand__closure0, A.move_strand___closure, A.move_strand_closure0, A.one_strand_domains_move_commit_reducer_closure, A.strands_dna_ends_move_commit_reducer_closure, A.strands_dna_extensions_move_commit_reducer_closure, A.strands_dna_extensions_move_commit_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure, A.single_strand_dna_ends_commit_stop_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure1, A.single_strand_dna_ends_commit_stop_reducer_closure2, A.single_strand_dna_ends_commit_stop_reducer_closure3, A.single_strand_dna_ends_commit_stop_reducer_closure4, A.get_remaining_deletions_closure, A.get_remaining_insertions_closure, A.strand_create_closure, A.vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_assign_reducer_closure, A.scale_purification_vendor_fields_assign_reducer_closure, A.strand_name_set_reducer_closure, A.strand_label_set_reducer_closure, A.extension_add_reducer_closure, A.modification_add_reducer_closure, A.modification_add_reducer_closure0, A.modification_add_reducer_closure1, A.modification_remove_reducer_closure, A.modification_remove_reducer_closure0, A.modification_remove_reducer_closure1, A.modification_edit_reducer_closure, A.modification_edit_reducer_closure0, A.modification_edit_reducer_closure1, A.scaffold_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure0, A.strand_or_substrand_color_set_reducer_closure1, A.strand_or_substrand_color_set_reducer_closure2, A.strand_or_substrand_color_set_reducer_closure3, A.modifications_5p_edit_reducer_closure, A.modifications_3p_edit_reducer_closure, A.modifications_int_edit_reducer_closure, A.create_new_state_with_new_design_and_undo_redo_closure, A.create_new_state_with_new_design_and_undo_redo__closure, A.create_new_state_with_new_design_and_undo_redo__closure0, A.redo_reducer_closure, A.redo_reducer__closure, A.redo_reducer__closure0, A.undo_redo_clear_reducer_closure, A.undoable_action_typed_reducer_closure, A.undoable_action_typed_reducer__closure, A.combineGlobalReducers_closure, A.SkipUndo_SkipUndo_closure, A.Undo_Undo_closure, A.Redo_Redo_closure, A.BatchAction_BatchAction_closure, A.ThrottledActionFast_ThrottledActionFast_closure, A.ThrottledActionNonFast_ThrottledActionNonFast_closure, A.EditModeToggle_EditModeToggle_closure, A.SelectModeToggle_SelectModeToggle_closure, A.SetAppUIStateStorable_SetAppUIStateStorable_closure, A.ShowDNASet_ShowDNASet_closure, A.ShowDomainNamesSet_ShowDomainNamesSet_closure, A.ShowStrandNamesSet_ShowStrandNamesSet_closure, A.ShowStrandLabelsSet_ShowStrandLabelsSet_closure, A.ShowDomainLabelsSet_ShowDomainLabelsSet_closure, A.ShowModificationsSet_ShowModificationsSet_closure, A.ModificationFontSizeSet_ModificationFontSizeSet_closure, A.MajorTickOffsetFontSizeSet_MajorTickOffsetFontSizeSet_closure, A.MajorTickWidthFontSizeSet_MajorTickWidthFontSizeSet_closure, A.SetModificationDisplayConnector_SetModificationDisplayConnector_closure, A.ShowMismatchesSet_ShowMismatchesSet_closure, A.ShowDomainNameMismatchesSet_ShowDomainNameMismatchesSet_closure, A.ShowUnpairedInsertionDeletionsSet_ShowUnpairedInsertionDeletionsSet_closure, A.OxviewShowSet_OxviewShowSet_closure, A.SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_closure, A.DisplayMajorTicksOffsetsSet_DisplayMajorTicksOffsetsSet_closure, A.SetDisplayMajorTickWidthsAllHelices_SetDisplayMajorTickWidthsAllHelices_closure, A.SetDisplayMajorTickWidths_SetDisplayMajorTickWidths_closure, A.SetOnlyDisplaySelectedHelices_SetOnlyDisplaySelectedHelices_closure, A.LoadDNAFile_LoadDNAFile_closure, A.PrepareToLoadDNAFile_PrepareToLoadDNAFile_closure, A.NewDesignSet_NewDesignSet_closure, A.ShowMouseoverDataSet_ShowMouseoverDataSet_closure, A.HelixRollSetAtOther_HelixRollSetAtOther_closure, A.ErrorMessageSet_ErrorMessageSet_closure, A.SelectionBoxCreate_SelectionBoxCreate_closure, A.SelectionBoxSizeChange_SelectionBoxSizeChange_closure, A.SelectionBoxRemove_SelectionBoxRemove_closure, A.MouseGridPositionSideUpdate_MouseGridPositionSideUpdate_closure, A.MouseGridPositionSideClear_MouseGridPositionSideClear_closure, A.Select_Select_closure, A.SelectionsClear_SelectionsClear_closure, A.SelectAllSelectable_SelectAllSelectable_closure, A.DeleteAllSelected_DeleteAllSelected_closure, A.HelixAdd_HelixAdd_closure, A.HelixAdd_HelixAdd_closure0, A.HelixRemove_HelixRemove_closure, A.HelixSelect_HelixSelect_closure, A.HelixSelectionsClear_HelixSelectionsClear_closure, A.HelixSelectionsAdjust_HelixSelectionsAdjust_closure, A.HelixIdxsChange_HelixIdxsChange_closure, A.ExportDNA_ExportDNA_closure, A.ExportCanDoDNA_ExportCanDoDNA_closure, A.ExportSvgTextSeparatelySet_ExportSvgTextSeparatelySet_closure, A.ExportSvg5pEndsSet_ExportSvg5pEndsSet_closure, A.ExportSvg3pEndsSet_ExportSvg3pEndsSet_closure, A.ExtensionDisplayLengthAngleSet_ExtensionDisplayLengthAngleSet_closure, A.ExtensionAdd_ExtensionAdd_closure, A.ExtensionNumBasesChange_ExtensionNumBasesChange_closure, A.ExtensionsNumBasesChange_ExtensionsNumBasesChange_closure, A.LoopoutLengthChange_LoopoutLengthChange_closure, A.LoopoutsLengthChange_LoopoutsLengthChange_closure, A.ConvertCrossoverToLoopout_ConvertCrossoverToLoopout_closure, A.ConvertCrossoversToLoopouts_ConvertCrossoversToLoopouts_closure, A.ManualPasteInitiate_ManualPasteInitiate_closure, A.AutoPasteInitiate_AutoPasteInitiate_closure, A.AssignDNAComplementFromBoundStrands_AssignDNAComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundStrands_AssignDomainNameComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundDomains_AssignDomainNameComplementFromBoundDomains_closure, A.InsertionAdd_clone_for_other_domain_closure, A.InsertionLengthChange_clone_for_other_domain_closure, A.InsertionLengthChange_InsertionLengthChange_closure, A.InsertionsLengthChange_InsertionsLengthChange_closure, A.DeletionAdd_clone_for_other_domain_closure, A.InsertionRemove_clone_for_other_domain_closure, A.InsertionRemove_InsertionRemove_closure, A.DeletionRemove_DeletionRemove_closure, A.Modifications5PrimeEdit_Modifications5PrimeEdit_closure, A.Modifications3PrimeEdit_Modifications3PrimeEdit_closure, A.ModificationsInternalEdit_ModificationsInternalEdit_closure, A.StrandOrSubstrandColorPickerHide_StrandOrSubstrandColorPickerHide_closure, A.LoadDnaSequenceImageUri_LoadDnaSequenceImageUri_closure, A.SetIsZoomAboveThreshold_SetIsZoomAboveThreshold_closure, A.SetExportSvgActionDelayedForPngCache_SetExportSvgActionDelayedForPngCache_closure, A.ShowSliceBarSet_ShowSliceBarSet_closure, A.SliceBarOffsetSet_SliceBarOffsetSet_closure, A.DisablePngCachingDnaSequencesSet_DisablePngCachingDnaSequencesSet_closure, A.RetainStrandColorOnSelectionSet_RetainStrandColorOnSelectionSet_closure, A.DisplayReverseDNARightSideUpSet_DisplayReverseDNARightSideUpSet_closure, A.Autobreak_Autobreak_closure, A.OxdnaExport_OxdnaExport_closure, A.OxviewExport_OxviewExport_closure, A.ConvertExtensionsToBoundDomains_ConvertExtensionsToBoundDomains_closure, A.ContextMenuItem_ContextMenuItem_closure, A.CopyInfo_CopyInfo_closure, A.CopyInfo_create_strands_move_closure, A.CopyInfo_create_strands_move_closure0, A.Crossover_Crossover_closure, A.Design_Design_closure, A.Design_Design_closure0, A.Design__initializeBuilder_closure, A.Design_max_offset_closure, A.Design_min_offset_closure, A.Design_add_strand_closure, A.Design_add_strands_closure, A.Design_remove_strand_closure, A.Design_remove_strands_closure, A.Design_remove_strands__closure, A.Design_has_nondefault_min_offset_closure, A.Design__groups_from_json_closure, A.Design__groups_from_json_closure0, A.Design_from_json_closure, A.Design_assign_modifications_to_strands_closure, A.Design_assign_modifications_to_strands_closure0, A.Design_assign_modifications_to_strands_closure1, A.Design_check_strands_overlap_legally_err_msg, A.Design_domains_on_helix_closure, A.Design_domains_on_helix_overlapping_closure, A.Design_domain_name_mismatches_closure, A.Design_base_pairs_with_domain_strand_closure, A.Design_base_pairs_with_domain_strand_closure0, A.Design_base_pairs_with_domain_strand_closure1, A.Design_base_pairs_with_domain_strand_closure2, A.Design__base_pairs_closure, A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure, A.Design__get_strand_sets_for_helix_closure, A.Design__get_strand_sets_for_helix_closure0, A.Design_potential_crossover_list_closure, A.Design_assign_dna_sequence_to_design_closure, A.Design_autostaple_closure0, A.Design_autostaple_closure1, A.Design_add_half_crossover_closure, A.Design_add_half_crossover_closure0, A.Design_add_half_crossover_closure1, A.Design_add_deletion_closure, A._calculate_groups_from_helix_builders_closure, A.DesignSideRotationParams_DesignSideRotationParams_closure, A.DesignSideRotationData_DesignSideRotationData_closure, A.Dialog_Dialog_closure, A.DialogInteger_DialogInteger_closure, A.DialogFloat_DialogFloat_closure, A.DialogText_DialogText_closure, A.DialogTextArea_DialogTextArea_closure, A.DialogCheckbox_DialogCheckbox_closure, A.DialogRadio_DialogRadio_closure, A.DialogLink_DialogLink_closure, A.DialogLabel_DialogLabel_closure, A.DNAAssignOptions_DNAAssignOptions_closure, A.DNAEnd_DNAEnd_closure, A.Insertion_Insertion_closure, A.Domain_Domain_closure, A.Domain_set_dna_sequence_closure, A.Domain_to_json_serializable_closure, A.Domain_parse_json_insertions_closure, A.Domain_dna_length_in_closure, A.Domain_dna_length_in_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_offset_out_of_bounds, A.Domain_net_ins_del_length_increase_from_5p_to_closure, A.Domain_net_ins_del_length_increase_from_5p_to_closure0, A.DomainsMove_DomainsMove_closure, A.csv_export_closure, A.idt_bulk_export_closure, A.Extension_Extension_closure, A.Extension_set_dna_sequence_closure, A.Geometry_Geometry_closure, A.Geometry_from_json_closure, A.Geometry_from_json_closure0, A.GridPosition_GridPosition_closure, A.HelixGroup_HelixGroup_closure, A.Helix_Helix_closure, A.Helix_relax_roll_closure, A.HelixGroupMove_HelixGroupMove_closure, A.HelixGroupMove_current_position_closure, A.LocalStorageDesignChoice_LocalStorageDesignChoice_closure, A.LocalStorageDesignChoice_to_on_edit_closure, A.LocalStorageDesignChoice_to_on_exit_closure, A.LocalStorageDesignChoice_to_never_closure, A.LocalStorageDesignChoice_to_periodic_closure, A.LocalStorageDesignChoice_change_period_closure, A.Loopout_Loopout_closure, A.Loopout_set_dna_sequence_closure, A.Modification_from_json_closure, A.Modification_from_json_closure0, A.Modification_from_json_closure1, A.Modification5Prime_Modification5Prime_closure, A.Modification3Prime_Modification3Prime_closure, A.ModificationInternal_ModificationInternal_closure, A.MouseoverParams_MouseoverParams_closure, A.MouseoverData_MouseoverData_closure, A.Position3D_Position3D_closure, A.PotentialCrossover_PotentialCrossover_closure, A.SelectModeState_add_mode_closure, A.SelectModeState_remove_mode_closure, A.SelectModeState_add_modes_closure, A.SelectModeState_remove_modes_closure, A.SelectModeState_set_modes_closure, A.SelectablesStore_selected_strands_closure, A.SelectablesStore_selected_crossovers_closure, A.SelectablesStore_selected_loopouts_closure, A.SelectablesStore_selected_extensions_closure, A.SelectablesStore_selected_domains_closure, A.SelectablesStore_selected_dna_ends_closure, A.SelectablesStore_selected_dna_ends_on_domains_closure, A.SelectablesStore_selected_dna_ends_on_extensions_closure, A.SelectablesStore_selected_deletions_closure, A.SelectablesStore_selected_insertions_closure, A.SelectablesStore_selected_modifications_closure, A.SelectablesStore_select_closure, A.SelectablesStore_unselect_closure, A.SelectablesStore_clear_closure, A.SelectablesStore_select_all_closure, A.SelectablesStore_toggle_all_closure, A.SelectionBox_SelectionBox_closure, A.SelectionRope_SelectionRope_closure, A.Line_Line_closure, A.Strand_Strand_closure, A.Strand__finalizeBuilder_closure, A.Strand__finalizeBuilder_closure0, A.Strand__finalizeBuilder_closure1, A.Strand__finalizeBuilder_closure2, A.Strand__rebuild_substrands_with_new_fields_based_on_strand_closure, A.Strand__rebuild_domain_with_new_fields_based_on_strand_closure, A.Strand__rebuild_loopout_with_new_fields_based_on_strand_closure, A.Strand__rebuild_extension_with_new_fields_based_on_strand_closure, A.Strand__rebuild_substrands_with_new_dna_sequences_based_on_strand_closure, A.Strand__at_least_one_substrand_has_dna_sequence_closure, A.Strand_remove_dna_sequence_closure, A.Strand_set_dna_sequence_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure0, A.Strand_from_json_closure, A.Strand_from_json_closure0, A.Strand_from_json_closure1, A.StrandCreation_StrandCreation_closure, A.StrandsMove_StrandsMove_closure, A.UndoRedo_UndoRedo_closure, A.UndoRedoItem_UndoRedoItem_closure, A.VendorFields_VendorFields_closure, A.VendorFields_from_json_closure, A.are_all_close_closure, A.add_if_not_null_closure, A.get_text_file_content_closure, A.get_binary_file_content_closure, A.wc_closure, A.App_setup_warning_before_unload_closure, A.App_setup_save_design_to_localStorage_before_unload_closure, A.App_setup_view_closure, A.setup_undo_redo_keyboard_listeners_closure, A.setup_save_open_dna_file_keyboard_listeners_closure, A.copy_selected_strands_to_clipboard_image_keyboard_listeners_closure, A.horizontal_reflection_of_strands_closure, A.horizontal_reflection_of_strands_closure0, A.reflect_insertions_closure, A.vertical_reflection_of_strands_closure, A.vertical_reflection_of_strands_closure0, A.find_allowable_offset_closure, A.find_allowable_offset_closure0, A.find_allowable_offset_closure1, A.export_dna_sequences_middleware_closure, A.export_dna_sequences_middleware_closure0, A.export_dna_sequences_middleware_closure1, A.export_dna_closure, A.export_dna_closure0, A.cando_compatible_csv_export_closure, A.get_svg_elements_of_base_pairs_closure, A.make_portable_closure, A._remove_end_elements_if_needed_closure, A._remove_end_elements_if_needed_closure0, A.forbid_create_circular_strand_no_crossovers_middleware_closure, A._first_crossover_addresses_between_helices_closure, A._first_crossover_addresses_between_helices_closure0, A._calculate_rolls_and_positions_closure, A.helix_idxs_change_middleware_closure, A.helix_idxs_change_middleware_closure0, A.start_timer_periodic_design_save_local_storage_closure, A.dialog_closure, A.dialog__closure, A.copy_svg_as_png_closure, A.svg_to_png_data_closure, A.ConnectedAxisArrowsMain_closure, A.ConnectedAxisArrowsSide_closure, A.DesignViewComponent_drag_gesture_in_progress_closure, A.DesignViewComponent_install_drag_handlers_closure, A.DesignViewComponent_install_drag_handlers_closure0, A.DesignViewComponent_install_drag_handlers_closure1, A.DesignViewComponent_install_drag_handlers_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure, A.DesignViewComponent_handle_keyboard_mouse_events_closure0, A.DesignViewComponent_handle_keyboard_mouse_events_closure1, A.DesignViewComponent_handle_keyboard_mouse_events_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure3, A.DesignViewComponent_handle_keyboard_mouse_events_closure4, A.DesignViewComponent_handle_keyboard_mouse_events_closure5, A.DesignViewComponent_handle_keyboard_mouse_events_closure6, A.DesignViewComponent_handle_keyboard_mouse_events_closure7, A.DesignViewComponent_handle_keyboard_mouse_events_closure8, A.paste_strands_manually_closure, A.paste_strands_auto_closure, A.ConnectedDesignContextMenu_closure, A.context_menu_to_ul_closure, A.ConnectedDesignDialogForm_closure, A.DesignDialogFormComponent_getDerivedStateFromProps_closure, A.DesignDialogFormComponent_render_closure, A.DesignDialogFormComponent_dialog_for_closure, A.DesignDialogFormComponent_dialog_for__closure6, A.DesignDialogFormComponent_dialog_for__closure7, A.DesignDialogFormComponent_dialog_for_closure0, A.DesignDialogFormComponent_dialog_for__closure5, A.DesignDialogFormComponent_dialog_for_closure1, A.DesignDialogFormComponent_dialog_for__closure4, A.DesignDialogFormComponent_dialog_for_closure2, A.DesignDialogFormComponent_dialog_for__closure3, A.DesignDialogFormComponent_dialog_for_closure3, A.DesignDialogFormComponent_dialog_for__closure2, A.DesignDialogFormComponent_dialog_for_closure4, A.DesignDialogFormComponent_dialog_for__closure1, A.DesignDialogFormComponent_dialog_for_closure5, A.DesignDialogFormComponent_dialog_for__closure0, A.DesignDialogFormComponent_dialog_for_closure6, A.DesignDialogFormComponent_dialog_for__closure, A.ConnectedDesignFooter_closure, A.ConnectedLoadingDialog_closure, A.ConnectedDesignMain_closure, A.ConnectedDesignMainDomainsMoving_closure, A.DesignMainHelixComponent_render_closure, A.DesignMainHelixComponent_render_closure0, A.DesignMainHelixComponent_render_closure1, A.DesignMainHelixComponent_render_closure2, A.DesignMainHelixComponent_render_closure3, A.DesignMainHelixComponent_render_closure4, A.DesignMainPotentialVerticalCrossoverComponent_render_closure, A.DesignMainSliceBarComponent_render_closure, A.DesignMainStrandComponent_reflect_closure, A.DesignMainStrandComponent_context_menu_strand_closure1, A.DesignMainStrandComponent_context_menu_strand_closure2, A.DesignMainStrandComponent_context_menu_strand_closure4, A.DesignMainStrandComponent_context_menu_strand__closure3, A.DesignMainStrandComponent_context_menu_strand__closure2, A.DesignMainStrandComponent_context_menu_strand__closure1, A.DesignMainStrandComponent_context_menu_strand__closure0, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_custom_scale_value_closure, A.DesignMainStrandComponent_custom_purification_value_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_select_plate_number_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure0, A.DesignMainStrandComponent_ask_for_domain_names_closure, A.ask_for_label_closure, A.batch_if_multiple_selected_closure, A.get_selected_domains_closure, A.get_selected_domains_closure0, A.scaffold_set_strand_action_creator_closure, A.remove_dna_strand_action_creator_closure, A.name_set_strand_action_creator_closure, A.label_set_strand_action_creator_closure, A.DesignMainStrandCrossoverComponent_render_closure, A.DesignMainStrandCrossoverComponent_render_closure0, A.DesignMainStrandCrossoverComponent_render_closure1, A.DesignMainStrandCrossoverComponent_render_closure2, A.DesignMainStrandDeletionComponent_render_closure, A.DesignMainStrandDeletionComponent_render_closure0, A.DesignMainStrandDeletionComponent_render_closure1, A.DesignMainStrandDeletionComponent_render_closure2, A.DesignMainDomainComponent_render_closure, A.DesignMainDomainComponent_render_closure0, A.DesignMainDomainComponent_render_closure1, A.DesignMainExtensionComponent_convert_extensions_to_bound_domains_closure, A.DesignMainExtensionComponent_ask_for_extension_name_closure, A.DesignMainExtensionComponent_context_menu_extension__closure0, A.DesignMainExtensionComponent_context_menu_extension__closure, A.DesignMainStrandInsertionComponent_render_closure, A.DesignMainStrandInsertionComponent_render_closure0, A.DesignMainStrandInsertionComponent__insertion_background_closure, A.DesignMainLoopoutComponent_render_closure, A.DesignMainLoopoutComponent_render_closure0, A.DesignMainLoopoutComponent_render_closure1, A.DesignMainLoopoutComponent_render_closure2, A.DesignMainLoopoutComponent_context_menu_loopout__closure0, A.DesignMainLoopoutComponent_context_menu_loopout__closure, A.DesignMainLoopoutComponent_ask_for_loopout_name_closure, A.DesignMainStrandModificationComponent_render_closure, A.DesignMainStrandModificationComponent_render_closure0, A.edit_modification_closure, A.edit_modification_closure0, A.edit_modification_closure1, A.ConnectedDesignMainStrands_closure, A.DesignMainStrandsComponent_render_closure, A.ConnectedDesignMainStrandsMoving_closure, A.ConnectedDesignSide_closure, A.DesignSideHelixComponent_render_closure, A.DesignSideHelixComponent_render_closure0, A.ConnectedEditAndSelectModes_closure, A.EditAndSelectModesComponent_render_closure, A.EditModeComponent__button_for_choice_closure, A.parse_major_ticks_and_check_validity_closure, A.parse_major_ticks_and_check_validity_closure0, A.parse_major_ticks_and_check_validity_closure1, A.parse_major_tick_distances_and_check_validity_closure, A.parse_helix_idxs_and_check_validity_closure, A.ConnectedHelixGroupMoving_closure, A.HelixGroupMovingComponent_render_closure, A.ConnectedMenu_closure, A.MenuComponent_no_grid_is_none_closure, A.MenuComponent_file_menu_closure, A.MenuComponent_file_menu_closure0, A.MenuComponent_file_menu_closure1, A.MenuComponent_file_menu_closure2, A.MenuComponent_file_menu_closure3, A.MenuComponent_file_menu_closure4, A.MenuComponent_file_menu_closure5, A.MenuComponent_file_menu_closure6, A.MenuComponent_file_menu_closure7, A.MenuComponent_file_menu_save_design_local_storage_options_closure, A.MenuComponent_file_menu_save_design_local_storage_options_closure0, A.MenuComponent_file_menu_save_design_local_storage_options_closure1, A.MenuComponent_file_menu_save_design_local_storage_options_closure2, A.MenuComponent_file_menu_save_design_local_storage_options_closure3, A.MenuComponent_edit_menu_closure, A.MenuComponent_edit_menu_closure0, A.MenuComponent_edit_menu_closure1, A.MenuComponent_edit_menu_closure2, A.MenuComponent_edit_menu_closure3, A.MenuComponent_edit_menu_closure4, A.MenuComponent_undo_dropdowns_closure, A.MenuComponent_redo_dropdowns_closure, A.MenuComponent_undo_or_redo_dropdown_closure, A.MenuComponent_edit_menu_copy_paste_closure, A.MenuComponent_edit_menu_copy_paste_closure0, A.MenuComponent_edit_menu_copy_paste_closure1, A.MenuComponent_edit_menu_copy_paste_closure2, A.MenuComponent_edit_menu_copy_paste_closure3, A.MenuComponent_edit_menu_copy_paste_closure4, A.MenuComponent_edit_menu_copy_paste_closure5, A.MenuComponent_edit_menu_copy_paste_closure6, A.MenuComponent_edit_menu_copy_paste_closure7, A.MenuComponent_edit_menu_helix_rolls_closure, A.MenuComponent_edit_menu_helix_rolls_closure0, A.MenuComponent_edit_menu_helix_rolls_closure1, A.MenuComponent_edit_menu_helix_rolls_closure2, A.MenuComponent_edit_menu_helix_rolls_closure3, A.MenuComponent_view_menu_autofit_closure, A.MenuComponent_view_menu_autofit_closure0, A.MenuComponent_view_menu_warnings_closure, A.MenuComponent_view_menu_warnings_closure0, A.MenuComponent_view_menu_warnings_closure1, A.MenuComponent_view_menu_warnings_closure2, A.MenuComponent_view_menu_warnings_closure3, A.MenuComponent_view_menu_show_labels_closure, A.MenuComponent_view_menu_show_labels_closure0, A.MenuComponent_view_menu_show_labels_closure1, A.MenuComponent_view_menu_show_labels_closure2, A.MenuComponent_view_menu_show_labels_closure3, A.MenuComponent_view_menu_show_labels_closure4, A.MenuComponent_view_menu_show_labels_closure5, A.MenuComponent_view_menu_show_labels_closure6, A.MenuComponent_view_menu_strands_closure, A.MenuComponent_view_menu_strands_closure0, A.MenuComponent_view_menu_strands_closure1, A.MenuComponent_view_menu_mods_closure, A.MenuComponent_view_menu_mods_closure0, A.MenuComponent_view_menu_mods_closure1, A.MenuComponent_view_menu_helices_closure, A.MenuComponent_view_menu_helices_closure0, A.MenuComponent_view_menu_helices_closure1, A.MenuComponent_view_menu_helices_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure, A.MenuComponent_view_menu_display_major_ticks_options_closure0, A.MenuComponent_view_menu_display_major_ticks_options_closure1, A.MenuComponent_view_menu_display_major_ticks_options_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure3, A.MenuComponent_view_menu_display_major_ticks_options_closure4, A.MenuComponent_view_menu_base_pairs_closure, A.MenuComponent_view_menu_base_pairs_closure0, A.MenuComponent_view_menu_base_pairs_closure1, A.MenuComponent_view_menu_base_pairs_closure2, A.MenuComponent_view_menu_dna_closure, A.MenuComponent_view_menu_dna_closure0, A.MenuComponent_view_menu_show_oxview_closure, A.MenuComponent_view_menu_zoom_speed_closure, A.MenuComponent_view_menu_misc_closure, A.MenuComponent_view_menu_misc_closure0, A.MenuComponent_view_menu_misc_closure1, A.MenuComponent_view_menu_misc_closure2, A.MenuComponent_view_menu_misc_closure3, A.MenuComponent_view_menu_misc_closure4, A.MenuComponent_view_menu_misc_closure5, A.MenuComponent_export_menu_closure, A.MenuComponent_export_menu_closure0, A.MenuComponent_export_menu_closure1, A.MenuComponent_export_menu_closure2, A.MenuComponent_export_menu_closure3, A.MenuComponent_export_menu_closure4, A.MenuComponent_export_menu_closure5, A.MenuComponent_export_menu_closure6, A.MenuComponent_export_menu_closure7, A.MenuComponent_export_menu_closure8, A.MenuComponent_export_menu_closure9, A.MenuComponent_export_menu_closure10, A.MenuComponent_export_menu_closure11, A.MenuComponent_help_menu_closure, A.request_load_file_from_file_chooser_closure, A.request_load_file_from_file_chooser_closure0, A.MenuFormFileComponent_render_closure, A.MenuNumberComponent_render_closure, A.ConnectedSideMenu_closure, A.SideMenuComponent_groups_menu_closure, A.SideMenuComponent_groups_menu_closure0, A.SideMenuComponent_groups_menu_closure1, A.SideMenuComponent_groups_menu_closure2, A.SideMenuComponent_groups_menu_closure3, A.SideMenuComponent_groups_menu_closure4, A.SideMenuComponent_grid_menu_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group__closure, A.ConnectedPotentialCrossoverView_closure, A.PotentialExtensionsViewComponent_render_closure, A.SelectModeComponent_render_closure, A.SelectModeComponent_render_closure0, A.ConnectedStrandOrSubstrandColorPicker_closure, A.StrandOrSubstrandColorPickerComponent_color_set_strand_action_creator_closure, A.StrandOrSubstrandColorPickerComponent_batch_if_multiple_selected_strands_closure, A.setup_file_drag_and_drop_listener_closure, A.setup_file_drag_and_drop_listener_closure0, A.setup_file_drag_and_drop_listener__closure, A.setup_file_drag_and_drop_listener__closure0, A.setup_file_drag_and_drop_listener__closure1, A.Highlighter$__closure, A.Highlighter$___closure, A.Highlighter$__closure0, A.Highlighter__collateLines_closure, A.Highlighter__collateLines_closure1, A.Highlighter__collateLines__closure, A.Highlighter_highlight_closure, A.OdsDecoder__parseContent_closure, A.OdsDecoder__parseStyles_closure, A.OdsDecoder__parseTable_closure, A.OdsDecoder__parseTable_closure0, A.OdsDecoder__parseRow_closure, A.OdsDecoder__parseRow_closure0, A.OdsDecoder__readCell_closure, A.cellCoordsFromCellId_closure, A.XlsxDecoder_insertRow_closure, A.XlsxDecoder_insertRow_closure0, A.XlsxDecoder_insertRow__closure, A.XlsxDecoder__parseRelations_closure, A.XlsxDecoder__parseStyles_closure, A.XlsxDecoder__parseSharedStrings_closure, A.XlsxDecoder__parseSharedString_closure, A.XlsxDecoder__parseContent_closure, A.XlsxDecoder__parseTable_closure, A.XlsxDecoder__parseRow_closure, A.ManagedDisposer_dispose_closure, A.Disposable__addObservableTimerDisposable_closure0, A._asNumericCharacterReferences_closure, A.XmlDeclaration_copy_closure, A.XmlDocument_copy_closure, A.XmlElement_copy_closure, A.XmlElement_copy_closure0, A.createNameMatcher_closure, A.createNameMatcher_closure0, A.createNameMatcher_closure1, A.createNameMatcher_closure2, A.createNameMatcher_closure3, A.XmlNodeList__expandFragment_closure, A.XmlPrettyWriter_visitElement_closure, A._XmlNodeDecoderSink_convertAttributes_closure, A.XmlEventParser_characterData_closure, A.XmlEventParser_startElement_closure, A.XmlEventParser_attribute_closure, A.XmlEventParser_attributeAssignment_closure, A.XmlEventParser_attributeValueDoubleQuote_closure, A.XmlEventParser_attributeValueSingleQuote_closure, A.XmlEventParser_attributeValueNoQuote_closure, A.XmlEventParser_endElement_closure, A.XmlEventParser_comment_closure, A.XmlEventParser_cdata_closure, A.XmlEventParser_declaration_closure, A.XmlEventParser_processing_closure0, A.XmlEventParser_doctype_closure, A.XmlEventParser_doctypeExternalIdSystem_closure, A.XmlEventParser_doctypeExternalIdPublic_closure, A.XmlEventParser_doctypeIntSubset_closure, A.eventParserCache_closure]);
+    _inheritMany(A.Closure, [A.Closure2Args, A._CastListBase_removeWhere_closure, A.Closure0Args, A.Instantiation, A.TearOffClosure, A.initHooks_closure, A.initHooks_closure1, A._AsyncRun__initializeScheduleImmediate_internalCallback, A._AsyncRun__initializeScheduleImmediate_closure, A._awaitOnObject_closure, A.Future_wait_closure, A._Future__propagateToListeners_handleWhenCompleteCallback_closure, A.Stream_length_closure, A._RootZone_bindUnaryCallbackGuarded_closure, A._HashMap_values_closure, A._CustomHashMap_closure, A._LinkedCustomHashMap_closure, A._JsonMap_values_closure, A._BigIntImpl_hashCode_finish, A.DateTime_parse_parseIntOrZero, A.DateTime_parse_parseMilliAndMicroseconds, A.CanvasElement_toBlob_closure, A.Element_Element$html_closure, A.HttpRequest_getString_closure, A.HttpRequest_request_closure, A._EventStreamSubscription_closure, A.NodeValidatorBuilder_allowsElement_closure, A.NodeValidatorBuilder_allowsAttribute_closure, A._SimpleNodeValidator_closure, A._SimpleNodeValidator_closure0, A._TemplatingNodeValidator_closure, A._convertDartToNative_Value_closure, A.CssClassSetImpl_add_closure, A.CssClassSetImpl_removeAll_closure, A.FilteredElementList__iterable_closure, A.FilteredElementList__iterable_closure0, A.FilteredElementList_removeRange_closure, A._completeRequest_closure, A._convertToJS_closure, A._convertToJS_closure0, A._wrapToDart_closure, A._wrapToDart_closure0, A._wrapToDart_closure1, A.jsify__convert, A.promiseToFuture_closure, A.promiseToFuture_closure0, A.BuiltListMultimap_BuiltListMultimap_closure, A.BuiltListMultimap_hashCode_closure, A.ListMultimapBuilder_replace_closure, A.BuiltMap_BuiltMap_closure, A.BuiltMap_BuiltMap$from_closure, A.BuiltMap_BuiltMap$of_closure, A.BuiltMap_hashCode_closure, A.BuiltSet_hashCode_closure, A.BuiltSetMultimap_hashCode_closure, A.SetMultimapBuilder_replace_closure, A.newBuiltValueToStringHelper_closure, A.BuiltListMultimapSerializer_serialize_closure, A.BuiltListMultimapSerializer_deserialize_closure, A.BuiltListSerializer_serialize_closure, A.BuiltListSerializer_deserialize_closure, A.BuiltSetMultimapSerializer_serialize_closure, A.BuiltSetMultimapSerializer_deserialize_closure, A.BuiltSetSerializer_serialize_closure, A.BuiltSetSerializer_deserialize_closure, A.ListSerializer_serialize_closure, A.SetSerializer_serialize_closure, A.StandardJsonPlugin__toList_closure, A.StandardJsonPlugin__toListUsingDiscriminator_closure, A.CanonicalizedMap_keys_closure, A.CanonicalizedMap_values_closure, A.post_closure, A.BaseRequest_closure0, A.BrowserClient_send_closure, A._bodyToStream_closure, A.ByteStream_toBytes_closure, A.MediaType_toString__closure, A.expectQuotedString_closure, A.UiProps_call_closure, A._AccessorMetaCollection_keys_closure, A.UiComponent2_addUnconsumedProps_closure, A.connect_closure, A.connect_closure0, A.connect_wrapWithConnect, A.connect_wrapWithConnect_jsMapFromProps, A.connect_wrapWithConnect_jsPropsToTProps, A.connect_wrapWithConnect_allowInteropWithArgCount, A.connect_wrapWithConnect_handleMapStateToProps, A.connect_wrapWithConnect_handleMakeMapStateToProps_handleMakeMapStateToPropsFactory, A.connect_wrapWithConnect_handleMapDispatchToProps, A.connect_wrapWithConnect_handleMakeMapDispatchToProps_handleMakeMapDispatchToPropsFactory, A.connect_wrapWithConnect_connectedFactory, A._reduxifyStore_closure0, A._reduxifyStore__closure, A._reduxifyStore_closure1, A._$ReduxProviderConfig_closure, A._$ReduxProviderConfig_closure0, A.uiJsComponent__uiFactory, A._indentString_closure, A._prettyObj_closure, A._prettyObj_closure0, A._prettyObj_closure1, A._prettyObj_closure_renderSubKey, A._prettyObj__closure, A._prettyObj_closure2, A._prettyObj_closure3, A.Context_joinAll_closure, A.Context_split_closure, A._validateArgList_closure, A.ParsedPath__splitExtension_closure, A.pattern_closure, A._createParser_closure, A._createParser_closure0, A.toReadableString_closure, A.optimizedString_closure, A.RecordParserExtension2_map2_closure, A.RecordParserExtension3_map3_closure, A.RecordParserExtension4_map4_closure, A.RecordParserExtension5_map5_closure, A.RecordParserExtension8_map8_closure, A.string_closure, A.string_closure0, A.Browser_getCurrentBrowser_closure, A.Browser_UnknownBrowser_closure, A.Browser_UnknownBrowser_closure0, A.OperatingSystem_getCurrentOperatingSystem_closure, A.OperatingSystem_UnknownOS_closure, A.linux_closure, A.mac_closure, A.unix_closure, A.windows_closure, A.chrome_closure, A.Version__splitParts_closure, A.zip_closure, A.zip_closure0, A.zip_closure1, A.ReactComponentFactoryProxy_call_closure, A.ReactJsContextComponentFactoryProxy_build_closure, A.JsBackedMap__values_closure, A._convertDataTree__convert, A.convertRefValue2_closure, A.Store__createReduceAndNotify_closure, A.Store__createDispatchers_closure, A.app_state_reducer_closure, A.app_state_reducer_closure0, A.ui_state_local_reducer_closure, A.example_designs_idx_set_reducer_closure, A.app_ui_state_storable_global_reducer_closure, A.app_ui_state_storable_global_reducer_closure0, A.app_ui_state_storable_global_reducer_closure1, A.app_ui_state_storable_local_reducer_closure, A.ui_state_global_reducer_closure, A.compute_domain_name_complements_closure, A.compute_domain_name_complements_closure0, A.compute_domain_name_complements_for_bound_domains_closure, A.compute_domain_name_complements_for_bound_domains_closure0, A.compute_dna_complement_from_itself_closure, A.compute_dna_complement_from_itself_closure0, A.compute_dna_complement_from_itself_closure1, A.compute_dna_complement_from_itself_closure2, A.convert_crossover_to_loopout_reducer_closure, A.convert_crossovers_to_loopouts_reducer_closure0, A.loopouts_length_change_reducer_closure0, A.loopouts_length_change_reducer_closure1, A.extensions_num_bases_change_reducer_closure, A.extensions_num_bases_change_reducer_closure0, A.loopout_length_change_reducer_closure, A.loopout_length_change_reducer_closure0, A.extension_num_bases_change_reducer_closure, A.extension_num_bases_change_reducer_closure0, A.extension_display_length_angle_change_reducer_closure, A.extension_display_length_angle_change_reducer_closure0, A.delete_all_reducer_closure, A.delete_all_reducer_closure0, A.delete_all_reducer_closure1, A.delete_all_reducer_closure2, A.delete_all_reducer_closure3, A.delete_all_reducer_closure4, A.delete_all_reducer_closure5, A.delete_all_reducer_closure6, A.delete_all_reducer_closure7, A.delete_all_reducer_closure8, A._remove_strands_closure, A._remove_strands__closure, A.remove_linkers_from_strand_closure0, A.create_new_strands_from_substrand_lists_closure, A.create_new_strands_from_substrand_lists_closure0, A.create_new_strands_from_substrand_lists_closure1, A._remove_extension_from_strand_closure, A._remove_domains_from_strand_closure, A.remove_deletions_and_insertions_closure, A.remove_deletions_and_insertions_closure0, A.remove_deletions_and_insertions_closure1, A.remove_deletions_and_insertions_closure2, A.remove_modifications_closure, A.design_composed_local_reducer_closure, A.design_composed_global_reducer_closure, A.design_geometry_set_reducer_closure, A._convert_extensions_to_bound_domains_closure, A._convert_extensions_to_bound_domains_closure0, A._convert_extensions_to_bound_domains_closure2, A._replace_extension_with_domain_closure, A.dna_ends_move_adjust_reducer_closure, A.dna_extensions_move_adjust_reducer_closure, A.domains_move_start_selected_domains_reducer_closure, A.domains_adjust_address_reducer_closure, A.domains_adjust_address_reducer_closure0, A.is_allowable_closure3, A.is_allowable_closure4, A.is_allowable_closure5, A.is_allowable_closure6, A.move_domain_closure, A.move_domain__closure, A.move_domain__closure0, A.move_domain___closure, A.toggle_edit_mode_reducer_closure, A.toggle_edit_mode_reducer_closure0, A.grid_change_reducer__closure, A.geometry_helix_group_set_reducer__closure, A.group_add_reducer_closure, A.group_remove_reducer_closure, A.group_change_reducer_closure, A.move_helices_to_group_groups_reducer_closure, A.move_helices_to_group_groups_reducer_closure0, A.helix_idx_change_reducer_closure0, A.helix_idx_change_reducer_closure1, A.helix_idx_change_reducer_closure2, A.helix_idx_change_reducer_closure3, A.helix_idx_change_reducer_closure4, A.helix_idx_change_reducer_closure5, A.change_groups_closure, A._change_offset_one_helix_closure, A.helix_offset_change_all_with_moving_strands_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure0, A.helix_offset_change_all_while_creating_strand_reducer_closure1, A.helix_offset_change_all_while_creating_strand_reducer_closure2, A.first_replace_strands_reducer_closure, A.first_replace_strands_reducer_closure0, A.reset_helices_offsets_closure, A.reset_helices_offsets_closure0, A._min_offset_set_by_domains_one_helix_closure, A._max_offset_set_by_domains_one_helix_closure, A.helix_max_offset_set_by_domains_all_same_max_reducer__closure, A._change_major_tick_distance_one_helix_closure, A._change_major_tick_start_one_helix_closure, A._change_major_tick_periodic_distances_one_helix_closure, A._change_major_ticks_one_helix_closure, A.helix_roll_set_reducer_closure, A.helix_roll_set_at_other_reducer_closure, A.helix_add_design_reducer_closure, A.helix_add_design_reducer_closure0, A.helix_remove_design_global_reducer_closure, A.helix_remove_design_global_reducer_closure0, A.helix_remove_all_selected_design_global_reducer_closure, A.helix_remove_all_selected_design_global_reducer_closure0, A.remove_helix_assuming_no_domains_closure, A.remove_helices_assuming_no_domains_closure, A.helix_group_change_reducer__closure, A.helix_individual_grid_position_set_reducer_closure, A.helix_individual_position_set_reducer_closure, A.move_helices_to_group_helices_reducer_closure, A.helix_group_move_adjust_translation_reducer_closure, A.helix_group_move_commit_global_reducer_closure, A.helix_group_move_commit_global_reducer_closure0, A.inline_insertions_deletions_reducer_closure, A.inline_insertions_deletions_reducer_closure0, A.inline_insertions_deletions_reducer_closure1, A._inline_deletions_insertions_on_helix_closure0, A._inline_deletions_insertions_on_helix_closure1, A._inline_deletions_insertions_on_helix_closure2, A._inline_deletions_insertions_on_helix_closure3, A._inline_deletions_insertions_on_helix_closure5, A.insertion_deletion_reducer_closure, A.insertion_add_reducer_closure0, A.insertion_remove_reducer_closure, A.deletion_add_reducer_closure, A.deletion_remove_reducer_closure, A.insertion_length_change_reducer_closure, A.insertion_length_change_reducer_closure0, A.insertions_length_change_reducer_closure, A.insertions_length_change_reducer_closure0, A.insertions_length_change_reducer_closure1, A.load_dna_file_reducer_closure, A.load_dna_file_reducer_closure0, A.load_dna_file_reducer__closure0, A.load_dna_file_reducer_closure1, A.load_dna_file_reducer_closure2, A.load_dna_file_reducer__closure, A._update_mouseover_datas_with_helix_rotation_closure, A._update_mouseover_datas_with_helix_rotation_closure0, A.nick_reducer_closure, A.nick_reducer_closure0, A.nick_reducer_closure1, A.nick_reducer_closure2, A.nick_reducer_closure3, A.nick_reducer_closure4, A.nick_reducer_closure8, A.ligate_reducer_closure, A._join_strands_with_crossover_closure, A._join_strands_with_crossover_closure0, A._join_strands_with_crossover_closure1, A.potential_crossover_move_reducer_closure, A.select_all_selectables_reducer_closure, A.select_all_selectables_reducer_closure0, A.select_all_selectables_reducer_closure1, A.select_all_selectables_reducer_closure2, A.select_all_with_same_reducer_closure, A.helix_selections_adjust_reducer_closure, A.helix_selections_adjust_reducer_closure0, A.helix_select_reducer_closure, A.helix_select_reducer_closure0, A.helix_remove_selected_reducer_closure, A.selection_box_size_changed_reducer_closure, A.selection_rope_mouse_move_reducer_closure, A.selection_rope_mouse_move_reducer_closure0, A.selection_rope_add_point_reducer_closure, A.selection_rope_add_point_reducer_closure0, A.strand_create_adjust_offset_reducer_closure, A.strand_create_adjust_offset_reducer_closure0, A.parse_strands_and_helices_view_order_from_clipboard_closure, A.compute_default_next_address_closure, A.compute_default_next_address_closure0, A.compute_default_next_address_closure1, A.compute_default_next_address_closure2, A.manual_paste_copy_info_reducer_closure, A.manual_paste_copy_info_reducer_closure0, A.strands_move_start_selected_strands_reducer_closure, A.strands_adjust_address_reducer_closure, A.strands_adjust_address_reducer_closure0, A.is_allowable_closure, A.is_allowable_closure0, A.is_allowable_closure1, A.is_allowable_closure2, A.substrand_name_set_reducer_closure, A.substrand_name_set_reducer_closure0, A.substrand_name_set_reducer_closure1, A.substrand_name_set_reducer_closure2, A.substrand_label_set_reducer_closure, A.substrand_label_set_reducer_closure0, A.substrand_label_set_reducer_closure1, A.substrand_label_set_reducer_closure2, A.one_strand_strands_move_copy_commit_reducer_closure, A.move_strand_closure, A.move_strand__closure, A.move_strand__closure0, A.move_strand___closure, A.move_strand_closure0, A.one_strand_domains_move_commit_reducer_closure, A.strands_dna_ends_move_commit_reducer_closure, A.strands_dna_extensions_move_commit_reducer_closure, A.strands_dna_extensions_move_commit_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure, A.single_strand_dna_ends_commit_stop_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure1, A.single_strand_dna_ends_commit_stop_reducer_closure2, A.single_strand_dna_ends_commit_stop_reducer_closure3, A.single_strand_dna_ends_commit_stop_reducer_closure4, A.get_remaining_deletions_closure, A.get_remaining_insertions_closure, A.strand_create_closure, A.vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_assign_reducer_closure, A.scale_purification_vendor_fields_assign_reducer_closure, A.strand_name_set_reducer_closure, A.strand_label_set_reducer_closure, A.extension_add_reducer_closure, A.modification_add_reducer_closure, A.modification_add_reducer_closure0, A.modification_add_reducer_closure1, A.modification_remove_reducer_closure, A.modification_remove_reducer_closure0, A.modification_remove_reducer_closure1, A.modification_edit_reducer_closure, A.modification_edit_reducer_closure0, A.modification_edit_reducer_closure1, A.scaffold_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure0, A.strand_or_substrand_color_set_reducer_closure1, A.strand_or_substrand_color_set_reducer_closure2, A.strand_or_substrand_color_set_reducer_closure3, A.modifications_5p_edit_reducer_closure, A.modifications_3p_edit_reducer_closure, A.modifications_int_edit_reducer_closure, A.create_new_state_with_new_design_and_undo_redo_closure, A.create_new_state_with_new_design_and_undo_redo__closure, A.create_new_state_with_new_design_and_undo_redo__closure0, A.redo_reducer_closure, A.redo_reducer__closure, A.redo_reducer__closure0, A.undo_redo_clear_reducer_closure, A.undoable_action_typed_reducer_closure, A.undoable_action_typed_reducer__closure, A.combineGlobalReducers_closure, A.SkipUndo_SkipUndo_closure, A.Undo_Undo_closure, A.Redo_Redo_closure, A.BatchAction_BatchAction_closure, A.ThrottledActionFast_ThrottledActionFast_closure, A.ThrottledActionNonFast_ThrottledActionNonFast_closure, A.EditModeToggle_EditModeToggle_closure, A.SelectModeToggle_SelectModeToggle_closure, A.SetAppUIStateStorable_SetAppUIStateStorable_closure, A.ShowDNASet_ShowDNASet_closure, A.ShowDomainNamesSet_ShowDomainNamesSet_closure, A.ShowStrandNamesSet_ShowStrandNamesSet_closure, A.ShowStrandLabelsSet_ShowStrandLabelsSet_closure, A.ShowDomainLabelsSet_ShowDomainLabelsSet_closure, A.ShowModificationsSet_ShowModificationsSet_closure, A.ModificationFontSizeSet_ModificationFontSizeSet_closure, A.MajorTickOffsetFontSizeSet_MajorTickOffsetFontSizeSet_closure, A.MajorTickWidthFontSizeSet_MajorTickWidthFontSizeSet_closure, A.SetModificationDisplayConnector_SetModificationDisplayConnector_closure, A.ShowMismatchesSet_ShowMismatchesSet_closure, A.ShowDomainNameMismatchesSet_ShowDomainNameMismatchesSet_closure, A.ShowUnpairedInsertionDeletionsSet_ShowUnpairedInsertionDeletionsSet_closure, A.OxviewShowSet_OxviewShowSet_closure, A.SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_closure, A.DisplayMajorTicksOffsetsSet_DisplayMajorTicksOffsetsSet_closure, A.SetDisplayMajorTickWidthsAllHelices_SetDisplayMajorTickWidthsAllHelices_closure, A.SetDisplayMajorTickWidths_SetDisplayMajorTickWidths_closure, A.SetOnlyDisplaySelectedHelices_SetOnlyDisplaySelectedHelices_closure, A.LoadDNAFile_LoadDNAFile_closure, A.PrepareToLoadDNAFile_PrepareToLoadDNAFile_closure, A.NewDesignSet_NewDesignSet_closure, A.ShowMouseoverDataSet_ShowMouseoverDataSet_closure, A.HelixRollSetAtOther_HelixRollSetAtOther_closure, A.ErrorMessageSet_ErrorMessageSet_closure, A.SelectionBoxCreate_SelectionBoxCreate_closure, A.SelectionBoxSizeChange_SelectionBoxSizeChange_closure, A.SelectionBoxRemove_SelectionBoxRemove_closure, A.MouseGridPositionSideUpdate_MouseGridPositionSideUpdate_closure, A.MouseGridPositionSideClear_MouseGridPositionSideClear_closure, A.Select_Select_closure, A.SelectionsClear_SelectionsClear_closure, A.SelectAllSelectable_SelectAllSelectable_closure, A.DeleteAllSelected_DeleteAllSelected_closure, A.HelixAdd_HelixAdd_closure, A.HelixAdd_HelixAdd_closure0, A.HelixRemove_HelixRemove_closure, A.HelixSelect_HelixSelect_closure, A.HelixSelectionsClear_HelixSelectionsClear_closure, A.HelixSelectionsAdjust_HelixSelectionsAdjust_closure, A.HelixIdxsChange_HelixIdxsChange_closure, A.ExportDNA_ExportDNA_closure, A.ExportCanDoDNA_ExportCanDoDNA_closure, A.ExportSvgTextSeparatelySet_ExportSvgTextSeparatelySet_closure, A.ExportSvg5pEndsSet_ExportSvg5pEndsSet_closure, A.ExportSvg3pEndsSet_ExportSvg3pEndsSet_closure, A.ExtensionDisplayLengthAngleSet_ExtensionDisplayLengthAngleSet_closure, A.ExtensionAdd_ExtensionAdd_closure, A.ExtensionNumBasesChange_ExtensionNumBasesChange_closure, A.ExtensionsNumBasesChange_ExtensionsNumBasesChange_closure, A.LoopoutLengthChange_LoopoutLengthChange_closure, A.LoopoutsLengthChange_LoopoutsLengthChange_closure, A.ConvertCrossoverToLoopout_ConvertCrossoverToLoopout_closure, A.ConvertCrossoversToLoopouts_ConvertCrossoversToLoopouts_closure, A.ManualPasteInitiate_ManualPasteInitiate_closure, A.AutoPasteInitiate_AutoPasteInitiate_closure, A.AssignDNAComplementFromBoundStrands_AssignDNAComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundStrands_AssignDomainNameComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundDomains_AssignDomainNameComplementFromBoundDomains_closure, A.InsertionAdd_clone_for_other_domain_closure, A.InsertionLengthChange_clone_for_other_domain_closure, A.InsertionLengthChange_InsertionLengthChange_closure, A.InsertionsLengthChange_InsertionsLengthChange_closure, A.DeletionAdd_clone_for_other_domain_closure, A.InsertionRemove_clone_for_other_domain_closure, A.InsertionRemove_InsertionRemove_closure, A.DeletionRemove_DeletionRemove_closure, A.Modifications5PrimeEdit_Modifications5PrimeEdit_closure, A.Modifications3PrimeEdit_Modifications3PrimeEdit_closure, A.ModificationsInternalEdit_ModificationsInternalEdit_closure, A.StrandOrSubstrandColorPickerHide_StrandOrSubstrandColorPickerHide_closure, A.LoadDnaSequenceImageUri_LoadDnaSequenceImageUri_closure, A.SetIsZoomAboveThreshold_SetIsZoomAboveThreshold_closure, A.SetExportSvgActionDelayedForPngCache_SetExportSvgActionDelayedForPngCache_closure, A.ShowSliceBarSet_ShowSliceBarSet_closure, A.SliceBarOffsetSet_SliceBarOffsetSet_closure, A.DisablePngCachingDnaSequencesSet_DisablePngCachingDnaSequencesSet_closure, A.RetainStrandColorOnSelectionSet_RetainStrandColorOnSelectionSet_closure, A.DisplayReverseDNARightSideUpSet_DisplayReverseDNARightSideUpSet_closure, A.Autobreak_Autobreak_closure, A.OxdnaExport_OxdnaExport_closure, A.OxviewExport_OxviewExport_closure, A.ConvertExtensionsToBoundDomains_ConvertExtensionsToBoundDomains_closure, A.ContextMenuItem_ContextMenuItem_closure, A.CopyInfo_CopyInfo_closure, A.CopyInfo_create_strands_move_closure, A.CopyInfo_create_strands_move_closure0, A.Crossover_Crossover_closure, A.Design_Design_closure, A.Design_Design_closure0, A.Design__initializeBuilder_closure, A.Design_max_offset_closure, A.Design_min_offset_closure, A.Design_add_strand_closure, A.Design_add_strands_closure, A.Design_remove_strand_closure, A.Design_remove_strands_closure, A.Design_remove_strands__closure, A.Design_has_nondefault_min_offset_closure, A.Design__groups_from_json_closure, A.Design__groups_from_json_closure0, A.Design_from_json_closure, A.Design_assign_modifications_to_strands_closure, A.Design_assign_modifications_to_strands_closure0, A.Design_assign_modifications_to_strands_closure1, A.Design_check_strands_overlap_legally_err_msg, A.Design_domains_on_helix_closure, A.Design_domains_on_helix_overlapping_closure, A.Design_domain_name_mismatches_closure, A.Design_base_pairs_with_domain_strand_closure, A.Design_base_pairs_with_domain_strand_closure0, A.Design_base_pairs_with_domain_strand_closure1, A.Design_base_pairs_with_domain_strand_closure2, A.Design__base_pairs_closure, A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure, A.Design__get_strand_sets_for_helix_closure, A.Design__get_strand_sets_for_helix_closure0, A.Design_potential_crossover_list_closure, A.Design_assign_dna_sequence_to_design_closure, A.Design_autostaple_closure0, A.Design_autostaple_closure1, A.Design_add_half_crossover_closure, A.Design_add_half_crossover_closure0, A.Design_add_half_crossover_closure1, A.Design_add_deletion_closure, A._calculate_groups_from_helix_builders_closure, A.DesignSideRotationParams_DesignSideRotationParams_closure, A.DesignSideRotationData_DesignSideRotationData_closure, A.Dialog_Dialog_closure, A.DialogInteger_DialogInteger_closure, A.DialogFloat_DialogFloat_closure, A.DialogText_DialogText_closure, A.DialogTextArea_DialogTextArea_closure, A.DialogCheckbox_DialogCheckbox_closure, A.DialogRadio_DialogRadio_closure, A.DialogLink_DialogLink_closure, A.DialogLabel_DialogLabel_closure, A.DNAAssignOptions_DNAAssignOptions_closure, A.DNAEnd_DNAEnd_closure, A.Insertion_Insertion_closure, A.Domain_Domain_closure, A.Domain_set_dna_sequence_closure, A.Domain_to_json_serializable_closure, A.Domain_parse_json_insertions_closure, A.Domain_dna_length_in_closure, A.Domain_dna_length_in_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_offset_out_of_bounds, A.Domain_net_ins_del_length_increase_from_5p_to_closure, A.Domain_net_ins_del_length_increase_from_5p_to_closure0, A.DomainsMove_DomainsMove_closure, A.csv_export_closure, A.idt_bulk_export_closure, A.Extension_Extension_closure, A.Extension_set_dna_sequence_closure, A.Geometry_Geometry_closure, A.Geometry_from_json_closure, A.Geometry_from_json_closure0, A.GridPosition_GridPosition_closure, A.HelixGroup_HelixGroup_closure, A.Helix_Helix_closure, A.Helix_relax_roll_closure, A.HelixGroupMove_HelixGroupMove_closure, A.HelixGroupMove_current_position_closure, A.LocalStorageDesignChoice_LocalStorageDesignChoice_closure, A.LocalStorageDesignChoice_to_on_edit_closure, A.LocalStorageDesignChoice_to_on_exit_closure, A.LocalStorageDesignChoice_to_never_closure, A.LocalStorageDesignChoice_to_periodic_closure, A.LocalStorageDesignChoice_change_period_closure, A.Loopout_Loopout_closure, A.Loopout_set_dna_sequence_closure, A.Modification_from_json_closure, A.Modification_from_json_closure0, A.Modification_from_json_closure1, A.Modification5Prime_Modification5Prime_closure, A.Modification3Prime_Modification3Prime_closure, A.ModificationInternal_ModificationInternal_closure, A.MouseoverParams_MouseoverParams_closure, A.MouseoverData_MouseoverData_closure, A.Position3D_Position3D_closure, A.PotentialCrossover_PotentialCrossover_closure, A.SelectModeState_add_mode_closure, A.SelectModeState_remove_mode_closure, A.SelectModeState_add_modes_closure, A.SelectModeState_remove_modes_closure, A.SelectModeState_set_modes_closure, A.SelectablesStore_selected_strands_closure, A.SelectablesStore_selected_crossovers_closure, A.SelectablesStore_selected_loopouts_closure, A.SelectablesStore_selected_extensions_closure, A.SelectablesStore_selected_domains_closure, A.SelectablesStore_selected_dna_ends_closure, A.SelectablesStore_selected_dna_ends_on_domains_closure, A.SelectablesStore_selected_dna_ends_on_extensions_closure, A.SelectablesStore_selected_deletions_closure, A.SelectablesStore_selected_insertions_closure, A.SelectablesStore_selected_modifications_closure, A.SelectablesStore_select_closure, A.SelectablesStore_unselect_closure, A.SelectablesStore_clear_closure, A.SelectablesStore_select_all_closure, A.SelectablesStore_toggle_all_closure, A.SelectionBox_SelectionBox_closure, A.SelectionRope_SelectionRope_closure, A.Line_Line_closure, A.Strand_Strand_closure, A.Strand__finalizeBuilder_closure, A.Strand__finalizeBuilder_closure0, A.Strand__finalizeBuilder_closure1, A.Strand__finalizeBuilder_closure2, A.Strand__rebuild_substrands_with_new_fields_based_on_strand_closure, A.Strand__rebuild_domain_with_new_fields_based_on_strand_closure, A.Strand__rebuild_loopout_with_new_fields_based_on_strand_closure, A.Strand__rebuild_extension_with_new_fields_based_on_strand_closure, A.Strand__rebuild_substrands_with_new_dna_sequences_based_on_strand_closure, A.Strand__at_least_one_substrand_has_dna_sequence_closure, A.Strand_remove_dna_sequence_closure, A.Strand_set_dna_sequence_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure0, A.Strand_from_json_closure, A.Strand_from_json_closure0, A.Strand_from_json_closure1, A.StrandCreation_StrandCreation_closure, A.StrandsMove_StrandsMove_closure, A.UndoRedo_UndoRedo_closure, A.UndoRedoItem_UndoRedoItem_closure, A.VendorFields_VendorFields_closure, A.VendorFields_from_json_closure, A.are_all_close_closure, A.add_if_not_null_closure, A.get_text_file_content_closure, A.get_binary_file_content_closure, A.wc_closure, A.App_setup_warning_before_unload_closure, A.App_setup_save_design_to_localStorage_before_unload_closure, A.App_setup_view_closure, A.setup_undo_redo_keyboard_listeners_closure, A.setup_save_open_dna_file_keyboard_listeners_closure, A.copy_selected_strands_to_clipboard_image_keyboard_listeners_closure, A.horizontal_reflection_of_strands_closure, A.horizontal_reflection_of_strands_closure0, A.reflect_insertions_closure, A.vertical_reflection_of_strands_closure, A.vertical_reflection_of_strands_closure0, A.find_allowable_offset_closure, A.find_allowable_offset_closure0, A.find_allowable_offset_closure1, A.export_dna_sequences_middleware_closure, A.export_dna_sequences_middleware_closure0, A.export_dna_sequences_middleware_closure1, A.export_dna_closure, A.export_dna_closure0, A.cando_compatible_csv_export_closure, A.get_svg_elements_of_base_pairs_closure, A.make_portable_closure, A._remove_end_elements_if_needed_closure, A._remove_end_elements_if_needed_closure0, A.forbid_create_circular_strand_no_crossovers_middleware_closure, A._first_crossover_addresses_between_helices_closure, A._first_crossover_addresses_between_helices_closure0, A._calculate_rolls_and_positions_closure, A.helix_idxs_change_middleware_closure, A.helix_idxs_change_middleware_closure0, A.start_timer_periodic_design_save_local_storage_closure, A.dialog_closure, A.dialog__closure, A.copy_svg_as_png_closure, A.svg_to_png_data_closure, A.ConnectedAxisArrowsMain_closure, A.ConnectedAxisArrowsSide_closure, A.DesignViewComponent_drag_gesture_in_progress_closure, A.DesignViewComponent_install_drag_handlers_closure, A.DesignViewComponent_install_drag_handlers_closure0, A.DesignViewComponent_install_drag_handlers_closure1, A.DesignViewComponent_install_drag_handlers_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure, A.DesignViewComponent_handle_keyboard_mouse_events_closure0, A.DesignViewComponent_handle_keyboard_mouse_events_closure1, A.DesignViewComponent_handle_keyboard_mouse_events_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure3, A.DesignViewComponent_handle_keyboard_mouse_events_closure4, A.DesignViewComponent_handle_keyboard_mouse_events_closure5, A.DesignViewComponent_handle_keyboard_mouse_events_closure6, A.DesignViewComponent_handle_keyboard_mouse_events_closure7, A.DesignViewComponent_handle_keyboard_mouse_events_closure8, A.paste_strands_manually_closure, A.paste_strands_auto_closure, A.ConnectedDesignContextMenu_closure, A.context_menu_to_ul_closure, A.ConnectedDesignDialogForm_closure, A.DesignDialogFormComponent_getDerivedStateFromProps_closure, A.DesignDialogFormComponent_render_closure, A.DesignDialogFormComponent_dialog_for_closure, A.DesignDialogFormComponent_dialog_for__closure6, A.DesignDialogFormComponent_dialog_for__closure7, A.DesignDialogFormComponent_dialog_for_closure0, A.DesignDialogFormComponent_dialog_for__closure5, A.DesignDialogFormComponent_dialog_for_closure1, A.DesignDialogFormComponent_dialog_for__closure4, A.DesignDialogFormComponent_dialog_for_closure2, A.DesignDialogFormComponent_dialog_for__closure3, A.DesignDialogFormComponent_dialog_for_closure3, A.DesignDialogFormComponent_dialog_for__closure2, A.DesignDialogFormComponent_dialog_for_closure4, A.DesignDialogFormComponent_dialog_for__closure1, A.DesignDialogFormComponent_dialog_for_closure5, A.DesignDialogFormComponent_dialog_for__closure0, A.DesignDialogFormComponent_dialog_for_closure6, A.DesignDialogFormComponent_dialog_for__closure, A.ConnectedDesignFooter_closure, A.ConnectedLoadingDialog_closure, A.ConnectedDesignMain_closure, A.ConnectedDesignMainDomainsMoving_closure, A.DesignMainHelixComponent_render_closure, A.DesignMainHelixComponent_render_closure0, A.DesignMainHelixComponent_render_closure1, A.DesignMainHelixComponent_render_closure2, A.DesignMainHelixComponent_render_closure3, A.DesignMainHelixComponent_render_closure4, A.DesignMainPotentialVerticalCrossoverComponent_render_closure, A.DesignMainSliceBarComponent_render_closure, A.DesignMainStrandComponent_reflect_closure, A.DesignMainStrandComponent_context_menu_strand_closure1, A.DesignMainStrandComponent_context_menu_strand_closure2, A.DesignMainStrandComponent_context_menu_strand_closure4, A.DesignMainStrandComponent_context_menu_strand__closure3, A.DesignMainStrandComponent_context_menu_strand__closure2, A.DesignMainStrandComponent_context_menu_strand__closure1, A.DesignMainStrandComponent_context_menu_strand__closure0, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_custom_scale_value_closure, A.DesignMainStrandComponent_custom_purification_value_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_select_plate_number_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure0, A.DesignMainStrandComponent_ask_for_domain_names_closure, A.ask_for_label_closure, A.batch_if_multiple_selected_closure, A.get_selected_domains_closure, A.get_selected_domains_closure0, A.scaffold_set_strand_action_creator_closure, A.remove_dna_strand_action_creator_closure, A.name_set_strand_action_creator_closure, A.label_set_strand_action_creator_closure, A.DesignMainStrandCrossoverComponent_render_closure, A.DesignMainStrandCrossoverComponent_render_closure0, A.DesignMainStrandCrossoverComponent_render_closure1, A.DesignMainStrandCrossoverComponent_render_closure2, A.DesignMainStrandDeletionComponent_render_closure, A.DesignMainStrandDeletionComponent_render_closure0, A.DesignMainStrandDeletionComponent_render_closure1, A.DesignMainStrandDeletionComponent_render_closure2, A.DesignMainDomainComponent_render_closure, A.DesignMainDomainComponent_render_closure0, A.DesignMainDomainComponent_render_closure1, A.DesignMainExtensionComponent_convert_extensions_to_bound_domains_closure, A.DesignMainExtensionComponent_ask_for_extension_name_closure, A.DesignMainExtensionComponent_context_menu_extension__closure0, A.DesignMainExtensionComponent_context_menu_extension__closure, A.DesignMainStrandInsertionComponent_render_closure, A.DesignMainStrandInsertionComponent_render_closure0, A.DesignMainStrandInsertionComponent__insertion_background_closure, A.DesignMainLoopoutComponent_render_closure, A.DesignMainLoopoutComponent_render_closure0, A.DesignMainLoopoutComponent_render_closure1, A.DesignMainLoopoutComponent_render_closure2, A.DesignMainLoopoutComponent_context_menu_loopout__closure0, A.DesignMainLoopoutComponent_context_menu_loopout__closure, A.DesignMainLoopoutComponent_ask_for_loopout_name_closure, A.DesignMainStrandModificationComponent_render_closure, A.DesignMainStrandModificationComponent_render_closure0, A.edit_modification_closure, A.edit_modification_closure0, A.edit_modification_closure1, A.ConnectedDesignMainStrands_closure, A.DesignMainStrandsComponent_render_closure, A.ConnectedDesignMainStrandsMoving_closure, A.ConnectedDesignSide_closure, A.DesignSideHelixComponent_render_closure, A.DesignSideHelixComponent_render_closure0, A.ConnectedEditAndSelectModes_closure, A.EditAndSelectModesComponent_render_closure, A.EditModeComponent__button_for_choice_closure, A.parse_major_ticks_and_check_validity_closure, A.parse_major_ticks_and_check_validity_closure0, A.parse_major_ticks_and_check_validity_closure1, A.parse_major_tick_distances_and_check_validity_closure, A.parse_helix_idxs_and_check_validity_closure, A.ConnectedHelixGroupMoving_closure, A.HelixGroupMovingComponent_render_closure, A.ConnectedMenu_closure, A.MenuComponent_no_grid_is_none_closure, A.MenuComponent_file_menu_closure, A.MenuComponent_file_menu_closure0, A.MenuComponent_file_menu_closure1, A.MenuComponent_file_menu_closure2, A.MenuComponent_file_menu_closure3, A.MenuComponent_file_menu_closure4, A.MenuComponent_file_menu_closure5, A.MenuComponent_file_menu_closure6, A.MenuComponent_file_menu_closure7, A.MenuComponent_file_menu_save_design_local_storage_options_closure, A.MenuComponent_file_menu_save_design_local_storage_options_closure0, A.MenuComponent_file_menu_save_design_local_storage_options_closure1, A.MenuComponent_file_menu_save_design_local_storage_options_closure2, A.MenuComponent_file_menu_save_design_local_storage_options_closure3, A.MenuComponent_edit_menu_closure, A.MenuComponent_edit_menu_closure0, A.MenuComponent_edit_menu_closure1, A.MenuComponent_edit_menu_closure2, A.MenuComponent_edit_menu_closure3, A.MenuComponent_edit_menu_closure4, A.MenuComponent_undo_dropdowns_closure, A.MenuComponent_redo_dropdowns_closure, A.MenuComponent_undo_or_redo_dropdown_closure, A.MenuComponent_edit_menu_copy_paste_closure, A.MenuComponent_edit_menu_copy_paste_closure0, A.MenuComponent_edit_menu_copy_paste_closure1, A.MenuComponent_edit_menu_copy_paste_closure2, A.MenuComponent_edit_menu_copy_paste_closure3, A.MenuComponent_edit_menu_copy_paste_closure4, A.MenuComponent_edit_menu_copy_paste_closure5, A.MenuComponent_edit_menu_copy_paste_closure6, A.MenuComponent_edit_menu_copy_paste_closure7, A.MenuComponent_edit_menu_helix_rolls_closure, A.MenuComponent_edit_menu_helix_rolls_closure0, A.MenuComponent_edit_menu_helix_rolls_closure1, A.MenuComponent_edit_menu_helix_rolls_closure2, A.MenuComponent_edit_menu_helix_rolls_closure3, A.MenuComponent_view_menu_autofit_closure, A.MenuComponent_view_menu_autofit_closure0, A.MenuComponent_view_menu_warnings_closure, A.MenuComponent_view_menu_warnings_closure0, A.MenuComponent_view_menu_warnings_closure1, A.MenuComponent_view_menu_warnings_closure2, A.MenuComponent_view_menu_warnings_closure3, A.MenuComponent_view_menu_show_labels_closure, A.MenuComponent_view_menu_show_labels_closure0, A.MenuComponent_view_menu_show_labels_closure1, A.MenuComponent_view_menu_show_labels_closure2, A.MenuComponent_view_menu_show_labels_closure3, A.MenuComponent_view_menu_show_labels_closure4, A.MenuComponent_view_menu_show_labels_closure5, A.MenuComponent_view_menu_show_labels_closure6, A.MenuComponent_view_menu_strands_closure, A.MenuComponent_view_menu_strands_closure0, A.MenuComponent_view_menu_strands_closure1, A.MenuComponent_view_menu_mods_closure, A.MenuComponent_view_menu_mods_closure0, A.MenuComponent_view_menu_mods_closure1, A.MenuComponent_view_menu_helices_closure, A.MenuComponent_view_menu_helices_closure0, A.MenuComponent_view_menu_helices_closure1, A.MenuComponent_view_menu_helices_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure, A.MenuComponent_view_menu_display_major_ticks_options_closure0, A.MenuComponent_view_menu_display_major_ticks_options_closure1, A.MenuComponent_view_menu_display_major_ticks_options_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure3, A.MenuComponent_view_menu_display_major_ticks_options_closure4, A.MenuComponent_view_menu_base_pairs_closure, A.MenuComponent_view_menu_base_pairs_closure0, A.MenuComponent_view_menu_base_pairs_closure1, A.MenuComponent_view_menu_base_pairs_closure2, A.MenuComponent_view_menu_dna_closure, A.MenuComponent_view_menu_dna_closure0, A.MenuComponent_view_menu_show_oxview_closure, A.MenuComponent_view_menu_zoom_speed_closure, A.MenuComponent_view_menu_misc_closure, A.MenuComponent_view_menu_misc_closure0, A.MenuComponent_view_menu_misc_closure1, A.MenuComponent_view_menu_misc_closure2, A.MenuComponent_view_menu_misc_closure3, A.MenuComponent_view_menu_misc_closure4, A.MenuComponent_view_menu_misc_closure5, A.MenuComponent_export_menu_closure, A.MenuComponent_export_menu_closure0, A.MenuComponent_export_menu_closure1, A.MenuComponent_export_menu_closure2, A.MenuComponent_export_menu_closure3, A.MenuComponent_export_menu_closure4, A.MenuComponent_export_menu_closure5, A.MenuComponent_export_menu_closure6, A.MenuComponent_export_menu_closure7, A.MenuComponent_export_menu_closure8, A.MenuComponent_export_menu_closure9, A.MenuComponent_export_menu_closure10, A.MenuComponent_export_menu_closure11, A.MenuComponent_help_menu_closure, A.request_load_file_from_file_chooser_closure, A.request_load_file_from_file_chooser_closure0, A.MenuFormFileComponent_render_closure, A.MenuNumberComponent_render_closure, A.ConnectedSideMenu_closure, A.SideMenuComponent_groups_menu_closure, A.SideMenuComponent_groups_menu_closure0, A.SideMenuComponent_groups_menu_closure1, A.SideMenuComponent_groups_menu_closure2, A.SideMenuComponent_groups_menu_closure3, A.SideMenuComponent_groups_menu_closure4, A.SideMenuComponent_grid_menu_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group__closure, A.ConnectedPotentialCrossoverView_closure, A.PotentialExtensionsViewComponent_render_closure, A.SelectModeComponent_render_closure, A.SelectModeComponent_render_closure0, A.ConnectedStrandOrSubstrandColorPicker_closure, A.StrandOrSubstrandColorPickerComponent_color_set_strand_action_creator_closure, A.StrandOrSubstrandColorPickerComponent_batch_if_multiple_selected_strands_closure, A.setup_file_drag_and_drop_listener_closure, A.setup_file_drag_and_drop_listener_closure0, A.setup_file_drag_and_drop_listener__closure, A.setup_file_drag_and_drop_listener__closure0, A.setup_file_drag_and_drop_listener__closure1, A.Highlighter$__closure, A.Highlighter$___closure, A.Highlighter$__closure0, A.Highlighter__collateLines_closure, A.Highlighter__collateLines_closure1, A.Highlighter__collateLines__closure, A.Highlighter_highlight_closure, A.OdsDecoder__parseContent_closure, A.OdsDecoder__parseStyles_closure, A.OdsDecoder__parseTable_closure, A.OdsDecoder__parseTable_closure0, A.OdsDecoder__parseRow_closure, A.OdsDecoder__parseRow_closure0, A.OdsDecoder__readCell_closure, A.cellCoordsFromCellId_closure, A.XlsxDecoder_insertRow_closure, A.XlsxDecoder_insertRow_closure0, A.XlsxDecoder_insertRow__closure, A.XlsxDecoder__parseRelations_closure, A.XlsxDecoder__parseStyles_closure, A.XlsxDecoder__parseSharedStrings_closure, A.XlsxDecoder__parseSharedString_closure, A.XlsxDecoder__parseContent_closure, A.XlsxDecoder__parseTable_closure, A.XlsxDecoder__parseRow_closure, A.ManagedDisposer_dispose_closure, A.Disposable__addObservableTimerDisposable_closure0, A._asNumericCharacterReferences_closure, A.XmlDeclaration_copy_closure, A.XmlDocument_copy_closure, A.XmlElement_copy_closure, A.XmlElement_copy_closure0, A.createNameMatcher_closure, A.createNameMatcher_closure0, A.createNameMatcher_closure1, A.createNameMatcher_closure2, A.createNameMatcher_closure3, A.XmlNodeList__expandFragment_closure, A.XmlPrettyWriter_visitElement_closure, A._XmlNodeDecoderSink_convertAttributes_closure, A.XmlEventParser_characterData_closure, A.XmlEventParser_startElement_closure, A.XmlEventParser_attribute_closure, A.XmlEventParser_attributeAssignment_closure, A.XmlEventParser_attributeValueDoubleQuote_closure, A.XmlEventParser_attributeValueSingleQuote_closure, A.XmlEventParser_attributeValueNoQuote_closure, A.XmlEventParser_endElement_closure, A.XmlEventParser_comment_closure, A.XmlEventParser_cdata_closure, A.XmlEventParser_declaration_closure, A.XmlEventParser_processing_closure0, A.XmlEventParser_doctype_closure, A.XmlEventParser_doctypeExternalIdSystem_closure, A.XmlEventParser_doctypeExternalIdPublic_closure, A.XmlEventParser_doctypeIntSubset_closure, A.eventParserCache_closure]);
     _inheritMany(A.Closure2Args, [A._CastListBase_sort_closure, A.CastMap_forEach_closure, A.CastMap_removeWhere_closure, A.ConstantMap_map_closure, A.Primitives_functionNoSuchMethod_closure, A.JsLinkedHashMap_addAll_closure, A.initHooks_closure0, A._awaitOnObject_closure0, A._wrapJsFunctionForAsync_closure, A.Future_wait_handleError, A._Future__propagateToListeners_handleWhenCompleteCallback_closure0, A.LinkedHashMap_LinkedHashMap$from_closure, A.MapBase_addAll_closure, A.MapBase_mapToString_closure, A._JsonStringifier_writeMap_closure, A._JsonPrettyPrintMixin_writeMap_closure, A._BigIntImpl_hashCode_combine, A.NoSuchMethodError_toString_closure, A.Uri_parseIPv6Address_error, A.MidiInputMap_keys_closure, A.MidiInputMap_values_closure, A.MidiOutputMap_keys_closure, A.MidiOutputMap_values_closure, A.RtcStatsReport_keys_closure, A.RtcStatsReport_values_closure, A.Storage_keys_closure, A.Storage_values_closure, A._ValidatingTreeSanitizer_sanitizeTree_walk, A._StructuredClone_walk_closure, A._StructuredClone_walk_closure0, A._AcceptStructuredClone_walk_closure, A.convertDartToNative_Dictionary_closure, A.AudioParamMap_keys_closure, A.AudioParamMap_values_closure, A.hashObjects_closure, A.MapBuilder_replace_closure, A.MapBuilder_replace_closure0, A.StandardJsonPlugin__toList_closure0, A.StandardJsonPlugin__toListUsingDiscriminator_closure0, A.CanonicalizedMap_addAll_closure, A.CanonicalizedMap_forEach_closure, A.CanonicalizedMap_map_closure, A.CanonicalizedMap_removeWhere_closure, A.BaseRequest_closure, A.MediaType_toString_closure, A.connect_wrapWithConnect_handleMapStateToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapStateToProps, A.connect_wrapWithConnect_handleMakeMapStateToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapStateToPropsWithOwnProps_handleMakeMapStateToPropsWithOwnPropsFactory, A.connect_wrapWithConnect_handleMapDispatchToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapDispatchToProps, A.connect_wrapWithConnect_handleMakeMapDispatchToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapDispatchToPropsWithOwnProps_handleMakeMapDispatchToPropsWithOwnPropsFactory, A.connect_wrapWithConnect_handleAreOwnPropsEqual, A.connect_wrapWithConnect_handleAreStatePropsEqual, A.connect_wrapWithConnect_handleAreMergedPropsEqual, A.optimizedRanges_closure, A.optimizedRanges_closure0, A.createContext_jsifyCalculateChangedBitsArgs, A.combineReducers_closure, A.convert_crossovers_to_loopouts_reducer_closure, A.loopouts_length_change_reducer_closure, A.remove_linkers_from_strand_closure, A._convert_extensions_to_bound_domains_closure1, A._get_next_helix_idx_closure, A.grid_change_reducer_closure, A.geometry_helix_group_set_reducer_closure, A.helix_idx_change_reducer_closure, A.helix_offset_change_all_with_moving_strands_reducer_map_func, A.helix_offset_change_all_with_moving_strands_reducer_map_func0, A.helix_offset_change_all_reducer_map_func, A.helix_min_offset_set_by_domains_all_reducer_map_func, A.helix_max_offset_set_by_domains_all_reducer_map_func, A.helix_max_offset_set_by_domains_all_same_max_reducer_closure, A.helix_major_tick_distance_change_all_reducer_closure, A.helix_major_ticks_change_all_reducer_closure, A.helix_major_tick_start_change_all_reducer_closure, A.helix_major_tick_periodic_distances_change_all_reducer_closure, A.remove_helices_assuming_no_domains__closure, A.helix_group_change_reducer_closure, A._inline_deletions_insertions_on_helix_closure, A._inline_deletions_insertions_on_helix_closure4, A.insertion_add_reducer_closure, A.nick_reducer_closure5, A.nick_reducer_closure6, A.nick_reducer_closure7, A.nick_reducer_closure9, A.find_end_pairs_to_connect_in_group_closure, A.BuiltMapValues_map_values_closure, A.Design_helices_in_group_closure, A.Design_address_crossover_pairs_by_helix_idx_closure, A.Design_domain_mismatches_map_closure, A.Design_unpaired_insertion_deletion_map_closure, A.Design_from_json_closure0, A.Design_check_strands_overlap_legally_closure, A.Design_find_overlapping_domains_on_helix_closure, A.Design_find_overlapping_domains_on_helix_closure0, A.assign_default_helices_view_orders_to_groups_closure, A.construct_helix_idx_to_domains_map_closure, A.strands_comparison_function_compare, A.average_angle_closure, A.reflect_insertions_closure0, A.export_dna_sequences_middleware_closure2, A._get_helices_to_process_closure, A.DesignMainComponent_render_closure, A.DesignMainComponent_render_closure0, A.DesignMainComponent_render_closure1, A.DesignMainComponent_render_closure2, A.DesignMainComponent_render_closure3, A.DesignMainComponent_render_closure4, A.set_design_main_domains_moving_props_closure, A.DesignMainPotentialVerticalCrossoversComponent_render_closure, A.DesignMainStrandComponent_render_closure, A.ConnectedEndMoving_closure, A.ConnectedExtensionEndMoving_closure, A.ConnectedPotentialExtensionsView_closure, A.ConnectedSelectionBoxView_closure, A.ConnectedSelectionRopeView_closure, A.StrandOrSubstrandColorPickerComponent_color_set_substrand_action_creator_closure, A.Highlighter__collateLines_closure0, A.SpreadsheetDecoder__isEmptyRow_closure, A.XmlEventParser_processing_closure]);
     _inherit(A.CastList, A._CastListBase);
     _inheritMany(A.MapBase, [A.CastMap, A.JsLinkedHashMap, A._HashMap, A._JsonMap, A._AttributeMap, A._UiProps_MapBase_MapViewMixin, A.JsBackedMap]);
@@ -148213,7 +148320,7 @@
     typeUniverse: {eC: new Map(), tR: {}, eT: {}, tPV: {}, sEA: []},
     mangledGlobalNames: {int: "int", double: "double", num: "num", String: "String", bool: "bool", Null: "Null", List: "List", Object: "Object", Map: "Map", JSObject: "JSObject"},
     mangledNames: {},
-    types: ["~()", "StrandBuilder(StrandBuilder)", "@(SyntheticMouseEvent)", "@(Store<AppState>,@,@(@))", "@(SyntheticFormEvent)", "Future<~>()", "DomainBuilder(DomainBuilder)", "Null(SyntheticFormEvent)", "@()", "HelixBuilder(HelixBuilder)", "bool(Selectable)", "bool(Strand)", "Null()", "@(@)", "DesignBuilder(DesignBuilder)", "~(XmlElement)", "bool(Domain)", "Null(SyntheticMouseEvent)", "ExtensionBuilder(ExtensionBuilder)", "Null(SyntheticPointerEvent)", "bool(int)", "bool(NavigatorProvider)", "@(num)", "ListBuilder<int>()", "bool(String)", "@(Event)", "String(String)", "HelixGroupBuilder(HelixGroupBuilder)", "Object?(@)", "LoopoutBuilder(LoopoutBuilder)", "~(StrandBuilder)", "~(String,@)", "~(MouseEvent)", "bool(Insertion)", "ListBuilder<Strand>()", "Helix(int,Helix)", "AppStateBuilder(AppStateBuilder)", "@(SyntheticPointerEvent)", "~(@)", "MapBuilder<int,int>()", "bool(@)", "~(Event)", "~(@,@)", "StrandsMoveBuilder(StrandsMoveBuilder)", "MapEntry<int,num>(int,Point<double>)", "SelectablesStoreBuilder(SelectablesStoreBuilder)", "int(int,int)", "Parser<String>()", "Null(@)", "int(@)", "Future<~>(SyntheticMouseEvent)", "bool(XmlHasName)", "~(KeyboardEvent)", "bool(Object?,Object?)", "InsertionBuilder(InsertionBuilder)", "Parser<+(String,XmlAttributeType)>()", "AppUIStateStorablesBuilder(AppUIStateStorablesBuilder)", "String(Match)", "~(ProgressEvent)", "bool(Object?)", "int(HelixBuilder)", "LocalStorageDesignChoiceBuilder(LocalStorageDesignChoiceBuilder)", "Parser<@>()", "int(int)", "~(Object?)", "double()", "Null(StrandBuilder)", "SelectModeStateBuilder(SelectModeStateBuilder)", "int(Object?)", "Point<int>(Domain)", "ListBuilder<Domain>()", "AppUIStateBuilder(AppUIStateBuilder)", "AddressBuilder(AddressBuilder)", "bool(int,Helix)", "SelectionRopeBuilder(SelectionRopeBuilder)", "int(Domain,Domain)", "Object?(Object?)", "bool(num,num,num,num)", "int(Helix)", "Helix(@,Helix)", "Null(MapBuilder<String,HelixGroup>)", "UndoRedoBuilder(UndoRedoBuilder)", "Parser<DtdExternalId>()", "MapBuilder<int,BuiltList<int>>()", "MapBuilder<int,Helix>()", "ListBuilder<String>()", "Failure(Failure,Failure)", "int(@,@)", "~(PointerEvent)", "bool(JsMap,JsMap)", "int(DialogRadioBuilder)", "~(Element)", "bool(SetBuilder<Strand>)", "bool(SelectableModification)", "~(String,String)", "@(PointerEvent)", "bool(_Highlight)", "bool(XmlElement)", "~(Object?,Object?)", "Future<@>()", "~(Object,StackTrace)", "String(String,String,String)", "~(~())", "JsMap?()", "SetBuilder<SelectModeChoice>()", "ListBuilder<Strand>(ListBuilder<Strand>)", "bool(Substrand)", "DNAEnd(Domain)", "String(Strand)", "ModificationInternal(StrandBuilder)", "MapBuilder<int,Helix>(MapBuilder<int,Helix>)", "bool(DNAEnd)", "String(int)", "bool(+(Address,Crossover))", "Function?()", "AxisArrowsProps(AppState)", "~(HelixAddBuilder)", "ListBuilder<ContextMenuItem>()", "Null(String?)", "JsMap(@(@),JsMap)", "JsMap(@(@))", "JsMap(Object?,JsMap)", "bool(DialogCheckboxBuilder)", "ListBuilder<DNAEndMove>()", "JsMap(Object?)", "MapEntry<int,double>(int,Point<double>)", "~(List<int>)", "int(Insertion,Insertion)", "Null(@,@)", "bool(NodeValidator)", "ListBuilder<DNAExtensionMove>()", "StrandNameSet(Strand)", "SubstrandNameSet(Domain)", "StrandLabelSet(Strand)", "Future<int>()", "~(int,ModificationInternal)", "SubstrandNameSet(Loopout)", "bool(SetBuilder<int>)", "StrandCreationBuilder(StrandCreationBuilder)", "SetBuilder<EditModeChoice>(SetBuilder<EditModeChoice>)", "bool(SyntheticMouseEvent)", "BuiltList<DialogItem>(BuiltList<DialogItem>)", "Insertion(Insertion)", "CopyInfoBuilder(CopyInfoBuilder)", "int()", "bool(Node)", "MapBuilder<String,HelixGroup>()", "XmlAttribute(XmlAttribute)", "XmlNode(XmlNode)", "int(String?)", "DomainsMoveBuilder(DomainsMoveBuilder)", "SubstrandNameSet(Extension)", "bool(List<Point<double>>,Rectangle<num>)", "ListBuilder<Insertion>()", "+(String,XmlAttributeType)(String,String,String)", "ListBuilder<Selectable>()", "HelixGroup(String,HelixGroup)", "bool(Element,String,String,_Html5NodeValidator)", "0^(0^,0^)<num>", "~(Component2)", "bool(bool,DefaultCrossoverTypeForSettingHelixRollsSet)", "double(double,LoadDnaSequenceImageUri)", "SetBuilder<EditModeChoice>()", "@(String)", "@(FileReader,String)", "SetBuilder<Strand>()", "MapEntry<String,HelixGroup>(String,HelixGroupBuilder)", "Box(Helix)", "JsMap(Object?,JsMap)(Object?,JsMap)", "Null(Object,StackTrace)", "SetBuilder<int>(SetBuilder<int>)", "SelectionBoxBuilder(SelectionBoxBuilder)", "~(Symbol0,@)", "JsMap(@(@))(@(@),JsMap)", "JsMap(@(@),JsMap)(@(@),JsMap)", "~(Node,Node?)", "int(Insertion)", "VendorFieldsBuilder(StrandBuilder)", "0&()", "Object?()", "ModificationInternal?(StrandBuilder)", "Function(Function)", "~(SkipUndoBuilder)", "~(UndoBuilder)", "~(RedoBuilder)", "~(BatchActionBuilder)", "~(ThrottledActionFastBuilder)", "~(ThrottledActionNonFastBuilder)", "~(EditModeToggleBuilder)", "~(SelectModeToggleBuilder)", "~(SetAppUIStateStorableBuilder)", "~(ShowDNASetBuilder)", "~(ShowDomainNamesSetBuilder)", "~(ShowStrandNamesSetBuilder)", "~(ShowStrandLabelsSetBuilder)", "~(ShowDomainLabelsSetBuilder)", "~(ShowModificationsSetBuilder)", "~(ModificationFontSizeSetBuilder)", "~(MajorTickOffsetFontSizeSetBuilder)", "~(MajorTickWidthFontSizeSetBuilder)", "~(SetModificationDisplayConnectorBuilder)", "~(ShowMismatchesSetBuilder)", "~(ShowDomainNameMismatchesSetBuilder)", "~(ShowUnpairedInsertionDeletionsSetBuilder)", "~(OxviewShowSetBuilder)", "~(SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixBuilder)", "~(DisplayMajorTicksOffsetsSetBuilder)", "~(SetDisplayMajorTickWidthsAllHelicesBuilder)", "~(SetDisplayMajorTickWidthsBuilder)", "~(SetOnlyDisplaySelectedHelicesBuilder)", "~(LoadDNAFileBuilder)", "~(PrepareToLoadDNAFileBuilder)", "~(NewDesignSetBuilder)", "~(ShowMouseoverDataSetBuilder)", "~(HelixRollSetAtOtherBuilder)", "~(ErrorMessageSetBuilder)", "~(SelectionBoxCreateBuilder)", "~(SelectionBoxSizeChangeBuilder)", "~(SelectionBoxRemoveBuilder)", "~(MouseGridPositionSideUpdateBuilder)", "~(MouseGridPositionSideClearBuilder)", "~(SelectBuilder)", "~(SelectionsClearBuilder)", "~(SelectAllSelectableBuilder)", "~(DeleteAllSelectedBuilder)", "_$$ReduxProviderProps(Map<@,@>)", "~(HelixRemoveBuilder)", "~(HelixSelectBuilder)", "~(HelixSelectionsClearBuilder)", "~(HelixSelectionsAdjustBuilder)", "~(HelixIdxsChangeBuilder)", "~(ExportDNABuilder)", "~(ExportCanDoDNABuilder)", "~(ExportSvgTextSeparatelySetBuilder)", "~(ExportSvg5pEndsSetBuilder)", "~(ExportSvg3pEndsSetBuilder)", "~(ExtensionDisplayLengthAngleSetBuilder)", "~(ExtensionAddBuilder)", "~(ExtensionNumBasesChangeBuilder)", "~(ExtensionsNumBasesChangeBuilder)", "~(LoopoutLengthChangeBuilder)", "~(LoopoutsLengthChangeBuilder)", "~(ConvertCrossoverToLoopoutBuilder)", "~(ConvertCrossoversToLoopoutsBuilder)", "~(ManualPasteInitiateBuilder)", "~(AutoPasteInitiateBuilder)", "~(AssignDNAComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundDomainsBuilder)", "InsertionAddBuilder(InsertionAddBuilder)", "~(InsertionLengthChangeBuilder)", "~(InsertionsLengthChangeBuilder)", "DeletionAddBuilder(DeletionAddBuilder)", "~(InsertionRemoveBuilder)", "~(DeletionRemoveBuilder)", "~(Modifications5PrimeEditBuilder)", "~(Modifications3PrimeEditBuilder)", "~(ModificationsInternalEditBuilder)", "~(StrandOrSubstrandColorPickerHideBuilder)", "~(LoadDnaSequenceImageUriBuilder)", "~(SetIsZoomAboveThresholdBuilder)", "~(SetExportSvgActionDelayedForPngCacheBuilder)", "~(ShowSliceBarSetBuilder)", "~(SliceBarOffsetSetBuilder)", "~(DisablePngCachingDnaSequencesSetBuilder)", "~(RetainStrandColorOnSelectionSetBuilder)", "~(DisplayReverseDNARightSideUpSetBuilder)", "~(AutobreakBuilder)", "~(OxdnaExportBuilder)", "~(OxviewExportBuilder)", "~(ConvertExtensionsToBoundDomainsBuilder)", "MapBuilder<int,BuiltList<String>>()", "_$$ReduxProviderProps(JsBackedMap)", "ListBuilder<Crossover>()", "List<String>()", "String(MapEntry<String,List<String>>)", "String(@)", "ListBuilder<DialogItem>()", "ListBuilder<BuiltList<int>>()", "MapBuilder<int,BuiltMap<int,BuiltList<String>>>()", "String(String?)", "bool(String?)", "List<RangeCharPredicate>(String)", "RangeCharPredicate(String)", "RangeCharPredicate(String,String,String)", "@(@,@)", "RangeCharPredicate(int)", "ListBuilder<Extension>()", "int(RangeCharPredicate,RangeCharPredicate)", "ListBuilder<Loopout>()", "ListBuilder<MouseoverData>()", "ListBuilder<MouseoverParams>()", "ListBuilder<Point<double>>()", "ListBuilder<SelectModeChoice>()", "int(int,RangeCharPredicate)", "ListBuilder<SelectableModification3Prime>()", "ListBuilder<SelectableModification5Prime>()", "ListBuilder<SelectableModificationInternal>()", "ListBuilder<SelectableTrait>()", "bool(Browser)", "ListBuilder<Substrand>()", "MapBuilder<int,ModificationInternal>()", "ListBuilder<UndoableAction>()", "MapBuilder<int,Strand>()", "Browser()", "SetBuilder<int>()", "bool(Set<String>)", "SetBuilder<Selectable>()", "SetBuilder<String>()", "~(ContextMenuItemBuilder)", "~(CopyInfoBuilder)", "~(CrossoverBuilder)", "Helix(HelixBuilder)", "~(DesignBuilder)", "Grid(HelixGroupBuilder)", "int(+(Address,Crossover),+(Address,Crossover))", "~(Domain,ListBuilder<Mismatch>)", "~(Domain,List<Address>)", "int(Domain)", "Geometry(Map<String,@>)", "Version0(NavigatorProvider)", "String(Domain,Domain,int)", "int(+(int,bool,Domain),+(int,bool,Domain))", "BuiltList<Substrand>(Strand)", "BuiltList<Substrand>(BuiltList<Substrand>)", "bool(OperatingSystem)", "Domain(Substrand)", "int(+(int,Domain,Domain,Strand,Strand))", "List<int>()", "Null(DesignBuilder)", "MapEntry<String,int>(String,HelixGroupBuilder)", "~(DesignSideRotationParamsBuilder)", "~(DesignSideRotationDataBuilder)", "~(DialogBuilder)", "~(DialogIntegerBuilder)", "~(DialogFloatBuilder)", "~(DialogTextBuilder)", "~(DialogTextAreaBuilder)", "~(DialogCheckboxBuilder)", "~(DialogRadioBuilder)", "~(DialogLinkBuilder)", "~(DialogLabelBuilder)", "~(DNAAssignOptionsBuilder)", "~(DNAEndBuilder)", "~(InsertionBuilder)", "~(DomainBuilder)", "@(Insertion)", "Insertion(@)", "OperatingSystem()", "~(DomainsMoveBuilder)", "int(Strand,Strand)", "Object(String)", "~(ExtensionBuilder)", "~(GeometryBuilder)", "double(double)", "GeometryBuilder(GeometryBuilder)", "~(GridPositionBuilder)", "~(HelixGroupBuilder)", "~(HelixBuilder)", "~(HelixGroupMoveBuilder)", "Position3DBuilder(Position3DBuilder)", "~(LocalStorageDesignChoiceBuilder)", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})()", "~(LoopoutBuilder)", "MapBuilder<String,Object?>(Modification5PrimeBuilder)", "MapBuilder<String,Object?>(Modification3PrimeBuilder)", "MapBuilder<String,Object?>(ModificationInternalBuilder)", "~(Modification5PrimeBuilder)", "~(Modification3PrimeBuilder)", "~(ModificationInternalBuilder)", "~(MouseoverParamsBuilder)", "~(MouseoverDataBuilder)", "~(Position3DBuilder)", "~(PotentialCrossoverBuilder)", "@(Object?,Element)()", "SetBuilder<SelectModeChoice>(SelectModeStateBuilder)", "@(@)()", "~(SelectionBoxBuilder)", "~(SelectionRopeBuilder)", "~(LineBuilder)", "MapBuilder<String,Object?>(StrandBuilder)", "~(StrandCreationBuilder)", "~(StrandsMoveBuilder)", "~(UndoRedoBuilder)", "~(UndoRedoItemBuilder)", "~(VendorFieldsBuilder)", "MapBuilder<String,Object?>(VendorFieldsBuilder)", "bool(List<double>)", "ByteBuffer/(HttpRequest)", "double(double,double)", "~(Set<String>)", "int(DNAEnd)", "Null(List<int>)", "String(ExportDNAFormat)", "String(StrandOrder)", "String?(RegExpMatch)", "Element(int)", "~(TextContentElement)", "int(Helix,Helix)", "Component2()", "bool(MapEntry<int,List<int>>)", "String(MapEntry<int,List<int>>)", "bool()", "~(Timer)", "DialogBuilder(DialogBuilder)", "~(List<DialogItem>?)", "Future<Null>(Event)", "_$End3PrimeComponent()", "_$End5PrimeComponent()", "Element(Node)", "_$DesignMainArrowsComponent()", "_$AxisArrowsComponent()", "bool(SvgDragHandler)", "bool(PointerEvent)", "_DummyComponent2()", "@(@,String)", "JsFunction(@)", "DesignContextMenuProps(AppState)", "ExampleDesignsBuilder(ExampleDesignsBuilder)", "_$DesignContextMenuComponent()", "_$DesignContextSubmenuComponent()", "DesignDialogFormProps(AppState)", "JsArray<@>(@)", "MapBuilder<DialogType,BuiltList<DialogItem>>(MapBuilder<DialogType,BuiltList<DialogItem>>)", "JsObject(@)", "0&(String,int?)", "String(DialogTextBuilder)", "String(DialogTextAreaBuilder)", "int(DialogIntegerBuilder)", "double(DialogFloatBuilder)", "int(Crossover,Crossover)", "_$DesignDialogFormComponent()", "DesignFooterProps(AppState)", "_$DesignFooterComponent()", "DesignLoadingDialogProps(AppState)", "_$DesignLoadingDialogComponent()", "DesignMainProps(AppState)", "int(Loopout,Loopout)", "int(int,@)", "_$DesignMainComponent()", "_$DesignMainBasePairLinesComponent()", "_$DesignMainBasePairRectangleComponent()", "_$DesignMainDNAMismatchesComponent()", "_$DesignMainDNASequenceComponent()", "_$DesignMainDNASequencesComponent()", "_$DesignMainDomainMovingComponent()", "_$DesignMainDomainNameMismatchesComponent()", "DesignMainDomainsMovingProps(AppState)", "_$DesignMainDomainsMovingComponent()", "_$DesignMainErrorBoundaryComponent()", "_$DesignMainHelicesComponent()", "IndentingBuiltValueToStringHelper(String)", "ListBuilder<Object>()", "Domain(Selectable)", "_$DesignMainHelixComponent()", "_$DesignMainLoopoutExtensionLengthComponent()", "_$DesignMainLoopoutExtensionLengthsComponent()", "_$DesignMainPotentialVerticalCrossoverComponent()", "_$DesignMainPotentialVerticalCrossoversComponent()", "_$DesignMainSliceBarComponent()", "ListMultimapBuilder<Object,Object>()", "List<ContextMenuItem>(Strand{address!Address,domain!Domain,modification_type:ModificationType})", "MapBuilder<Object,Object>()", "int(Linker,Linker)", "SetBuilder<Object>()", "SetMultimapBuilder<Object,Object>()", "SubstrandLabelSet(Domain)", "SubstrandLabelSet(Substrand)", "BuiltList<Domain>(Strand)", "BuiltList<Domain>(BuiltList<Domain>)", "ScaffoldSet(Strand)", "RemoveDNA(Strand)", "_$DesignMainStrandComponent()", "_$DesignMainStrandAndDomainTextsComponent()", "_$DesignMainStrandCreatingComponent()", "_$DesignMainStrandCrossoverComponent()", "_$DesignMainStrandDeletionComponent()", "_$DesignMainDNAEndComponent()", "EndMovingProps(DNAEndsMove?,EndMovingProps)", "_$EndMovingComponent()", "ExtensionEndMovingProps(DNAExtensionsMove?,ExtensionEndMovingProps)", "_$ExtensionEndMovingComponent()", "_$DesignMainDomainComponent()", "_$DesignMainStrandDomainTextComponent()", "bool(Extension)", "~(Blob?)", "~(@,StackTrace)", "SubstrandLabelSet(Extension)", "_$DesignMainExtensionComponent()", "_$DesignMainStrandExtensionTextComponent()", "_$DesignMainStrandInsertionComponent()", "DNAEndsMoveBuilder(DNAEndsMoveBuilder)", "SubstrandLabelSet(Loopout)", "_$DesignMainLoopoutComponent()", "_$DesignMainStrandLoopoutTextComponent()", "DNAExtensionsMoveBuilder(DNAExtensionsMoveBuilder)", "_$DesignMainStrandModificationComponent()", "_$DesignMainStrandModificationsComponent()", "_$DesignMainStrandMovingComponent()", "_$DesignMainStrandPathsComponent()", "DesignMainStrandsProps(AppState)", "String(Helix)", "_$DesignMainStrandsComponent()", "DesignMainStrandsMovingProps(AppState)", "_$DesignMainStrandsMovingComponent()", "_$DesignMainUnpairedInsertionDeletionsComponent()", "_$DesignMainWarningStarComponent()", "DesignSideProps(AppState)", "_$DesignSideComponent()", "_$DesignSideHelixComponent()", "_$DesignSidePotentialHelixComponent()", "_$DesignSideRotationComponent()", "_$DesignSideRotationArrowComponent()", "EditAndSelectModesProps(AppState)", "_$EditAndSelectModesComponent()", "_$EditModeComponent()", "HelixGroupMovingProps(HelixGroupMove?)", "_$HelixGroupMovingComponent()", "MenuProps(AppState)", "bool(HelixGroup)", "String(HttpRequest)", "Null(@,StackTrace)", "Undo(int)", "Redo(int)", "Future<Response>(Client0)", "~(SyntheticMouseEvent)", "_$MenuComponent()", "_$MenuBooleanComponent()", "_$MenuDropdownItemComponent()", "_$MenuDropdownRightComponent()", "_$MenuFormFileComponent()", "_$MenuNumberComponent()", "SideMenuProps(AppState)", "bool(String,String)", "bool(DialogItem)", "_$SideMenuComponent()", "PotentialCrossoverViewProps(PotentialCrossover?)", "_$PotentialCrossoverViewComponent()", "PotentialExtensionsViewProps(DNAExtensionsMove?,PotentialExtensionsViewProps)", "ReactElement(DNAExtensionMove)", "_$PotentialExtensionsViewComponent()", "_$SelectModeComponent()", "SelectionBoxViewProps(SelectionBox?,SelectionBoxViewProps)", "_$SelectionBoxViewComponent()", "SelectionRopeViewProps(SelectionRope?,SelectionRopeViewProps)", "_$SelectionRopeViewComponent()", "StrandOrSubstrandColorPickerProps(AppState)", "~(JSColor,@)", "StrandOrSubstrandColorSet(Strand)", "StrandOrSubstrandColorSet(Strand,Substrand)", "_$StrandOrSubstrandColorPickerComponent()", "int(String)", "String?()", "int(_Line)", "Null(String,String[Object?])", "Object(_Line)", "Object(_Highlight)", "int(_Highlight,_Highlight)", "List<_Line>(MapEntry<Object,List<_Highlight>>)", "~(MultiStreamController<List<int>>)", "SourceSpanWithContext()", "String(String{color:Object?})", "Future<List<@>>()", "MediaType()", "bool(bool,@)", "Null(Null)", "~(int,@)", "Logger()", "_$ErrorBoundaryComponent()", "bool(XmlNode)", "XmlAttribute(XmlEventAttribute)", "Parser<XmlEvent>()", "Parser<XmlTextEvent>()", "Parser<XmlStartElementEvent>()", "Parser<List<XmlEventAttribute>>()", "Parser<XmlEventAttribute>()", "Object?(@,@)", "Parser<XmlEndElementEvent>()", "Parser<XmlCommentEvent>()", "Parser<XmlCDATAEvent>()", "Parser<XmlDeclarationEvent>()", "Parser<XmlProcessingEvent>()", "Parser<XmlDoctypeEvent>()", "_$RecoverableErrorBoundaryComponent()", "~(Map<@,@>)", "List<String>(ConsumedProps)", "XmlRawTextEvent(String)", "XmlStartElementEvent(String,String,List<XmlEventAttribute>,String,String)", "XmlEventAttribute(String,String,+(String,XmlAttributeType))", "+(String,XmlAttributeType)(String,String,String,+(String,XmlAttributeType))", "HelixGroupMoveBuilder(HelixGroupMoveBuilder)", "+(String,XmlAttributeType)(String)", "XmlEndElementEvent(String,String,String,String)", "XmlCommentEvent(String,String,String)", "XmlCDATAEvent(String,String,String)", "XmlDeclarationEvent(String,List<XmlEventAttribute>,String,String)", "String(String,String)", "XmlProcessingEvent(String,String,String,String)", "XmlDoctypeEvent(String,String,String,DtdExternalId?,String,String?,String,String)", "DtdExternalId(String,String,+(String,XmlAttributeType))", "DtdExternalId(String,String,+(String,XmlAttributeType),String,+(String,XmlAttributeType))", "StrandBuilder(Strand)", "Parser<XmlEvent>(XmlEntityMapping)", "~(XmlEvent)", "Strand(StrandBuilder)", "JsMap(Map<@,@>)", "0^(0^,int)<Function>", "_$$ErrorBoundaryProps([Map<@,@>?])", "_$$RecoverableErrorBoundaryProps([Map<@,@>?])", "UiComponent2BridgeImpl(Component2)", "String(Object?)", "Component2BridgeImpl(Component2)", "int(Object)", "@(Object?,Element)", "Component2(ReactComponent,ComponentStatics2)", "~(SetBuilder<int>)", "bool(Component2,JsMap,JsMap)", "JsMap?(ComponentStatics2,JsMap,JsMap)", "@(Component2,JsMap,JsMap)", "~(Component2,ReactComponent,JsMap,JsMap[@])", "~(Component2,@,ReactErrorInfo)", "JsMap?(ComponentStatics2,@)", "Object?(Component2,JsMap,JsMap,@)", "AppState(AppState,@)", "String?(String?,ErrorMessageSet)", "bool(bool,PotentialCrossoverCreate)", "bool(bool,PotentialCrossoverRemove)", "bool(bool,DNAEndsMoveStart)", "bool(bool,DNAEndsMoveStop)", "bool(bool,DNAExtensionsMoveStart)", "bool(bool,DNAExtensionsMoveStop)", "bool(bool,SliceBarMoveStart)", "bool(bool,SliceBarMoveStop)", "bool(bool,HelixGroupMoveStart)", "bool(bool,HelixGroupMoveStop)", "bool(bool,ConfirmBeforeReplacingDesignSet)", "bool(bool,ShowDNASet)", "bool(bool,LoadingDialogShow)", "bool(bool,LoadingDialogHide)", "bool(bool,ShowStrandNamesSet)", "@(Store<@>,@,@(@))", "bool(bool,ShowDomainNamesSet)", "bool(bool,ShowDomainLabelsSet)", "bool(bool,ShowModificationsSet)", "bool(bool,SetModificationDisplayConnector)", "double(double,ModificationFontSizeSet)", "double(double,ZoomSpeedSet)", "double(double,StrandNameFontSizeSet)", "double(double,DomainNameFontSizeSet)", "double(double,StrandLabelFontSizeSet)", "double(double,DomainLabelFontSizeSet)", "double(double,MajorTickOffsetFontSizeSet)", "double(double,MajorTickWidthFontSizeSet)", "double(double,StrokeWidthSet)", "double(double,CrossoverOpacitySet)", "double(double,CrossoverOpacitySameHelixSet)", "bool(bool,ShowMismatchesSet)", "bool(bool,ShowDomainNameMismatchesSet)", "bool(bool,ShowUnpairedInsertionDeletionsSet)", "bool(bool,InvertYSet)", "bool(bool,DynamicHelixUpdateSet)", "bool(bool,WarnOnExitIfUnsavedSet)", "bool(bool,ShowHelixCirclesMainViewSet)", "bool(bool,ShowHelixComponentsMainViewSet)", "bool(bool,ShowEditMenuToggle)", "bool(bool,ShowGridCoordinatesSideViewSet)", "bool(bool,ShowAxisArrowsSet)", "bool(bool,ShowLoopoutExtensionLengthSet)", "bool(bool,ShowSliceBarSet)", "int?(int?,SliceBarOffsetSet)", "bool(bool,DisablePngCachingDnaSequencesSet)", "bool(bool,RetainStrandColorOnSelectionSet)", "bool(bool,DisplayReverseDNARightSideUpSet)", "bool(bool,DisplayMajorTicksOffsetsSet)", "bool(bool,SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix)", "bool(bool,SetDisplayMajorTickWidthsAllHelices)", "BasePairDisplayType(BasePairDisplayType,BasePairTypeSet)", "bool(bool,ShowBasePairLinesSet)", "bool(bool,ExportBasePairLinesIfOtherStrandNotSelectedSet)", "bool(bool,ShowBasePairLinesWithMismatchesSet)", "bool(bool,ExportSvgTextSeparatelySet)", "bool(bool,ExportSvg5pEndsSet)", "bool(bool,ExportSvg3pEndsSet)", "bool(bool,OxExportOnlySelectedStrandsSet)", "bool(bool,WarnAboutUnassignedDnaAndOxviewOpenSet)", "bool(bool,WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet)", "bool(bool,SetDisplayMajorTickWidths)", "bool(bool,StrandPasteKeepColorSet)", "bool(bool,AutofitSet)", "bool(bool,OxviewShowSet)", "bool(bool,ShowMouseoverDataSet)", "bool(bool,SetOnlyDisplaySelectedHelices)", "~(AppUIStateBuilder)", "DNAAssignOptions(DNAAssignOptions,AssignDNA)", "LocalStorageDesignChoice(LocalStorageDesignChoice,LocalStorageDesignChoiceSet)", "bool(bool,ClearHelixSelectionWhenLoadingNewDesignSet)", "bool(bool,UndoableAction)", "bool(bool,SaveDNAFile)", "ExampleDesigns(ExampleDesigns,ExampleDesignsLoad)", "String(String,AppState,GroupRemove)", "int?(int?,AppState,ShowSliceBarSet)", "int?(int?,AppState,GroupDisplayedChange)", "int?(int?,AppState,GroupRemove)", "int?(int?,AppState,HelixOffsetChange)", "int?(int?,AppState,HelixOffsetChangeAll)", "String(String,GroupDisplayedChange)", "String(String,GroupChange)", "Modification5Prime?(Modification5Prime?,ModificationAdd)", "Modification3Prime?(Modification3Prime?,ModificationAdd)", "ModificationInternal?(ModificationInternal?,ModificationAdd)", "String?(String?,LoadDnaSequenceImageUri)", "MouseoverDataBuilder(MouseoverDataBuilder)", "ExportSvg?(ExportSvg?,SetExportSvgActionDelayedForPngCache)", "bool(bool,SetIsZoomAboveThreshold)", "GridPosition?(GridPosition?,MouseGridPositionSideUpdate)", "GridPosition?(GridPosition?,MouseGridPositionSideClear)", "Point<double>?(Point<double>?,MousePositionSideUpdate)", "Point<double>?(Point<double>?,MousePositionSideClear)", "Strand?(Strand?,StrandOrSubstrandColorPickerShow)", "Strand?(Strand?,StrandOrSubstrandColorPickerHide)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerShow)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerHide)", "bool(bool,SelectionBoxIntersectionRuleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundDomains)", "Strand(Strand,ConvertCrossoverToLoopout)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ConvertCrossoversToLoopouts)", "BuiltList<Strand>(BuiltList<Strand>,AppState,LoopoutsLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ExtensionsNumBasesChange)", "Strand(Strand,LoopoutLengthChange)", "Strand(Strand,ExtensionNumBasesChange)", "Strand(Strand,ExtensionDisplayLengthAngleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DeleteAllSelected)", "Design?(Design?,ErrorMessageSet)", "Design?(Design?,AppState,GeometrySet)", "Design?(Design?,NewDesignSet)", "Design?(Design?,AppState,ConvertExtensionsToBoundDomains)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveSetSelectedEnds)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveAdjustOffset)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveStop)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveSetSelectedExtensionEnds)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveAdjustPosition)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveStartSelectedDomains)", "DomainsMove?(DomainsMove?,DomainsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveAdjustAddress)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModeToggle)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModesSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GridChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GeometryHelixGroupSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupAdd)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupRemove)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,AppState,MoveHelicesToGroup)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixIndividualAction)", "Design?(Design?,AppState,HelixIdxsChange)", "Helix(Helix,AppState,HelixOffsetChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandsMoveAdjustAddress)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandCreateAdjustOffset)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,ReplaceStrands)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,SelectionsClear)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixOffsetChangeAll)", "Helix(Helix,AppState,HelixMinOffsetSetByDomains)", "Helix(Helix,AppState,HelixMaxOffsetSetByDomains)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMinOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAllSameMax)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickDistanceChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTicksChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickStartChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickPeriodicDistancesChangeAll)", "Helix(Helix,AppState,HelixMajorTickDistanceChange)", "Helix(Helix,AppState,HelixMajorTickPeriodicDistancesChange)", "Helix(Helix,AppState,HelixMajorTickStartChange)", "Helix(Helix,AppState,HelixMajorTicksChange)", "Helix(Helix,AppState,HelixRollSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixRollSetAtOther)", "Design?(Design?,AppState,HelixAdd)", "Design?(Design?,AppState,HelixRemove)", "Design?(Design?,AppState,HelixRemoveAllSelected)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GridChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,RelaxHelixRolls)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GroupChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixGridPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,MoveHelicesToGroup)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveCreate)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveAdjustTranslation)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveStop)", "Design?(Design?,AppState,HelixGroupMoveCommit)", "Design?(Design?,InlineInsertionsDeletions)", "Strand(Strand,InsertionOrDeletionAction)", "Domain(Domain,InsertionAdd)", "Domain(Domain,InsertionRemove)", "Domain(Domain,DeletionAdd)", "Domain(Domain,DeletionRemove)", "Domain(Domain,InsertionLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,InsertionsLengthChange)", "BuiltList<MouseoverData>(@,MouseoverDataClear)", "BuiltList<MouseoverData>(@,AppState,MouseoverDataUpdate)", "BuiltList<MouseoverData>(BuiltList<MouseoverData>,AppState,HelixRollSetAtOther)", "BuiltList<Strand>(BuiltList<Strand>,AppState,MoveLinker)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Nick)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Ligate)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByMultipleCrossovers)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByCrossover)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverCreate)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverMove)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverRemove)", "SelectablesStore(SelectablesStore,AppState,Select)", "SelectablesStore(SelectablesStore,AppState,SelectAllSelectable)", "SelectablesStore(SelectablesStore,AppState,SelectOrToggleItems)", "SelectablesStore(SelectablesStore,DesignChangingAction)", "SelectablesStore(SelectablesStore,SelectAll)", "SelectablesStore(SelectablesStore,@)", "SelectablesStore(SelectablesStore,AppState,SelectAllStrandsWithSameAsSelected)", "BuiltSet<int>(BuiltSet<int>,AppState,HelixSelectionsAdjust)", "BuiltSet<int>(BuiltSet<int>,HelixSelect)", "BuiltSet<int>(BuiltSet<int>,HelixSelectionsClear)", "BuiltSet<int>(BuiltSet<int>,HelixRemoveAllSelected)", "BuiltSet<int>(BuiltSet<int>,HelixRemove)", "SelectionBox?(SelectionBox?,SelectionBoxCreate)", "SelectionBox?(SelectionBox?,SelectionBoxSizeChange)", "SelectionBox?(SelectionBox?,SelectionBoxRemove)", "SelectionRope?(SelectionRope?,SelectionRopeCreate)", "SelectionRope?(SelectionRope?,SelectionRopeMouseMove)", "SelectionRope?(SelectionRope?,SelectionRopeAddPoint)", "SelectionRope?(SelectionRope?,SelectionRopeRemove)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStart)", "StrandCreation?(StrandCreation?,AppState,StrandCreateAdjustOffset)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStop)", "CopyInfo?(CopyInfo?,AppState,CopySelectedStrands)", "CopyInfo?(CopyInfo?,AppState,ManualPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,AutoPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,StrandsMoveCommit)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStart)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStartSelectedStrands)", "StrandsMove?(StrandsMove?,StrandsMoveStop)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveAdjustAddress)", "int(Point<int>,Point<int>)", "BuiltList<Strand>(BuiltList<Strand>,ReplaceStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandPartAction)", "Strand(Strand,SubstrandNameSet)", "Strand(Strand,SubstrandLabelSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DomainsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAEndsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAExtensionsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandCreateCommit)", "BuiltList<Strand>(BuiltList<Strand>,SingleStrandAction)", "Strand(Strand,VendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsAssign)", "Strand(Strand,ScalePurificationVendorFieldsAssign)", "Strand(Strand,StrandNameSet)", "Strand(Strand,StrandLabelSet)", "Strand(Strand,ExtensionAdd)", "Strand(Strand,ModificationAdd)", "Strand(Strand,ModificationRemove)", "Strand(Strand,ModificationEdit)", "Strand(Strand,ScaffoldSet)", "Strand(Strand,StrandOrSubstrandColorSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications5PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications3PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ModificationsInternalEdit)", "AppState(AppState,Undo)", "AppState(AppState,Redo)", "AppState(AppState,UndoRedoClear)", "AppState(AppState,UndoableAction)", "Grid(String)", "Null(~())", "int(DNAEnd,DNAEnd)", "Element(Element)", "~(bool)", "_$$End3PrimeProps([Map<@,@>?])", "_$$End5PrimeProps([Map<@,@>?])", "_$$AxisArrowsMainProps([Map<@,@>?])", "_$$AxisArrowsSideProps([Map<@,@>?])", "@(MouseEvent)", "_$$DesignContextMenuProps([Map<@,@>?])", "_$$DesignContextSubmenuProps([Map<@,@>?])", "_$$DesignDialogFormProps([Map<@,@>?])", "_$$DesignFooterProps([Map<@,@>?])", "_$$DesignLoadingDialogProps([Map<@,@>?])", "_$$DesignMainProps([Map<@,@>?])", "_$$DesignMainBasePairLinesProps([Map<@,@>?])", "_$$DesignMainBasePairRectangleProps([Map<@,@>?])", "_$$DesignMainDNAMismatchesProps([Map<@,@>?])", "_$$DesignMainDNASequenceProps([Map<@,@>?])", "_$$DesignMainDNASequencesProps([Map<@,@>?])", "_$$DesignMainDomainMovingProps([Map<@,@>?])", "_$$DesignMainDomainNameMismatchesProps([Map<@,@>?])", "_$$DesignMainDomainsMovingProps([Map<@,@>?])", "_$$DesignMainErrorBoundaryProps([Map<@,@>?])", "_$$DesignMainHelicesProps([Map<@,@>?])", "_$$DesignMainHelixProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthsProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoverProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoversProps([Map<@,@>?])", "_$$DesignMainSliceBarProps([Map<@,@>?])", "_$$DesignMainStrandProps([Map<@,@>?])", "_$$DesignMainStrandAndDomainTextsProps([Map<@,@>?])", "_$$DesignMainStrandCreatingProps([Map<@,@>?])", "_$$DesignMainStrandCrossoverProps([Map<@,@>?])", "_$$DesignMainStrandDeletionProps([Map<@,@>?])", "_$$DesignMainDNAEndProps([Map<@,@>?])", "_$$EndMovingProps([Map<@,@>?])", "_$$ExtensionEndMovingProps([Map<@,@>?])", "_$$DesignMainDomainProps([Map<@,@>?])", "_$$DesignMainStrandDomainTextProps([Map<@,@>?])", "_$$DesignMainExtensionProps([Map<@,@>?])", "_$$DesignMainStrandExtensionTextProps([Map<@,@>?])", "_$$DesignMainStrandInsertionProps([Map<@,@>?])", "_$$DesignMainLoopoutProps([Map<@,@>?])", "_$$DesignMainStrandLoopoutTextProps([Map<@,@>?])", "_$$DesignMainStrandModificationProps([Map<@,@>?])", "_$$DesignMainStrandModificationsProps([Map<@,@>?])", "_$$DesignMainStrandMovingProps([Map<@,@>?])", "_$$DesignMainStrandPathsProps([Map<@,@>?])", "_$$DesignMainStrandsProps([Map<@,@>?])", "_$$DesignMainStrandsMovingProps([Map<@,@>?])", "_$$DesignMainUnpairedInsertionDeletionsProps([Map<@,@>?])", "_$$DesignMainWarningStarProps([Map<@,@>?])", "_$$DesignSideProps([Map<@,@>?])", "_$$DesignSideHelixProps([Map<@,@>?])", "_$$DesignSidePotentialHelixProps([Map<@,@>?])", "_$$DesignSideRotationProps([Map<@,@>?])", "_$$DesignSideRotationArrowProps([Map<@,@>?])", "_$$EditAndSelectModesProps([Map<@,@>?])", "_$$EditModeProps([Map<@,@>?])", "_$$HelixGroupMovingProps([Map<@,@>?])", "PotentialCrossoverBuilder(PotentialCrossoverBuilder)", "_$$MenuProps([Map<@,@>?])", "_$$MenuBooleanProps([Map<@,@>?])", "_$$MenuDropdownItemProps([Map<@,@>?])", "_$$MenuDropdownRightProps([Map<@,@>?])", "_$$MenuFormFileProps([Map<@,@>?])", "_$$MenuNumberProps([Map<@,@>?])", "_$$SideMenuProps([Map<@,@>?])", "_$$PotentialCrossoverViewProps([Map<@,@>?])", "_$$PotentialExtensionsViewProps([Map<@,@>?])", "_$$SelectModeProps([Map<@,@>?])", "_$$SelectionBoxViewProps([Map<@,@>?])", "_$$SelectionRopeViewProps([Map<@,@>?])", "_$$StrandOrSubstrandColorPickerProps([Map<@,@>?])", "bool(Map<@,@>,Map<@,@>)", "~(Object[StackTrace?])", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})", "BuiltList<Strand>(BuiltList<Strand>,RemoveDNA)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNAComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNA)", "int(+(+(int,int),Domain),+(+(int,int),Domain))", "ContextMenu?(ContextMenu?,ContextMenuShow)", "ContextMenu?(ContextMenu?,ContextMenuHide)", "Dialog?(Dialog?,DialogShow)", "Dialog?(Dialog?,DialogHide)", "SelectModeState(SelectModeState,SelectModeToggle)", "SelectModeState(SelectModeState,SelectModesSet)", "SelectModeState(SelectModeState,SelectModesAdd)", "JsMap(Object?)(Object?,JsMap)", "bool(bool,ShowStrandLabelsSet)"],
+    types: ["~()", "StrandBuilder(StrandBuilder)", "@(SyntheticMouseEvent)", "@(Store<AppState>,@,@(@))", "@(SyntheticFormEvent)", "Future<~>()", "DomainBuilder(DomainBuilder)", "Null(SyntheticFormEvent)", "@()", "HelixBuilder(HelixBuilder)", "bool(Strand)", "bool(Selectable)", "Null()", "@(@)", "DesignBuilder(DesignBuilder)", "bool(Domain)", "ExtensionBuilder(ExtensionBuilder)", "~(XmlElement)", "Null(SyntheticMouseEvent)", "Null(SyntheticPointerEvent)", "bool(int)", "bool(NavigatorProvider)", "@(num)", "ListBuilder<int>()", "bool(String)", "@(Event)", "HelixGroupBuilder(HelixGroupBuilder)", "String(String)", "Object?(@)", "LoopoutBuilder(LoopoutBuilder)", "bool(Insertion)", "~(StrandBuilder)", "ListBuilder<Strand>()", "~(String,@)", "~(MouseEvent)", "Helix(int,Helix)", "AppStateBuilder(AppStateBuilder)", "@(SyntheticPointerEvent)", "~(@)", "MapBuilder<int,int>()", "bool(@)", "~(Event)", "~(@,@)", "StrandsMoveBuilder(StrandsMoveBuilder)", "MapEntry<int,num>(int,Point<double>)", "SelectablesStoreBuilder(SelectablesStoreBuilder)", "int(int,int)", "Parser<String>()", "Null(@)", "int(@)", "Future<~>(SyntheticMouseEvent)", "bool(XmlHasName)", "~(KeyboardEvent)", "bool(Object?,Object?)", "InsertionBuilder(InsertionBuilder)", "Parser<+(String,XmlAttributeType)>()", "AppUIStateStorablesBuilder(AppUIStateStorablesBuilder)", "String(Match)", "~(ProgressEvent)", "bool(Object?)", "int(HelixBuilder)", "LocalStorageDesignChoiceBuilder(LocalStorageDesignChoiceBuilder)", "Parser<@>()", "int(int)", "~(Object?)", "double()", "Null(StrandBuilder)", "SelectModeStateBuilder(SelectModeStateBuilder)", "int(Object?)", "Point<int>(Domain)", "ListBuilder<Domain>()", "AppUIStateBuilder(AppUIStateBuilder)", "AddressBuilder(AddressBuilder)", "bool(int,Helix)", "SelectionRopeBuilder(SelectionRopeBuilder)", "int(Domain,Domain)", "Object?(Object?)", "bool(num,num,num,num)", "int(Helix)", "Helix(@,Helix)", "Null(MapBuilder<String,HelixGroup>)", "UndoRedoBuilder(UndoRedoBuilder)", "Parser<DtdExternalId>()", "MapBuilder<int,BuiltList<int>>()", "MapBuilder<int,Helix>()", "ListBuilder<String>()", "Failure(Failure,Failure)", "int(@,@)", "~(PointerEvent)", "bool(JsMap,JsMap)", "int(DialogRadioBuilder)", "~(Element)", "bool(SetBuilder<Strand>)", "bool(SelectableModification)", "~(String,String)", "@(PointerEvent)", "bool(_Highlight)", "bool(XmlElement)", "~(Object?,Object?)", "Future<@>()", "~(Object,StackTrace)", "String(String,String,String)", "~(~())", "JsMap?()", "SetBuilder<SelectModeChoice>()", "ListBuilder<Strand>(ListBuilder<Strand>)", "bool(Substrand)", "DNAEnd(Domain)", "String(Strand)", "ModificationInternal(StrandBuilder)", "MapBuilder<int,Helix>(MapBuilder<int,Helix>)", "bool(DNAEnd)", "String(int)", "bool(+(Address,Crossover))", "Function?()", "AxisArrowsProps(AppState)", "~(HelixAddBuilder)", "ListBuilder<ContextMenuItem>()", "Null(String?)", "JsMap(@(@),JsMap)", "JsMap(@(@))", "JsMap(Object?,JsMap)", "bool(DialogCheckboxBuilder)", "ListBuilder<DNAEndMove>()", "JsMap(Object?)", "MapEntry<int,double>(int,Point<double>)", "~(List<int>)", "int(Insertion,Insertion)", "Null(@,@)", "bool(NodeValidator)", "ListBuilder<DNAExtensionMove>()", "StrandNameSet(Strand)", "SubstrandNameSet(Domain)", "StrandLabelSet(Strand)", "Future<int>()", "~(int,ModificationInternal)", "SubstrandNameSet(Loopout)", "bool(SetBuilder<int>)", "StrandCreationBuilder(StrandCreationBuilder)", "SetBuilder<EditModeChoice>(SetBuilder<EditModeChoice>)", "bool(SyntheticMouseEvent)", "BuiltList<DialogItem>(BuiltList<DialogItem>)", "Insertion(Insertion)", "CopyInfoBuilder(CopyInfoBuilder)", "int()", "bool(Node)", "MapBuilder<String,HelixGroup>()", "XmlAttribute(XmlAttribute)", "XmlNode(XmlNode)", "int(String?)", "DomainsMoveBuilder(DomainsMoveBuilder)", "SubstrandNameSet(Extension)", "bool(List<Point<double>>,Rectangle<num>)", "ListBuilder<Insertion>()", "+(String,XmlAttributeType)(String,String,String)", "ListBuilder<Selectable>()", "HelixGroup(String,HelixGroup)", "bool(Element,String,String,_Html5NodeValidator)", "0^(0^,0^)<num>", "~(Component2)", "bool(bool,DefaultCrossoverTypeForSettingHelixRollsSet)", "double(double,LoadDnaSequenceImageUri)", "SetBuilder<EditModeChoice>()", "@(String)", "@(FileReader,String)", "SetBuilder<Strand>()", "MapEntry<String,HelixGroup>(String,HelixGroupBuilder)", "Box(Helix)", "JsMap(Object?,JsMap)(Object?,JsMap)", "Null(Object,StackTrace)", "SetBuilder<int>(SetBuilder<int>)", "SelectionBoxBuilder(SelectionBoxBuilder)", "~(Symbol0,@)", "JsMap(@(@))(@(@),JsMap)", "JsMap(@(@),JsMap)(@(@),JsMap)", "~(Node,Node?)", "int(Insertion)", "VendorFieldsBuilder(StrandBuilder)", "0&()", "Object?()", "ModificationInternal?(StrandBuilder)", "Function(Function)", "~(SkipUndoBuilder)", "~(UndoBuilder)", "~(RedoBuilder)", "~(BatchActionBuilder)", "~(ThrottledActionFastBuilder)", "~(ThrottledActionNonFastBuilder)", "~(EditModeToggleBuilder)", "~(SelectModeToggleBuilder)", "~(SetAppUIStateStorableBuilder)", "~(ShowDNASetBuilder)", "~(ShowDomainNamesSetBuilder)", "~(ShowStrandNamesSetBuilder)", "~(ShowStrandLabelsSetBuilder)", "~(ShowDomainLabelsSetBuilder)", "~(ShowModificationsSetBuilder)", "~(ModificationFontSizeSetBuilder)", "~(MajorTickOffsetFontSizeSetBuilder)", "~(MajorTickWidthFontSizeSetBuilder)", "~(SetModificationDisplayConnectorBuilder)", "~(ShowMismatchesSetBuilder)", "~(ShowDomainNameMismatchesSetBuilder)", "~(ShowUnpairedInsertionDeletionsSetBuilder)", "~(OxviewShowSetBuilder)", "~(SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixBuilder)", "~(DisplayMajorTicksOffsetsSetBuilder)", "~(SetDisplayMajorTickWidthsAllHelicesBuilder)", "~(SetDisplayMajorTickWidthsBuilder)", "~(SetOnlyDisplaySelectedHelicesBuilder)", "~(LoadDNAFileBuilder)", "~(PrepareToLoadDNAFileBuilder)", "~(NewDesignSetBuilder)", "~(ShowMouseoverDataSetBuilder)", "~(HelixRollSetAtOtherBuilder)", "~(ErrorMessageSetBuilder)", "~(SelectionBoxCreateBuilder)", "~(SelectionBoxSizeChangeBuilder)", "~(SelectionBoxRemoveBuilder)", "~(MouseGridPositionSideUpdateBuilder)", "~(MouseGridPositionSideClearBuilder)", "~(SelectBuilder)", "~(SelectionsClearBuilder)", "~(SelectAllSelectableBuilder)", "~(DeleteAllSelectedBuilder)", "_$$ReduxProviderProps(Map<@,@>)", "~(HelixRemoveBuilder)", "~(HelixSelectBuilder)", "~(HelixSelectionsClearBuilder)", "~(HelixSelectionsAdjustBuilder)", "~(HelixIdxsChangeBuilder)", "~(ExportDNABuilder)", "~(ExportCanDoDNABuilder)", "~(ExportSvgTextSeparatelySetBuilder)", "~(ExportSvg5pEndsSetBuilder)", "~(ExportSvg3pEndsSetBuilder)", "~(ExtensionDisplayLengthAngleSetBuilder)", "~(ExtensionAddBuilder)", "~(ExtensionNumBasesChangeBuilder)", "~(ExtensionsNumBasesChangeBuilder)", "~(LoopoutLengthChangeBuilder)", "~(LoopoutsLengthChangeBuilder)", "~(ConvertCrossoverToLoopoutBuilder)", "~(ConvertCrossoversToLoopoutsBuilder)", "~(ManualPasteInitiateBuilder)", "~(AutoPasteInitiateBuilder)", "~(AssignDNAComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundDomainsBuilder)", "InsertionAddBuilder(InsertionAddBuilder)", "~(InsertionLengthChangeBuilder)", "~(InsertionsLengthChangeBuilder)", "DeletionAddBuilder(DeletionAddBuilder)", "~(InsertionRemoveBuilder)", "~(DeletionRemoveBuilder)", "~(Modifications5PrimeEditBuilder)", "~(Modifications3PrimeEditBuilder)", "~(ModificationsInternalEditBuilder)", "~(StrandOrSubstrandColorPickerHideBuilder)", "~(LoadDnaSequenceImageUriBuilder)", "~(SetIsZoomAboveThresholdBuilder)", "~(SetExportSvgActionDelayedForPngCacheBuilder)", "~(ShowSliceBarSetBuilder)", "~(SliceBarOffsetSetBuilder)", "~(DisablePngCachingDnaSequencesSetBuilder)", "~(RetainStrandColorOnSelectionSetBuilder)", "~(DisplayReverseDNARightSideUpSetBuilder)", "~(AutobreakBuilder)", "~(OxdnaExportBuilder)", "~(OxviewExportBuilder)", "~(ConvertExtensionsToBoundDomainsBuilder)", "MapBuilder<int,BuiltList<String>>()", "_$$ReduxProviderProps(JsBackedMap)", "ListBuilder<Crossover>()", "List<String>()", "String(MapEntry<String,List<String>>)", "String(@)", "ListBuilder<DialogItem>()", "ListBuilder<BuiltList<int>>()", "MapBuilder<int,BuiltMap<int,BuiltList<String>>>()", "String(String?)", "bool(String?)", "List<RangeCharPredicate>(String)", "RangeCharPredicate(String)", "RangeCharPredicate(String,String,String)", "@(@,@)", "RangeCharPredicate(int)", "ListBuilder<Extension>()", "int(RangeCharPredicate,RangeCharPredicate)", "ListBuilder<Loopout>()", "ListBuilder<MouseoverData>()", "ListBuilder<MouseoverParams>()", "ListBuilder<Point<double>>()", "ListBuilder<SelectModeChoice>()", "int(int,RangeCharPredicate)", "ListBuilder<SelectableModification3Prime>()", "ListBuilder<SelectableModification5Prime>()", "ListBuilder<SelectableModificationInternal>()", "ListBuilder<SelectableTrait>()", "bool(Browser)", "ListBuilder<Substrand>()", "MapBuilder<int,ModificationInternal>()", "ListBuilder<UndoableAction>()", "MapBuilder<int,Strand>()", "Browser()", "SetBuilder<int>()", "bool(Set<String>)", "SetBuilder<Selectable>()", "SetBuilder<String>()", "~(ContextMenuItemBuilder)", "~(CopyInfoBuilder)", "~(CrossoverBuilder)", "Helix(HelixBuilder)", "~(DesignBuilder)", "Grid(HelixGroupBuilder)", "int(+(Address,Crossover),+(Address,Crossover))", "~(Domain,ListBuilder<Mismatch>)", "~(Domain,List<Address>)", "int(Domain)", "Geometry(Map<String,@>)", "Version0(NavigatorProvider)", "String(Domain,Domain,int)", "int(+(int,bool,Domain),+(int,bool,Domain))", "BuiltList<Substrand>(Strand)", "BuiltList<Substrand>(BuiltList<Substrand>)", "bool(OperatingSystem)", "Domain(Substrand)", "int(+(int,Domain,Domain,Strand,Strand))", "List<int>()", "Null(DesignBuilder)", "MapEntry<String,int>(String,HelixGroupBuilder)", "~(DesignSideRotationParamsBuilder)", "~(DesignSideRotationDataBuilder)", "~(DialogBuilder)", "~(DialogIntegerBuilder)", "~(DialogFloatBuilder)", "~(DialogTextBuilder)", "~(DialogTextAreaBuilder)", "~(DialogCheckboxBuilder)", "~(DialogRadioBuilder)", "~(DialogLinkBuilder)", "~(DialogLabelBuilder)", "~(DNAAssignOptionsBuilder)", "~(DNAEndBuilder)", "~(InsertionBuilder)", "~(DomainBuilder)", "@(Insertion)", "Insertion(@)", "OperatingSystem()", "~(DomainsMoveBuilder)", "int(Strand,Strand)", "Object(String)", "~(ExtensionBuilder)", "~(GeometryBuilder)", "double(double)", "GeometryBuilder(GeometryBuilder)", "~(GridPositionBuilder)", "~(HelixGroupBuilder)", "~(HelixBuilder)", "~(HelixGroupMoveBuilder)", "Position3DBuilder(Position3DBuilder)", "~(LocalStorageDesignChoiceBuilder)", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})()", "~(LoopoutBuilder)", "MapBuilder<String,Object?>(Modification5PrimeBuilder)", "MapBuilder<String,Object?>(Modification3PrimeBuilder)", "MapBuilder<String,Object?>(ModificationInternalBuilder)", "~(Modification5PrimeBuilder)", "~(Modification3PrimeBuilder)", "~(ModificationInternalBuilder)", "~(MouseoverParamsBuilder)", "~(MouseoverDataBuilder)", "~(Position3DBuilder)", "~(PotentialCrossoverBuilder)", "@(Object?,Element)()", "SetBuilder<SelectModeChoice>(SelectModeStateBuilder)", "@(@)()", "~(SelectionBoxBuilder)", "~(SelectionRopeBuilder)", "~(LineBuilder)", "MapBuilder<String,Object?>(StrandBuilder)", "~(StrandCreationBuilder)", "~(StrandsMoveBuilder)", "~(UndoRedoBuilder)", "~(UndoRedoItemBuilder)", "~(VendorFieldsBuilder)", "MapBuilder<String,Object?>(VendorFieldsBuilder)", "bool(List<double>)", "ByteBuffer/(HttpRequest)", "double(double,double)", "~(Set<String>)", "int(DNAEnd)", "Null(List<int>)", "String(ExportDNAFormat)", "String(StrandOrder)", "String?(RegExpMatch)", "Element(int)", "~(TextContentElement)", "int(Helix,Helix)", "Component2()", "bool(MapEntry<int,List<int>>)", "String(MapEntry<int,List<int>>)", "bool()", "~(Timer)", "DialogBuilder(DialogBuilder)", "~(List<DialogItem>?)", "Future<Null>(Event)", "_$End3PrimeComponent()", "_$End5PrimeComponent()", "Element(Node)", "_$DesignMainArrowsComponent()", "_$AxisArrowsComponent()", "bool(SvgDragHandler)", "bool(PointerEvent)", "_DummyComponent2()", "@(@,String)", "JsFunction(@)", "DesignContextMenuProps(AppState)", "ExampleDesignsBuilder(ExampleDesignsBuilder)", "_$DesignContextMenuComponent()", "_$DesignContextSubmenuComponent()", "DesignDialogFormProps(AppState)", "JsArray<@>(@)", "MapBuilder<DialogType,BuiltList<DialogItem>>(MapBuilder<DialogType,BuiltList<DialogItem>>)", "JsObject(@)", "0&(String,int?)", "String(DialogTextBuilder)", "String(DialogTextAreaBuilder)", "int(DialogIntegerBuilder)", "double(DialogFloatBuilder)", "int(int,@)", "_$DesignDialogFormComponent()", "DesignFooterProps(AppState)", "_$DesignFooterComponent()", "DesignLoadingDialogProps(AppState)", "_$DesignLoadingDialogComponent()", "DesignMainProps(AppState)", "int(Crossover,Crossover)", "int(Loopout,Loopout)", "_$DesignMainComponent()", "_$DesignMainBasePairLinesComponent()", "_$DesignMainBasePairRectangleComponent()", "_$DesignMainDNAMismatchesComponent()", "_$DesignMainDNASequenceComponent()", "_$DesignMainDNASequencesComponent()", "_$DesignMainDomainMovingComponent()", "_$DesignMainDomainNameMismatchesComponent()", "DesignMainDomainsMovingProps(AppState)", "_$DesignMainDomainsMovingComponent()", "_$DesignMainErrorBoundaryComponent()", "_$DesignMainHelicesComponent()", "IndentingBuiltValueToStringHelper(String)", "ListBuilder<Object>()", "ListMultimapBuilder<Object,Object>()", "_$DesignMainHelixComponent()", "_$DesignMainLoopoutExtensionLengthComponent()", "_$DesignMainLoopoutExtensionLengthsComponent()", "_$DesignMainPotentialVerticalCrossoverComponent()", "_$DesignMainPotentialVerticalCrossoversComponent()", "_$DesignMainSliceBarComponent()", "Domain(Selectable)", "List<ContextMenuItem>(Strand{address!Address,domain!Domain,modification_type:ModificationType})", "MapBuilder<Object,Object>()", "SetBuilder<Object>()", "int(Linker,Linker)", "SetMultimapBuilder<Object,Object>()", "SubstrandLabelSet(Domain)", "SubstrandLabelSet(Substrand)", "BuiltList<Domain>(Strand)", "BuiltList<Domain>(BuiltList<Domain>)", "ScaffoldSet(Strand)", "RemoveDNA(Strand)", "_$DesignMainStrandComponent()", "_$DesignMainStrandAndDomainTextsComponent()", "_$DesignMainStrandCreatingComponent()", "_$DesignMainStrandCrossoverComponent()", "_$DesignMainStrandDeletionComponent()", "_$DesignMainDNAEndComponent()", "EndMovingProps(DNAEndsMove?,EndMovingProps)", "_$EndMovingComponent()", "ExtensionEndMovingProps(DNAExtensionsMove?,ExtensionEndMovingProps)", "_$ExtensionEndMovingComponent()", "_$DesignMainDomainComponent()", "_$DesignMainStrandDomainTextComponent()", "bool(Extension)", "~(Blob?)", "~(@,StackTrace)", "SubstrandLabelSet(Extension)", "_$DesignMainExtensionComponent()", "_$DesignMainStrandExtensionTextComponent()", "_$DesignMainStrandInsertionComponent()", "String(HttpRequest)", "SubstrandLabelSet(Loopout)", "_$DesignMainLoopoutComponent()", "_$DesignMainStrandLoopoutTextComponent()", "DNAEndsMoveBuilder(DNAEndsMoveBuilder)", "_$DesignMainStrandModificationComponent()", "_$DesignMainStrandModificationsComponent()", "_$DesignMainStrandMovingComponent()", "_$DesignMainStrandPathsComponent()", "DesignMainStrandsProps(AppState)", "String(Helix)", "_$DesignMainStrandsComponent()", "DesignMainStrandsMovingProps(AppState)", "_$DesignMainStrandsMovingComponent()", "_$DesignMainUnpairedInsertionDeletionsComponent()", "_$DesignMainWarningStarComponent()", "DesignSideProps(AppState)", "_$DesignSideComponent()", "_$DesignSideHelixComponent()", "_$DesignSidePotentialHelixComponent()", "_$DesignSideRotationComponent()", "_$DesignSideRotationArrowComponent()", "EditAndSelectModesProps(AppState)", "_$EditAndSelectModesComponent()", "_$EditModeComponent()", "HelixGroupMovingProps(HelixGroupMove?)", "_$HelixGroupMovingComponent()", "MenuProps(AppState)", "bool(HelixGroup)", "DNAExtensionsMoveBuilder(DNAExtensionsMoveBuilder)", "Null(@,StackTrace)", "Undo(int)", "Redo(int)", "Future<Response>(Client0)", "~(SyntheticMouseEvent)", "_$MenuComponent()", "_$MenuBooleanComponent()", "_$MenuDropdownItemComponent()", "_$MenuDropdownRightComponent()", "_$MenuFormFileComponent()", "_$MenuNumberComponent()", "SideMenuProps(AppState)", "bool(String,String)", "bool(DialogItem)", "_$SideMenuComponent()", "PotentialCrossoverViewProps(PotentialCrossover?)", "_$PotentialCrossoverViewComponent()", "PotentialExtensionsViewProps(DNAExtensionsMove?,PotentialExtensionsViewProps)", "ReactElement(DNAExtensionMove)", "_$PotentialExtensionsViewComponent()", "_$SelectModeComponent()", "SelectionBoxViewProps(SelectionBox?,SelectionBoxViewProps)", "_$SelectionBoxViewComponent()", "SelectionRopeViewProps(SelectionRope?,SelectionRopeViewProps)", "_$SelectionRopeViewComponent()", "StrandOrSubstrandColorPickerProps(AppState)", "~(JSColor,@)", "StrandOrSubstrandColorSet(Strand)", "StrandOrSubstrandColorSet(Strand,Substrand)", "_$StrandOrSubstrandColorPickerComponent()", "int(String)", "String?()", "int(_Line)", "Null(String,String[Object?])", "Object(_Line)", "Object(_Highlight)", "int(_Highlight,_Highlight)", "List<_Line>(MapEntry<Object,List<_Highlight>>)", "~(MultiStreamController<List<int>>)", "SourceSpanWithContext()", "String(String{color:Object?})", "Future<List<@>>()", "MediaType()", "bool(bool,@)", "Null(Null)", "~(int,@)", "Logger()", "_$ErrorBoundaryComponent()", "bool(XmlNode)", "XmlAttribute(XmlEventAttribute)", "Parser<XmlEvent>()", "Parser<XmlTextEvent>()", "Parser<XmlStartElementEvent>()", "Parser<List<XmlEventAttribute>>()", "Parser<XmlEventAttribute>()", "Object?(@,@)", "Parser<XmlEndElementEvent>()", "Parser<XmlCommentEvent>()", "Parser<XmlCDATAEvent>()", "Parser<XmlDeclarationEvent>()", "Parser<XmlProcessingEvent>()", "Parser<XmlDoctypeEvent>()", "_$RecoverableErrorBoundaryComponent()", "~(Map<@,@>)", "List<String>(ConsumedProps)", "XmlRawTextEvent(String)", "XmlStartElementEvent(String,String,List<XmlEventAttribute>,String,String)", "XmlEventAttribute(String,String,+(String,XmlAttributeType))", "+(String,XmlAttributeType)(String,String,String,+(String,XmlAttributeType))", "HelixGroupMoveBuilder(HelixGroupMoveBuilder)", "+(String,XmlAttributeType)(String)", "XmlEndElementEvent(String,String,String,String)", "XmlCommentEvent(String,String,String)", "XmlCDATAEvent(String,String,String)", "XmlDeclarationEvent(String,List<XmlEventAttribute>,String,String)", "String(String,String)", "XmlProcessingEvent(String,String,String,String)", "XmlDoctypeEvent(String,String,String,DtdExternalId?,String,String?,String,String)", "DtdExternalId(String,String,+(String,XmlAttributeType))", "DtdExternalId(String,String,+(String,XmlAttributeType),String,+(String,XmlAttributeType))", "StrandBuilder(Strand)", "Parser<XmlEvent>(XmlEntityMapping)", "~(XmlEvent)", "Strand(StrandBuilder)", "JsMap(Map<@,@>)", "0^(0^,int)<Function>", "_$$ErrorBoundaryProps([Map<@,@>?])", "_$$RecoverableErrorBoundaryProps([Map<@,@>?])", "UiComponent2BridgeImpl(Component2)", "String(Object?)", "Component2BridgeImpl(Component2)", "int(Object)", "@(Object?,Element)", "Component2(ReactComponent,ComponentStatics2)", "~(SetBuilder<int>)", "bool(Component2,JsMap,JsMap)", "JsMap?(ComponentStatics2,JsMap,JsMap)", "@(Component2,JsMap,JsMap)", "~(Component2,ReactComponent,JsMap,JsMap[@])", "~(Component2,@,ReactErrorInfo)", "JsMap?(ComponentStatics2,@)", "Object?(Component2,JsMap,JsMap,@)", "AppState(AppState,@)", "String?(String?,ErrorMessageSet)", "bool(bool,PotentialCrossoverCreate)", "bool(bool,PotentialCrossoverRemove)", "bool(bool,DNAEndsMoveStart)", "bool(bool,DNAEndsMoveStop)", "bool(bool,DNAExtensionsMoveStart)", "bool(bool,DNAExtensionsMoveStop)", "bool(bool,SliceBarMoveStart)", "bool(bool,SliceBarMoveStop)", "bool(bool,HelixGroupMoveStart)", "bool(bool,HelixGroupMoveStop)", "bool(bool,ConfirmBeforeReplacingDesignSet)", "bool(bool,ShowDNASet)", "bool(bool,LoadingDialogShow)", "bool(bool,LoadingDialogHide)", "bool(bool,ShowStrandNamesSet)", "@(Store<@>,@,@(@))", "bool(bool,ShowDomainNamesSet)", "bool(bool,ShowDomainLabelsSet)", "bool(bool,ShowModificationsSet)", "bool(bool,SetModificationDisplayConnector)", "double(double,ModificationFontSizeSet)", "double(double,ZoomSpeedSet)", "double(double,StrandNameFontSizeSet)", "double(double,DomainNameFontSizeSet)", "double(double,StrandLabelFontSizeSet)", "double(double,DomainLabelFontSizeSet)", "double(double,MajorTickOffsetFontSizeSet)", "double(double,MajorTickWidthFontSizeSet)", "double(double,StrokeWidthSet)", "double(double,CrossoverOpacitySet)", "double(double,CrossoverOpacitySameHelixSet)", "bool(bool,ShowMismatchesSet)", "bool(bool,ShowDomainNameMismatchesSet)", "bool(bool,ShowUnpairedInsertionDeletionsSet)", "bool(bool,InvertYSet)", "bool(bool,DynamicHelixUpdateSet)", "bool(bool,WarnOnExitIfUnsavedSet)", "bool(bool,ShowHelixCirclesMainViewSet)", "bool(bool,ShowHelixComponentsMainViewSet)", "bool(bool,ShowEditMenuToggle)", "bool(bool,ShowGridCoordinatesSideViewSet)", "bool(bool,ShowAxisArrowsSet)", "bool(bool,ShowLoopoutExtensionLengthSet)", "bool(bool,ShowSliceBarSet)", "int?(int?,SliceBarOffsetSet)", "bool(bool,DisablePngCachingDnaSequencesSet)", "bool(bool,RetainStrandColorOnSelectionSet)", "bool(bool,DisplayReverseDNARightSideUpSet)", "bool(bool,DisplayMajorTicksOffsetsSet)", "bool(bool,SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix)", "bool(bool,SetDisplayMajorTickWidthsAllHelices)", "BasePairDisplayType(BasePairDisplayType,BasePairTypeSet)", "bool(bool,ShowBasePairLinesSet)", "bool(bool,ExportBasePairLinesIfOtherStrandNotSelectedSet)", "bool(bool,ShowBasePairLinesWithMismatchesSet)", "bool(bool,ExportSvgTextSeparatelySet)", "bool(bool,ExportSvg5pEndsSet)", "bool(bool,ExportSvg3pEndsSet)", "bool(bool,OxExportOnlySelectedStrandsSet)", "bool(bool,WarnAboutUnassignedDnaAndOxviewOpenSet)", "bool(bool,WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet)", "bool(bool,SetDisplayMajorTickWidths)", "bool(bool,StrandPasteKeepColorSet)", "bool(bool,AutofitSet)", "bool(bool,OxviewShowSet)", "bool(bool,ShowMouseoverDataSet)", "bool(bool,SetOnlyDisplaySelectedHelices)", "~(AppUIStateBuilder)", "DNAAssignOptions(DNAAssignOptions,AssignDNA)", "LocalStorageDesignChoice(LocalStorageDesignChoice,LocalStorageDesignChoiceSet)", "bool(bool,ClearHelixSelectionWhenLoadingNewDesignSet)", "bool(bool,UndoableAction)", "bool(bool,SaveDNAFile)", "ExampleDesigns(ExampleDesigns,ExampleDesignsLoad)", "String(String,AppState,GroupRemove)", "int?(int?,AppState,ShowSliceBarSet)", "int?(int?,AppState,GroupDisplayedChange)", "int?(int?,AppState,GroupRemove)", "int?(int?,AppState,HelixOffsetChange)", "int?(int?,AppState,HelixOffsetChangeAll)", "String(String,GroupDisplayedChange)", "String(String,GroupChange)", "Modification5Prime?(Modification5Prime?,ModificationAdd)", "Modification3Prime?(Modification3Prime?,ModificationAdd)", "ModificationInternal?(ModificationInternal?,ModificationAdd)", "String?(String?,LoadDnaSequenceImageUri)", "MouseoverDataBuilder(MouseoverDataBuilder)", "ExportSvg?(ExportSvg?,SetExportSvgActionDelayedForPngCache)", "bool(bool,SetIsZoomAboveThreshold)", "GridPosition?(GridPosition?,MouseGridPositionSideUpdate)", "GridPosition?(GridPosition?,MouseGridPositionSideClear)", "Point<double>?(Point<double>?,MousePositionSideUpdate)", "Point<double>?(Point<double>?,MousePositionSideClear)", "Strand?(Strand?,StrandOrSubstrandColorPickerShow)", "Strand?(Strand?,StrandOrSubstrandColorPickerHide)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerShow)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerHide)", "bool(bool,SelectionBoxIntersectionRuleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundDomains)", "BuiltList<Strand>(BuiltList<Strand>,RemoveDNA)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNAComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNA)", "int(+(+(int,int),Domain),+(+(int,int),Domain))", "Strand(Strand,ConvertCrossoverToLoopout)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ConvertCrossoversToLoopouts)", "BuiltList<Strand>(BuiltList<Strand>,AppState,LoopoutsLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ExtensionsNumBasesChange)", "Strand(Strand,LoopoutLengthChange)", "Strand(Strand,ExtensionNumBasesChange)", "Strand(Strand,ExtensionDisplayLengthAngleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DeleteAllSelected)", "Design?(Design?,ErrorMessageSet)", "Design?(Design?,AppState,GeometrySet)", "Design?(Design?,NewDesignSet)", "Design?(Design?,AppState,ConvertExtensionsToBoundDomains)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveSetSelectedEnds)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveAdjustOffset)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveStop)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveSetSelectedExtensionEnds)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveAdjustPosition)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveStartSelectedDomains)", "DomainsMove?(DomainsMove?,DomainsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveAdjustAddress)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModeToggle)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModesSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GridChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GeometryHelixGroupSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupAdd)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupRemove)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,AppState,MoveHelicesToGroup)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixIndividualAction)", "Design?(Design?,AppState,HelixIdxsChange)", "Helix(Helix,AppState,HelixOffsetChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandsMoveAdjustAddress)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandCreateAdjustOffset)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,ReplaceStrands)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,SelectionsClear)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixOffsetChangeAll)", "Helix(Helix,AppState,HelixMinOffsetSetByDomains)", "Helix(Helix,AppState,HelixMaxOffsetSetByDomains)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMinOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAllSameMax)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickDistanceChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTicksChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickStartChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickPeriodicDistancesChangeAll)", "Helix(Helix,AppState,HelixMajorTickDistanceChange)", "Helix(Helix,AppState,HelixMajorTickPeriodicDistancesChange)", "Helix(Helix,AppState,HelixMajorTickStartChange)", "Helix(Helix,AppState,HelixMajorTicksChange)", "Helix(Helix,AppState,HelixRollSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixRollSetAtOther)", "Design?(Design?,AppState,HelixAdd)", "Design?(Design?,AppState,HelixRemove)", "Design?(Design?,AppState,HelixRemoveAllSelected)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GridChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,RelaxHelixRolls)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GroupChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixGridPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,MoveHelicesToGroup)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveCreate)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveAdjustTranslation)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveStop)", "Design?(Design?,AppState,HelixGroupMoveCommit)", "Design?(Design?,InlineInsertionsDeletions)", "Strand(Strand,InsertionOrDeletionAction)", "Domain(Domain,InsertionAdd)", "Domain(Domain,InsertionRemove)", "Domain(Domain,DeletionAdd)", "Domain(Domain,DeletionRemove)", "Domain(Domain,InsertionLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,InsertionsLengthChange)", "BuiltList<MouseoverData>(@,MouseoverDataClear)", "BuiltList<MouseoverData>(@,AppState,MouseoverDataUpdate)", "BuiltList<MouseoverData>(BuiltList<MouseoverData>,AppState,HelixRollSetAtOther)", "BuiltList<Strand>(BuiltList<Strand>,AppState,MoveLinker)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Nick)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Ligate)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByMultipleCrossovers)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByCrossover)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverCreate)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverMove)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverRemove)", "SelectablesStore(SelectablesStore,AppState,Select)", "SelectablesStore(SelectablesStore,AppState,SelectAllSelectable)", "SelectablesStore(SelectablesStore,AppState,SelectOrToggleItems)", "SelectablesStore(SelectablesStore,DesignChangingAction)", "SelectablesStore(SelectablesStore,SelectAll)", "SelectablesStore(SelectablesStore,@)", "SelectablesStore(SelectablesStore,AppState,SelectAllStrandsWithSameAsSelected)", "BuiltSet<int>(BuiltSet<int>,AppState,HelixSelectionsAdjust)", "BuiltSet<int>(BuiltSet<int>,HelixSelect)", "BuiltSet<int>(BuiltSet<int>,HelixSelectionsClear)", "BuiltSet<int>(BuiltSet<int>,HelixRemoveAllSelected)", "BuiltSet<int>(BuiltSet<int>,HelixRemove)", "SelectionBox?(SelectionBox?,SelectionBoxCreate)", "SelectionBox?(SelectionBox?,SelectionBoxSizeChange)", "SelectionBox?(SelectionBox?,SelectionBoxRemove)", "SelectionRope?(SelectionRope?,SelectionRopeCreate)", "SelectionRope?(SelectionRope?,SelectionRopeMouseMove)", "SelectionRope?(SelectionRope?,SelectionRopeAddPoint)", "SelectionRope?(SelectionRope?,SelectionRopeRemove)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStart)", "StrandCreation?(StrandCreation?,AppState,StrandCreateAdjustOffset)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStop)", "CopyInfo?(CopyInfo?,AppState,CopySelectedStrands)", "CopyInfo?(CopyInfo?,AppState,ManualPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,AutoPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,StrandsMoveCommit)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStart)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStartSelectedStrands)", "StrandsMove?(StrandsMove?,StrandsMoveStop)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveAdjustAddress)", "int(Point<int>,Point<int>)", "BuiltList<Strand>(BuiltList<Strand>,ReplaceStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandPartAction)", "Strand(Strand,SubstrandNameSet)", "Strand(Strand,SubstrandLabelSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DomainsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAEndsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAExtensionsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandCreateCommit)", "BuiltList<Strand>(BuiltList<Strand>,SingleStrandAction)", "Strand(Strand,VendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsAssign)", "Strand(Strand,ScalePurificationVendorFieldsAssign)", "Strand(Strand,StrandNameSet)", "Strand(Strand,StrandLabelSet)", "Strand(Strand,ExtensionAdd)", "Strand(Strand,ModificationAdd)", "Strand(Strand,ModificationRemove)", "Strand(Strand,ModificationEdit)", "Strand(Strand,ScaffoldSet)", "Strand(Strand,StrandOrSubstrandColorSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications5PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications3PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ModificationsInternalEdit)", "AppState(AppState,Undo)", "AppState(AppState,Redo)", "AppState(AppState,UndoRedoClear)", "AppState(AppState,UndoableAction)", "Grid(String)", "Null(~())", "int(DNAEnd,DNAEnd)", "Element(Element)", "~(bool)", "_$$End3PrimeProps([Map<@,@>?])", "_$$End5PrimeProps([Map<@,@>?])", "_$$AxisArrowsMainProps([Map<@,@>?])", "_$$AxisArrowsSideProps([Map<@,@>?])", "@(MouseEvent)", "_$$DesignContextMenuProps([Map<@,@>?])", "_$$DesignContextSubmenuProps([Map<@,@>?])", "_$$DesignDialogFormProps([Map<@,@>?])", "_$$DesignFooterProps([Map<@,@>?])", "_$$DesignLoadingDialogProps([Map<@,@>?])", "_$$DesignMainProps([Map<@,@>?])", "_$$DesignMainBasePairLinesProps([Map<@,@>?])", "_$$DesignMainBasePairRectangleProps([Map<@,@>?])", "_$$DesignMainDNAMismatchesProps([Map<@,@>?])", "_$$DesignMainDNASequenceProps([Map<@,@>?])", "_$$DesignMainDNASequencesProps([Map<@,@>?])", "_$$DesignMainDomainMovingProps([Map<@,@>?])", "_$$DesignMainDomainNameMismatchesProps([Map<@,@>?])", "_$$DesignMainDomainsMovingProps([Map<@,@>?])", "_$$DesignMainErrorBoundaryProps([Map<@,@>?])", "_$$DesignMainHelicesProps([Map<@,@>?])", "_$$DesignMainHelixProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthsProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoverProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoversProps([Map<@,@>?])", "_$$DesignMainSliceBarProps([Map<@,@>?])", "_$$DesignMainStrandProps([Map<@,@>?])", "_$$DesignMainStrandAndDomainTextsProps([Map<@,@>?])", "_$$DesignMainStrandCreatingProps([Map<@,@>?])", "_$$DesignMainStrandCrossoverProps([Map<@,@>?])", "_$$DesignMainStrandDeletionProps([Map<@,@>?])", "_$$DesignMainDNAEndProps([Map<@,@>?])", "_$$EndMovingProps([Map<@,@>?])", "_$$ExtensionEndMovingProps([Map<@,@>?])", "_$$DesignMainDomainProps([Map<@,@>?])", "_$$DesignMainStrandDomainTextProps([Map<@,@>?])", "_$$DesignMainExtensionProps([Map<@,@>?])", "_$$DesignMainStrandExtensionTextProps([Map<@,@>?])", "_$$DesignMainStrandInsertionProps([Map<@,@>?])", "_$$DesignMainLoopoutProps([Map<@,@>?])", "_$$DesignMainStrandLoopoutTextProps([Map<@,@>?])", "_$$DesignMainStrandModificationProps([Map<@,@>?])", "_$$DesignMainStrandModificationsProps([Map<@,@>?])", "_$$DesignMainStrandMovingProps([Map<@,@>?])", "_$$DesignMainStrandPathsProps([Map<@,@>?])", "_$$DesignMainStrandsProps([Map<@,@>?])", "_$$DesignMainStrandsMovingProps([Map<@,@>?])", "_$$DesignMainUnpairedInsertionDeletionsProps([Map<@,@>?])", "_$$DesignMainWarningStarProps([Map<@,@>?])", "_$$DesignSideProps([Map<@,@>?])", "_$$DesignSideHelixProps([Map<@,@>?])", "_$$DesignSidePotentialHelixProps([Map<@,@>?])", "_$$DesignSideRotationProps([Map<@,@>?])", "_$$DesignSideRotationArrowProps([Map<@,@>?])", "_$$EditAndSelectModesProps([Map<@,@>?])", "_$$EditModeProps([Map<@,@>?])", "_$$HelixGroupMovingProps([Map<@,@>?])", "PotentialCrossoverBuilder(PotentialCrossoverBuilder)", "_$$MenuProps([Map<@,@>?])", "_$$MenuBooleanProps([Map<@,@>?])", "_$$MenuDropdownItemProps([Map<@,@>?])", "_$$MenuDropdownRightProps([Map<@,@>?])", "_$$MenuFormFileProps([Map<@,@>?])", "_$$MenuNumberProps([Map<@,@>?])", "_$$SideMenuProps([Map<@,@>?])", "_$$PotentialCrossoverViewProps([Map<@,@>?])", "_$$PotentialExtensionsViewProps([Map<@,@>?])", "_$$SelectModeProps([Map<@,@>?])", "_$$SelectionBoxViewProps([Map<@,@>?])", "_$$SelectionRopeViewProps([Map<@,@>?])", "_$$StrandOrSubstrandColorPickerProps([Map<@,@>?])", "bool(Map<@,@>,Map<@,@>)", "~(Object[StackTrace?])", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})", "ContextMenu?(ContextMenu?,ContextMenuShow)", "ContextMenu?(ContextMenu?,ContextMenuHide)", "Dialog?(Dialog?,DialogShow)", "Dialog?(Dialog?,DialogHide)", "SelectModeState(SelectModeState,SelectModeToggle)", "SelectModeState(SelectModeState,SelectModesSet)", "SelectModeState(SelectModeState,SelectModesAdd)", "JsMap(Object?)(Object?,JsMap)", "bool(bool,ShowStrandLabelsSet)"],
     interceptorsByTag: null,
     leafTags: null,
     arrayRti: Symbol("$ti"),
