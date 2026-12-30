@@ -430,7 +430,10 @@ BuiltList<Strand> strands_dna_ends_move_commit_reducer(
             ..deletions.removeWhere((d) => !moved_domain.deletions.contains(d))
             ..insertions.removeWhere((ins) => !moved_domain.insertions.contains(ins)),
         );
-        strand = replace_domain_keeping_bases(strand, i, new_domain);
+        // If this domain has an insertion outside of it (see issue #1180), then replacing it would lose DNA.
+        if (new_domain != substrand) {
+          strand = replace_domain_keeping_bases(strand, i, new_domain);
+        }
       }
     }
     strands_builder[strand_idx] = strand.initialize();

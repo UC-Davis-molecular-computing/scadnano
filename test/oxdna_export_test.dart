@@ -920,4 +920,50 @@ main() {
       });
     }
   });
+
+  // issue #1236
+  group('oxdna_export_extension_next_to_insertion_or_deletion', () {
+    for (var forward in [true, false]) {
+      for (var is_5p in [true, false]) {
+        for (var (name, insertion_length, deletion) in [
+          ('neither', 0, false),
+          ('insertion', 2, false),
+          ('deletion', 0, true),
+        ]) {
+          test('forward_${forward}__5p_${is_5p}__${name}', () {
+            var design = Design(
+              helices: [Helix(idx: 0, min_offset: 2, max_offset: 20, grid: Grid.square)],
+              grid: Grid.square,
+            );
+            // domain has offsets 4 to 11; extension is attached at offset 4 or 11
+            int offset = forward == is_5p ? 4 : 11;
+            var maker = design.draw_strand(0, forward ? 4 : 12);
+            if (is_5p) {
+              maker = maker.extension_5p(1);
+            }
+            maker = maker.move(forward ? 8 : -8);
+            if (insertion_length > 0) {
+              maker = maker.with_insertion(offset, insertion_length);
+            }
+            if (deletion) {
+              maker = maker.with_deletion(offset);
+            }
+            if (!is_5p) {
+              maker = maker.extension_3p(1);
+            }
+            var nucleotides = convert_design_to_oxdna_system(maker.commit()).strands[0].nucleotides;
+            expect(nucleotides.length, 9 + insertion_length - (deletion ? 1 : 0));
+
+            // extension should point away from the helix at the base next to it
+            var extension = is_5p ? nucleotides.first : nucleotides.last;
+            var attached = is_5p ? nucleotides[1] : nucleotides[nucleotides.length - 2];
+            var expected_center = attached.center + attached.normal;
+            expect(extension.center.x, closeTo(expected_center.x, 0.0000001));
+            expect(extension.center.y, closeTo(expected_center.y, 0.0000001));
+            expect(extension.center.z, closeTo(expected_center.z, 0.0000001));
+          });
+        }
+      }
+    }
+  });
 }

@@ -683,6 +683,15 @@ List<OxdnaNucleotide> _compute_extension_nucleotides({
 
   // rotate normal by angle about the forward vector to get vector pointing at backbone at attached_offset
   var mod = mod_map[adj_dom.helix]![offset - adj_helix.min_offset];
+  if (is_5p == adj_dom.forward) {
+    // The extension is attached to the left end of adj_dom. mod includes an insertion or deletion at offset, but
+    // the leftmost base comes before it.
+    if (adj_dom.deletions.contains(offset)) {
+      mod += 1;
+    } else {
+      mod -= adj_dom.insertion_offset_to_length[offset] ?? 0;
+    }
+  }
   var cen = origin_ + forward * (offset + mod) * geometry.rise_per_base_pair * NM_TO_OX_UNITS;
   // helix roll is defined at min_offset, so count rotation from there
   var norm = normal.rotate(step_rot * (offset - adj_helix.min_offset + mod), forward);
