@@ -85,6 +85,12 @@ class DesignMainDomainsMovingComponent extends UiComponent2<DesignMainDomainsMov
       return null;
     }
 
+    // Don't draw anything on top of a domain until it actually moves, or else a click's mouse up event goes to
+    // what is drawn here instead of to the domain (issue #1214).
+    if (!domains_move.is_nontrivial) {
+      return null;
+    }
+
     List<ReactElement> domains_moving = [];
     int key = 0;
     for (var domain in domains_move.domains_moving) {

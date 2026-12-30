@@ -231,15 +231,13 @@ class DesignMainStrandComponent extends UiComponent2<DesignMainStrandProps> with
 
   handle_click_up(react.SyntheticPointerEvent event_syn) {
     if (event_syn.nativeEvent.button == constants.LEFT_CLICK_BUTTON) {
-      //XXX: This is tricky. If we condition on !props.currently_moving, then this achieves something we
+      //XXX: This is tricky. If we condition on !selection_is_moving, then this achieves something we
       // want, which is that if we are moving a group of strands, and we are in a disallowed position where
       // the pointer itself (so also some strands) are positioned directly over a visible part of a strand,
       // then it would otherwise become selected on mouse up, when really we just want to end the move.
-      bool currently_moving =
-          app.state.ui_state.strands_move != null ||
-          app.state.ui_state.domains_move != null ||
-          app.state.ui_state.dna_ends_are_moving;
-      if (strand_selectable(props.strand) && !currently_moving) {
+      if (strand_selectable(props.strand) &&
+          !app.state.ui_state.selection_is_moving &&
+          !mouse_dragged_since_down(event_syn.nativeEvent)) {
         handle_selection_mouse_up(props.strand, event_syn.nativeEvent);
       }
     }
