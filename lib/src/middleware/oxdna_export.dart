@@ -418,7 +418,7 @@ const NM_TO_OX_UNITS = 1.0 / 0.8518;
   :return: return tuple (origin, forward, normal)
       origin  -- the starting point of the center of a helix, assumed to be at offset 0
       forward -- the direction in which the helix propagates
-      normal  -- a direction perpendicular to forward which represents the angle to the backbone at offset 0
+      normal  -- a direction perpendicular to forward which represents the angle to the backbone at min_offset
           for the forward Domain on the Helix.
   */
   var group = design.groups[helix.group]!;
@@ -506,8 +506,9 @@ OxdnaSystem convert_design_to_oxdna_system(Design design, [List<Strand>? strands
   // propagate the modifier so it stays consistent across domains
   for (int idx in design.helices.keys) {
     var helix = design.helices[idx]!;
-    for (int offset = helix.min_offset + 1; offset < helix.max_offset; offset++) {
-      mod_map[idx]![offset] += mod_map[idx]![offset - 1];
+    // mod_map[idx] is indexed by offset relative to helix.min_offset
+    for (int i = 1; i < helix.max_offset - helix.min_offset; i++) {
+      mod_map[idx]![i] += mod_map[idx]![i - 1];
     }
   }
 
@@ -558,13 +559,15 @@ OxdnaSystem convert_design_to_oxdna_system(Design design, [List<Strand>? strands
         for (int offset = domain.start; offset < domain.end; offset++) {
           if (!deletions.contains(offset)) {
             var mod = mod_map[domain.helix]![offset - helix.min_offset];
+            // helix roll is defined at min_offset, so count rotation from there
+            var num_rotations = offset - helix.min_offset + mod;
 
             // we have to check insertions first because they affect the index
             if (insertions.containsKey(offset)) {
               int num = insertions[offset]!;
               for (int i = 0; i < num; i++) {
                 var cen = origin + forward * (offset + mod - num + i) * geometry.rise_per_base_pair * NM_TO_OX_UNITS;
-                var norm = normal.rotate(step_rot * (offset + mod - num + i), forward);
+                var norm = normal.rotate(step_rot * (num_rotations - num + i), forward);
                 var forw = domain.forward ? -forward : forward;
                 var nuc = OxdnaNucleotide(cen, norm, forw, seq[index]);
                 ox_strand.nucleotides.add(nuc);
@@ -573,7 +576,7 @@ OxdnaSystem convert_design_to_oxdna_system(Design design, [List<Strand>? strands
             }
 
             var cen = origin + forward * (offset + mod) * geometry.rise_per_base_pair * NM_TO_OX_UNITS;
-            var norm = normal.rotate(step_rot * (offset + mod), forward);
+            var norm = normal.rotate(step_rot * num_rotations, forward);
             var forw = domain.forward ? -forward : forward;
             var nuc = OxdnaNucleotide(cen, norm, forw, seq[index]);
             ox_strand.nucleotides.add(nuc);
@@ -681,7 +684,8 @@ List<OxdnaNucleotide> _compute_extension_nucleotides({
   // rotate normal by angle about the forward vector to get vector pointing at backbone at attached_offset
   var mod = mod_map[adj_dom.helix]![offset - adj_helix.min_offset];
   var cen = origin_ + forward * (offset + mod) * geometry.rise_per_base_pair * NM_TO_OX_UNITS;
-  var norm = normal.rotate(step_rot * (offset + mod), forward);
+  // helix roll is defined at min_offset, so count rotation from there
+  var norm = normal.rotate(step_rot * (offset - adj_helix.min_offset + mod), forward);
   // note oxDNA n vector points 3' to 5' opposite of scadnano forward vector
   var forw = adj_dom.forward ? -forward : forward;
   var ext = is_5p ? strand.substrands.first : strand.substrands.last;

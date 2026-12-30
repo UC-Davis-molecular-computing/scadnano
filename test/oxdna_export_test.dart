@@ -864,4 +864,60 @@ main() {
       expect([for (var nuc in nucleotides) int.parse(nuc[3])], [for (var n5 in expected_n5) n5 ?? -1]);
     });
   });
+
+  // shifting a design along its helices, including min_offset, should only translate the nucleotides
+  group('oxdna_export_nonzero_min_offset', () {
+    const eps = 0.0000001;
+
+    OxdnaSystem shifted_system(int shift) {
+      var helices = [
+        for (int i = 0; i < 2; i++)
+          Helix(idx: i, min_offset: shift, max_offset: shift + 20, roll: 30, grid: Grid.square),
+      ];
+      var design = Design(helices: helices, grid: Grid.square);
+      design = design
+          .draw_strand(0, shift)
+          .extension_5p(3)
+          .move(16)
+          .cross(1)
+          .move(-16)
+          .extension_3p(3)
+          .add_deletion(0, shift + 4)
+          .add_insertion(0, shift + 6, 3)
+          .add_insertion(1, shift + 15, 2)
+          .commit();
+      design = design
+          .draw_strand(0, shift + 16)
+          .move(-16)
+          .add_deletion(0, shift + 4)
+          .add_insertion(0, shift + 6, 3)
+          .commit();
+      return convert_design_to_oxdna_system(design);
+    }
+
+    void expect_close(OxdnaVector actual, OxdnaVector expected) {
+      expect(actual.x, closeTo(expected.x, eps));
+      expect(actual.y, closeTo(expected.y, eps));
+      expect(actual.z, closeTo(expected.z, eps));
+    }
+
+    for (int shift in [2, -3, 25]) {
+      test('shift_${shift}', () {
+        var expected_system = shifted_system(0);
+        var actual_system = shifted_system(shift);
+        var translation = OxdnaVector(0, 0, shift * 0.332 * NM_TO_OX_UNITS);
+        expect(actual_system.strands.length, expected_system.strands.length);
+        for (int i = 0; i < expected_system.strands.length; i++) {
+          var expected_nucs = expected_system.strands[i].nucleotides;
+          var actual_nucs = actual_system.strands[i].nucleotides;
+          expect(actual_nucs.length, expected_nucs.length);
+          for (int j = 0; j < expected_nucs.length; j++) {
+            expect_close(actual_nucs[j].center, expected_nucs[j].center + translation);
+            expect_close(actual_nucs[j].normal, expected_nucs[j].normal);
+            expect_close(actual_nucs[j].forward, expected_nucs[j].forward);
+          }
+        }
+      });
+    }
+  });
 }
