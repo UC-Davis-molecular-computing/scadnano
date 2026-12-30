@@ -74,6 +74,11 @@ class DesignMainStrandsMovingComponent extends UiComponent2<DesignMainStrandsMov
     if (strands_move == null || current_group == null || original_helices_view_order_inverse == null) {
       return null;
     }
+    // Pressing the mouse on a strand starts a move. Don't draw anything on top of the strand until it actually
+    // moves, or else a click's mouse up event goes to what is drawn here instead of to the strand (issue #1214).
+    if (!strands_move.is_nontrivial && !strands_move.copy) {
+      return null;
+    }
     int key = 0;
     return (Dom.g()..className = 'strands-moving-main-view' + (strands_move.allowable ? '' : ' disallowed'))([
       for (var strand in strands_move.strands_moving)

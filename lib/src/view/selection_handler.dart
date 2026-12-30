@@ -22,6 +22,7 @@ import 'package:scadnano_state_actions/src/util_state.dart' as util_state;
 /// Call this from view components instead of selectable.handle_selection_mouse_down.
 void handle_selection_mouse_down(Selectable selectable, MouseEvent event) {
   if (event.button == constants.LEFT_CLICK_BUTTON) {
+    _mouse_down_position = event.client;
     if (event.ctrlKey || event.metaKey) {
       app.dispatch(actions.Select(selectable, toggle: true));
     } else {
@@ -29,6 +30,18 @@ void handle_selection_mouse_down(Selectable selectable, MouseEvent event) {
     }
   }
 }
+
+/// Where the mouse was last pressed on a [Selectable], in client coordinates.
+Point<num>? _mouse_down_position;
+
+/// Whether the mouse moved between being pressed on a [Selectable] and [event].
+/// Unlike [AppUIState.selection_is_moving], this is also true if strands or domains were dragged only to places
+/// where they cannot go, since then the address in the state does not change.
+bool mouse_dragged_since_down(MouseEvent event) =>
+    _mouse_down_position != null && _mouse_down_position!.distanceTo(event.client) > _MAX_CLICK_DISTANCE;
+
+/// Pixels the mouse can move while pressed and still count as a click.
+const _MAX_CLICK_DISTANCE = 4;
 
 /// Handles mouse up for selection on any [Selectable].
 /// Call this from view components instead of selectable.handle_selection_mouse_up.

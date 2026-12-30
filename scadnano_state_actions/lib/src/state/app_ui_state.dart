@@ -47,6 +47,14 @@ abstract class AppUIState with BuiltJsonSerializable implements Built<AppUIState
 
   bool get dna_ends_are_moving;
 
+  /// Whether the user is dragging or copying strands, or dragging domains or DNA ends.
+  /// [strands_move] and [domains_move] are set as soon as the mouse is pressed on a strand or domain, so
+  /// being non-null is not enough to tell a drag from a click.
+  bool get selection_is_moving =>
+      (strands_move != null && (strands_move!.is_nontrivial || strands_move!.copy)) ||
+      (domains_move != null && domains_move!.is_nontrivial) ||
+      dna_ends_are_moving;
+
   bool get helix_group_is_moving;
 
   bool get show_load_dialog;
