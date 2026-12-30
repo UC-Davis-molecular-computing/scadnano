@@ -555,7 +555,10 @@ This is the text displayed in the scadnano web interface to depict the modificat
 
 String tooltip_vendor_code_textfield = '''\
 This is the "vendor code" of the modification, for instance /5Biosg/ for 5' biotin when ordering
-from the vendor IDT DNA.''';
+from the vendor IDT DNA. 
+
+All modifications of the same type (5', 3', or internal) with the same vendor code are the same 
+modification, so if another one has this vendor code, then it is changed to match this one.''';
 
 String tooltip_connector_length_textfield = '''\
 The number of lines in the "connector" displayed to separate the modification "display text" 
