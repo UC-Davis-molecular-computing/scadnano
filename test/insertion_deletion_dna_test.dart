@@ -273,6 +273,29 @@ main() {
       });
     }
 
+    // issue #1233
+    test('other_domain_with_insertion_outside_of_it_is_unchanged', () {
+      var design = empty_design()
+          .draw_strand(0, 0)
+          .move(8)
+          .cross(1)
+          .move(-8)
+          .with_sequence('ACGTACGTACGTACGT')
+          .commit();
+      var strand = design.strands[0];
+      // designs saved before issue #1180 was fixed can have this
+      var domain = strand.domains[1].rebuild((b) => b..insertions.replace([Insertion(20, 1)]));
+      strand = strand.rebuild(
+        (b) => b
+          ..substrands[1] = domain.set_dna_sequence('ACGTACGTG')
+          ..modifications_int.replace({16: mods[0]}),
+      );
+      design = design.rebuild((b) => b..strands[0] = strand.initialize());
+      strand = move_ends(design, [(0, true)], 2).design.strands[0];
+      expect(strand.dna_sequence, 'GTACGTACGTACGTG');
+      expect(strand.modifications_int.toMap(), {14: mods[0]});
+    });
+
     // issue #1180
     test('both_ends_move_right_past_insertion', () {
       var design = empty_design().draw_strand(0, 4).move(8).with_insertion(6, 1).with_sequence('ACGTACGTA').commit();
