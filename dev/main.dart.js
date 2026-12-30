@@ -19825,7 +19825,7 @@
       return strand.rebuild$1(new A.one_strand_domains_move_commit_reducer_closure(substrands));
     },
     strands_dna_ends_move_commit_reducer(strands, state, action) {
-      var move, t1, strands_builder, t2, strands_affected, t3, t4, t5, t6, t7, t8, records, moved_strands, _0_0, t9, t10, t11, _i, record, offset, strand_idx, ss_idx, t12, t13, strand, substrand, substrand_builder, t14, t15, strand0, i, _s5_ = "_list";
+      var move, t1, strands_builder, t2, strands_affected, t3, t4, t5, t6, t7, t8, records, moved_strands, _0_0, t9, t10, t11, _i, record, offset, strand_idx, ss_idx, t12, t13, strand, substrand, substrand_builder, t14, t15, strand0, i, new_domain, _s5_ = "_list";
       type$.BuiltList_Strand._as(strands);
       type$.AppState._as(state);
       move = type$.DNAEndsMoveCommit._as(action).dna_ends_move;
@@ -19978,7 +19978,9 @@
             t9 = new A.DomainBuilder();
             t9._domain$_$v = substrand;
             t6._as(t8).call$1(t9);
-            strand = A.replace_domain_keeping_bases(strand, i, t9._domain$_build$0());
+            new_domain = t9._domain$_build$0();
+            if (!new_domain.$eq(0, substrand))
+              strand = A.replace_domain_keeping_bases(strand, i, new_domain);
           }
         }
         strand0 = strand._rebuild_substrands_with_new_fields_based_on_strand$1(strand._rebuild_substrands_with_new_dna_sequences_based_on_strand$1(strand));
@@ -33456,6 +33458,17 @@
       if (!(t2 >= 0 && t2 < t1.length))
         return A.ioore(t1, t2);
       mod = t1[t2];
+      if (is_5p === t3)
+        if (B.JSArray_methods.contains$1(adj_dom.deletions._list, offset))
+          ++mod;
+        else {
+          t1 = adj_dom.get$insertion_offset_to_length()._map$_map.$index(0, offset);
+          if (t1 == null)
+            t1 = 0;
+          if (typeof t1 !== "number")
+            return A.iae(t1);
+          mod -= t1;
+        }
       cen = origin_.$add(0, $forward.$mul(0, offset + mod).$mul(0, geometry.rise_per_base_pair).$mul(0, 1.173984503404555));
       norm = normal.rotate$2(0, -360 / geometry.bases_per_turn * (t2 + mod), $forward);
       forw = t3 ? $forward.$negate(0) : $forward;
@@ -39140,6 +39153,208 @@
     },
     __$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps: function __$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps() {
     },
+    handle_selection_mouse_down(selectable, $event) {
+      var t2, t3, t4,
+        t1 = $event.button;
+      t1.toString;
+      if (t1 === 0) {
+        t1 = $.$get$_click_detector();
+        t2 = $event.clientX;
+        t2.toString;
+        t3 = $event.clientY;
+        t3.toString;
+        t4 = type$.Point_num;
+        t1._down_position = t4._as(new A.Point(t2, t3, t4));
+        t1._dragged = false;
+        A._listen_for_mouse_moves();
+        t1 = $event.ctrlKey;
+        t1.toString;
+        if (!t1) {
+          t1 = $event.metaKey;
+          t1.toString;
+        } else
+          t1 = true;
+        if (t1)
+          $.__app._readField$0().dispatch$1(A.Select_Select(selectable, false, true));
+        else
+          $.__app._readField$0().dispatch$1(A.Select_Select(selectable, false, false));
+      }
+    },
+    _listen_for_mouse_moves() {
+      if ($._listening_for_mouse_moves)
+        return;
+      $._listening_for_mouse_moves = true;
+      var t1 = window;
+      t1.toString;
+      B.Window_methods.addEventListener$3(t1, "pointermove", new A._listen_for_mouse_moves_closure(), true);
+    },
+    handle_selection_mouse_up(selectable, $event) {
+      var t2,
+        t1 = $event.button;
+      t1.toString;
+      if (t1 === 0) {
+        t1 = $event.ctrlKey;
+        t1.toString;
+        t2 = true;
+        if (!t1) {
+          t1 = $event.metaKey;
+          t1.toString;
+          if (!t1) {
+            t1 = $event.shiftKey;
+            t1.toString;
+          } else
+            t1 = t2;
+        } else
+          t1 = t2;
+        if (!t1)
+          $.__app._readField$0().dispatch$1(A.Select_Select(selectable, true, false));
+      }
+    },
+    end_type_selectable(end) {
+      var t3, _s5_ = "store", _s6_ = "_state",
+        t1 = end.is_5p,
+        t2 = false;
+      if (t1)
+        if (end.substrand_is_first) {
+          t2 = $.__app._readField$0().__App_store_F;
+          t2 === $ && A.throwLateFieldNI(_s5_);
+          t2 = t2.__Store__state_A;
+          t2 === $ && A.throwLateFieldNI(_s6_);
+          t2 = t2.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_5p_strand);
+        }
+      t3 = true;
+      if (!t2) {
+        t2 = false;
+        if (t1)
+          if (!end.substrand_is_first) {
+            t2 = $.__app._readField$0().__App_store_F;
+            t2 === $ && A.throwLateFieldNI(_s5_);
+            t2 = t2.__Store__state_A;
+            t2 === $ && A.throwLateFieldNI(_s6_);
+            t2 = t2.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_5p_domain);
+          }
+        if (!t2) {
+          t1 = !t1;
+          t2 = false;
+          if (t1)
+            if (end.substrand_is_last) {
+              t2 = $.__app._readField$0().__App_store_F;
+              t2 === $ && A.throwLateFieldNI(_s5_);
+              t2 = t2.__Store__state_A;
+              t2 === $ && A.throwLateFieldNI(_s6_);
+              t2 = t2.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_3p_strand);
+            }
+          if (!t2)
+            if (t1)
+              if (!end.substrand_is_last) {
+                t1 = $.__app._readField$0().__App_store_F;
+                t1 === $ && A.throwLateFieldNI(_s5_);
+                t1 = t1.__Store__state_A;
+                t1 === $ && A.throwLateFieldNI(_s6_);
+                t1 = t1.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_3p_domain);
+              } else
+                t1 = false;
+            else
+              t1 = false;
+          else
+            t1 = t3;
+        } else
+          t1 = t3;
+      } else
+        t1 = t3;
+      return t1;
+    },
+    origami_type_selectable(selectable) {
+      var _s5_ = "store", _s6_ = "_state",
+        t1 = $.__app._readField$0().__App_store_F;
+      t1 === $ && A.throwLateFieldNI(_s5_);
+      t1 = t1.__Store__state_A;
+      t1 === $ && A.throwLateFieldNI(_s6_);
+      if (!t1.get$design().get$is_origami())
+        return true;
+      if (selectable.get$is_scaffold()) {
+        t1 = $.__app._readField$0().__App_store_F;
+        t1 === $ && A.throwLateFieldNI(_s5_);
+        t1 = t1.__Store__state_A;
+        t1 === $ && A.throwLateFieldNI(_s6_);
+        return t1.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_scaffold);
+      } else {
+        t1 = $.__app._readField$0().__App_store_F;
+        t1 === $ && A.throwLateFieldNI(_s5_);
+        t1 = t1.__Store__state_A;
+        t1 === $ && A.throwLateFieldNI(_s6_);
+        return t1.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_staple);
+      }
+    },
+    ask_for_select_all_with_same_as_selected() {
+      var $async$goto = 0,
+        $async$completer = A._makeAsyncAwaitCompleter(type$.void),
+        $async$returnValue, selected_strands, all_traits, t2, t3, t4, items, idx, results, traits_for_selection, trait, t1;
+      var $async$ask_for_select_all_with_same_as_selected = A._wrapJsFunctionForAsync(function($async$errorCode, $async$result) {
+        if ($async$errorCode === 1)
+          return A._asyncRethrow($async$result, $async$completer);
+        for (;;)
+          switch ($async$goto) {
+            case 0:
+              // Function start
+              t1 = $.__app._readField$0().__App_store_F;
+              t1 === $ && A.throwLateFieldNI("store");
+              t1 = t1.__Store__state_A;
+              t1 === $ && A.throwLateFieldNI("_state");
+              t1 = t1.ui_state.selectables_store.get$selected_strands();
+              selected_strands = A.BuiltList_BuiltList$from(t1, t1.$ti._precomputed1);
+              if (selected_strands._list.length === 0) {
+                t1 = window;
+                t1.toString;
+                B.Window_methods.alert$1(t1, "No strands are selected. Select at least one strand before choosing this option.");
+                // goto return
+                $async$goto = 1;
+                break;
+              }
+              t1 = type$.SelectableTrait;
+              all_traits = A.List_List$from($.$get$_$values4(), true, t1);
+              t2 = all_traits.length;
+              t3 = t2 + 1;
+              t4 = A.List_List$filled(t3, null, false, type$.nullable_DialogItem);
+              t3 = A.List_List$filled(t3, false, false, type$.bool);
+              items = new A.FixedList(t4, t3, type$.FixedList_DialogItem);
+              for (idx = 0; idx < t2; ++idx) {
+                B.JSArray_methods.$indexSet(t4, idx, A.DialogCheckbox_DialogCheckbox(all_traits[idx].get$description(0), "", false));
+                B.JSArray_methods.$indexSet(t3, idx, true);
+              }
+              items._util_state$_set$2(t2, A.DialogCheckbox_DialogCheckbox("(Exclude scaffold(s))", "If checked, then only strands that are not scaffolds will be selected.\nHowever, *currently* selected scaffold strands will remain selected.", false));
+              $async$goto = 3;
+              return A._asyncAwait(A.dialog(A.Dialog_Dialog(B.Set_empty, B.Map_empty3, B.Map_empty3, B.Map_empty4, items, B.List_empty3, A.dialog_Dialog_identity_function$closure(), "Select all strands with same traits as currently selected strand(s)", B.DialogType_X4C, true)), $async$ask_for_select_all_with_same_as_selected);
+            case 3:
+              // returning from await.
+              results = $async$result;
+              if (results == null) {
+                // goto return
+                $async$goto = 1;
+                break;
+              }
+              traits_for_selection = A._setArrayType([], type$.JSArray_SelectableTrait);
+              for (t3 = J.getInterceptor$asx(results), t4 = type$.DialogCheckbox, idx = 0; idx < t2; ++idx) {
+                trait = all_traits[idx];
+                if (t4._as(t3.$index(results, idx)).value)
+                  B.JSArray_methods.add$1(traits_for_selection, trait);
+              }
+              t2 = t4._as(t3.$index(results, t2));
+              t1 = A._BuiltList$of(traits_for_selection, t1);
+              $.__app._readField$0().dispatch$1(new A._$SelectAllStrandsWithSameAsSelected(selected_strands, t1, t2.value));
+            case 1:
+              // return
+              return A._asyncReturn($async$returnValue, $async$completer);
+          }
+      });
+      return A._asyncStartSync($async$ask_for_select_all_with_same_as_selected, $async$completer);
+    },
+    ClickDetector: function ClickDetector() {
+      this._down_position = null;
+      this._dragged = false;
+    },
+    _listen_for_mouse_moves_closure: function _listen_for_mouse_moves_closure() {
+    },
     _$SelectionRopeView(backingProps) {
       return A._$$SelectionRopeViewProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
@@ -43354,204 +43569,6 @@
         self.set_zoom_speed(action.speed);
       next.call$1(action);
     },
-    handle_selection_mouse_down(selectable, $event) {
-      var t2,
-        t1 = $event.button;
-      t1.toString;
-      if (t1 === 0) {
-        t1 = $event.clientX;
-        t1.toString;
-        t2 = $event.clientY;
-        t2.toString;
-        $._mouse_down_position = new A.Point(t1, t2, type$.Point_num);
-        t1 = $event.ctrlKey;
-        t1.toString;
-        if (!t1) {
-          t1 = $event.metaKey;
-          t1.toString;
-        } else
-          t1 = true;
-        if (t1)
-          $.__app._readField$0().dispatch$1(A.Select_Select(selectable, false, true));
-        else
-          $.__app._readField$0().dispatch$1(A.Select_Select(selectable, false, false));
-      }
-    },
-    mouse_dragged_since_down($event) {
-      var t2, t3,
-        t1 = $._mouse_down_position;
-      if (t1 != null) {
-        t2 = $event.clientX;
-        t2.toString;
-        t3 = $event.clientY;
-        t3.toString;
-        t3 = t1.distanceTo$1(new A.Point(t2, t3, type$.Point_num)) > 4;
-        t1 = t3;
-      } else
-        t1 = false;
-      return t1;
-    },
-    handle_selection_mouse_up(selectable, $event) {
-      var t2,
-        t1 = $event.button;
-      t1.toString;
-      if (t1 === 0) {
-        t1 = $event.ctrlKey;
-        t1.toString;
-        t2 = true;
-        if (!t1) {
-          t1 = $event.metaKey;
-          t1.toString;
-          if (!t1) {
-            t1 = $event.shiftKey;
-            t1.toString;
-          } else
-            t1 = t2;
-        } else
-          t1 = t2;
-        if (!t1)
-          $.__app._readField$0().dispatch$1(A.Select_Select(selectable, true, false));
-      }
-    },
-    end_type_selectable(end) {
-      var t3, _s5_ = "store", _s6_ = "_state",
-        t1 = end.is_5p,
-        t2 = false;
-      if (t1)
-        if (end.substrand_is_first) {
-          t2 = $.__app._readField$0().__App_store_F;
-          t2 === $ && A.throwLateFieldNI(_s5_);
-          t2 = t2.__Store__state_A;
-          t2 === $ && A.throwLateFieldNI(_s6_);
-          t2 = t2.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_5p_strand);
-        }
-      t3 = true;
-      if (!t2) {
-        t2 = false;
-        if (t1)
-          if (!end.substrand_is_first) {
-            t2 = $.__app._readField$0().__App_store_F;
-            t2 === $ && A.throwLateFieldNI(_s5_);
-            t2 = t2.__Store__state_A;
-            t2 === $ && A.throwLateFieldNI(_s6_);
-            t2 = t2.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_5p_domain);
-          }
-        if (!t2) {
-          t1 = !t1;
-          t2 = false;
-          if (t1)
-            if (end.substrand_is_last) {
-              t2 = $.__app._readField$0().__App_store_F;
-              t2 === $ && A.throwLateFieldNI(_s5_);
-              t2 = t2.__Store__state_A;
-              t2 === $ && A.throwLateFieldNI(_s6_);
-              t2 = t2.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_3p_strand);
-            }
-          if (!t2)
-            if (t1)
-              if (!end.substrand_is_last) {
-                t1 = $.__app._readField$0().__App_store_F;
-                t1 === $ && A.throwLateFieldNI(_s5_);
-                t1 = t1.__Store__state_A;
-                t1 === $ && A.throwLateFieldNI(_s6_);
-                t1 = t1.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_end_3p_domain);
-              } else
-                t1 = false;
-            else
-              t1 = false;
-          else
-            t1 = t3;
-        } else
-          t1 = t3;
-      } else
-        t1 = t3;
-      return t1;
-    },
-    origami_type_selectable(selectable) {
-      var _s5_ = "store", _s6_ = "_state",
-        t1 = $.__app._readField$0().__App_store_F;
-      t1 === $ && A.throwLateFieldNI(_s5_);
-      t1 = t1.__Store__state_A;
-      t1 === $ && A.throwLateFieldNI(_s6_);
-      if (!t1.get$design().get$is_origami())
-        return true;
-      if (selectable.get$is_scaffold()) {
-        t1 = $.__app._readField$0().__App_store_F;
-        t1 === $ && A.throwLateFieldNI(_s5_);
-        t1 = t1.__Store__state_A;
-        t1 === $ && A.throwLateFieldNI(_s6_);
-        return t1.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_scaffold);
-      } else {
-        t1 = $.__app._readField$0().__App_store_F;
-        t1 === $ && A.throwLateFieldNI(_s5_);
-        t1 = t1.__Store__state_A;
-        t1 === $ && A.throwLateFieldNI(_s6_);
-        return t1.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_staple);
-      }
-    },
-    ask_for_select_all_with_same_as_selected() {
-      var $async$goto = 0,
-        $async$completer = A._makeAsyncAwaitCompleter(type$.void),
-        $async$returnValue, selected_strands, all_traits, t2, t3, t4, items, idx, results, traits_for_selection, trait, t1;
-      var $async$ask_for_select_all_with_same_as_selected = A._wrapJsFunctionForAsync(function($async$errorCode, $async$result) {
-        if ($async$errorCode === 1)
-          return A._asyncRethrow($async$result, $async$completer);
-        for (;;)
-          switch ($async$goto) {
-            case 0:
-              // Function start
-              t1 = $.__app._readField$0().__App_store_F;
-              t1 === $ && A.throwLateFieldNI("store");
-              t1 = t1.__Store__state_A;
-              t1 === $ && A.throwLateFieldNI("_state");
-              t1 = t1.ui_state.selectables_store.get$selected_strands();
-              selected_strands = A.BuiltList_BuiltList$from(t1, t1.$ti._precomputed1);
-              if (selected_strands._list.length === 0) {
-                t1 = window;
-                t1.toString;
-                B.Window_methods.alert$1(t1, "No strands are selected. Select at least one strand before choosing this option.");
-                // goto return
-                $async$goto = 1;
-                break;
-              }
-              t1 = type$.SelectableTrait;
-              all_traits = A.List_List$from($.$get$_$values4(), true, t1);
-              t2 = all_traits.length;
-              t3 = t2 + 1;
-              t4 = A.List_List$filled(t3, null, false, type$.nullable_DialogItem);
-              t3 = A.List_List$filled(t3, false, false, type$.bool);
-              items = new A.FixedList(t4, t3, type$.FixedList_DialogItem);
-              for (idx = 0; idx < t2; ++idx) {
-                B.JSArray_methods.$indexSet(t4, idx, A.DialogCheckbox_DialogCheckbox(all_traits[idx].get$description(0), "", false));
-                B.JSArray_methods.$indexSet(t3, idx, true);
-              }
-              items._util_state$_set$2(t2, A.DialogCheckbox_DialogCheckbox("(Exclude scaffold(s))", "If checked, then only strands that are not scaffolds will be selected.\nHowever, *currently* selected scaffold strands will remain selected.", false));
-              $async$goto = 3;
-              return A._asyncAwait(A.dialog(A.Dialog_Dialog(B.Set_empty, B.Map_empty3, B.Map_empty3, B.Map_empty4, items, B.List_empty3, A.dialog_Dialog_identity_function$closure(), "Select all strands with same traits as currently selected strand(s)", B.DialogType_X4C, true)), $async$ask_for_select_all_with_same_as_selected);
-            case 3:
-              // returning from await.
-              results = $async$result;
-              if (results == null) {
-                // goto return
-                $async$goto = 1;
-                break;
-              }
-              traits_for_selection = A._setArrayType([], type$.JSArray_SelectableTrait);
-              for (t3 = J.getInterceptor$asx(results), t4 = type$.DialogCheckbox, idx = 0; idx < t2; ++idx) {
-                trait = all_traits[idx];
-                if (t4._as(t3.$index(results, idx)).value)
-                  B.JSArray_methods.add$1(traits_for_selection, trait);
-              }
-              t2 = t4._as(t3.$index(results, t2));
-              t1 = A._BuiltList$of(traits_for_selection, t1);
-              $.__app._readField$0().dispatch$1(new A._$SelectAllStrandsWithSameAsSelected(selected_strands, t1, t2.value));
-            case 1:
-              // return
-              return A._asyncReturn($async$returnValue, $async$completer);
-          }
-      });
-      return A._asyncStartSync($async$ask_for_select_all_with_same_as_selected, $async$completer);
-    },
     isAllTheSame(iter) {
       var firstValue, t1, t2, value;
       if (iter.get$length(0) === 0)
@@ -47270,7 +47287,7 @@
       t2 = this.span;
       t1.firstChild ? t1.removeChild(t2) : t1.appendChild(t2);
     },
-    $signature: 881
+    $signature: 882
   };
   A._AsyncRun__scheduleImmediateJsOverride_internalCallback.prototype = {
     call$0() {
@@ -47380,7 +47397,7 @@
     call$2(errorCode, result) {
       this.$protected(A._asInt(errorCode), result);
     },
-    $signature: 573
+    $signature: 574
   };
   A._SyncStarIterator.prototype = {
     get$current(_) {
@@ -67632,7 +67649,7 @@
     call$1(key) {
       return B.JSString_methods.get$hashCode(A._asString(key).toLowerCase());
     },
-    $signature: 558
+    $signature: 559
   };
   A.BaseResponse.prototype = {
     BaseResponse$7$contentLength$headers$isRedirect$persistentConnection$reasonPhrase$request(statusCode, contentLength, headers, isRedirect, persistentConnection, reasonPhrase, request) {
@@ -67798,13 +67815,13 @@
     $defaultValues() {
       return [null];
     },
-    $signature: 561
+    $signature: 562
   };
   A._bodyToStream_closure.prototype = {
     call$1(listener) {
       return A._readStreamBody(this.request, this.response, type$.MultiStreamController_List_int._as(listener));
     },
-    $signature: 566
+    $signature: 567
   };
   A._readStreamBody_closure.prototype = {
     call$0() {
@@ -68034,7 +68051,7 @@
       scanner.expectDone$0();
       return A.MediaType$(t4, t5, parameters);
     },
-    $signature: 570
+    $signature: 571
   };
   A.MediaType_toString_closure.prototype = {
     call$2(attribute, value) {
@@ -68163,7 +68180,7 @@
         $parent._children.$indexSet(0, thisName, t1);
       return t1;
     },
-    $signature: 574
+    $signature: 575
   };
   A.DomProps.prototype = {
     set$componentFactory(componentFactory) {
@@ -68308,7 +68325,7 @@
     call$0() {
       return new A._$ErrorBoundaryComponent(null);
     },
-    $signature: 575
+    $signature: 576
   };
   A._$$ErrorBoundaryProps.prototype = {
     get$componentFactory() {
@@ -68623,7 +68640,7 @@
     call$0() {
       return new A._$RecoverableErrorBoundaryComponent(A._setArrayType([], type$.JSArray_String), A._setArrayType([], type$.JSArray_ReactErrorInfo), null);
     },
-    $signature: 590
+    $signature: 591
   };
   A._$$RecoverableErrorBoundaryProps.prototype = {
     get$componentFactory() {
@@ -69127,7 +69144,7 @@
       type$.ConsumedProps._as(consumedProps);
       return consumedProps.get$keys(consumedProps);
     },
-    $signature: 592
+    $signature: 593
   };
   A.UiStatefulComponent2.prototype = {};
   A.UiStatefulMixin2.prototype = {
@@ -69214,7 +69231,7 @@
     call$1(props) {
       return A.jsBackingMapOrJsCopy(props instanceof A.UiProps ? props.get$props(props) : props);
     },
-    $signature: 612
+    $signature: 613
   };
   A.connect_wrapWithConnect_jsPropsToTProps.prototype = {
     call$1(jsProps) {
@@ -69235,7 +69252,7 @@
     call$2(dartFunction, count) {
       return this.call$1$2(dartFunction, count, type$.Function);
     },
-    $signature: 613
+    $signature: 614
   };
   A.connect_wrapWithConnect_handleMapStateToProps.prototype = {
     call$1(jsState) {
@@ -69264,7 +69281,7 @@
       t2 = _this.TReduxState;
       return _this.allowInteropWithArgCount.call$1$2(new A.connect_wrapWithConnect_handleMakeMapStateToProps_handleMakeMapStateToPropsFactory(_this.jsMapFromProps, t1.call$2(A.DartValueWrapper_unwrapIfNeeded0(initialJsState, t2), _this.jsPropsToTProps.call$1(initialJsOwnProps)), t2), 1, type$.JsMap_Function_nullable_Object);
     },
-    $signature: 967
+    $signature: 968
   };
   A.connect_wrapWithConnect_handleMakeMapStateToProps_handleMakeMapStateToPropsFactory.prototype = {
     call$1(jsState) {
@@ -73598,7 +73615,7 @@
       b.get$_helix_group_move$_$this().set$_current_mouse_point(t1);
       return b;
     },
-    $signature: 597
+    $signature: 598
   };
   A.helix_group_move_commit_global_reducer_closure.prototype = {
     call$1(b) {
@@ -73620,13 +73637,13 @@
       t1._strand$_$v = type$.Strand._as(s);
       return t1;
     },
-    $signature: 608
+    $signature: 609
   };
   A.inline_insertions_deletions_reducer_closure0.prototype = {
     call$1(b) {
       return type$.StrandBuilder._as(b)._strand$_build$0();
     },
-    $signature: 611
+    $signature: 612
   };
   A.inline_insertions_deletions_reducer_closure1.prototype = {
     call$1(b) {
@@ -73780,7 +73797,7 @@
       s.get$_safeSet().removeWhere$1(0, t1);
       return null;
     },
-    $signature: 622
+    $signature: 623
   };
   A.load_dna_file_reducer__closure0.prototype = {
     call$1(idx) {
@@ -73821,7 +73838,7 @@
       u.get$storables().get$side_selected_helix_idxs().replace$1(0, t1.side_selected_helix_idxs);
       return u;
     },
-    $signature: 699
+    $signature: 700
   };
   A._update_mouseover_datas_with_helix_rotation_closure.prototype = {
     call$1(h) {
@@ -73835,7 +73852,7 @@
       m.get$helix()._helix$_$v = this.new_helix;
       return m;
     },
-    $signature: 718
+    $signature: 719
   };
   A.nick_reducer_closure.prototype = {
     call$1(d) {
@@ -73952,7 +73969,7 @@
         return t1 ? -1 : 1;
       return end1.get$offset_inclusive() - end2.get$offset_inclusive();
     },
-    $signature: 882
+    $signature: 883
   };
   A._join_strands_with_crossover_closure.prototype = {
     call$1(b) {
@@ -73984,7 +74001,7 @@
       p.get$_potential_crossover$_$this().set$_potential_crossover$_current_point(t1);
       return p;
     },
-    $signature: 943
+    $signature: 944
   };
   A.select_all_selectables_reducer_closure.prototype = {
     call$1(domain) {
@@ -110008,6 +110025,10 @@
       var t1 = this._domain$__select_mode;
       return t1 == null ? this._domain$__select_mode = A.Domain.prototype.get$select_mode.call(this) : t1;
     },
+    get$insertion_offset_to_length() {
+      var t1 = this.__insertion_offset_to_length;
+      return t1 == null ? this.__insertion_offset_to_length = A.Domain.prototype.get$insertion_offset_to_length.call(this) : t1;
+    },
     get$dnaend_start() {
       var t1 = this.__dnaend_start;
       return t1 == null ? this.__dnaend_start = A.Domain.prototype.get$dnaend_start.call(this) : t1;
@@ -128016,7 +128037,7 @@
       }
     },
     handle_click_up$1(event_syn) {
-      var t1, t2, t3, _s5_ = "store", _s6_ = "_state";
+      var t1, t2, t3, t4, _s5_ = "store", _s6_ = "_state";
       type$.SyntheticPointerEvent._as(event_syn);
       t1 = J.getInterceptor$x(event_syn);
       if (J.$eq$(J.get$button$x(t1.get$nativeEvent(event_syn)), 0)) {
@@ -128043,14 +128064,26 @@
           t2 = t3.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_strand) && A.origami_type_selectable(t2);
         } else
           t2 = false;
+        t3 = false;
         if (t2) {
           t2 = $.__app._readField$0().__App_store_F;
           t2 === $ && A.throwLateFieldNI(_s5_);
           t2 = t2.__Store__state_A;
           t2 === $ && A.throwLateFieldNI(_s6_);
-          t2 = !t2.ui_state.get$selection_is_moving() && !A.mouse_dragged_since_down(type$.MouseEvent._as(t1.get$nativeEvent(event_syn)));
+          if (!t2.ui_state.get$selection_is_moving()) {
+            t2 = type$.MouseEvent._as(t1.get$nativeEvent(event_syn));
+            t3 = $.$get$_click_detector();
+            t4 = t2.clientX;
+            t4.toString;
+            t2 = t2.clientY;
+            t2.toString;
+            t3.mouse_move$1(new A.Point(t4, t2, type$.Point_num));
+            t3 = !t3._dragged;
+            t2 = t3;
+          } else
+            t2 = t3;
         } else
-          t2 = false;
+          t2 = t3;
         if (t2)
           A.handle_selection_mouse_up(this.___$DesignMainStrandComponent__cachedTypedProps_A.get$strand(), type$.MouseEvent._as(t1.get$nativeEvent(event_syn)));
       }
@@ -131949,7 +131982,7 @@
       }
     },
     handle_click_up$1(event_syn) {
-      var t1, t2, t3, _s5_ = "store", _s6_ = "_state";
+      var t1, t2, t3, t4, _s5_ = "store", _s6_ = "_state";
       type$.SyntheticPointerEvent._as(event_syn);
       t1 = J.getInterceptor$x(event_syn);
       if (J.$eq$(J.get$button$x(t1.get$nativeEvent(event_syn)), 0)) {
@@ -131976,14 +132009,26 @@
           t2 = t3.ui_state.storables.select_mode_state.modes._set.contains$1(0, B.SelectModeChoice_domain) && A.origami_type_selectable(t2);
         } else
           t2 = false;
+        t3 = false;
         if (t2) {
           t2 = $.__app._readField$0().__App_store_F;
           t2 === $ && A.throwLateFieldNI(_s5_);
           t2 = t2.__Store__state_A;
           t2 === $ && A.throwLateFieldNI(_s6_);
-          t2 = !t2.ui_state.get$selection_is_moving() && !A.mouse_dragged_since_down(type$.MouseEvent._as(t1.get$nativeEvent(event_syn)));
+          if (!t2.ui_state.get$selection_is_moving()) {
+            t2 = type$.MouseEvent._as(t1.get$nativeEvent(event_syn));
+            t3 = $.$get$_click_detector();
+            t4 = t2.clientX;
+            t4.toString;
+            t2 = t2.clientY;
+            t2.toString;
+            t3.mouse_move$1(new A.Point(t4, t2, type$.Point_num));
+            t3 = !t3._dragged;
+            t2 = t3;
+          } else
+            t2 = t3;
         } else
-          t2 = false;
+          t2 = t3;
         if (t2)
           A.handle_selection_mouse_up(this.___$DesignMainDomainComponent__cachedTypedProps_A.get$domain(0), type$.MouseEvent._as(t1.get$nativeEvent(event_syn)));
       }
@@ -141325,6 +141370,30 @@
   };
   A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps.prototype = {};
   A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps.prototype = {};
+  A.ClickDetector.prototype = {
+    mouse_move$1(position) {
+      var t1;
+      type$.Point_num._as(position);
+      t1 = this._down_position;
+      if (t1 != null && t1.distanceTo$1(position) > 4)
+        this._dragged = true;
+    }
+  };
+  A._listen_for_mouse_moves_closure.prototype = {
+    call$1($event) {
+      var t1, t2, t3;
+      $event = type$.MouseEvent._as(type$.Event._as($event));
+      if ($event.buttons !== 0) {
+        t1 = $.$get$_click_detector();
+        t2 = $event.clientX;
+        t2.toString;
+        t3 = $event.clientY;
+        t3.toString;
+        t1.mouse_move$1(new A.Point(t2, t3, type$.Point_num));
+      }
+    },
+    $signature: 551
+  };
   A.ConnectedSelectionRopeView_closure.prototype = {
     call$2(rope, props) {
       var t1;
@@ -141337,7 +141406,7 @@
       t1.set$is_main(props.get$is_main());
       return t1;
     },
-    $signature: 551
+    $signature: 552
   };
   A.SelectionRopeViewProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.SelectionRopeViewComponent.prototype = {
@@ -141399,7 +141468,7 @@
     call$0() {
       return new A._$SelectionRopeViewComponent(null);
     },
-    $signature: 552
+    $signature: 553
   };
   A._$$SelectionRopeViewProps.prototype = {
     get$componentFactory() {
@@ -141471,7 +141540,7 @@
       t6.$indexSet(t5, string$.StrandO, t2);
       return t1;
     },
-    $signature: 553
+    $signature: 554
   };
   A.StrandOrSubstrandColorPickerProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.StrandOrSubstrandColorPickerState.prototype = {$isMap: 1};
@@ -141658,13 +141727,13 @@
     call$1(strand) {
       return new A._$StrandOrSubstrandColorSet(type$.Strand._as(strand), null, this.color);
     },
-    $signature: 555
+    $signature: 556
   };
   A.StrandOrSubstrandColorPickerComponent_color_set_substrand_action_creator_closure.prototype = {
     call$2(strand, substrand) {
       return new A._$StrandOrSubstrandColorSet(strand, substrand, this.color);
     },
-    $signature: 556
+    $signature: 557
   };
   A.StrandOrSubstrandColorPickerComponent_batch_if_multiple_selected_strands_closure.prototype = {
     call$1(b) {
@@ -141681,7 +141750,7 @@
     call$0() {
       return new A._$StrandOrSubstrandColorPickerComponent(null);
     },
-    $signature: 557
+    $signature: 558
   };
   A._$$StrandOrSubstrandColorPickerProps.prototype = {
     get$componentFactory() {
@@ -142423,7 +142492,7 @@
         return null;
       return A._asStringQ(t1);
     },
-    $signature: 559
+    $signature: 560
   };
   A.Highlighter$__closure.prototype = {
     call$1(line) {
@@ -142431,7 +142500,7 @@
         t2 = A._arrayInstanceType(t1);
       return new A.WhereIterable(t1, t2._eval$1("bool(1)")._as(new A.Highlighter$___closure()), t2._eval$1("WhereIterable<1>")).get$length(0);
     },
-    $signature: 560
+    $signature: 561
   };
   A.Highlighter$___closure.prototype = {
     call$1(highlight) {
@@ -142447,21 +142516,21 @@
     call$1(line) {
       return type$._Line._as(line).url;
     },
-    $signature: 562
+    $signature: 563
   };
   A.Highlighter__collateLines_closure.prototype = {
     call$1(highlight) {
       var t1 = type$._Highlight._as(highlight).span.get$sourceUrl();
       return t1 == null ? new A.Object() : t1;
     },
-    $signature: 563
+    $signature: 564
   };
   A.Highlighter__collateLines_closure0.prototype = {
     call$2(highlight1, highlight2) {
       var t1 = type$._Highlight;
       return t1._as(highlight1).span.compareTo$1(0, t1._as(highlight2).span);
     },
-    $signature: 564
+    $signature: 565
   };
   A.Highlighter__collateLines_closure1.prototype = {
     call$1(entry) {
@@ -142507,7 +142576,7 @@
       }
       return lines;
     },
-    $signature: 565
+    $signature: 566
   };
   A.Highlighter__collateLines__closure.prototype = {
     call$1(highlight) {
@@ -142690,7 +142759,7 @@
       }
       return A._Highlight__normalizeEndOfLine(A._Highlight__normalizeTrailingNewline(A._Highlight__normalizeNewlines(newSpan)));
     },
-    $signature: 567
+    $signature: 568
   };
   A._Line.prototype = {
     toString$0(_) {
@@ -143290,7 +143359,7 @@
     call$2(value, element) {
       return A._asBool(value) && element == null;
     },
-    $signature: 571
+    $signature: 572
   };
   A.SpreadsheetTable.prototype = {};
   A.cellCoordsFromCellId_closure.prototype = {
@@ -143900,7 +143969,7 @@
       if (!((t1._didDispose.future._state & 30) !== 0 || t1._disposable$_state === B.DisposableState_2))
         t1._internalDisposables.remove$1(0, this.disposable);
     },
-    $signature: 572
+    $signature: 573
   };
   A.DisposableState.prototype = {
     _enumToString$0() {
@@ -144886,7 +144955,7 @@
     call$1(each) {
       return type$.XmlNode._as(each) instanceof A.XmlText;
     },
-    $signature: 576
+    $signature: 577
   };
   A.XmlVisitor.prototype = {};
   A.XmlWriter.prototype = {
@@ -145208,7 +145277,7 @@
       type$.XmlEventAttribute._as(attribute);
       return A.XmlAttribute$(A.XmlName_XmlName$fromString(attribute.name), attribute.value, attribute.attributeType);
     },
-    $signature: 577
+    $signature: 578
   };
   A.__XmlNodeDecoderSink_Object_XmlEventVisitor.prototype = {};
   A.XmlEvent.prototype = {
@@ -145562,7 +145631,7 @@
       var _null = null;
       return new A.XmlRawTextEvent(A._asString(each), this.$this.entityMapping, _null, _null, _null, _null);
     },
-    $signature: 593
+    $signature: 594
   };
   A.XmlEventParser_startElement_closure.prototype = {
     call$5(__wc0_formal, nameToken, attributes, __wc1_formal, closeElement) {
@@ -145573,7 +145642,7 @@
       A._asString(__wc1_formal);
       return new A.XmlStartElementEvent(nameToken, attributes, A._asString(closeElement) === "/>", _null, _null, _null, _null);
     },
-    $signature: 594
+    $signature: 595
   };
   A.XmlEventParser_attribute_closure.prototype = {
     call$3(__wc0_formal, $name, attribute) {
@@ -145582,7 +145651,7 @@
       type$.Record_2_String_and_XmlAttributeType._as(attribute);
       return new A.XmlEventAttribute($name, this.$this.entityMapping.decode$1(0, attribute._0), attribute._1, null);
     },
-    $signature: 595
+    $signature: 596
   };
   A.XmlEventParser_attributeAssignment_closure.prototype = {
     call$4(__wc0_formal, __wc1_formal, __wc2_formal, value) {
@@ -145591,7 +145660,7 @@
       A._asString(__wc2_formal);
       return type$.Record_2_String_and_XmlAttributeType._as(value);
     },
-    $signature: 596
+    $signature: 597
   };
   A.XmlEventParser_attributeValueDoubleQuote_closure.prototype = {
     call$3(__wc0_formal, value, __wc1_formal) {
@@ -145615,7 +145684,7 @@
     call$1(value) {
       return new A._Record_2(A._asString(value), B.XmlAttributeType_BDu);
     },
-    $signature: 598
+    $signature: 599
   };
   A.XmlEventParser_endElement_closure.prototype = {
     call$4(__wc0_formal, $name, __wc1_formal, __wc2_formal) {
@@ -145626,7 +145695,7 @@
       A._asString(__wc2_formal);
       return new A.XmlEndElementEvent($name, _null, _null, _null, _null);
     },
-    $signature: 599
+    $signature: 600
   };
   A.XmlEventParser_comment_closure.prototype = {
     call$3(__wc0_formal, text, __wc1_formal) {
@@ -145636,7 +145705,7 @@
       A._asString(__wc1_formal);
       return new A.XmlCommentEvent(text, _null, _null, _null, _null);
     },
-    $signature: 600
+    $signature: 601
   };
   A.XmlEventParser_cdata_closure.prototype = {
     call$3(__wc0_formal, text, __wc1_formal) {
@@ -145646,7 +145715,7 @@
       A._asString(__wc1_formal);
       return new A.XmlCDATAEvent(text, _null, _null, _null, _null);
     },
-    $signature: 601
+    $signature: 602
   };
   A.XmlEventParser_declaration_closure.prototype = {
     call$4(__wc0_formal, attributes, __wc1_formal, __wc2_formal) {
@@ -145657,14 +145726,14 @@
       A._asString(__wc2_formal);
       return new A.XmlDeclarationEvent(attributes, _null, _null, _null, _null);
     },
-    $signature: 602
+    $signature: 603
   };
   A.XmlEventParser_processing_closure.prototype = {
     call$2(__wc0_formal, text) {
       A._asString(__wc0_formal);
       return A._asString(text);
     },
-    $signature: 603
+    $signature: 604
   };
   A.XmlEventParser_processing_closure0.prototype = {
     call$4(__wc1_formal, target, text, __wc2_formal) {
@@ -145675,7 +145744,7 @@
       A._asString(__wc2_formal);
       return new A.XmlProcessingEvent(target, text, _null, _null, _null, _null);
     },
-    $signature: 604
+    $signature: 605
   };
   A.XmlEventParser_doctype_closure.prototype = {
     call$8(__wc0_formal, __wc1_formal, $name, externalId, __wc2_formal, internalSubset, __wc3_formal, __wc4_formal) {
@@ -145690,7 +145759,7 @@
       A._asString(__wc4_formal);
       return new A.XmlDoctypeEvent($name, externalId, internalSubset, _null, _null, _null, _null);
     },
-    $signature: 605
+    $signature: 606
   };
   A.XmlEventParser_doctypeExternalIdSystem_closure.prototype = {
     call$3(__wc0_formal, __wc1_formal, attribute) {
@@ -145699,7 +145768,7 @@
       type$.Record_2_String_and_XmlAttributeType._as(attribute);
       return new A.DtdExternalId(null, null, attribute._0, attribute._1);
     },
-    $signature: 606
+    $signature: 607
   };
   A.XmlEventParser_doctypeExternalIdPublic_closure.prototype = {
     call$5(__wc0_formal, __wc1_formal, publicAttribute, __wc2_formal, systemAttribute) {
@@ -145712,7 +145781,7 @@
       t1._as(systemAttribute);
       return new A.DtdExternalId(publicAttribute._0, publicAttribute._1, systemAttribute._0, systemAttribute._1);
     },
-    $signature: 607
+    $signature: 608
   };
   A.XmlEventParser_doctypeIntSubset_closure.prototype = {
     call$3(__wc0_formal, contents, __wc1_formal) {
@@ -145727,7 +145796,7 @@
     call$1(entityMapping) {
       return A.resolve(new A.ReferenceParser(new A.XmlEventParser(type$.XmlEntityMapping._as(entityMapping)).get$event(), B.List_empty, type$.ReferenceParser_XmlEvent), type$.XmlEvent);
     },
-    $signature: 609
+    $signature: 610
   };
   A.ConversionSink.prototype = {
     add$1(_, data) {
@@ -145874,7 +145943,7 @@
     _instance_0_u(_, "get$_onResume", "_onResume$0", 0);
     _instance(A._Completer.prototype, "get$completeError", 0, 1, function() {
       return [null];
-    }, ["call$2", "call$1"], ["completeError$2", "completeError$1"], 958, 0, 0);
+    }, ["call$2", "call$1"], ["completeError$2", "completeError$1"], 959, 0, 0);
     _instance_2_u(A._Future.prototype, "get$_completeError", "_completeError$2", 100);
     _instance_0_u(_ = A._ControllerSubscription.prototype, "get$_onPause", "_onPause$0", 0);
     _instance_0_u(_, "get$_onResume", "_onResume$0", 0);
@@ -145901,7 +145970,7 @@
     _static(A, "html__Html5NodeValidator__standardAttributeValidator$closure", 4, null, ["call$4"], ["_Html5NodeValidator__standardAttributeValidator"], 157, 0);
     _static(A, "html__Html5NodeValidator__uriAttributeValidator$closure", 4, null, ["call$4"], ["_Html5NodeValidator__uriAttributeValidator"], 157, 0);
     _instance_0_i(A.CacheStorage.prototype, "get$keys", "keys$0", 99);
-    _instance_0_i(A.PaymentInstruments.prototype, "get$keys", "keys$0", 569);
+    _instance_0_i(A.PaymentInstruments.prototype, "get$keys", "keys$0", 570);
     _static_1(A, "js___convertToJS$closure", "_convertToJS", 76);
     _static_1(A, "js___convertToDart$closure", "_convertToDart", 28);
     _static(A, "math__min$closure", 2, null, ["call$1$2", "call$2"], ["min", function(a, b) {
@@ -145922,300 +145991,300 @@
       return [null];
     }, ["call$1", "call$0"], ["_$ErrorBoundary", function() {
       return A._$ErrorBoundary(null);
-    }], 614, 0);
+    }], 615, 0);
     _static(A, "error_boundary_recoverable___$RecoverableErrorBoundary$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$RecoverableErrorBoundary", function() {
       return A._$RecoverableErrorBoundary(null);
-    }], 615, 0);
-    _instance_2_u(_ = A.RecoverableErrorBoundaryComponent.prototype, "get$_renderStringDomAfterUnrecoverableErrors", "_renderStringDomAfterUnrecoverableErrors$2", 583);
+    }], 616, 0);
+    _instance_2_u(_ = A.RecoverableErrorBoundaryComponent.prototype, "get$_renderStringDomAfterUnrecoverableErrors", "_renderStringDomAfterUnrecoverableErrors$2", 584);
     _instance_0_u(_, "get$_resetInternalErrorTracking", "_resetInternalErrorTracking$0", 0);
     _instance_1_u(A._AccessorMetaCollection.prototype, "get$forMixin", "forMixin$1", "_AccessorMetaCollection.U(Type)");
-    _static_1(A, "component_base_2_UiComponent2BridgeImpl_bridgeFactory$closure", "UiComponent2BridgeImpl_bridgeFactory", 616);
-    _instance_1_u(A.UiComponent2.prototype, "get$addUnconsumedProps", "addUnconsumedProps$1", 591);
-    _static_1(A, "pretty_print___prettyObj$closure", "_prettyObj", 617);
+    _static_1(A, "component_base_2_UiComponent2BridgeImpl_bridgeFactory$closure", "UiComponent2BridgeImpl_bridgeFactory", 617);
+    _instance_1_u(A.UiComponent2.prototype, "get$addUnconsumedProps", "addUnconsumedProps$1", 592);
+    _static_1(A, "pretty_print___prettyObj$closure", "_prettyObj", 618);
     _static_1(A, "browser__Chrome__isChrome$closure", "_Chrome__isChrome", 21);
     _static_1(A, "browser_EdgeChrome__isEdge$closure", "EdgeChrome__isEdge", 21);
     _static_1(A, "browser__Firefox__isFirefox$closure", "_Firefox__isFirefox", 21);
     _static_1(A, "browser__Safari__isSafari$closure", "_Safari__isSafari", 21);
     _static_1(A, "browser__WKWebView__isWKWebView$closure", "_WKWebView__isWKWebView", 21);
     _static_1(A, "browser__InternetExplorer__isInternetExplorer$closure", "_InternetExplorer__isInternetExplorer", 21);
-    _static_1(A, "bridge_Component2BridgeImpl_bridgeFactory$closure", "Component2BridgeImpl_bridgeFactory", 618);
+    _static_1(A, "bridge_Component2BridgeImpl_bridgeFactory$closure", "Component2BridgeImpl_bridgeFactory", 619);
     _static_1(A, "component_factory__listifyChildren$closure", "listifyChildren", 76);
-    _static_1(A, "js_interop_helpers___jsObjectFriendlyIdentityHashCode$closure", "_jsObjectFriendlyIdentityHashCode", 619);
-    _static_2(A, "react_interop_ReactDom_render$closure", "ReactDom_render", 620);
+    _static_1(A, "js_interop_helpers___jsObjectFriendlyIdentityHashCode$closure", "_jsObjectFriendlyIdentityHashCode", 620);
+    _static_2(A, "react_interop_ReactDom_render$closure", "ReactDom_render", 621);
     _static_1(A, "react_dom___findDomNode$closure", "_findDomNode", 13);
-    _static_2(A, "dart_interop_statics_ReactDartInteropStatics2_initComponent$closure", "ReactDartInteropStatics2_initComponent", 621);
+    _static_2(A, "dart_interop_statics_ReactDartInteropStatics2_initComponent$closure", "ReactDartInteropStatics2_initComponent", 622);
     _static_1(A, "dart_interop_statics_ReactDartInteropStatics2_handleComponentDidMount$closure", "ReactDartInteropStatics2_handleComponentDidMount", 159);
-    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleShouldComponentUpdate$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleShouldComponentUpdate"], 623, 0);
-    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleGetDerivedStateFromProps$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleGetDerivedStateFromProps"], 624, 0);
-    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleGetSnapshotBeforeUpdate$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleGetSnapshotBeforeUpdate"], 625, 0);
+    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleShouldComponentUpdate$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleShouldComponentUpdate"], 624, 0);
+    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleGetDerivedStateFromProps$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleGetDerivedStateFromProps"], 625, 0);
+    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleGetSnapshotBeforeUpdate$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleGetSnapshotBeforeUpdate"], 626, 0);
     _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleComponentDidUpdate$closure", 4, function() {
       return [null];
     }, ["call$5", "call$4"], ["ReactDartInteropStatics2_handleComponentDidUpdate", function(component, jsThis, jsPrevProps, jsPrevState) {
       return A.ReactDartInteropStatics2_handleComponentDidUpdate(component, jsThis, jsPrevProps, jsPrevState, null);
-    }], 626, 0);
+    }], 627, 0);
     _static_1(A, "dart_interop_statics_ReactDartInteropStatics2_handleComponentWillUnmount$closure", "ReactDartInteropStatics2_handleComponentWillUnmount", 159);
-    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleComponentDidCatch$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleComponentDidCatch"], 627, 0);
-    _static_2(A, "dart_interop_statics_ReactDartInteropStatics2_handleGetDerivedStateFromError$closure", "ReactDartInteropStatics2_handleGetDerivedStateFromError", 628);
-    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleRender$closure", 4, null, ["call$4"], ["ReactDartInteropStatics2_handleRender"], 629, 0);
+    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleComponentDidCatch$closure", 3, null, ["call$3"], ["ReactDartInteropStatics2_handleComponentDidCatch"], 628, 0);
+    _static_2(A, "dart_interop_statics_ReactDartInteropStatics2_handleGetDerivedStateFromError$closure", "ReactDartInteropStatics2_handleGetDerivedStateFromError", 629);
+    _static(A, "dart_interop_statics_ReactDartInteropStatics2_handleRender$closure", 4, null, ["call$4"], ["ReactDartInteropStatics2_handleRender"], 630, 0);
     _instance_2_u(A.TypedReducer.prototype, "get$$call", "call$2", "1(Object?,@)");
-    _static_2(A, "app_state_reducer__app_state_reducer$closure", "app_state_reducer", 630);
-    _static_2(A, "app_state_reducer__error_message_reducer$closure", "error_message_reducer", 631);
-    _static_2(A, "app_ui_state_reducer__potential_crossover_create_app_ui_state_reducer$closure", "potential_crossover_create_app_ui_state_reducer", 632);
-    _static_2(A, "app_ui_state_reducer__potential_crossover_remove_app_ui_state_reducer$closure", "potential_crossover_remove_app_ui_state_reducer", 633);
-    _static_2(A, "app_ui_state_reducer__dna_ends_move_start_app_ui_state_reducer$closure", "dna_ends_move_start_app_ui_state_reducer", 634);
-    _static_2(A, "app_ui_state_reducer__dna_ends_move_stop_app_ui_state_reducer$closure", "dna_ends_move_stop_app_ui_state_reducer", 635);
-    _static_2(A, "app_ui_state_reducer__dna_extensions_move_start_app_ui_state_reducer$closure", "dna_extensions_move_start_app_ui_state_reducer", 636);
-    _static_2(A, "app_ui_state_reducer__dna_extensions_move_stop_app_ui_state_reducer$closure", "dna_extensions_move_stop_app_ui_state_reducer", 637);
-    _static_2(A, "app_ui_state_reducer__slice_bar_move_start_app_ui_state_reducer$closure", "slice_bar_move_start_app_ui_state_reducer", 638);
-    _static_2(A, "app_ui_state_reducer__slice_bar_move_stop_app_ui_state_reducer$closure", "slice_bar_move_stop_app_ui_state_reducer", 639);
-    _static_2(A, "app_ui_state_reducer__helix_group_move_start_app_ui_state_reducer$closure", "helix_group_move_start_app_ui_state_reducer", 640);
-    _static_2(A, "app_ui_state_reducer__helix_group_move_stop_app_ui_state_reducer$closure", "helix_group_move_stop_app_ui_state_reducer", 641);
-    _static_2(A, "app_ui_state_reducer__confirm_before_replacing_design_reducer$closure", "confirm_before_replacing_design_reducer", 642);
-    _static_2(A, "app_ui_state_reducer__show_dna_reducer$closure", "show_dna_reducer", 643);
-    _static_2(A, "app_ui_state_reducer__load_dialog_show_app_ui_state_reducer$closure", "load_dialog_show_app_ui_state_reducer", 644);
-    _static_2(A, "app_ui_state_reducer__load_dialog_hide_app_ui_state_reducer$closure", "load_dialog_hide_app_ui_state_reducer", 968);
-    _static_2(A, "app_ui_state_reducer__show_strand_names_reducer$closure", "show_strand_names_reducer", 646);
-    _static_2(A, "app_ui_state_reducer__show_strand_labels_reducer$closure", "show_strand_labels_reducer", 647);
-    _static_2(A, "app_ui_state_reducer__show_domain_names_reducer$closure", "show_domain_names_reducer", 648);
-    _static_2(A, "app_ui_state_reducer__show_domain_labels_reducer$closure", "show_domain_labels_reducer", 649);
-    _static_2(A, "app_ui_state_reducer__show_modifications_reducer$closure", "show_modifications_reducer", 650);
-    _static_2(A, "app_ui_state_reducer__modification_display_connector_reducer$closure", "modification_display_connector_reducer", 651);
-    _static_2(A, "app_ui_state_reducer__modification_font_size_reducer$closure", "modification_font_size_reducer", 652);
-    _static_2(A, "app_ui_state_reducer__zoom_speed_reducer$closure", "zoom_speed_reducer", 653);
-    _static_2(A, "app_ui_state_reducer__strand_name_font_size_reducer$closure", "strand_name_font_size_reducer", 654);
-    _static_2(A, "app_ui_state_reducer__domain_name_font_size_reducer$closure", "domain_name_font_size_reducer", 655);
-    _static_2(A, "app_ui_state_reducer__strand_label_font_size_reducer$closure", "strand_label_font_size_reducer", 656);
-    _static_2(A, "app_ui_state_reducer__domain_label_font_size_reducer$closure", "domain_label_font_size_reducer", 657);
-    _static_2(A, "app_ui_state_reducer__major_tick_offset_font_size_reducer$closure", "major_tick_offset_font_size_reducer", 658);
-    _static_2(A, "app_ui_state_reducer__major_tick_width_font_size_reducer$closure", "major_tick_width_font_size_reducer", 659);
-    _static_2(A, "app_ui_state_reducer__stroke_width_reducer$closure", "stroke_width_reducer", 660);
-    _static_2(A, "app_ui_state_reducer__crossover_opacity_reducer$closure", "crossover_opacity_reducer", 661);
-    _static_2(A, "app_ui_state_reducer__crossover_opacity_same_helix_reducer$closure", "crossover_opacity_same_helix_reducer", 662);
-    _static_2(A, "app_ui_state_reducer__show_mismatches_reducer$closure", "show_mismatches_reducer", 663);
-    _static_2(A, "app_ui_state_reducer__show_domain_name_mismatches_reducer$closure", "show_domain_name_mismatches_reducer", 664);
-    _static_2(A, "app_ui_state_reducer__show_unpaired_insertion_deletions_reducer$closure", "show_unpaired_insertion_deletions_reducer", 665);
-    _static_2(A, "app_ui_state_reducer__invert_y_reducer$closure", "invert_y_reducer", 666);
-    _static_2(A, "app_ui_state_reducer__dynamic_helix_update_reducer$closure", "dynamic_helix_update_reducer", 667);
-    _static_2(A, "app_ui_state_reducer__warn_on_exit_if_unsaved_reducer$closure", "warn_on_exit_if_unsaved_reducer", 668);
-    _static_2(A, "app_ui_state_reducer__show_helix_circles_main_view_reducer$closure", "show_helix_circles_main_view_reducer", 669);
-    _static_2(A, "app_ui_state_reducer__show_helix_components_main_view_reducer$closure", "show_helix_components_main_view_reducer", 670);
-    _static_2(A, "app_ui_state_reducer__show_edit_mode_menu_reducer$closure", "show_edit_mode_menu_reducer", 671);
-    _static_2(A, "app_ui_state_reducer__show_grid_coordinates_side_view_reducer$closure", "show_grid_coordinates_side_view_reducer", 672);
-    _static_2(A, "app_ui_state_reducer__show_helices_axis_arrows_reducer$closure", "show_helices_axis_arrows_reducer", 673);
-    _static_2(A, "app_ui_state_reducer__show_loopout_extension_length_reducer$closure", "show_loopout_extension_length_reducer", 674);
-    _static_2(A, "app_ui_state_reducer__show_slice_bar_reducer$closure", "show_slice_bar_reducer", 675);
-    _static_2(A, "app_ui_state_reducer__slice_bar_offset_set_reducer$closure", "slice_bar_offset_set_reducer", 676);
-    _static_2(A, "app_ui_state_reducer__disable_png_caching_dna_sequences_reducer$closure", "disable_png_caching_dna_sequences_reducer", 677);
-    _static_2(A, "app_ui_state_reducer__retain_strand_color_on_selection_reducer$closure", "retain_strand_color_on_selection_reducer", 678);
-    _static_2(A, "app_ui_state_reducer__display_reverse_DNA_right_side_up_reducer$closure", "display_reverse_DNA_right_side_up_reducer", 679);
-    _static_2(A, "app_ui_state_reducer__display_base_offsets_of_major_ticks_reducer$closure", "display_base_offsets_of_major_ticks_reducer", 680);
-    _static_2(A, "app_ui_state_reducer__display_base_offsets_of_major_ticks_only_first_helix_reducer$closure", "display_base_offsets_of_major_ticks_only_first_helix_reducer", 681);
-    _static_2(A, "app_ui_state_reducer__display_major_tick_widths_all_helices_reducer$closure", "display_major_tick_widths_all_helices_reducer", 682);
-    _static_2(A, "app_ui_state_reducer__base_pair_type_idx_reducer$closure", "base_pair_type_idx_reducer", 683);
-    _static_2(A, "app_ui_state_reducer__show_base_pair_lines_reducer$closure", "show_base_pair_lines_reducer", 684);
-    _static_2(A, "app_ui_state_reducer__export_base_pair_lines_if_other_strand_not_selected_reducer$closure", "export_base_pair_lines_if_other_strand_not_selected_reducer", 685);
-    _static_2(A, "app_ui_state_reducer__show_base_pair_lines_with_mismatches_reducer$closure", "show_base_pair_lines_with_mismatches_reducer", 686);
-    _static_2(A, "app_ui_state_reducer__export_svg_text_separately_reducer$closure", "export_svg_text_separately_reducer", 687);
-    _static_2(A, "app_ui_state_reducer__export_svg_5p_ends_reducer$closure", "export_svg_5p_ends_reducer", 688);
-    _static_2(A, "app_ui_state_reducer__export_svg_3p_ends_reducer$closure", "export_svg_3p_ends_reducer", 689);
-    _static_2(A, "app_ui_state_reducer__ox_export_only_selected_strands_reducer$closure", "ox_export_only_selected_strands_reducer", 690);
-    _static_2(A, "app_ui_state_reducer__warn_about_unassigned_dna_and_oxview_open_reducer$closure", "warn_about_unassigned_dna_and_oxview_open_reducer", 691);
-    _static_2(A, "app_ui_state_reducer__warn_about_unassigned_dna_on_oxview_or_oxdna_export_reducer$closure", "warn_about_unassigned_dna_on_oxview_or_oxdna_export_reducer", 692);
-    _static_2(A, "app_ui_state_reducer__display_major_tick_widths_reducer$closure", "display_major_tick_widths_reducer", 693);
-    _static_2(A, "app_ui_state_reducer__strand_paste_keep_color_reducer$closure", "strand_paste_keep_color_reducer", 694);
-    _static_2(A, "app_ui_state_reducer__center_on_load_reducer$closure", "center_on_load_reducer", 695);
-    _static_2(A, "app_ui_state_reducer__show_oxview_reducer$closure", "show_oxview_reducer", 696);
-    _static_2(A, "app_ui_state_reducer__show_mouseover_data_set_reducer$closure", "show_mouseover_data_set_reducer", 697);
-    _static_2(A, "app_ui_state_reducer__only_display_selected_helices_reducer$closure", "only_display_selected_helices_reducer", 698);
+    _static_2(A, "app_state_reducer__app_state_reducer$closure", "app_state_reducer", 631);
+    _static_2(A, "app_state_reducer__error_message_reducer$closure", "error_message_reducer", 632);
+    _static_2(A, "app_ui_state_reducer__potential_crossover_create_app_ui_state_reducer$closure", "potential_crossover_create_app_ui_state_reducer", 633);
+    _static_2(A, "app_ui_state_reducer__potential_crossover_remove_app_ui_state_reducer$closure", "potential_crossover_remove_app_ui_state_reducer", 634);
+    _static_2(A, "app_ui_state_reducer__dna_ends_move_start_app_ui_state_reducer$closure", "dna_ends_move_start_app_ui_state_reducer", 635);
+    _static_2(A, "app_ui_state_reducer__dna_ends_move_stop_app_ui_state_reducer$closure", "dna_ends_move_stop_app_ui_state_reducer", 636);
+    _static_2(A, "app_ui_state_reducer__dna_extensions_move_start_app_ui_state_reducer$closure", "dna_extensions_move_start_app_ui_state_reducer", 637);
+    _static_2(A, "app_ui_state_reducer__dna_extensions_move_stop_app_ui_state_reducer$closure", "dna_extensions_move_stop_app_ui_state_reducer", 638);
+    _static_2(A, "app_ui_state_reducer__slice_bar_move_start_app_ui_state_reducer$closure", "slice_bar_move_start_app_ui_state_reducer", 639);
+    _static_2(A, "app_ui_state_reducer__slice_bar_move_stop_app_ui_state_reducer$closure", "slice_bar_move_stop_app_ui_state_reducer", 640);
+    _static_2(A, "app_ui_state_reducer__helix_group_move_start_app_ui_state_reducer$closure", "helix_group_move_start_app_ui_state_reducer", 641);
+    _static_2(A, "app_ui_state_reducer__helix_group_move_stop_app_ui_state_reducer$closure", "helix_group_move_stop_app_ui_state_reducer", 642);
+    _static_2(A, "app_ui_state_reducer__confirm_before_replacing_design_reducer$closure", "confirm_before_replacing_design_reducer", 643);
+    _static_2(A, "app_ui_state_reducer__show_dna_reducer$closure", "show_dna_reducer", 644);
+    _static_2(A, "app_ui_state_reducer__load_dialog_show_app_ui_state_reducer$closure", "load_dialog_show_app_ui_state_reducer", 969);
+    _static_2(A, "app_ui_state_reducer__load_dialog_hide_app_ui_state_reducer$closure", "load_dialog_hide_app_ui_state_reducer", 646);
+    _static_2(A, "app_ui_state_reducer__show_strand_names_reducer$closure", "show_strand_names_reducer", 647);
+    _static_2(A, "app_ui_state_reducer__show_strand_labels_reducer$closure", "show_strand_labels_reducer", 648);
+    _static_2(A, "app_ui_state_reducer__show_domain_names_reducer$closure", "show_domain_names_reducer", 649);
+    _static_2(A, "app_ui_state_reducer__show_domain_labels_reducer$closure", "show_domain_labels_reducer", 650);
+    _static_2(A, "app_ui_state_reducer__show_modifications_reducer$closure", "show_modifications_reducer", 651);
+    _static_2(A, "app_ui_state_reducer__modification_display_connector_reducer$closure", "modification_display_connector_reducer", 652);
+    _static_2(A, "app_ui_state_reducer__modification_font_size_reducer$closure", "modification_font_size_reducer", 653);
+    _static_2(A, "app_ui_state_reducer__zoom_speed_reducer$closure", "zoom_speed_reducer", 654);
+    _static_2(A, "app_ui_state_reducer__strand_name_font_size_reducer$closure", "strand_name_font_size_reducer", 655);
+    _static_2(A, "app_ui_state_reducer__domain_name_font_size_reducer$closure", "domain_name_font_size_reducer", 656);
+    _static_2(A, "app_ui_state_reducer__strand_label_font_size_reducer$closure", "strand_label_font_size_reducer", 657);
+    _static_2(A, "app_ui_state_reducer__domain_label_font_size_reducer$closure", "domain_label_font_size_reducer", 658);
+    _static_2(A, "app_ui_state_reducer__major_tick_offset_font_size_reducer$closure", "major_tick_offset_font_size_reducer", 659);
+    _static_2(A, "app_ui_state_reducer__major_tick_width_font_size_reducer$closure", "major_tick_width_font_size_reducer", 660);
+    _static_2(A, "app_ui_state_reducer__stroke_width_reducer$closure", "stroke_width_reducer", 661);
+    _static_2(A, "app_ui_state_reducer__crossover_opacity_reducer$closure", "crossover_opacity_reducer", 662);
+    _static_2(A, "app_ui_state_reducer__crossover_opacity_same_helix_reducer$closure", "crossover_opacity_same_helix_reducer", 663);
+    _static_2(A, "app_ui_state_reducer__show_mismatches_reducer$closure", "show_mismatches_reducer", 664);
+    _static_2(A, "app_ui_state_reducer__show_domain_name_mismatches_reducer$closure", "show_domain_name_mismatches_reducer", 665);
+    _static_2(A, "app_ui_state_reducer__show_unpaired_insertion_deletions_reducer$closure", "show_unpaired_insertion_deletions_reducer", 666);
+    _static_2(A, "app_ui_state_reducer__invert_y_reducer$closure", "invert_y_reducer", 667);
+    _static_2(A, "app_ui_state_reducer__dynamic_helix_update_reducer$closure", "dynamic_helix_update_reducer", 668);
+    _static_2(A, "app_ui_state_reducer__warn_on_exit_if_unsaved_reducer$closure", "warn_on_exit_if_unsaved_reducer", 669);
+    _static_2(A, "app_ui_state_reducer__show_helix_circles_main_view_reducer$closure", "show_helix_circles_main_view_reducer", 670);
+    _static_2(A, "app_ui_state_reducer__show_helix_components_main_view_reducer$closure", "show_helix_components_main_view_reducer", 671);
+    _static_2(A, "app_ui_state_reducer__show_edit_mode_menu_reducer$closure", "show_edit_mode_menu_reducer", 672);
+    _static_2(A, "app_ui_state_reducer__show_grid_coordinates_side_view_reducer$closure", "show_grid_coordinates_side_view_reducer", 673);
+    _static_2(A, "app_ui_state_reducer__show_helices_axis_arrows_reducer$closure", "show_helices_axis_arrows_reducer", 674);
+    _static_2(A, "app_ui_state_reducer__show_loopout_extension_length_reducer$closure", "show_loopout_extension_length_reducer", 675);
+    _static_2(A, "app_ui_state_reducer__show_slice_bar_reducer$closure", "show_slice_bar_reducer", 676);
+    _static_2(A, "app_ui_state_reducer__slice_bar_offset_set_reducer$closure", "slice_bar_offset_set_reducer", 677);
+    _static_2(A, "app_ui_state_reducer__disable_png_caching_dna_sequences_reducer$closure", "disable_png_caching_dna_sequences_reducer", 678);
+    _static_2(A, "app_ui_state_reducer__retain_strand_color_on_selection_reducer$closure", "retain_strand_color_on_selection_reducer", 679);
+    _static_2(A, "app_ui_state_reducer__display_reverse_DNA_right_side_up_reducer$closure", "display_reverse_DNA_right_side_up_reducer", 680);
+    _static_2(A, "app_ui_state_reducer__display_base_offsets_of_major_ticks_reducer$closure", "display_base_offsets_of_major_ticks_reducer", 681);
+    _static_2(A, "app_ui_state_reducer__display_base_offsets_of_major_ticks_only_first_helix_reducer$closure", "display_base_offsets_of_major_ticks_only_first_helix_reducer", 682);
+    _static_2(A, "app_ui_state_reducer__display_major_tick_widths_all_helices_reducer$closure", "display_major_tick_widths_all_helices_reducer", 683);
+    _static_2(A, "app_ui_state_reducer__base_pair_type_idx_reducer$closure", "base_pair_type_idx_reducer", 684);
+    _static_2(A, "app_ui_state_reducer__show_base_pair_lines_reducer$closure", "show_base_pair_lines_reducer", 685);
+    _static_2(A, "app_ui_state_reducer__export_base_pair_lines_if_other_strand_not_selected_reducer$closure", "export_base_pair_lines_if_other_strand_not_selected_reducer", 686);
+    _static_2(A, "app_ui_state_reducer__show_base_pair_lines_with_mismatches_reducer$closure", "show_base_pair_lines_with_mismatches_reducer", 687);
+    _static_2(A, "app_ui_state_reducer__export_svg_text_separately_reducer$closure", "export_svg_text_separately_reducer", 688);
+    _static_2(A, "app_ui_state_reducer__export_svg_5p_ends_reducer$closure", "export_svg_5p_ends_reducer", 689);
+    _static_2(A, "app_ui_state_reducer__export_svg_3p_ends_reducer$closure", "export_svg_3p_ends_reducer", 690);
+    _static_2(A, "app_ui_state_reducer__ox_export_only_selected_strands_reducer$closure", "ox_export_only_selected_strands_reducer", 691);
+    _static_2(A, "app_ui_state_reducer__warn_about_unassigned_dna_and_oxview_open_reducer$closure", "warn_about_unassigned_dna_and_oxview_open_reducer", 692);
+    _static_2(A, "app_ui_state_reducer__warn_about_unassigned_dna_on_oxview_or_oxdna_export_reducer$closure", "warn_about_unassigned_dna_on_oxview_or_oxdna_export_reducer", 693);
+    _static_2(A, "app_ui_state_reducer__display_major_tick_widths_reducer$closure", "display_major_tick_widths_reducer", 694);
+    _static_2(A, "app_ui_state_reducer__strand_paste_keep_color_reducer$closure", "strand_paste_keep_color_reducer", 695);
+    _static_2(A, "app_ui_state_reducer__center_on_load_reducer$closure", "center_on_load_reducer", 696);
+    _static_2(A, "app_ui_state_reducer__show_oxview_reducer$closure", "show_oxview_reducer", 697);
+    _static_2(A, "app_ui_state_reducer__show_mouseover_data_set_reducer$closure", "show_mouseover_data_set_reducer", 698);
+    _static_2(A, "app_ui_state_reducer__only_display_selected_helices_reducer$closure", "only_display_selected_helices_reducer", 699);
     _static_2(A, "app_ui_state_reducer__default_crossover_type_scaffold_for_setting_helix_rolls_reducer$closure", "default_crossover_type_scaffold_for_setting_helix_rolls_reducer", 160);
     _static_2(A, "app_ui_state_reducer__default_crossover_type_staple_for_setting_helix_rolls_reducer$closure", "default_crossover_type_staple_for_setting_helix_rolls_reducer", 160);
-    _static_2(A, "app_ui_state_reducer__dna_assign_options_reducer$closure", "dna_assign_options_reducer", 700);
-    _static_2(A, "app_ui_state_reducer__local_storage_design_choice_reducer$closure", "local_storage_design_choice_reducer", 701);
-    _static_2(A, "app_ui_state_reducer__clear_helix_selection_when_loading_new_design_set_reducer$closure", "clear_helix_selection_when_loading_new_design_set_reducer", 702);
-    _static_2(A, "app_ui_state_reducer__changed_since_last_save_undoable_action_reducer$closure", "changed_since_last_save_undoable_action_reducer", 703);
-    _static_2(A, "app_ui_state_reducer__changed_since_last_save_just_saved_reducer$closure", "changed_since_last_save_just_saved_reducer", 704);
-    _static_2(A, "app_ui_state_reducer__example_designs_idx_set_reducer$closure", "example_designs_idx_set_reducer", 705);
-    _static(A, "app_ui_state_reducer__displayed_group_name_group_remove_reducer$closure", 3, null, ["call$3"], ["displayed_group_name_group_remove_reducer"], 706, 0);
-    _static(A, "app_ui_state_reducer__slice_bar_offset_show_slice_bar_set_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_show_slice_bar_set_reducer"], 707, 0);
-    _static(A, "app_ui_state_reducer__slice_bar_offset_group_displayed_change_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_group_displayed_change_reducer"], 708, 0);
-    _static(A, "app_ui_state_reducer__slice_bar_offset_group_remove_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_group_remove_reducer"], 709, 0);
-    _static(A, "app_ui_state_reducer__slice_bar_offset_helix_offset_change_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_helix_offset_change_reducer"], 710, 0);
-    _static(A, "app_ui_state_reducer__slice_bar_offset_helix_offset_change_all_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_helix_offset_change_all_reducer"], 711, 0);
-    _static_2(A, "app_ui_state_reducer__displayed_group_name_change_displayed_group_reducer$closure", "displayed_group_name_change_displayed_group_reducer", 712);
-    _static_2(A, "app_ui_state_reducer__displayed_group_name_change_name_reducer$closure", "displayed_group_name_change_name_reducer", 713);
-    _static_2(A, "app_ui_state_reducer__last_mod_5p_modification_add_reducer$closure", "last_mod_5p_modification_add_reducer", 714);
-    _static_2(A, "app_ui_state_reducer__last_mod_3p_modification_add_reducer$closure", "last_mod_3p_modification_add_reducer", 715);
-    _static_2(A, "app_ui_state_reducer__last_mod_int_modification_add_reducer$closure", "last_mod_int_modification_add_reducer", 716);
-    _static_2(A, "app_ui_state_reducer__load_dna_sequence_image_uri$closure", "load_dna_sequence_image_uri", 717);
+    _static_2(A, "app_ui_state_reducer__dna_assign_options_reducer$closure", "dna_assign_options_reducer", 701);
+    _static_2(A, "app_ui_state_reducer__local_storage_design_choice_reducer$closure", "local_storage_design_choice_reducer", 702);
+    _static_2(A, "app_ui_state_reducer__clear_helix_selection_when_loading_new_design_set_reducer$closure", "clear_helix_selection_when_loading_new_design_set_reducer", 703);
+    _static_2(A, "app_ui_state_reducer__changed_since_last_save_undoable_action_reducer$closure", "changed_since_last_save_undoable_action_reducer", 704);
+    _static_2(A, "app_ui_state_reducer__changed_since_last_save_just_saved_reducer$closure", "changed_since_last_save_just_saved_reducer", 705);
+    _static_2(A, "app_ui_state_reducer__example_designs_idx_set_reducer$closure", "example_designs_idx_set_reducer", 706);
+    _static(A, "app_ui_state_reducer__displayed_group_name_group_remove_reducer$closure", 3, null, ["call$3"], ["displayed_group_name_group_remove_reducer"], 707, 0);
+    _static(A, "app_ui_state_reducer__slice_bar_offset_show_slice_bar_set_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_show_slice_bar_set_reducer"], 708, 0);
+    _static(A, "app_ui_state_reducer__slice_bar_offset_group_displayed_change_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_group_displayed_change_reducer"], 709, 0);
+    _static(A, "app_ui_state_reducer__slice_bar_offset_group_remove_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_group_remove_reducer"], 710, 0);
+    _static(A, "app_ui_state_reducer__slice_bar_offset_helix_offset_change_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_helix_offset_change_reducer"], 711, 0);
+    _static(A, "app_ui_state_reducer__slice_bar_offset_helix_offset_change_all_reducer$closure", 3, null, ["call$3"], ["slice_bar_offset_helix_offset_change_all_reducer"], 712, 0);
+    _static_2(A, "app_ui_state_reducer__displayed_group_name_change_displayed_group_reducer$closure", "displayed_group_name_change_displayed_group_reducer", 713);
+    _static_2(A, "app_ui_state_reducer__displayed_group_name_change_name_reducer$closure", "displayed_group_name_change_name_reducer", 714);
+    _static_2(A, "app_ui_state_reducer__last_mod_5p_modification_add_reducer$closure", "last_mod_5p_modification_add_reducer", 715);
+    _static_2(A, "app_ui_state_reducer__last_mod_3p_modification_add_reducer$closure", "last_mod_3p_modification_add_reducer", 716);
+    _static_2(A, "app_ui_state_reducer__last_mod_int_modification_add_reducer$closure", "last_mod_int_modification_add_reducer", 717);
+    _static_2(A, "app_ui_state_reducer__load_dna_sequence_image_uri$closure", "load_dna_sequence_image_uri", 718);
     _static_2(A, "app_ui_state_reducer__load_dna_sequence_png_horizontal_offset$closure", "load_dna_sequence_png_horizontal_offset", 161);
     _static_2(A, "app_ui_state_reducer__load_dna_sequence_png_vertical_offset$closure", "load_dna_sequence_png_vertical_offset", 161);
-    _static_2(A, "app_ui_state_reducer__set_export_svg_action_delayed_for_png_cache$closure", "set_export_svg_action_delayed_for_png_cache", 719);
-    _static_2(A, "app_ui_state_reducer__set_is_zoom_above_threshold$closure", "set_is_zoom_above_threshold", 720);
-    _static_2(A, "app_ui_state_reducer__side_view_mouse_grid_pos_update_reducer$closure", "side_view_mouse_grid_pos_update_reducer", 721);
-    _static_2(A, "app_ui_state_reducer__side_view_mouse_grid_pos_clear_reducer$closure", "side_view_mouse_grid_pos_clear_reducer", 722);
-    _static_2(A, "app_ui_state_reducer__side_view_mouse_pos_update_reducer$closure", "side_view_mouse_pos_update_reducer", 723);
-    _static_2(A, "app_ui_state_reducer__side_view_mouse_pos_clear_reducer$closure", "side_view_mouse_pos_clear_reducer", 724);
-    _static_2(A, "app_ui_state_reducer__color_picker_strand_show_reducer$closure", "color_picker_strand_show_reducer", 725);
-    _static_2(A, "app_ui_state_reducer__color_picker_strand_hide_reducer$closure", "color_picker_strand_hide_reducer", 726);
-    _static_2(A, "app_ui_state_reducer__color_picker_substrand_show_reducer$closure", "color_picker_substrand_show_reducer", 727);
-    _static_2(A, "app_ui_state_reducer__color_picker_substrand_hide_reducer$closure", "color_picker_substrand_hide_reducer", 728);
-    _static_2(A, "app_ui_state_reducer__selection_box_intersection_reducer$closure", "selection_box_intersection_reducer", 729);
-    _static(A, "assign_domain_names_reducer__assign_domain_name_complement_from_bound_strands_reducer$closure", 3, null, ["call$3"], ["assign_domain_name_complement_from_bound_strands_reducer"], 730, 0);
-    _static(A, "assign_domain_names_reducer__assign_domain_name_complement_from_bound_domains_reducer$closure", 3, null, ["call$3"], ["assign_domain_name_complement_from_bound_domains_reducer"], 731, 0);
-    _static_2(A, "assign_or_remove_dna_reducer__remove_dna_reducer$closure", "remove_dna_reducer", 732);
-    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer_complement_from_bound_strands$closure", 3, null, ["call$3"], ["assign_dna_reducer_complement_from_bound_strands"], 733, 0);
-    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer$closure", 3, null, ["call$3"], ["assign_dna_reducer"], 734, 0);
-    _static_2(A, "assign_or_remove_dna_reducer__compare_overlap$closure", "compare_overlap", 735);
-    _static_2(A, "change_loopout_ext_properties__convert_crossover_to_loopout_reducer$closure", "convert_crossover_to_loopout_reducer", 736);
-    _static(A, "change_loopout_ext_properties__convert_crossovers_to_loopouts_reducer$closure", 3, null, ["call$3"], ["convert_crossovers_to_loopouts_reducer"], 737, 0);
-    _static(A, "change_loopout_ext_properties__loopouts_length_change_reducer$closure", 3, null, ["call$3"], ["loopouts_length_change_reducer"], 738, 0);
-    _static(A, "change_loopout_ext_properties__extensions_num_bases_change_reducer$closure", 3, null, ["call$3"], ["extensions_num_bases_change_reducer"], 739, 0);
-    _static_2(A, "change_loopout_ext_properties__loopout_length_change_reducer$closure", "loopout_length_change_reducer", 740);
-    _static_2(A, "change_loopout_ext_properties__extension_num_bases_change_reducer$closure", "extension_num_bases_change_reducer", 741);
-    _static_2(A, "change_loopout_ext_properties__extension_display_length_angle_change_reducer$closure", "extension_display_length_angle_change_reducer", 742);
-    _static(A, "delete_reducer__delete_all_reducer$closure", 3, null, ["call$3"], ["delete_all_reducer"], 743, 0);
-    _static_2(A, "design_reducer__design_error_message_set_reducer$closure", "design_error_message_set_reducer", 744);
-    _static(A, "design_reducer__design_geometry_set_reducer$closure", 3, null, ["call$3"], ["design_geometry_set_reducer"], 745, 0);
-    _static_2(A, "design_reducer__new_design_set_reducer$closure", "new_design_set_reducer", 746);
-    _static(A, "design_reducer__convert_extensions_to_bound_domains_reducer$closure", 3, null, ["call$3"], ["convert_extensions_to_bound_domains_reducer"], 747, 0);
-    _static_2(A, "dna_ends_move_reducer__dna_ends_move_set_selected_ends_reducer$closure", "dna_ends_move_set_selected_ends_reducer", 748);
-    _static_2(A, "dna_ends_move_reducer__dna_ends_move_adjust_reducer$closure", "dna_ends_move_adjust_reducer", 749);
-    _static_2(A, "dna_ends_move_reducer__dna_ends_move_stop_reducer$closure", "dna_ends_move_stop_reducer", 750);
-    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_set_selected_extension_ends_reducer$closure", "dna_extensions_move_set_selected_extension_ends_reducer", 751);
-    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_adjust_reducer$closure", "dna_extensions_move_adjust_reducer", 752);
-    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_stop_reducer$closure", "dna_extensions_move_stop_reducer", 753);
-    _static(A, "domains_move_reducer__domains_move_start_selected_domains_reducer$closure", 3, null, ["call$3"], ["domains_move_start_selected_domains_reducer"], 754, 0);
-    _static_2(A, "domains_move_reducer__domains_move_stop_reducer$closure", "domains_move_stop_reducer", 755);
-    _static(A, "domains_move_reducer__domains_adjust_address_reducer$closure", 3, null, ["call$3"], ["domains_adjust_address_reducer"], 756, 0);
-    _static_2(A, "edit_modes_reducer__toggle_edit_mode_reducer$closure", "toggle_edit_mode_reducer", 757);
-    _static_2(A, "edit_modes_reducer__set_edit_modes_reducer$closure", "set_edit_modes_reducer", 758);
-    _static_2(A, "groups_reducer__grid_change_reducer$closure", "grid_change_reducer", 759);
-    _static_2(A, "groups_reducer__geometry_helix_group_set_reducer$closure", "geometry_helix_group_set_reducer", 760);
-    _static_2(A, "groups_reducer__group_add_reducer$closure", "group_add_reducer", 761);
-    _static_2(A, "groups_reducer__group_remove_reducer$closure", "group_remove_reducer", 762);
-    _static_2(A, "groups_reducer__group_change_reducer$closure", "group_change_reducer", 763);
-    _static(A, "groups_reducer__move_helices_to_group_groups_reducer$closure", 3, null, ["call$3"], ["move_helices_to_group_groups_reducer"], 764, 0);
-    _static(A, "helices_reducer__helix_individual_reducer$closure", 3, null, ["call$3"], ["helix_individual_reducer"], 765, 0);
-    _static(A, "helices_reducer__helix_idx_change_reducer$closure", 3, null, ["call$3"], ["helix_idx_change_reducer"], 766, 0);
-    _static(A, "helices_reducer__helix_offset_change_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_reducer"], 767, 0);
-    _static(A, "helices_reducer__helix_offset_change_all_with_moving_strands_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_with_moving_strands_reducer"], 768, 0);
-    _static(A, "helices_reducer__helix_offset_change_all_while_creating_strand_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_while_creating_strand_reducer"], 769, 0);
-    _static(A, "helices_reducer__first_replace_strands_reducer$closure", 3, null, ["call$3"], ["first_replace_strands_reducer"], 770, 0);
-    _static(A, "helices_reducer__reset_helices_offsets_after_selections_clear$closure", 3, null, ["call$3"], ["reset_helices_offsets_after_selections_clear"], 771, 0);
-    _static(A, "helices_reducer__helix_offset_change_all_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_reducer"], 772, 0);
-    _static(A, "helices_reducer__helix_min_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_reducer"], 773, 0);
-    _static(A, "helices_reducer__helix_max_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_reducer"], 774, 0);
-    _static(A, "helices_reducer__helix_min_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_all_reducer"], 775, 0);
-    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_reducer"], 776, 0);
-    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_same_max_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_same_max_reducer"], 777, 0);
-    _static_2(A, "helices_reducer__helix_major_tick_distance_change_all_reducer$closure", "helix_major_tick_distance_change_all_reducer", 778);
-    _static_2(A, "helices_reducer__helix_major_ticks_change_all_reducer$closure", "helix_major_ticks_change_all_reducer", 779);
-    _static_2(A, "helices_reducer__helix_major_tick_start_change_all_reducer$closure", "helix_major_tick_start_change_all_reducer", 780);
-    _static_2(A, "helices_reducer__helix_major_tick_periodic_distances_change_all_reducer$closure", "helix_major_tick_periodic_distances_change_all_reducer", 781);
-    _static(A, "helices_reducer__helix_major_tick_distance_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_distance_change_reducer"], 782, 0);
-    _static(A, "helices_reducer__helix_major_tick_periodic_distances_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_periodic_distances_change_reducer"], 783, 0);
-    _static(A, "helices_reducer__helix_major_tick_start_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_start_change_reducer"], 784, 0);
-    _static(A, "helices_reducer__helix_major_ticks_change_reducer$closure", 3, null, ["call$3"], ["helix_major_ticks_change_reducer"], 785, 0);
-    _static(A, "helices_reducer__helix_roll_set_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_reducer"], 786, 0);
-    _static(A, "helices_reducer__helix_roll_set_at_other_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_at_other_reducer"], 787, 0);
-    _static(A, "helices_reducer__helix_add_design_reducer$closure", 3, null, ["call$3"], ["helix_add_design_reducer"], 788, 0);
-    _static(A, "helices_reducer__helix_remove_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_design_global_reducer"], 789, 0);
-    _static(A, "helices_reducer__helix_remove_all_selected_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_all_selected_design_global_reducer"], 790, 0);
-    _static(A, "helices_reducer__helix_grid_change_reducer$closure", 3, null, ["call$3"], ["helix_grid_change_reducer"], 791, 0);
-    _static(A, "helices_reducer__relax_helix_rolls_reducer$closure", 3, null, ["call$3"], ["relax_helix_rolls_reducer"], 792, 0);
-    _static(A, "helices_reducer__helix_group_change_reducer$closure", 3, null, ["call$3"], ["helix_group_change_reducer"], 793, 0);
-    _static(A, "helices_reducer__helix_grid_position_set_reducer$closure", 3, null, ["call$3"], ["helix_grid_position_set_reducer"], 794, 0);
-    _static(A, "helices_reducer__helix_position_set_reducer$closure", 3, null, ["call$3"], ["helix_position_set_reducer"], 795, 0);
-    _static_2(A, "helices_reducer__move_helices_to_group_helices_reducer$closure", "move_helices_to_group_helices_reducer", 796);
-    _static_2(A, "helix_group_move_reducer__helix_group_move_create_translation_reducer$closure", "helix_group_move_create_translation_reducer", 797);
-    _static_2(A, "helix_group_move_reducer__helix_group_move_adjust_translation_reducer$closure", "helix_group_move_adjust_translation_reducer", 798);
-    _static_2(A, "helix_group_move_reducer__helix_group_move_stop_translation_reducer$closure", "helix_group_move_stop_translation_reducer", 799);
-    _static(A, "helix_group_move_reducer__helix_group_move_commit_global_reducer$closure", 3, null, ["call$3"], ["helix_group_move_commit_global_reducer"], 800, 0);
-    _static_2(A, "inline_insertions_deletions_reducer__inline_insertions_deletions_reducer$closure", "inline_insertions_deletions_reducer", 801);
-    _static_2(A, "insertion_deletion_reducer__insertion_deletion_reducer$closure", "insertion_deletion_reducer", 802);
-    _static_2(A, "insertion_deletion_reducer__insertion_add_reducer$closure", "insertion_add_reducer", 803);
-    _static_2(A, "insertion_deletion_reducer__insertion_remove_reducer$closure", "insertion_remove_reducer", 804);
-    _static_2(A, "insertion_deletion_reducer__deletion_add_reducer$closure", "deletion_add_reducer", 805);
-    _static_2(A, "insertion_deletion_reducer__deletion_remove_reducer$closure", "deletion_remove_reducer", 806);
-    _static_2(A, "insertion_deletion_reducer__insertion_length_change_reducer$closure", "insertion_length_change_reducer", 807);
-    _static(A, "insertion_deletion_reducer__insertions_length_change_reducer$closure", 3, null, ["call$3"], ["insertions_length_change_reducer"], 808, 0);
-    _static_2(A, "mouseover_datas_reducer__mouseover_data_clear_reducer$closure", "mouseover_data_clear_reducer", 809);
-    _static(A, "mouseover_datas_reducer__mouseover_data_update_reducer$closure", 3, null, ["call$3"], ["mouseover_data_update_reducer"], 810, 0);
-    _static(A, "mouseover_datas_reducer__helix_rotation_set_at_other_mouseover_reducer$closure", 3, null, ["call$3"], ["helix_rotation_set_at_other_mouseover_reducer"], 811, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__move_linker_reducer$closure", 3, null, ["call$3"], ["move_linker_reducer"], 812, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__nick_reducer$closure", 3, null, ["call$3"], ["nick_reducer"], 813, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__ligate_reducer$closure", 3, null, ["call$3"], ["ligate_reducer"], 814, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_multiple_crossovers_reducer$closure", 3, null, ["call$3"], ["join_strands_by_multiple_crossovers_reducer"], 815, 0);
-    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_crossover_reducer$closure", 3, null, ["call$3"], ["join_strands_by_crossover_reducer"], 816, 0);
-    _static_2(A, "potential_crossover_reducer__potential_crossover_create_reducer$closure", "potential_crossover_create_reducer", 817);
-    _static_2(A, "potential_crossover_reducer__potential_crossover_move_reducer$closure", "potential_crossover_move_reducer", 818);
-    _static_2(A, "potential_crossover_reducer__potential_crossover_remove_reducer$closure", "potential_crossover_remove_reducer", 819);
-    _static(A, "selection_reducer__select_reducer$closure", 3, null, ["call$3"], ["select_reducer"], 820, 0);
-    _static(A, "selection_reducer__select_all_selectables_reducer$closure", 3, null, ["call$3"], ["select_all_selectables_reducer"], 821, 0);
-    _static(A, "selection_reducer__select_or_toggle_items_reducer$closure", 3, null, ["call$3"], ["select_or_toggle_items_reducer"], 822, 0);
-    _static_2(A, "selection_reducer__design_changing_action_reducer$closure", "design_changing_action_reducer", 823);
-    _static_2(A, "selection_reducer__select_all_reducer$closure", "select_all_reducer", 824);
-    _static_2(A, "selection_reducer__selections_clear_reducer$closure", "selections_clear_reducer", 825);
-    _static(A, "selection_reducer__select_all_with_same_reducer$closure", 3, null, ["call$3"], ["select_all_with_same_reducer"], 826, 0);
-    _static(A, "selection_reducer__helix_selections_adjust_reducer$closure", 3, null, ["call$3"], ["helix_selections_adjust_reducer"], 827, 0);
-    _static_2(A, "selection_reducer__helix_select_reducer$closure", "helix_select_reducer", 828);
-    _static_2(A, "selection_reducer__helices_selected_clear_reducer$closure", "helices_selected_clear_reducer", 829);
-    _static_2(A, "selection_reducer__helices_remove_all_selected_reducer$closure", "helices_remove_all_selected_reducer", 830);
-    _static_2(A, "selection_reducer__helix_remove_selected_reducer$closure", "helix_remove_selected_reducer", 831);
-    _static_2(A, "selection_reducer__selection_box_create_reducer$closure", "selection_box_create_reducer", 832);
-    _static_2(A, "selection_reducer__selection_box_size_changed_reducer$closure", "selection_box_size_changed_reducer", 833);
-    _static_2(A, "selection_reducer__selection_box_remove_reducer$closure", "selection_box_remove_reducer", 834);
-    _static_2(A, "selection_reducer__selection_rope_create_reducer$closure", "selection_rope_create_reducer", 835);
-    _static_2(A, "selection_reducer__selection_rope_mouse_move_reducer$closure", "selection_rope_mouse_move_reducer", 836);
-    _static_2(A, "selection_reducer__selection_rope_add_point_reducer$closure", "selection_rope_add_point_reducer", 837);
-    _static_2(A, "selection_reducer__selection_rope_remove_reducer$closure", "selection_rope_remove_reducer", 838);
-    _static(A, "strand_creation_reducer__strand_create_start_reducer$closure", 3, null, ["call$3"], ["strand_create_start_reducer"], 839, 0);
-    _static(A, "strand_creation_reducer__strand_create_adjust_offset_reducer$closure", 3, null, ["call$3"], ["strand_create_adjust_offset_reducer"], 840, 0);
-    _static(A, "strand_creation_reducer__strand_create_stop_reducer$closure", 3, null, ["call$3"], ["strand_create_stop_reducer"], 841, 0);
-    _static(A, "strands_copy_info_reducer__copy_selected_strands_reducer$closure", 3, null, ["call$3"], ["copy_selected_strands_reducer"], 842, 0);
-    _static(A, "strands_copy_info_reducer__manual_paste_initiate_reducer$closure", 3, null, ["call$3"], ["manual_paste_initiate_reducer"], 843, 0);
-    _static(A, "strands_copy_info_reducer__autopaste_initiate_reducer$closure", 3, null, ["call$3"], ["autopaste_initiate_reducer"], 844, 0);
-    _static(A, "strands_copy_info_reducer__manual_paste_copy_info_reducer$closure", 3, null, ["call$3"], ["manual_paste_copy_info_reducer"], 845, 0);
-    _static(A, "strands_move_reducer__strands_move_start_reducer$closure", 3, null, ["call$3"], ["strands_move_start_reducer"], 846, 0);
-    _static(A, "strands_move_reducer__strands_move_start_selected_strands_reducer$closure", 3, null, ["call$3"], ["strands_move_start_selected_strands_reducer"], 847, 0);
-    _static_2(A, "strands_move_reducer__strands_move_stop_reducer$closure", "strands_move_stop_reducer", 848);
-    _static(A, "strands_move_reducer__strands_adjust_address_reducer$closure", 3, null, ["call$3"], ["strands_adjust_address_reducer"], 849, 0);
-    _static_2(A, "strands_move_reducer__interval_comparator$closure", "interval_comparator", 850);
-    _static_2(A, "strands_reducer__replace_strands_reducer$closure", "replace_strands_reducer", 851);
-    _static(A, "strands_reducer__strands_part_reducer$closure", 3, null, ["call$3"], ["strands_part_reducer"], 852, 0);
-    _static_2(A, "strands_reducer__substrand_name_set_reducer$closure", "substrand_name_set_reducer", 853);
-    _static_2(A, "strands_reducer__substrand_label_set_reducer$closure", "substrand_label_set_reducer", 854);
-    _static(A, "strands_reducer__strands_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_move_commit_reducer"], 855, 0);
-    _static(A, "strands_reducer__domains_move_commit_reducer$closure", 3, null, ["call$3"], ["domains_move_commit_reducer"], 856, 0);
-    _static(A, "strands_reducer__strands_dna_ends_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_ends_move_commit_reducer"], 857, 0);
-    _static(A, "strands_reducer__strands_dna_extensions_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_extensions_move_commit_reducer"], 858, 0);
-    _static(A, "strands_reducer__strand_create$closure", 3, null, ["call$3"], ["strand_create"], 859, 0);
-    _static_2(A, "strands_reducer__strands_single_strand_reducer$closure", "strands_single_strand_reducer", 860);
-    _static_2(A, "strands_reducer__vendor_fields_remove_reducer$closure", "vendor_fields_remove_reducer", 861);
-    _static_2(A, "strands_reducer__plate_well_vendor_fields_remove_reducer$closure", "plate_well_vendor_fields_remove_reducer", 862);
-    _static_2(A, "strands_reducer__plate_well_vendor_fields_assign_reducer$closure", "plate_well_vendor_fields_assign_reducer", 863);
-    _static_2(A, "strands_reducer__scale_purification_vendor_fields_assign_reducer$closure", "scale_purification_vendor_fields_assign_reducer", 864);
-    _static_2(A, "strands_reducer__strand_name_set_reducer$closure", "strand_name_set_reducer", 865);
-    _static_2(A, "strands_reducer__strand_label_set_reducer$closure", "strand_label_set_reducer", 866);
-    _static_2(A, "strands_reducer__extension_add_reducer$closure", "extension_add_reducer", 867);
-    _static_2(A, "strands_reducer__modification_add_reducer$closure", "modification_add_reducer", 868);
-    _static_2(A, "strands_reducer__modification_remove_reducer$closure", "modification_remove_reducer", 869);
-    _static_2(A, "strands_reducer__modification_edit_reducer$closure", "modification_edit_reducer", 870);
-    _static_2(A, "strands_reducer__scaffold_set_reducer$closure", "scaffold_set_reducer", 871);
-    _static_2(A, "strands_reducer__strand_or_substrand_color_set_reducer$closure", "strand_or_substrand_color_set_reducer", 872);
-    _static(A, "strands_reducer__modifications_5p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_5p_edit_reducer"], 873, 0);
-    _static(A, "strands_reducer__modifications_3p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_3p_edit_reducer"], 874, 0);
-    _static(A, "strands_reducer__modifications_int_edit_reducer$closure", 3, null, ["call$3"], ["modifications_int_edit_reducer"], 875, 0);
-    _static_2(A, "undo_redo_reducer__undo_reducer$closure", "undo_reducer", 876);
-    _static_2(A, "undo_redo_reducer__redo_reducer$closure", "redo_reducer", 877);
-    _static_2(A, "undo_redo_reducer__undo_redo_clear_reducer$closure", "undo_redo_clear_reducer", 878);
-    _static_2(A, "undo_redo_reducer__undoable_action_typed_reducer$closure", "undoable_action_typed_reducer", 879);
+    _static_2(A, "app_ui_state_reducer__set_export_svg_action_delayed_for_png_cache$closure", "set_export_svg_action_delayed_for_png_cache", 720);
+    _static_2(A, "app_ui_state_reducer__set_is_zoom_above_threshold$closure", "set_is_zoom_above_threshold", 721);
+    _static_2(A, "app_ui_state_reducer__side_view_mouse_grid_pos_update_reducer$closure", "side_view_mouse_grid_pos_update_reducer", 722);
+    _static_2(A, "app_ui_state_reducer__side_view_mouse_grid_pos_clear_reducer$closure", "side_view_mouse_grid_pos_clear_reducer", 723);
+    _static_2(A, "app_ui_state_reducer__side_view_mouse_pos_update_reducer$closure", "side_view_mouse_pos_update_reducer", 724);
+    _static_2(A, "app_ui_state_reducer__side_view_mouse_pos_clear_reducer$closure", "side_view_mouse_pos_clear_reducer", 725);
+    _static_2(A, "app_ui_state_reducer__color_picker_strand_show_reducer$closure", "color_picker_strand_show_reducer", 726);
+    _static_2(A, "app_ui_state_reducer__color_picker_strand_hide_reducer$closure", "color_picker_strand_hide_reducer", 727);
+    _static_2(A, "app_ui_state_reducer__color_picker_substrand_show_reducer$closure", "color_picker_substrand_show_reducer", 728);
+    _static_2(A, "app_ui_state_reducer__color_picker_substrand_hide_reducer$closure", "color_picker_substrand_hide_reducer", 729);
+    _static_2(A, "app_ui_state_reducer__selection_box_intersection_reducer$closure", "selection_box_intersection_reducer", 730);
+    _static(A, "assign_domain_names_reducer__assign_domain_name_complement_from_bound_strands_reducer$closure", 3, null, ["call$3"], ["assign_domain_name_complement_from_bound_strands_reducer"], 731, 0);
+    _static(A, "assign_domain_names_reducer__assign_domain_name_complement_from_bound_domains_reducer$closure", 3, null, ["call$3"], ["assign_domain_name_complement_from_bound_domains_reducer"], 732, 0);
+    _static_2(A, "assign_or_remove_dna_reducer__remove_dna_reducer$closure", "remove_dna_reducer", 733);
+    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer_complement_from_bound_strands$closure", 3, null, ["call$3"], ["assign_dna_reducer_complement_from_bound_strands"], 734, 0);
+    _static(A, "assign_or_remove_dna_reducer__assign_dna_reducer$closure", 3, null, ["call$3"], ["assign_dna_reducer"], 735, 0);
+    _static_2(A, "assign_or_remove_dna_reducer__compare_overlap$closure", "compare_overlap", 736);
+    _static_2(A, "change_loopout_ext_properties__convert_crossover_to_loopout_reducer$closure", "convert_crossover_to_loopout_reducer", 737);
+    _static(A, "change_loopout_ext_properties__convert_crossovers_to_loopouts_reducer$closure", 3, null, ["call$3"], ["convert_crossovers_to_loopouts_reducer"], 738, 0);
+    _static(A, "change_loopout_ext_properties__loopouts_length_change_reducer$closure", 3, null, ["call$3"], ["loopouts_length_change_reducer"], 739, 0);
+    _static(A, "change_loopout_ext_properties__extensions_num_bases_change_reducer$closure", 3, null, ["call$3"], ["extensions_num_bases_change_reducer"], 740, 0);
+    _static_2(A, "change_loopout_ext_properties__loopout_length_change_reducer$closure", "loopout_length_change_reducer", 741);
+    _static_2(A, "change_loopout_ext_properties__extension_num_bases_change_reducer$closure", "extension_num_bases_change_reducer", 742);
+    _static_2(A, "change_loopout_ext_properties__extension_display_length_angle_change_reducer$closure", "extension_display_length_angle_change_reducer", 743);
+    _static(A, "delete_reducer__delete_all_reducer$closure", 3, null, ["call$3"], ["delete_all_reducer"], 744, 0);
+    _static_2(A, "design_reducer__design_error_message_set_reducer$closure", "design_error_message_set_reducer", 745);
+    _static(A, "design_reducer__design_geometry_set_reducer$closure", 3, null, ["call$3"], ["design_geometry_set_reducer"], 746, 0);
+    _static_2(A, "design_reducer__new_design_set_reducer$closure", "new_design_set_reducer", 747);
+    _static(A, "design_reducer__convert_extensions_to_bound_domains_reducer$closure", 3, null, ["call$3"], ["convert_extensions_to_bound_domains_reducer"], 748, 0);
+    _static_2(A, "dna_ends_move_reducer__dna_ends_move_set_selected_ends_reducer$closure", "dna_ends_move_set_selected_ends_reducer", 749);
+    _static_2(A, "dna_ends_move_reducer__dna_ends_move_adjust_reducer$closure", "dna_ends_move_adjust_reducer", 750);
+    _static_2(A, "dna_ends_move_reducer__dna_ends_move_stop_reducer$closure", "dna_ends_move_stop_reducer", 751);
+    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_set_selected_extension_ends_reducer$closure", "dna_extensions_move_set_selected_extension_ends_reducer", 752);
+    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_adjust_reducer$closure", "dna_extensions_move_adjust_reducer", 753);
+    _static_2(A, "dna_extensions_move_reducer__dna_extensions_move_stop_reducer$closure", "dna_extensions_move_stop_reducer", 754);
+    _static(A, "domains_move_reducer__domains_move_start_selected_domains_reducer$closure", 3, null, ["call$3"], ["domains_move_start_selected_domains_reducer"], 755, 0);
+    _static_2(A, "domains_move_reducer__domains_move_stop_reducer$closure", "domains_move_stop_reducer", 756);
+    _static(A, "domains_move_reducer__domains_adjust_address_reducer$closure", 3, null, ["call$3"], ["domains_adjust_address_reducer"], 757, 0);
+    _static_2(A, "edit_modes_reducer__toggle_edit_mode_reducer$closure", "toggle_edit_mode_reducer", 758);
+    _static_2(A, "edit_modes_reducer__set_edit_modes_reducer$closure", "set_edit_modes_reducer", 759);
+    _static_2(A, "groups_reducer__grid_change_reducer$closure", "grid_change_reducer", 760);
+    _static_2(A, "groups_reducer__geometry_helix_group_set_reducer$closure", "geometry_helix_group_set_reducer", 761);
+    _static_2(A, "groups_reducer__group_add_reducer$closure", "group_add_reducer", 762);
+    _static_2(A, "groups_reducer__group_remove_reducer$closure", "group_remove_reducer", 763);
+    _static_2(A, "groups_reducer__group_change_reducer$closure", "group_change_reducer", 764);
+    _static(A, "groups_reducer__move_helices_to_group_groups_reducer$closure", 3, null, ["call$3"], ["move_helices_to_group_groups_reducer"], 765, 0);
+    _static(A, "helices_reducer__helix_individual_reducer$closure", 3, null, ["call$3"], ["helix_individual_reducer"], 766, 0);
+    _static(A, "helices_reducer__helix_idx_change_reducer$closure", 3, null, ["call$3"], ["helix_idx_change_reducer"], 767, 0);
+    _static(A, "helices_reducer__helix_offset_change_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_reducer"], 768, 0);
+    _static(A, "helices_reducer__helix_offset_change_all_with_moving_strands_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_with_moving_strands_reducer"], 769, 0);
+    _static(A, "helices_reducer__helix_offset_change_all_while_creating_strand_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_while_creating_strand_reducer"], 770, 0);
+    _static(A, "helices_reducer__first_replace_strands_reducer$closure", 3, null, ["call$3"], ["first_replace_strands_reducer"], 771, 0);
+    _static(A, "helices_reducer__reset_helices_offsets_after_selections_clear$closure", 3, null, ["call$3"], ["reset_helices_offsets_after_selections_clear"], 772, 0);
+    _static(A, "helices_reducer__helix_offset_change_all_reducer$closure", 3, null, ["call$3"], ["helix_offset_change_all_reducer"], 773, 0);
+    _static(A, "helices_reducer__helix_min_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_reducer"], 774, 0);
+    _static(A, "helices_reducer__helix_max_offset_set_by_domains_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_reducer"], 775, 0);
+    _static(A, "helices_reducer__helix_min_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_min_offset_set_by_domains_all_reducer"], 776, 0);
+    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_reducer"], 777, 0);
+    _static(A, "helices_reducer__helix_max_offset_set_by_domains_all_same_max_reducer$closure", 3, null, ["call$3"], ["helix_max_offset_set_by_domains_all_same_max_reducer"], 778, 0);
+    _static_2(A, "helices_reducer__helix_major_tick_distance_change_all_reducer$closure", "helix_major_tick_distance_change_all_reducer", 779);
+    _static_2(A, "helices_reducer__helix_major_ticks_change_all_reducer$closure", "helix_major_ticks_change_all_reducer", 780);
+    _static_2(A, "helices_reducer__helix_major_tick_start_change_all_reducer$closure", "helix_major_tick_start_change_all_reducer", 781);
+    _static_2(A, "helices_reducer__helix_major_tick_periodic_distances_change_all_reducer$closure", "helix_major_tick_periodic_distances_change_all_reducer", 782);
+    _static(A, "helices_reducer__helix_major_tick_distance_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_distance_change_reducer"], 783, 0);
+    _static(A, "helices_reducer__helix_major_tick_periodic_distances_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_periodic_distances_change_reducer"], 784, 0);
+    _static(A, "helices_reducer__helix_major_tick_start_change_reducer$closure", 3, null, ["call$3"], ["helix_major_tick_start_change_reducer"], 785, 0);
+    _static(A, "helices_reducer__helix_major_ticks_change_reducer$closure", 3, null, ["call$3"], ["helix_major_ticks_change_reducer"], 786, 0);
+    _static(A, "helices_reducer__helix_roll_set_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_reducer"], 787, 0);
+    _static(A, "helices_reducer__helix_roll_set_at_other_reducer$closure", 3, null, ["call$3"], ["helix_roll_set_at_other_reducer"], 788, 0);
+    _static(A, "helices_reducer__helix_add_design_reducer$closure", 3, null, ["call$3"], ["helix_add_design_reducer"], 789, 0);
+    _static(A, "helices_reducer__helix_remove_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_design_global_reducer"], 790, 0);
+    _static(A, "helices_reducer__helix_remove_all_selected_design_global_reducer$closure", 3, null, ["call$3"], ["helix_remove_all_selected_design_global_reducer"], 791, 0);
+    _static(A, "helices_reducer__helix_grid_change_reducer$closure", 3, null, ["call$3"], ["helix_grid_change_reducer"], 792, 0);
+    _static(A, "helices_reducer__relax_helix_rolls_reducer$closure", 3, null, ["call$3"], ["relax_helix_rolls_reducer"], 793, 0);
+    _static(A, "helices_reducer__helix_group_change_reducer$closure", 3, null, ["call$3"], ["helix_group_change_reducer"], 794, 0);
+    _static(A, "helices_reducer__helix_grid_position_set_reducer$closure", 3, null, ["call$3"], ["helix_grid_position_set_reducer"], 795, 0);
+    _static(A, "helices_reducer__helix_position_set_reducer$closure", 3, null, ["call$3"], ["helix_position_set_reducer"], 796, 0);
+    _static_2(A, "helices_reducer__move_helices_to_group_helices_reducer$closure", "move_helices_to_group_helices_reducer", 797);
+    _static_2(A, "helix_group_move_reducer__helix_group_move_create_translation_reducer$closure", "helix_group_move_create_translation_reducer", 798);
+    _static_2(A, "helix_group_move_reducer__helix_group_move_adjust_translation_reducer$closure", "helix_group_move_adjust_translation_reducer", 799);
+    _static_2(A, "helix_group_move_reducer__helix_group_move_stop_translation_reducer$closure", "helix_group_move_stop_translation_reducer", 800);
+    _static(A, "helix_group_move_reducer__helix_group_move_commit_global_reducer$closure", 3, null, ["call$3"], ["helix_group_move_commit_global_reducer"], 801, 0);
+    _static_2(A, "inline_insertions_deletions_reducer__inline_insertions_deletions_reducer$closure", "inline_insertions_deletions_reducer", 802);
+    _static_2(A, "insertion_deletion_reducer__insertion_deletion_reducer$closure", "insertion_deletion_reducer", 803);
+    _static_2(A, "insertion_deletion_reducer__insertion_add_reducer$closure", "insertion_add_reducer", 804);
+    _static_2(A, "insertion_deletion_reducer__insertion_remove_reducer$closure", "insertion_remove_reducer", 805);
+    _static_2(A, "insertion_deletion_reducer__deletion_add_reducer$closure", "deletion_add_reducer", 806);
+    _static_2(A, "insertion_deletion_reducer__deletion_remove_reducer$closure", "deletion_remove_reducer", 807);
+    _static_2(A, "insertion_deletion_reducer__insertion_length_change_reducer$closure", "insertion_length_change_reducer", 808);
+    _static(A, "insertion_deletion_reducer__insertions_length_change_reducer$closure", 3, null, ["call$3"], ["insertions_length_change_reducer"], 809, 0);
+    _static_2(A, "mouseover_datas_reducer__mouseover_data_clear_reducer$closure", "mouseover_data_clear_reducer", 810);
+    _static(A, "mouseover_datas_reducer__mouseover_data_update_reducer$closure", 3, null, ["call$3"], ["mouseover_data_update_reducer"], 811, 0);
+    _static(A, "mouseover_datas_reducer__helix_rotation_set_at_other_mouseover_reducer$closure", 3, null, ["call$3"], ["helix_rotation_set_at_other_mouseover_reducer"], 812, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__move_linker_reducer$closure", 3, null, ["call$3"], ["move_linker_reducer"], 813, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__nick_reducer$closure", 3, null, ["call$3"], ["nick_reducer"], 814, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__ligate_reducer$closure", 3, null, ["call$3"], ["ligate_reducer"], 815, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_multiple_crossovers_reducer$closure", 3, null, ["call$3"], ["join_strands_by_multiple_crossovers_reducer"], 816, 0);
+    _static(A, "nick_ligate_join_by_crossover_reducers__join_strands_by_crossover_reducer$closure", 3, null, ["call$3"], ["join_strands_by_crossover_reducer"], 817, 0);
+    _static_2(A, "potential_crossover_reducer__potential_crossover_create_reducer$closure", "potential_crossover_create_reducer", 818);
+    _static_2(A, "potential_crossover_reducer__potential_crossover_move_reducer$closure", "potential_crossover_move_reducer", 819);
+    _static_2(A, "potential_crossover_reducer__potential_crossover_remove_reducer$closure", "potential_crossover_remove_reducer", 820);
+    _static(A, "selection_reducer__select_reducer$closure", 3, null, ["call$3"], ["select_reducer"], 821, 0);
+    _static(A, "selection_reducer__select_all_selectables_reducer$closure", 3, null, ["call$3"], ["select_all_selectables_reducer"], 822, 0);
+    _static(A, "selection_reducer__select_or_toggle_items_reducer$closure", 3, null, ["call$3"], ["select_or_toggle_items_reducer"], 823, 0);
+    _static_2(A, "selection_reducer__design_changing_action_reducer$closure", "design_changing_action_reducer", 824);
+    _static_2(A, "selection_reducer__select_all_reducer$closure", "select_all_reducer", 825);
+    _static_2(A, "selection_reducer__selections_clear_reducer$closure", "selections_clear_reducer", 826);
+    _static(A, "selection_reducer__select_all_with_same_reducer$closure", 3, null, ["call$3"], ["select_all_with_same_reducer"], 827, 0);
+    _static(A, "selection_reducer__helix_selections_adjust_reducer$closure", 3, null, ["call$3"], ["helix_selections_adjust_reducer"], 828, 0);
+    _static_2(A, "selection_reducer__helix_select_reducer$closure", "helix_select_reducer", 829);
+    _static_2(A, "selection_reducer__helices_selected_clear_reducer$closure", "helices_selected_clear_reducer", 830);
+    _static_2(A, "selection_reducer__helices_remove_all_selected_reducer$closure", "helices_remove_all_selected_reducer", 831);
+    _static_2(A, "selection_reducer__helix_remove_selected_reducer$closure", "helix_remove_selected_reducer", 832);
+    _static_2(A, "selection_reducer__selection_box_create_reducer$closure", "selection_box_create_reducer", 833);
+    _static_2(A, "selection_reducer__selection_box_size_changed_reducer$closure", "selection_box_size_changed_reducer", 834);
+    _static_2(A, "selection_reducer__selection_box_remove_reducer$closure", "selection_box_remove_reducer", 835);
+    _static_2(A, "selection_reducer__selection_rope_create_reducer$closure", "selection_rope_create_reducer", 836);
+    _static_2(A, "selection_reducer__selection_rope_mouse_move_reducer$closure", "selection_rope_mouse_move_reducer", 837);
+    _static_2(A, "selection_reducer__selection_rope_add_point_reducer$closure", "selection_rope_add_point_reducer", 838);
+    _static_2(A, "selection_reducer__selection_rope_remove_reducer$closure", "selection_rope_remove_reducer", 839);
+    _static(A, "strand_creation_reducer__strand_create_start_reducer$closure", 3, null, ["call$3"], ["strand_create_start_reducer"], 840, 0);
+    _static(A, "strand_creation_reducer__strand_create_adjust_offset_reducer$closure", 3, null, ["call$3"], ["strand_create_adjust_offset_reducer"], 841, 0);
+    _static(A, "strand_creation_reducer__strand_create_stop_reducer$closure", 3, null, ["call$3"], ["strand_create_stop_reducer"], 842, 0);
+    _static(A, "strands_copy_info_reducer__copy_selected_strands_reducer$closure", 3, null, ["call$3"], ["copy_selected_strands_reducer"], 843, 0);
+    _static(A, "strands_copy_info_reducer__manual_paste_initiate_reducer$closure", 3, null, ["call$3"], ["manual_paste_initiate_reducer"], 844, 0);
+    _static(A, "strands_copy_info_reducer__autopaste_initiate_reducer$closure", 3, null, ["call$3"], ["autopaste_initiate_reducer"], 845, 0);
+    _static(A, "strands_copy_info_reducer__manual_paste_copy_info_reducer$closure", 3, null, ["call$3"], ["manual_paste_copy_info_reducer"], 846, 0);
+    _static(A, "strands_move_reducer__strands_move_start_reducer$closure", 3, null, ["call$3"], ["strands_move_start_reducer"], 847, 0);
+    _static(A, "strands_move_reducer__strands_move_start_selected_strands_reducer$closure", 3, null, ["call$3"], ["strands_move_start_selected_strands_reducer"], 848, 0);
+    _static_2(A, "strands_move_reducer__strands_move_stop_reducer$closure", "strands_move_stop_reducer", 849);
+    _static(A, "strands_move_reducer__strands_adjust_address_reducer$closure", 3, null, ["call$3"], ["strands_adjust_address_reducer"], 850, 0);
+    _static_2(A, "strands_move_reducer__interval_comparator$closure", "interval_comparator", 851);
+    _static_2(A, "strands_reducer__replace_strands_reducer$closure", "replace_strands_reducer", 852);
+    _static(A, "strands_reducer__strands_part_reducer$closure", 3, null, ["call$3"], ["strands_part_reducer"], 853, 0);
+    _static_2(A, "strands_reducer__substrand_name_set_reducer$closure", "substrand_name_set_reducer", 854);
+    _static_2(A, "strands_reducer__substrand_label_set_reducer$closure", "substrand_label_set_reducer", 855);
+    _static(A, "strands_reducer__strands_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_move_commit_reducer"], 856, 0);
+    _static(A, "strands_reducer__domains_move_commit_reducer$closure", 3, null, ["call$3"], ["domains_move_commit_reducer"], 857, 0);
+    _static(A, "strands_reducer__strands_dna_ends_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_ends_move_commit_reducer"], 858, 0);
+    _static(A, "strands_reducer__strands_dna_extensions_move_commit_reducer$closure", 3, null, ["call$3"], ["strands_dna_extensions_move_commit_reducer"], 859, 0);
+    _static(A, "strands_reducer__strand_create$closure", 3, null, ["call$3"], ["strand_create"], 860, 0);
+    _static_2(A, "strands_reducer__strands_single_strand_reducer$closure", "strands_single_strand_reducer", 861);
+    _static_2(A, "strands_reducer__vendor_fields_remove_reducer$closure", "vendor_fields_remove_reducer", 862);
+    _static_2(A, "strands_reducer__plate_well_vendor_fields_remove_reducer$closure", "plate_well_vendor_fields_remove_reducer", 863);
+    _static_2(A, "strands_reducer__plate_well_vendor_fields_assign_reducer$closure", "plate_well_vendor_fields_assign_reducer", 864);
+    _static_2(A, "strands_reducer__scale_purification_vendor_fields_assign_reducer$closure", "scale_purification_vendor_fields_assign_reducer", 865);
+    _static_2(A, "strands_reducer__strand_name_set_reducer$closure", "strand_name_set_reducer", 866);
+    _static_2(A, "strands_reducer__strand_label_set_reducer$closure", "strand_label_set_reducer", 867);
+    _static_2(A, "strands_reducer__extension_add_reducer$closure", "extension_add_reducer", 868);
+    _static_2(A, "strands_reducer__modification_add_reducer$closure", "modification_add_reducer", 869);
+    _static_2(A, "strands_reducer__modification_remove_reducer$closure", "modification_remove_reducer", 870);
+    _static_2(A, "strands_reducer__modification_edit_reducer$closure", "modification_edit_reducer", 871);
+    _static_2(A, "strands_reducer__scaffold_set_reducer$closure", "scaffold_set_reducer", 872);
+    _static_2(A, "strands_reducer__strand_or_substrand_color_set_reducer$closure", "strand_or_substrand_color_set_reducer", 873);
+    _static(A, "strands_reducer__modifications_5p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_5p_edit_reducer"], 874, 0);
+    _static(A, "strands_reducer__modifications_3p_edit_reducer$closure", 3, null, ["call$3"], ["modifications_3p_edit_reducer"], 875, 0);
+    _static(A, "strands_reducer__modifications_int_edit_reducer$closure", 3, null, ["call$3"], ["modifications_int_edit_reducer"], 876, 0);
+    _static_2(A, "undo_redo_reducer__undo_reducer$closure", "undo_reducer", 877);
+    _static_2(A, "undo_redo_reducer__redo_reducer$closure", "redo_reducer", 878);
+    _static_2(A, "undo_redo_reducer__undo_redo_clear_reducer$closure", "undo_redo_clear_reducer", 879);
+    _static_2(A, "undo_redo_reducer__undoable_action_typed_reducer$closure", "undoable_action_typed_reducer", 880);
     _instance(A.TypedGlobalReducer.prototype, "get$$call", 0, 3, null, ["call$3"], ["call$3"], "1(Object?,Object?,@)", 0, 0);
     _instance_1_u(A.Replacer.prototype, "get$default_encode", "default_encode$1", 13);
     _static_1(A, "dialog_Dialog_identity_function$closure", "Dialog_identity_function", 141);
-    _static_1(A, "grid_Grid_valueOf$closure", "Grid_valueOf", 880);
+    _static_1(A, "grid_Grid_valueOf$closure", "Grid_valueOf", 881);
     _static_1(A, "util_state__unwrap_from_noindent$closure", "unwrap_from_noindent", 13);
     _static(A, "util_state__merge_wildcards$closure", 3, null, ["call$3"], ["merge_wildcards"], 101, 0);
     _static(A, "util_state__merge_wildcards_favor_first$closure", 3, null, ["call$3"], ["merge_wildcards_favor_first"], 101, 0);
@@ -146225,7 +146294,7 @@
     _static(A, "export_dna_sequences__export_dna_sequences_middleware$closure", 3, null, ["call$3"], ["export_dna_sequences_middleware"], 3, 0);
     _static_0(A, "export_dna_sequences__export_dna$closure", "export_dna", 5);
     _static(A, "export_svg__export_svg_middleware$closure", 3, null, ["call$3"], ["export_svg_middleware"], 3, 0);
-    _static_1(A, "export_svg__clone_and_apply_style$closure", "clone_and_apply_style", 883);
+    _static_1(A, "export_svg__clone_and_apply_style$closure", "clone_and_apply_style", 884);
     _static(A, "forbid_create_circular_strand_no_crossovers_middleware__forbid_create_circular_strand_no_crossovers_middleware$closure", 3, null, ["call$3"], ["forbid_create_circular_strand_no_crossovers_middleware"], 3, 0);
     _static(A, "helices_positions_set_based_on_crossovers__helix_positions_set_based_on_crossovers_middleware$closure", 3, null, ["call$3"], ["helix_positions_set_based_on_crossovers_middleware"], 3, 0);
     _static(A, "helix_idxs_change__helix_idxs_change_middleware$closure", 3, null, ["call$3"], ["helix_idxs_change_middleware"], 3, 0);
@@ -146234,146 +146303,146 @@
     _instance_0_i(A.OxdnaVector.prototype, "get$length", "length$0", 65);
     _static(A, "periodic_save_design_local_storage__periodic_design_save_local_storage_middleware$closure", 3, null, ["call$3"], ["periodic_design_save_local_storage_middleware"], 3, 0);
     _static(A, "save_file__save_file_middleware$closure", 3, null, ["call$3"], ["save_file_middleware"], 3, 0);
-    _static_1(A, "util__dispatch_set_zoom_threshold$closure", "dispatch_set_zoom_threshold", 884);
+    _static_1(A, "util__dispatch_set_zoom_threshold$closure", "dispatch_set_zoom_threshold", 885);
     _static_0(A, "util__svg_to_png_data$closure", "svg_to_png_data", 0);
     _static(A, "lib_3p_end___$End3Prime$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$End3Prime", function() {
       return A._$End3Prime(null);
-    }], 885, 0);
+    }], 886, 0);
     _static(A, "lib_5p_end___$End5Prime$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$End5Prime", function() {
       return A._$End5Prime(null);
-    }], 886, 0);
+    }], 887, 0);
     _static(A, "axis_arrows_main___$AxisArrowsMain$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$AxisArrowsMain", function() {
       return A._$AxisArrowsMain(null);
-    }], 887, 0);
+    }], 888, 0);
     _static(A, "axis_arrows_side___$AxisArrowsSide$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$AxisArrowsSide", function() {
       return A._$AxisArrowsSide(null);
-    }], 888, 0);
-    _static_1(A, "design__main_view_pointer_up$closure", "main_view_pointer_up", 889);
+    }], 889, 0);
+    _static_1(A, "design__main_view_pointer_up$closure", "main_view_pointer_up", 890);
     _static(A, "design_context_menu___$DesignContextMenu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignContextMenu", function() {
       return A._$DesignContextMenu(null);
-    }], 890, 0);
+    }], 891, 0);
     _static(A, "design_context_menu___$DesignContextSubmenu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignContextSubmenu", function() {
       return A._$DesignContextSubmenu(null);
-    }], 891, 0);
+    }], 892, 0);
     _static(A, "design_dialog_form___$DesignDialogForm$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignDialogForm", function() {
       return A._$DesignDialogForm(null);
-    }], 892, 0);
+    }], 893, 0);
     _instance_1_u(A.DesignDialogFormComponent.prototype, "get$submit_form", "submit_form$1", 4);
     _static(A, "design_footer___$DesignFooter$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignFooter", function() {
       return A._$DesignFooter(null);
-    }], 893, 0);
+    }], 894, 0);
     _static(A, "design_loading_dialog___$DesignLoadingDialog$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignLoadingDialog", function() {
       return A._$DesignLoadingDialog(null);
-    }], 894, 0);
+    }], 895, 0);
     _static(A, "design_main___$DesignMain$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMain", function() {
       return A._$DesignMain(null);
-    }], 895, 0);
+    }], 896, 0);
     _static(A, "design_main_base_pair_lines___$DesignMainBasePairLines$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainBasePairLines", function() {
       return A._$DesignMainBasePairLines(null);
-    }], 896, 0);
+    }], 897, 0);
     _static(A, "design_main_base_pair_rectangle___$DesignMainBasePairRectangle$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainBasePairRectangle", function() {
       return A._$DesignMainBasePairRectangle(null);
-    }], 897, 0);
+    }], 898, 0);
     _static(A, "design_main_dna_mismatches___$DesignMainDNAMismatches$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNAMismatches", function() {
       return A._$DesignMainDNAMismatches(null);
-    }], 898, 0);
+    }], 899, 0);
     _static(A, "design_main_dna_sequence___$DesignMainDNASequence$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNASequence", function() {
       return A._$DesignMainDNASequence(null);
-    }], 899, 0);
+    }], 900, 0);
     _static(A, "design_main_dna_sequences___$DesignMainDNASequences$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNASequences", function() {
       return A._$DesignMainDNASequences(null);
-    }], 900, 0);
+    }], 901, 0);
     _static(A, "design_main_domain_moving___$DesignMainDomainMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomainMoving", function() {
       return A._$DesignMainDomainMoving(null);
-    }], 901, 0);
+    }], 902, 0);
     _static(A, "design_main_domain_name_mismatches___$DesignMainDomainNameMismatches$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomainNameMismatches", function() {
       return A._$DesignMainDomainNameMismatches(null);
-    }], 902, 0);
+    }], 903, 0);
     _static(A, "design_main_domains_moving___$DesignMainDomainsMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomainsMoving", function() {
       return A._$DesignMainDomainsMoving(null);
-    }], 903, 0);
+    }], 904, 0);
     _static(A, "design_main_error_boundary___$DesignMainErrorBoundary$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainErrorBoundary", function() {
       return A._$DesignMainErrorBoundary(null);
-    }], 904, 0);
+    }], 905, 0);
     _static(A, "design_main_helices___$DesignMainHelices$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainHelices", function() {
       return A._$DesignMainHelices(null);
-    }], 905, 0);
+    }], 906, 0);
     _static(A, "design_main_helix___$DesignMainHelix$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainHelix", function() {
       return A._$DesignMainHelix(null);
-    }], 906, 0);
+    }], 907, 0);
     _instance_1_u(A.DesignMainHelixComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _static(A, "design_main_loopout_extension_length___$DesignMainLoopoutExtensionLength$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainLoopoutExtensionLength", function() {
       return A._$DesignMainLoopoutExtensionLength(null);
-    }], 907, 0);
+    }], 908, 0);
     _static(A, "design_main_loopout_extension_lengths___$DesignMainLoopoutExtensionLengths$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainLoopoutExtensionLengths", function() {
       return A._$DesignMainLoopoutExtensionLengths(null);
-    }], 908, 0);
+    }], 909, 0);
     _static(A, "design_main_potential_vertical_crossover___$DesignMainPotentialVerticalCrossover$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainPotentialVerticalCrossover", function() {
       return A._$DesignMainPotentialVerticalCrossover(null);
-    }], 909, 0);
+    }], 910, 0);
     _static(A, "design_main_potential_vertical_crossovers___$DesignMainPotentialVerticalCrossovers$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainPotentialVerticalCrossovers", function() {
       return A._$DesignMainPotentialVerticalCrossovers(null);
-    }], 910, 0);
+    }], 911, 0);
     _static(A, "design_main_slice_bar___$DesignMainSliceBar$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainSliceBar", function() {
       return A._$DesignMainSliceBar(null);
-    }], 911, 0);
+    }], 912, 0);
     _static(A, "design_main_strand___$DesignMainStrand$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrand", function() {
       return A._$DesignMainStrand(null);
-    }], 912, 0);
+    }], 913, 0);
     _instance_1_u(_ = A.DesignMainStrandComponent.prototype, "get$handle_click_down", "handle_click_down$1", 37);
     _instance_1_u(_, "get$handle_click_up", "handle_click_up$1", 37);
     _instance_0_u(_, "get$assign_dna", "assign_dna$0", 8);
@@ -146393,17 +146462,17 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandAndDomainTexts", function() {
       return A._$DesignMainStrandAndDomainTexts(null);
-    }], 913, 0);
+    }], 914, 0);
     _static(A, "design_main_strand_creating___$DesignMainStrandCreating$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandCreating", function() {
       return A._$DesignMainStrandCreating(null);
-    }], 914, 0);
+    }], 915, 0);
     _static(A, "design_main_strand_crossover___$DesignMainStrandCrossover$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandCrossover", function() {
       return A._$DesignMainStrandCrossover(null);
-    }], 915, 0);
+    }], 916, 0);
     _instance_1_u(_ = A.DesignMainStrandCrossoverComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _instance_0_u(_, "get$unstrain_backbone_at_crossover", "unstrain_backbone_at_crossover$0", 8);
     _instance_0_u(_, "get$convert_crossover_to_loopout", "convert_crossover_to_loopout$0", 8);
@@ -146411,12 +146480,12 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandDeletion", function() {
       return A._$DesignMainStrandDeletion(null);
-    }], 916, 0);
+    }], 917, 0);
     _static(A, "design_main_strand_dna_end___$DesignMainDNAEnd$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDNAEnd", function() {
       return A._$DesignMainDNAEnd(null);
-    }], 917, 0);
+    }], 918, 0);
     _instance_1_u(_ = A.DesignMainDNAEndComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _instance_1_u(_, "get$handle_end_click_select_and_or_move_start", "handle_end_click_select_and_or_move_start$1", 37);
     _instance_1_u(_, "get$handle_end_pointer_up_select", "handle_end_pointer_up_select$1", 37);
@@ -146428,17 +146497,17 @@
       return [null];
     }, ["call$1", "call$0"], ["_$EndMoving", function() {
       return A._$EndMoving(null);
-    }], 918, 0);
+    }], 919, 0);
     _static(A, "design_main_strand_dna_extension_end_moving___$ExtensionEndMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$ExtensionEndMoving", function() {
       return A._$ExtensionEndMoving(null);
-    }], 919, 0);
+    }], 920, 0);
     _static(A, "design_main_strand_domain___$DesignMainDomain$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainDomain", function() {
       return A._$DesignMainDomain(null);
-    }], 920, 0);
+    }], 921, 0);
     _instance_1_u(_ = A.DesignMainDomainComponent.prototype, "get$_handle_click_for_nick_insertion_deletion", "_handle_click_for_nick_insertion_deletion$1", 2);
     _instance_1_u(_, "get$handle_click_down", "handle_click_down$1", 37);
     _instance_1_u(_, "get$handle_click_up", "handle_click_up$1", 37);
@@ -146447,13 +146516,13 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandDomainText", function() {
       return A._$DesignMainStrandDomainText(null);
-    }], 921, 0);
+    }], 922, 0);
     _instance_1_u(A.DesignMainStrandDomainTextComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _static(A, "design_main_strand_extension___$DesignMainExtension$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainExtension", function() {
       return A._$DesignMainExtension(null);
-    }], 922, 0);
+    }], 923, 0);
     _instance_1_u(_ = A.DesignMainExtensionComponent.prototype, "get$handle_click_down", "handle_click_down$1", 37);
     _instance_1_u(_, "get$handle_click_up", "handle_click_up$1", 37);
     _instance_1_u(_, "get$on_context_menu", "on_context_menu$1", 26);
@@ -146468,19 +146537,19 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandExtensionText", function() {
       return A._$DesignMainStrandExtensionText(null);
-    }], 923, 0);
+    }], 924, 0);
     _static(A, "design_main_strand_insertion___$DesignMainStrandInsertion$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandInsertion", function() {
       return A._$DesignMainStrandInsertion(null);
-    }], 924, 0);
+    }], 925, 0);
     _instance_1_u(_ = A.DesignMainStrandInsertionComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _instance_0_u(_, "get$change_insertion_length", "change_insertion_length$0", 8);
     _static(A, "design_main_strand_loopout___$DesignMainLoopout$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainLoopout", function() {
       return A._$DesignMainLoopout(null);
-    }], 925, 0);
+    }], 926, 0);
     _instance_1_u(_ = A.DesignMainLoopoutComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _instance_0_u(_, "get$loopout_length_change", "loopout_length_change$0", 8);
     _instance_0_u(_, "get$set_loopout_name", "set_loopout_name$0", 8);
@@ -146490,186 +146559,187 @@
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandLoopoutText", function() {
       return A._$DesignMainStrandLoopoutText(null);
-    }], 926, 0);
+    }], 927, 0);
     _static(A, "design_main_strand_modification___$DesignMainStrandModification$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandModification", function() {
       return A._$DesignMainStrandModification(null);
-    }], 927, 0);
+    }], 928, 0);
     _instance_1_u(_ = A.DesignMainStrandModificationComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _instance_0_u(_, "get$remove_modification", "remove_modification$0", 8);
     _static(A, "design_main_strand_modifications___$DesignMainStrandModifications$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandModifications", function() {
       return A._$DesignMainStrandModifications(null);
-    }], 928, 0);
+    }], 929, 0);
     _static(A, "design_main_strand_moving___$DesignMainStrandMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandMoving", function() {
       return A._$DesignMainStrandMoving(null);
-    }], 929, 0);
+    }], 930, 0);
     _static(A, "design_main_strand_paths___$DesignMainStrandPaths$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandPaths", function() {
       return A._$DesignMainStrandPaths(null);
-    }], 930, 0);
+    }], 931, 0);
     _static(A, "design_main_strands___$DesignMainStrands$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrands", function() {
       return A._$DesignMainStrands(null);
-    }], 931, 0);
+    }], 932, 0);
     _static(A, "design_main_strands_moving___$DesignMainStrandsMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainStrandsMoving", function() {
       return A._$DesignMainStrandsMoving(null);
-    }], 932, 0);
+    }], 933, 0);
     _static(A, "design_main_unpaired_insertion_deletions___$DesignMainUnpairedInsertionDeletions$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainUnpairedInsertionDeletions", function() {
       return A._$DesignMainUnpairedInsertionDeletions(null);
-    }], 933, 0);
+    }], 934, 0);
     _static(A, "design_main_warning_star___$DesignMainWarningStar$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignMainWarningStar", function() {
       return A._$DesignMainWarningStar(null);
-    }], 934, 0);
+    }], 935, 0);
     _static(A, "design_side___$DesignSide$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSide", function() {
       return A._$DesignSide(null);
-    }], 935, 0);
+    }], 936, 0);
     _static(A, "design_side_helix___$DesignSideHelix$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSideHelix", function() {
       return A._$DesignSideHelix(null);
-    }], 936, 0);
+    }], 937, 0);
     _instance_1_u(A.DesignSideHelixComponent.prototype, "get$on_context_menu", "on_context_menu$1", 26);
     _static(A, "design_side_potential_helix___$DesignSidePotentialHelix$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSidePotentialHelix", function() {
       return A._$DesignSidePotentialHelix(null);
-    }], 937, 0);
+    }], 938, 0);
     _instance_1_u(A.DesignSidePotentialHelixComponent.prototype, "get$_design_side_potential_helix$_handle_click", "_design_side_potential_helix$_handle_click$1", 2);
     _static(A, "design_side_rotation___$DesignSideRotation$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSideRotation", function() {
       return A._$DesignSideRotation(null);
-    }], 938, 0);
+    }], 939, 0);
     _static(A, "design_side_rotation_arrow___$DesignSideRotationArrow$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$DesignSideRotationArrow", function() {
       return A._$DesignSideRotationArrow(null);
-    }], 939, 0);
+    }], 940, 0);
     _static(A, "edit_and_select_modes___$EditAndSelectModes$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$EditAndSelectModes", function() {
       return A._$EditAndSelectModes(null);
-    }], 940, 0);
+    }], 941, 0);
     _static(A, "edit_mode0___$EditMode$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$EditMode", function() {
       return A._$EditMode(null);
-    }], 941, 0);
+    }], 942, 0);
     _static(A, "helix_group_moving___$HelixGroupMoving$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$HelixGroupMoving", function() {
       return A._$HelixGroupMoving(null);
-    }], 942, 0);
+    }], 943, 0);
     _static_2(A, "menu__scadnano_file_loaded$closure", "scadnano_file_loaded", 164);
     _static_2(A, "menu__cadnano_file_loaded$closure", "cadnano_file_loaded", 164);
     _static(A, "menu___$Menu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$Menu", function() {
       return A._$Menu(null);
-    }], 944, 0);
+    }], 945, 0);
     _instance_0_u(A.MenuComponent.prototype, "get$load_example_dialog", "load_example_dialog$0", 5);
     _static(A, "menu_boolean___$MenuBoolean$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuBoolean", function() {
       return A._$MenuBoolean(null);
-    }], 945, 0);
+    }], 946, 0);
     _static(A, "menu_dropdown_item___$MenuDropdownItem$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuDropdownItem", function() {
       return A._$MenuDropdownItem(null);
-    }], 946, 0);
+    }], 947, 0);
     _static(A, "menu_dropdown_right___$MenuDropdownRight$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuDropdownRight", function() {
       return A._$MenuDropdownRight(null);
-    }], 947, 0);
+    }], 948, 0);
     _static(A, "menu_form_file___$MenuFormFile$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuFormFile", function() {
       return A._$MenuFormFile(null);
-    }], 948, 0);
+    }], 949, 0);
     _static(A, "menu_number___$MenuNumber$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$MenuNumber", function() {
       return A._$MenuNumber(null);
-    }], 949, 0);
+    }], 950, 0);
     _static(A, "menu_side___$SideMenu$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SideMenu", function() {
       return A._$SideMenu(null);
-    }], 950, 0);
+    }], 951, 0);
     _static(A, "potential_crossover_view___$PotentialCrossoverView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$PotentialCrossoverView", function() {
       return A._$PotentialCrossoverView(null);
-    }], 951, 0);
+    }], 952, 0);
     _static(A, "potential_extensions_view___$PotentialExtensionsView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$PotentialExtensionsView", function() {
       return A._$PotentialExtensionsView(null);
-    }], 952, 0);
+    }], 953, 0);
     _static(A, "select_mode0___$SelectMode$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SelectMode", function() {
       return A._$SelectMode(null);
-    }], 953, 0);
+    }], 954, 0);
     _static(A, "selection_box_view___$SelectionBoxView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SelectionBoxView", function() {
       return A._$SelectionBoxView(null);
-    }], 954, 0);
+    }], 955, 0);
+    _static_0(A, "selection_handler__ask_for_select_all_with_same_as_selected$closure", "ask_for_select_all_with_same_as_selected", 5);
     _static(A, "selection_rope_view___$SelectionRopeView$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$SelectionRopeView", function() {
       return A._$SelectionRopeView(null);
-    }], 955, 0);
+    }], 956, 0);
     _static(A, "strand_color_picker___$StrandOrSubstrandColorPicker$closure", 0, function() {
       return [null];
     }, ["call$1", "call$0"], ["_$StrandOrSubstrandColorPicker", function() {
       return A._$StrandOrSubstrandColorPicker(null);
-    }], 956, 0);
-    _instance_2_u(_ = A.StrandOrSubstrandColorPickerComponent.prototype, "get$handleOnChangeComplete", "handleOnChangeComplete$2", 554);
+    }], 957, 0);
+    _instance_2_u(_ = A.StrandOrSubstrandColorPickerComponent.prototype, "get$handleOnChangeComplete", "handleOnChangeComplete$2", 555);
     _instance_1_u(_, "get$handleOnCancel", "handleOnCancel$1", 38);
     _instance_1_u(_, "get$handleOnOK", "handleOnOK$1", 38);
     _instance_1_u(_ = A.SvgDragHandler.prototype, "get$_handle_pointer_down", "_handle_pointer_down$1", 95);
     _instance_1_u(_, "get$_handle_pointer_move", "_handle_pointer_move$1", 95);
     _instance_1_u(_, "get$_handle_pointer_end", "_handle_pointer_end$1", 95);
-    _instance(A.SourceSpanMixin.prototype, "get$message", 1, 1, null, ["call$2$color", "call$1"], ["message$2$color", "message$1"], 568, 0, 0);
+    _instance(A.SourceSpanMixin.prototype, "get$message", 1, 1, null, ["call$2$color", "call$1"], ["message$2$color", "message$1"], 569, 0, 0);
     _static_1(A, "spreadsheet_decoder___letterOnly$closure", "_letterOnly", 63);
     _static_1(A, "default_mapping___textReplace$closure", "_textReplace", 57);
     _static_1(A, "default_mapping___singeQuoteAttributeReplace$closure", "_singeQuoteAttributeReplace", 57);
     _static_1(A, "default_mapping___doubleQuoteAttributeReplace$closure", "_doubleQuoteAttributeReplace", 57);
-    _instance_0_u(_ = A.XmlEventParser.prototype, "get$event", "event$0", 578);
-    _instance_0_u(_, "get$characterData", "characterData$0", 579);
-    _instance_0_u(_, "get$startElement", "startElement$0", 580);
-    _instance_0_i(_, "get$attributes", "attributes$0", 581);
-    _instance_0_u(_, "get$attribute", "attribute$0", 582);
+    _instance_0_u(_ = A.XmlEventParser.prototype, "get$event", "event$0", 579);
+    _instance_0_u(_, "get$characterData", "characterData$0", 580);
+    _instance_0_u(_, "get$startElement", "startElement$0", 581);
+    _instance_0_i(_, "get$attributes", "attributes$0", 582);
+    _instance_0_u(_, "get$attribute", "attribute$0", 583);
     _instance_0_u(_, "get$attributeAssignment", "attributeAssignment$0", 55);
     _instance_0_u(_, "get$attributeValue", "attributeValue$0", 55);
     _instance_0_u(_, "get$attributeValueDoubleQuote", "attributeValueDoubleQuote$0", 55);
     _instance_0_u(_, "get$attributeValueSingleQuote", "attributeValueSingleQuote$0", 55);
     _instance_0_u(_, "get$attributeValueNoQuote", "attributeValueNoQuote$0", 55);
-    _instance_0_i(_, "get$endElement", "endElement$0", 584);
-    _instance_0_u(_, "get$comment", "comment$0", 585);
-    _instance_0_u(_, "get$cdata", "cdata$0", 586);
-    _instance_0_u(_, "get$declaration", "declaration$0", 587);
-    _instance_0_u(_, "get$processing", "processing$0", 588);
-    _instance_0_u(_, "get$doctype", "doctype$0", 589);
+    _instance_0_i(_, "get$endElement", "endElement$0", 585);
+    _instance_0_u(_, "get$comment", "comment$0", 586);
+    _instance_0_u(_, "get$cdata", "cdata$0", 587);
+    _instance_0_u(_, "get$declaration", "declaration$0", 588);
+    _instance_0_u(_, "get$processing", "processing$0", 589);
+    _instance_0_u(_, "get$doctype", "doctype$0", 590);
     _instance_0_u(_, "get$doctypeExternalId", "doctypeExternalId$0", 82);
     _instance_0_u(_, "get$doctypeExternalIdSystem", "doctypeExternalIdSystem$0", 82);
     _instance_0_u(_, "get$doctypeExternalIdPublic", "doctypeExternalIdPublic$0", 82);
@@ -146684,8 +146754,8 @@
     _instance_0_u(_, "get$nameToken", "nameToken$0", 47);
     _instance_0_u(_, "get$nameStartChar", "nameStartChar$0", 47);
     _instance_0_u(_, "get$nameChar", "nameChar$0", 47);
-    _instance_1_u(A.XmlEventVisitor.prototype, "get$visit", "visit$1", 610);
-    _static_2(A, "equality__propsOrStateMapsEqual$closure", "propsOrStateMapsEqual", 957);
+    _instance_1_u(A.XmlEventVisitor.prototype, "get$visit", "visit$1", 611);
+    _static_2(A, "equality__propsOrStateMapsEqual$closure", "propsOrStateMapsEqual", 958);
     _static_2(A, "failure_joiner__selectFirst$closure", "selectFirst", 86);
     _static_2(A, "failure_joiner__selectLast$closure", "selectLast", 86);
     _static_2(A, "failure_joiner__selectFarthest$closure", "selectFarthest", 86);
@@ -146693,14 +146763,14 @@
       return {bridgeFactory: null, skipMethods: B.List_XD8};
     }, ["call$3$bridgeFactory$skipMethods", "call$1"], ["registerComponent20", function(componentFactory) {
       return A.registerComponent20(componentFactory, null, B.List_XD8);
-    }], 959, 0);
-    _static_2(A, "context_menu_reducer__context_menu_show_reducer$closure", "context_menu_show_reducer", 960);
-    _static_2(A, "context_menu_reducer__context_menu_hide_reducer$closure", "context_menu_hide_reducer", 961);
-    _static_2(A, "dialog_reducer__dialog_show_reducer$closure", "dialog_show_reducer", 962);
-    _static_2(A, "dialog_reducer__dialog_hide_reducer$closure", "dialog_hide_reducer", 963);
-    _static_2(A, "select_mode_state_reducer__toggle_select_mode_reducer$closure", "toggle_select_mode_reducer", 964);
-    _static_2(A, "select_mode_state_reducer__set_select_modes_reducer$closure", "set_select_modes_reducer", 965);
-    _static_2(A, "select_mode_state_reducer__add_select_modes_reducer$closure", "add_select_modes_reducer", 966);
+    }], 960, 0);
+    _static_2(A, "context_menu_reducer__context_menu_show_reducer$closure", "context_menu_show_reducer", 961);
+    _static_2(A, "context_menu_reducer__context_menu_hide_reducer$closure", "context_menu_hide_reducer", 962);
+    _static_2(A, "dialog_reducer__dialog_show_reducer$closure", "dialog_show_reducer", 963);
+    _static_2(A, "dialog_reducer__dialog_hide_reducer$closure", "dialog_hide_reducer", 964);
+    _static_2(A, "select_mode_state_reducer__toggle_select_mode_reducer$closure", "toggle_select_mode_reducer", 965);
+    _static_2(A, "select_mode_state_reducer__set_select_modes_reducer$closure", "set_select_modes_reducer", 966);
+    _static_2(A, "select_mode_state_reducer__add_select_modes_reducer$closure", "add_select_modes_reducer", 967);
     _static(A, "adjust_grid_position__adjust_grid_position_middleware$closure", 3, null, ["call$3"], ["adjust_grid_position_middleware"], 3, 0);
     _static(A, "assign_dna__assign_dna_middleware$closure", 3, null, ["call$3"], ["assign_dna_middleware"], 3, 0);
     _static(A, "autostaple_and_autobreak__autostaple_and_autobreak_middleware$closure", 3, null, ["call$3"], ["autostaple_and_autobreak_middleware"], 3, 0);
@@ -146734,7 +146804,6 @@
     _static(A, "system_clipboard__system_clipboard_middleware$closure", 3, null, ["call$3"], ["system_clipboard_middleware"], 3, 0);
     _static(A, "throttle__throttle_middleware$closure", 3, null, ["call$3"], ["throttle_middleware"], 645, 0);
     _static(A, "zoom_speed__zoom_speed_middleware$closure", 3, null, ["call$3"], ["zoom_speed_middleware"], 3, 0);
-    _static_0(A, "selection_handler__ask_for_select_all_with_same_as_selected$closure", "ask_for_select_all_with_same_as_selected", 5);
   })();
   (function inheritance() {
     var _mixin = hunkHelpers.mixin,
@@ -146742,7 +146811,7 @@
       _inherit = hunkHelpers.inherit,
       _inheritMany = hunkHelpers.inheritMany;
     _inherit(A.Object, null);
-    _inheritMany(A.Object, [A.JS_CONST, J.Interceptor, A.SafeToStringHook, J.ArrayIterator, A.Iterable, A.CastIterator, A.Closure, A.MapBase, A.Error, A.ListBase, A.SentinelValue, A.ListIterator, A.MappedIterator, A.WhereIterator, A.ExpandIterator, A.TakeIterator, A.TakeWhileIterator, A.SkipIterator, A.SkipWhileIterator, A.EmptyIterator, A.WhereTypeIterator, A.FixedLengthListMixin, A.UnmodifiableListMixin, A.Symbol, A._Record, A.MapView, A.ConstantMap, A._KeysOrValuesOrElementsIterator, A.SetBase, A.JSInvocationMirror, A.TypeErrorDecoder, A.NullThrownFromJavaScriptException, A.ExceptionAndStackTrace, A._StackTrace, A._Required, A.LinkedHashMapCell, A.LinkedHashMapKeyIterator, A.LinkedHashMapValueIterator, A.LinkedHashMapEntryIterator, A.JSSyntaxRegExp, A._MatchImplementation, A._AllMatchesIterator, A.StringMatch, A._StringAllMatchesIterator, A._Cell, A._UnmodifiableNativeByteBufferView, A.Rti, A._FunctionParameters, A._Type, A._TimerImpl, A._AsyncAwaitCompleter, A._SyncStarIterator, A.AsyncError, A.Stream, A._BufferingStreamSubscription, A._BroadcastStreamController, A._Completer, A._FutureListener, A._Future, A._AsyncCallbackEntry, A._StreamController, A._AsyncStreamControllerDispatch, A._DelayedEvent, A._DelayedDone, A._PendingEvents, A._DoneStreamSubscription, A._StreamIterator, A._Zone, A._HashMapKeyIterator, A._HashSetIterator, A._LinkedHashSetCell, A._LinkedHashSetIterator, A._MapBaseValueIterator, A._UnmodifiableMapMixin, A._ListQueueIterator, A.Codec, A.Converter, A._Base64Encoder, A._Base64Decoder, A.ByteConversionSink, A.HtmlEscapeMode, A._JsonStringifier, A._JsonPrettyPrintMixin, A._Utf8Encoder, A._Utf8Decoder, A._BigIntImpl, A.DateTime, A.Duration, A._Enum, A.OutOfMemoryError, A.StackOverflowError, A._Exception, A.FormatException, A.IntegerDivisionByZeroException, A.MapEntry, A.Null, A._StringStackTrace, A.RuneIterator, A.StringBuffer, A._Uri, A.UriData, A._SimpleUri, A.Expando, A.CssStyleDeclarationBase, A.EventStreamProvider, A._EventStreamSubscription, A._Html5NodeValidator, A.ImmutableListMixin, A.NodeValidatorBuilder, A._SimpleNodeValidator, A.FixedSizeListIterator, A._DOMWindowCrossFrame, A._WrappedEvent, A._TrustedHtmlTreeSanitizer, A._SameOriginUriPolicy, A._ValidatingTreeSanitizer, A._StructuredClone, A._AcceptStructuredClone, A.JsObject, A.NullRejectionException, A._JSSecureRandom, A.Point, A._RectangleBase, A.Endian, A.ArchiveFile, A.Bz2BitReader, A.BZip2Decoder, A.FileContent, A.Aes, A.CipherParameters, A.BaseKeyDerivator, A.BaseMac, A.BaseDigest, A.Register64, A.BaseBlockCipher, A.InputStreamBase, A.OutputStreamBase, A.ZipDirectory, A.AesHeader, A.ZipFileHeader, A.ZipDecoder, A._ZipFileData, A._ZipEncoderData, A.ZipEncoder, A.Deflate, A._DeflaterConfig, A._HuffmanTree, A._StaticTree, A.HuffmanTable, A.Inflate, A.CopyOnWriteList, A.CopyOnWriteMap, A.CopyOnWriteSet, A.BuiltList, A.ListBuilder, A.BuiltListMultimap, A.ListMultimapBuilder, A.BuiltMap, A.MapBuilder, A.BuiltSet, A.SetBuilder, A.BuiltSetMultimap, A.SetMultimapBuilder, A.EnumClass, A.IndentingBuiltValueToStringHelper, A.JsonObject, A.FullType, A.BigIntSerializer, A.BoolSerializer, A.BuiltJsonSerializers, A.BuiltJsonSerializersBuilder, A.BuiltListMultimapSerializer, A.BuiltListSerializer, A.BuiltMapSerializer, A.BuiltSetMultimapSerializer, A.BuiltSetSerializer, A.DateTimeSerializer, A.DoubleSerializer, A.DurationSerializer, A.Int32Serializer, A.Int64Serializer, A.IntSerializer, A.JsonObjectSerializer, A.ListSerializer, A.MapSerializer, A.NullSerializer, A.NumSerializer, A.RegExpSerializer, A.SetSerializer, A.StringSerializer, A.Uint8ListSerializer, A.UriSerializer, A.StandardJsonPlugin, A.CanonicalizedMap, A.DefaultEquality, A.IterableEquality, A.ListEquality, A._UnorderedEquality, A._MapEntry, A.MapEquality, A.DeepCollectionEquality, A._DelegatingIterableBase, A.Color, A.Int32, A.Int64, A.ClientException, A.BaseClient, A.BaseRequest, A.BaseResponse, A.MediaType, A.Level, A.LogRecord, A.Logger, A.ErrorBoundaryProps, A.ErrorBoundaryState, A.Component2, A._UiState_Object_MapViewMixin, A.$ErrorBoundaryProps, A.$ErrorBoundaryState, A.ErrorBoundaryApi, A.ReactPropsMixin, A.DomPropsMixin, A.SvgPropsMixin, A.UbiquitousDomPropsMixin, A.GeneratedClass, A.PropsMapViewMixin, A.StateMapViewMixin, A.MapViewMixin, A.PropDescriptor, A.PropsMeta, A._AccessorMetaCollection, A.UiStatefulMixin2, A.Component2Bridge, A.ComponentTypeMeta, A.DisposableManagerProxy, A.UiFactoryConfig, A.PropsFactory, A.NotSpecified, A.$ConnectPropsMixin, A.ReduxProviderPropsMixin, A.ReactComponentFactoryProxy, A.ConnectPropsMixin, A.$ReduxProviderPropsMixin, A.CssClassPropsMixin, A.Context2, A.DartValueWrapper0, A.Context1, A.Style, A.ParsedPath, A.PathException, A.Context0, A.ParserException, A.Parser, A.Token, A.MatchesIterator, A.CharacterPredicate, A.Browser, A._HtmlNavigator, A.OperatingSystem, A.Version0, A.NotSpecified0, A.JsBackedMapComponentFactoryMixin, A.Ref, A.Context, A.ComponentStatics2, A.DartValueWrapper, A.Store, A.TypedReducer, A.InsertionDeletionRecord, A.TypedGlobalReducer, A.DesignChangingAction, A.UndoableAction, A._SkipUndo_Object_BuiltJsonSerializable, A._Undo_Object_BuiltJsonSerializable, A._Redo_Object_BuiltJsonSerializable, A._UndoRedoClear_Object_BuiltJsonSerializable, A._BatchAction_Object_UndoableAction, A._ThrottledActionFast_Object_BuiltJsonSerializable, A._ThrottledActionNonFast_Object_BuiltJsonSerializable, A._LocalStorageDesignChoiceSet_Object_BuiltJsonSerializable, A._ResetLocalStorage_Object_BuiltJsonSerializable, A._ClearHelixSelectionWhenLoadingNewDesignSet_Object_BuiltJsonSerializable, A._EditModeToggle_Object_BuiltJsonSerializable, A._EditModesSet_Object_BuiltJsonSerializable, A._SelectModeToggle_Object_BuiltJsonSerializable, A._SelectModesAdd_Object_BuiltJsonSerializable, A._SelectModesSet_Object_BuiltJsonSerializable, A._StrandNameSet_Object_BuiltJsonSerializable, A._StrandLabelSet_Object_BuiltJsonSerializable, A._SubstrandNameSet_Object_BuiltJsonSerializable, A._SubstrandLabelSet_Object_BuiltJsonSerializable, A._SetAppUIStateStorable_Object_BuiltJsonSerializable, A._ShowDNASet_Object_BuiltJsonSerializable, A._ShowDomainNamesSet_Object_BuiltJsonSerializable, A._ShowStrandNamesSet_Object_BuiltJsonSerializable, A._ShowStrandLabelsSet_Object_BuiltJsonSerializable, A._ShowDomainLabelsSet_Object_BuiltJsonSerializable, A._ShowModificationsSet_Object_BuiltJsonSerializable, A._DomainNameFontSizeSet_Object_BuiltJsonSerializable, A._DomainLabelFontSizeSet_Object_BuiltJsonSerializable, A._StrandNameFontSizeSet_Object_BuiltJsonSerializable, A._StrandLabelFontSizeSet_Object_BuiltJsonSerializable, A._ModificationFontSizeSet_Object_BuiltJsonSerializable, A._MajorTickOffsetFontSizeSet_Object_BuiltJsonSerializable, A._MajorTickWidthFontSizeSet_Object_BuiltJsonSerializable, A._StrokeWidthSet_Object_BuiltJsonSerializable, A._CrossoverOpacitySet_Object_BuiltJsonSerializable, A._CrossoverOpacitySameHelixSet_Object_BuiltJsonSerializable, A._SetModificationDisplayConnector_Object_BuiltJsonSerializable, A._ShowMismatchesSet_Object_BuiltJsonSerializable, A._ShowDomainNameMismatchesSet_Object_BuiltJsonSerializable, A._ShowUnpairedInsertionDeletionsSet_Object_BuiltJsonSerializable, A._OxviewShowSet_Object_BuiltJsonSerializable, A._SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_Object_BuiltJsonSerializable, A._DisplayMajorTicksOffsetsSet_Object_BuiltJsonSerializable, A._SetDisplayMajorTickWidthsAllHelices_Object_BuiltJsonSerializable, A._SetDisplayMajorTickWidths_Object_BuiltJsonSerializable, A._SetOnlyDisplaySelectedHelices_Object_BuiltJsonSerializable, A._InvertYSet_Object_BuiltJsonSerializable, A._DynamicHelixUpdateSet_Object_BuiltJsonSerializable, A._WarnOnExitIfUnsavedSet_Object_BuiltJsonSerializable, A._ConfirmBeforeReplacingDesignSet_Object_BuiltJsonSerializable, A._LoadingDialogShow_Object_BuiltJsonSerializable, A._LoadingDialogHide_Object_BuiltJsonSerializable, A._CopySelectedStandsToClipboardImage_Object_BuiltJsonSerializable, A._SaveDNAFile_Object_BuiltJsonSerializable, A._LoadDNAFile_Object_BuiltJsonSerializable, A._PrepareToLoadDNAFile_Object_BuiltJsonSerializable, A._NewDesignSet_Object_BuiltJsonSerializable, A._ExportCadnanoFile_Object_BuiltJsonSerializable, A._ExportCodenanoFile_Object_BuiltJsonSerializable, A._ShowMouseoverDataSet_Object_BuiltJsonSerializable, A._MouseoverDataClear_Object_BuiltJsonSerializable, A._MouseoverDataUpdate_Object_BuiltJsonSerializable, A._HelixRollSet_Object_BuiltJsonSerializable, A._HelixRollSetAtOther_Object_BuiltJsonSerializable, A._RelaxHelixRolls_Object_BuiltJsonSerializable, A._ErrorMessageSet_Object_BuiltJsonSerializable, A._SelectionBoxCreate_Object_BuiltJsonSerializable, A._SelectionBoxSizeChange_Object_BuiltJsonSerializable, A._SelectionBoxRemove_Object_BuiltJsonSerializable, A._SelectionRopeCreate_Object_BuiltJsonSerializable, A._SelectionRopeMouseMove_Object_BuiltJsonSerializable, A._SelectionRopeAddPoint_Object_BuiltJsonSerializable, A._SelectionRopeRemove_Object_BuiltJsonSerializable, A._MouseGridPositionSideUpdate_Object_BuiltJsonSerializable, A._MouseGridPositionSideClear_Object_BuiltJsonSerializable, A._MousePositionSideUpdate_Object_BuiltJsonSerializable, A._MousePositionSideClear_Object_BuiltJsonSerializable, A._GeometrySet_Object_BuiltJsonSerializable, A._GeometryHelixGroupSet_Object_BuiltJsonSerializable, A._SelectionBoxIntersectionRuleSet_Object_BuiltJsonSerializable, A._Select_Object_BuiltJsonSerializable, A._SelectionsClear_Object_BuiltJsonSerializable, A._SelectionsAdjustMainView_Object_BuiltJsonSerializable, A._SelectOrToggleItems_Object_BuiltJsonSerializable, A._SelectAll_Object_BuiltJsonSerializable, A._SelectAllSelectable_Object_BuiltJsonSerializable, A._SelectAllStrandsWithSameAsSelected_Object_BuiltJsonSerializable, A._DeleteAllSelected_Object_BuiltJsonSerializable, A._HelixAdd_Object_BuiltJsonSerializable, A._HelixRemove_Object_BuiltJsonSerializable, A._HelixRemoveAllSelected_Object_BuiltJsonSerializable, A._HelixSelect_Object_BuiltJsonSerializable, A._HelixSelectionsClear_Object_BuiltJsonSerializable, A._HelixSelectionsAdjust_Object_BuiltJsonSerializable, A._HelixMajorTickDistanceChange_Object_BuiltJsonSerializable, A._HelixMajorTickDistanceChangeAll_Object_BuiltJsonSerializable, A._HelixMajorTickStartChange_Object_BuiltJsonSerializable, A._HelixMajorTickStartChangeAll_Object_BuiltJsonSerializable, A._HelixMajorTicksChange_Object_BuiltJsonSerializable, A._HelixMajorTicksChangeAll_Object_BuiltJsonSerializable, A._HelixMajorTickPeriodicDistancesChange_Object_BuiltJsonSerializable, A._HelixMajorTickPeriodicDistancesChangeAll_Object_BuiltJsonSerializable, A._HelixIdxsChange_Object_BuiltJsonSerializable, A._HelixOffsetChange_Object_BuiltJsonSerializable, A._HelixMinOffsetSetByDomains_Object_BuiltJsonSerializable, A._HelixMaxOffsetSetByDomains_Object_BuiltJsonSerializable, A._HelixMinOffsetSetByDomainsAll_Object_BuiltJsonSerializable, A._HelixMaxOffsetSetByDomainsAll_Object_BuiltJsonSerializable, A._HelixMaxOffsetSetByDomainsAllSameMax_Object_BuiltJsonSerializable, A._HelixOffsetChangeAll_Object_BuiltJsonSerializable, A._ShowMouseoverRectSet_Object_BuiltJsonSerializable, A._ShowMouseoverRectToggle_Object_BuiltJsonSerializable, A._ExportDNA_Object_BuiltJsonSerializable, A._ExportCanDoDNA_Object_BuiltJsonSerializable, A._ExportSvg_Object_BuiltJsonSerializable, A._ExportSvgTextSeparatelySet_Object_BuiltJsonSerializable, A._ExportSvg5pEndsSet_Object_BuiltJsonSerializable, A._ExportSvg3pEndsSet_Object_BuiltJsonSerializable, A._ExtensionDisplayLengthAngleSet_Object_BuiltJsonSerializable, A._ExtensionAdd_Object_BuiltJsonSerializable, A._ExtensionNumBasesChange_Object_BuiltJsonSerializable, A._ExtensionsNumBasesChange_Object_BuiltJsonSerializable, A._LoopoutLengthChange_Object_BuiltJsonSerializable, A._LoopoutsLengthChange_Object_BuiltJsonSerializable, A._ConvertCrossoverToLoopout_Object_BuiltJsonSerializable, A._ConvertCrossoversToLoopouts_Object_BuiltJsonSerializable, A._Nick_Object_BuiltJsonSerializable, A._Ligate_Object_BuiltJsonSerializable, A._JoinStrandsByCrossover_Object_BuiltJsonSerializable, A._MoveLinker_Object_BuiltJsonSerializable, A._JoinStrandsByMultipleCrossovers_Object_BuiltJsonSerializable, A._StrandsReflect_Object_BuiltJsonSerializable, A._ReplaceStrands_Object_BuiltJsonSerializable, A._StrandCreateStart_Object_BuiltJsonSerializable, A._StrandCreateAdjustOffset_Object_BuiltJsonSerializable, A._StrandCreateStop_Object_BuiltJsonSerializable, A._StrandCreateCommit_Object_BuiltJsonSerializable, A._PotentialCrossoverCreate_Object_BuiltJsonSerializable, A._PotentialCrossoverMove_Object_BuiltJsonSerializable, A._PotentialCrossoverRemove_Object_BuiltJsonSerializable, A._ManualPasteInitiate_Object_BuiltJsonSerializable, A._AutoPasteInitiate_Object_BuiltJsonSerializable, A._CopySelectedStrands_Object_BuiltJsonSerializable, A._StrandsMoveStart_Object_BuiltJsonSerializable, A._StrandsMoveStartSelectedStrands_Object_BuiltJsonSerializable, A._StrandsMoveStop_Object_BuiltJsonSerializable, A._StrandsMoveAdjustAddress_Object_BuiltJsonSerializable, A._StrandsMoveCommit_Object_BuiltJsonSerializable, A._DomainsMoveStartSelectedDomains_Object_BuiltJsonSerializable, A._DomainsMoveStop_Object_BuiltJsonSerializable, A._DomainsMoveAdjustAddress_Object_BuiltJsonSerializable, A._DomainsMoveCommit_Object_BuiltJsonSerializable, A._DNAEndsMoveStart_Object_BuiltJsonSerializable, A._DNAEndsMoveSetSelectedEnds_Object_BuiltJsonSerializable, A._DNAEndsMoveAdjustOffset_Object_BuiltJsonSerializable, A._DNAEndsMoveStop_Object_BuiltJsonSerializable, A._DNAEndsMoveCommit_Object_BuiltJsonSerializable, A._DNAExtensionsMoveStart_Object_BuiltJsonSerializable, A._DNAExtensionsMoveSetSelectedExtensionEnds_Object_BuiltJsonSerializable, A._DNAExtensionsMoveAdjustPosition_Object_BuiltJsonSerializable, A._DNAExtensionsMoveStop_Object_BuiltJsonSerializable, A._DNAExtensionsMoveCommit_Object_BuiltJsonSerializable, A._HelixGroupMoveStart_Object_BuiltJsonSerializable, A._HelixGroupMoveCreate_Object_BuiltJsonSerializable, A._HelixGroupMoveAdjustTranslation_Object_BuiltJsonSerializable, A._HelixGroupMoveStop_Object_BuiltJsonSerializable, A._HelixGroupMoveCommit_Object_BuiltJsonSerializable, A._AssignDNA_Object_BuiltJsonSerializable, A._AssignDNAComplementFromBoundStrands_Object_BuiltJsonSerializable, A._AssignDomainNameComplementFromBoundStrands_Object_BuiltJsonSerializable, A._AssignDomainNameComplementFromBoundDomains_Object_BuiltJsonSerializable, A._RemoveDNA_Object_BuiltJsonSerializable, A._InsertionAdd_Object_BuiltJsonSerializable, A._InsertionLengthChange_Object_BuiltJsonSerializable, A._InsertionsLengthChange_Object_BuiltJsonSerializable, A._DeletionAdd_Object_BuiltJsonSerializable, A._InsertionRemove_Object_BuiltJsonSerializable, A._DeletionRemove_Object_BuiltJsonSerializable, A._ScalePurificationVendorFieldsAssign_Object_BuiltJsonSerializable, A._PlateWellVendorFieldsAssign_Object_BuiltJsonSerializable, A._PlateWellVendorFieldsRemove_Object_BuiltJsonSerializable, A._VendorFieldsRemove_Object_BuiltJsonSerializable, A._ModificationAdd_Object_BuiltJsonSerializable, A._ModificationRemove_Object_BuiltJsonSerializable, A._ModificationConnectorLengthSet_Object_BuiltJsonSerializable, A._ModificationEdit_Object_BuiltJsonSerializable, A._Modifications5PrimeEdit_Object_BuiltJsonSerializable, A._Modifications3PrimeEdit_Object_BuiltJsonSerializable, A._ModificationsInternalEdit_Object_BuiltJsonSerializable, A._GridChange_Object_BuiltJsonSerializable, A._GroupDisplayedChange_Object_BuiltJsonSerializable, A._GroupAdd_Object_BuiltJsonSerializable, A._GroupRemove_Object_BuiltJsonSerializable, A._GroupChange_Object_BuiltJsonSerializable, A._MoveHelicesToGroup_Object_BuiltJsonSerializable, A._DialogShow_Object_BuiltJsonSerializable, A._DialogHide_Object_BuiltJsonSerializable, A._ContextMenuShow_Object_BuiltJsonSerializable, A._ContextMenuHide_Object_BuiltJsonSerializable, A._StrandOrSubstrandColorPickerShow_Object_BuiltJsonSerializable, A._StrandOrSubstrandColorPickerHide_Object_BuiltJsonSerializable, A._ScaffoldSet_Object_BuiltJsonSerializable, A._StrandOrSubstrandColorSet_Object_BuiltJsonSerializable, A._StrandPasteKeepColorSet_Object_BuiltJsonSerializable, A._ExampleDesignsLoad_Object_BuiltJsonSerializable, A._BasePairTypeSet_Object_BuiltJsonSerializable, A._HelixPositionSet_Object_BuiltJsonSerializable, A._HelixGridPositionSet_Object_BuiltJsonSerializable, A._HelicesPositionsSetBasedOnCrossovers_Object_BuiltJsonSerializable, A._InlineInsertionsDeletions_Object_BuiltJsonSerializable, A._DefaultCrossoverTypeForSettingHelixRollsSet_Object_BuiltJsonSerializable, A._AutofitSet_Object_BuiltJsonSerializable, A._ShowHelixCirclesMainViewSet_Object_BuiltJsonSerializable, A._ShowHelixComponentsMainViewSet_Object_BuiltJsonSerializable, A._ShowEditMenuToggle_Object_BuiltJsonSerializable, A._ShowGridCoordinatesSideViewSet_Object_BuiltJsonSerializable, A._ShowAxisArrowsSet_Object_BuiltJsonSerializable, A._ShowLoopoutExtensionLengthSet_Object_BuiltJsonSerializable, A._LoadDnaSequenceImageUri_Object_BuiltJsonSerializable, A._SetIsZoomAboveThreshold_Object_BuiltJsonSerializable, A._SetExportSvgActionDelayedForPngCache_Object_BuiltJsonSerializable, A._ShowBasePairLinesSet_Object_BuiltJsonSerializable, A._ExportBasePairLinesIfOtherStrandNotSelectedSet_Object_BuiltJsonSerializable, A._ShowBasePairLinesWithMismatchesSet_Object_BuiltJsonSerializable, A._ShowSliceBarSet_Object_BuiltJsonSerializable, A._SliceBarOffsetSet_Object_BuiltJsonSerializable, A._DisablePngCachingDnaSequencesSet_Object_BuiltJsonSerializable, A._RetainStrandColorOnSelectionSet_Object_BuiltJsonSerializable, A._DisplayReverseDNARightSideUpSet_Object_BuiltJsonSerializable, A._SliceBarMoveStart_Object_BuiltJsonSerializable, A._SliceBarMoveStop_Object_BuiltJsonSerializable, A._Autostaple_Object_BuiltJsonSerializable, A._Autobreak_Object_BuiltJsonSerializable, A._ZoomSpeedSet_Object_BuiltJsonSerializable, A._OxdnaExport_Object_BuiltJsonSerializable, A._OxviewExport_Object_BuiltJsonSerializable, A._OxExportOnlySelectedStrandsSet_Object_BuiltJsonSerializable, A._WarnAboutUnassignedDnaAndOxviewOpenSet_Object_BuiltJsonSerializable, A._WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet_Object_BuiltJsonSerializable, A._ConvertExtensionsToBoundDomains_Object_BuiltJsonSerializable, A._$UndoSerializer, A._$RedoSerializer, A._$UndoRedoClearSerializer, A._$BatchActionSerializer, A._$ThrottledActionFastSerializer, A._$ThrottledActionNonFastSerializer, A._$LocalStorageDesignChoiceSetSerializer, A._$ResetLocalStorageSerializer, A._$ClearHelixSelectionWhenLoadingNewDesignSetSerializer, A._$EditModeToggleSerializer, A._$EditModesSetSerializer, A._$SelectModeToggleSerializer, A._$SelectModesAddSerializer, A._$SelectModesSetSerializer, A._$StrandNameSetSerializer, A._$StrandLabelSetSerializer, A._$SubstrandNameSetSerializer, A._$SubstrandLabelSetSerializer, A._$SetAppUIStateStorableSerializer, A._$ShowDNASetSerializer, A._$ShowDomainNamesSetSerializer, A._$ShowStrandNamesSetSerializer, A._$ShowStrandLabelsSetSerializer, A._$ShowDomainLabelsSetSerializer, A._$ShowModificationsSetSerializer, A._$DomainNameFontSizeSetSerializer, A._$DomainLabelFontSizeSetSerializer, A._$StrandNameFontSizeSetSerializer, A._$StrandLabelFontSizeSetSerializer, A._$ModificationFontSizeSetSerializer, A._$MajorTickOffsetFontSizeSetSerializer, A._$MajorTickWidthFontSizeSetSerializer, A._$StrokeWidthSetSerializer, A._$CrossoverOpacitySetSerializer, A._$CrossoverOpacitySameHelixSetSerializer, A._$SetModificationDisplayConnectorSerializer, A._$ShowMismatchesSetSerializer, A._$ShowDomainNameMismatchesSetSerializer, A._$ShowUnpairedInsertionDeletionsSetSerializer, A._$OxviewShowSetSerializer, A._$SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixSerializer, A._$DisplayMajorTicksOffsetsSetSerializer, A._$SetDisplayMajorTickWidthsAllHelicesSerializer, A._$SetDisplayMajorTickWidthsSerializer, A._$SetOnlyDisplaySelectedHelicesSerializer, A._$InvertYSetSerializer, A._$DynamicHelixUpdateSetSerializer, A._$WarnOnExitIfUnsavedSetSerializer, A._$ConfirmBeforeReplacingDesignSetSerializer, A._$LoadingDialogShowSerializer, A._$LoadingDialogHideSerializer, A._$CopySelectedStandsToClipboardImageSerializer, A._$SaveDNAFileSerializer, A._$LoadDNAFileSerializer, A._$PrepareToLoadDNAFileSerializer, A._$NewDesignSetSerializer, A._$ExportCadnanoFileSerializer, A._$ExportCodenanoFileSerializer, A._$ShowMouseoverDataSetSerializer, A._$MouseoverDataClearSerializer, A._$MouseoverDataUpdateSerializer, A._$HelixRollSetSerializer, A._$HelixRollSetAtOtherSerializer, A._$RelaxHelixRollsSerializer, A._$ErrorMessageSetSerializer, A._$SelectionBoxCreateSerializer, A._$SelectionBoxSizeChangeSerializer, A._$SelectionBoxRemoveSerializer, A._$SelectionRopeCreateSerializer, A._$SelectionRopeMouseMoveSerializer, A._$SelectionRopeAddPointSerializer, A._$SelectionRopeRemoveSerializer, A._$MouseGridPositionSideUpdateSerializer, A._$MouseGridPositionSideClearSerializer, A._$MousePositionSideUpdateSerializer, A._$MousePositionSideClearSerializer, A._$GeometrySetSerializer, A._$GeometryHelixGroupSetSerializer, A._$SelectionBoxIntersectionRuleSetSerializer, A._$SelectSerializer, A._$SelectionsClearSerializer, A._$SelectionsAdjustMainViewSerializer, A._$SelectOrToggleItemsSerializer, A._$SelectAllSerializer, A._$SelectAllSelectableSerializer, A._$SelectAllStrandsWithSameAsSelectedSerializer, A._$DeleteAllSelectedSerializer, A._$HelixAddSerializer, A._$HelixRemoveSerializer, A._$HelixRemoveAllSelectedSerializer, A._$HelixSelectSerializer, A._$HelixSelectionsClearSerializer, A._$HelixSelectionsAdjustSerializer, A._$HelixMajorTickDistanceChangeSerializer, A._$HelixMajorTickDistanceChangeAllSerializer, A._$HelixMajorTickStartChangeSerializer, A._$HelixMajorTickStartChangeAllSerializer, A._$HelixMajorTicksChangeSerializer, A._$HelixMajorTicksChangeAllSerializer, A._$HelixMajorTickPeriodicDistancesChangeSerializer, A._$HelixMajorTickPeriodicDistancesChangeAllSerializer, A._$HelixIdxsChangeSerializer, A._$HelixOffsetChangeSerializer, A._$HelixMinOffsetSetByDomainsSerializer, A._$HelixMaxOffsetSetByDomainsSerializer, A._$HelixMinOffsetSetByDomainsAllSerializer, A._$HelixMaxOffsetSetByDomainsAllSerializer, A._$HelixMaxOffsetSetByDomainsAllSameMaxSerializer, A._$HelixOffsetChangeAllSerializer, A._$ShowMouseoverRectSetSerializer, A._$ShowMouseoverRectToggleSerializer, A._$ExportDNASerializer, A._$ExportSvgSerializer, A._$ExportSvgTextSeparatelySetSerializer, A._$ExportSvg5pEndsSetSerializer, A._$ExportSvg3pEndsSetSerializer, A._$ExtensionDisplayLengthAngleSetSerializer, A._$ExtensionAddSerializer, A._$ExtensionNumBasesChangeSerializer, A._$ExtensionsNumBasesChangeSerializer, A._$LoopoutLengthChangeSerializer, A._$LoopoutsLengthChangeSerializer, A._$ConvertCrossoverToLoopoutSerializer, A._$ConvertCrossoversToLoopoutsSerializer, A._$NickSerializer, A._$LigateSerializer, A._$JoinStrandsByCrossoverSerializer, A._$MoveLinkerSerializer, A._$JoinStrandsByMultipleCrossoversSerializer, A._$StrandsReflectSerializer, A._$ReplaceStrandsSerializer, A._$StrandCreateStartSerializer, A._$StrandCreateAdjustOffsetSerializer, A._$StrandCreateStopSerializer, A._$StrandCreateCommitSerializer, A._$PotentialCrossoverCreateSerializer, A._$PotentialCrossoverMoveSerializer, A._$PotentialCrossoverRemoveSerializer, A._$ManualPasteInitiateSerializer, A._$AutoPasteInitiateSerializer, A._$CopySelectedStrandsSerializer, A._$StrandsMoveStartSerializer, A._$StrandsMoveStartSelectedStrandsSerializer, A._$StrandsMoveStopSerializer, A._$StrandsMoveAdjustAddressSerializer, A._$StrandsMoveCommitSerializer, A._$DomainsMoveStartSelectedDomainsSerializer, A._$DomainsMoveStopSerializer, A._$DomainsMoveAdjustAddressSerializer, A._$DomainsMoveCommitSerializer, A._$DNAEndsMoveStartSerializer, A._$DNAEndsMoveSetSelectedEndsSerializer, A._$DNAEndsMoveAdjustOffsetSerializer, A._$DNAEndsMoveStopSerializer, A._$DNAEndsMoveCommitSerializer, A._$DNAExtensionsMoveStartSerializer, A._$DNAExtensionsMoveSetSelectedExtensionEndsSerializer, A._$DNAExtensionsMoveAdjustPositionSerializer, A._$DNAExtensionsMoveStopSerializer, A._$DNAExtensionsMoveCommitSerializer, A._$HelixGroupMoveStartSerializer, A._$HelixGroupMoveCreateSerializer, A._$HelixGroupMoveAdjustTranslationSerializer, A._$HelixGroupMoveStopSerializer, A._$HelixGroupMoveCommitSerializer, A._$AssignDNASerializer, A._$AssignDNAComplementFromBoundStrandsSerializer, A._$AssignDomainNameComplementFromBoundStrandsSerializer, A._$AssignDomainNameComplementFromBoundDomainsSerializer, A._$RemoveDNASerializer, A._$InsertionAddSerializer, A._$InsertionLengthChangeSerializer, A._$InsertionsLengthChangeSerializer, A._$DeletionAddSerializer, A._$InsertionRemoveSerializer, A._$DeletionRemoveSerializer, A._$ScalePurificationVendorFieldsAssignSerializer, A._$PlateWellVendorFieldsAssignSerializer, A._$PlateWellVendorFieldsRemoveSerializer, A._$VendorFieldsRemoveSerializer, A._$ModificationAddSerializer, A._$ModificationRemoveSerializer, A._$ModificationConnectorLengthSetSerializer, A._$ModificationEditSerializer, A._$Modifications5PrimeEditSerializer, A._$Modifications3PrimeEditSerializer, A._$ModificationsInternalEditSerializer, A._$GridChangeSerializer, A._$GroupDisplayedChangeSerializer, A._$GroupAddSerializer, A._$GroupRemoveSerializer, A._$GroupChangeSerializer, A._$MoveHelicesToGroupSerializer, A._$DialogShowSerializer, A._$DialogHideSerializer, A._$ContextMenuShowSerializer, A._$ContextMenuHideSerializer, A._$StrandOrSubstrandColorPickerShowSerializer, A._$StrandOrSubstrandColorPickerHideSerializer, A._$ScaffoldSetSerializer, A._$StrandOrSubstrandColorSetSerializer, A._$StrandPasteKeepColorSetSerializer, A._$ExampleDesignsLoadSerializer, A._$BasePairTypeSetSerializer, A._$HelixPositionSetSerializer, A._$HelixGridPositionSetSerializer, A._$HelicesPositionsSetBasedOnCrossoversSerializer, A._$InlineInsertionsDeletionsSerializer, A._$DefaultCrossoverTypeForSettingHelixRollsSetSerializer, A._$AutofitSetSerializer, A._$ShowHelixCirclesMainViewSetSerializer, A._$ShowHelixComponentsMainViewSetSerializer, A._$ShowEditMenuToggleSerializer, A._$ShowGridCoordinatesSideViewSetSerializer, A._$ShowAxisArrowsSetSerializer, A._$ShowLoopoutExtensionLengthSetSerializer, A._$LoadDnaSequenceImageUriSerializer, A._$SetIsZoomAboveThresholdSerializer, A._$SetExportSvgActionDelayedForPngCacheSerializer, A._$ShowBasePairLinesSetSerializer, A._$ExportBasePairLinesIfOtherStrandNotSelectedSetSerializer, A._$ShowBasePairLinesWithMismatchesSetSerializer, A._$ShowSliceBarSetSerializer, A._$SliceBarOffsetSetSerializer, A._$DisablePngCachingDnaSequencesSetSerializer, A._$RetainStrandColorOnSelectionSetSerializer, A._$DisplayReverseDNARightSideUpSetSerializer, A._$SliceBarMoveStartSerializer, A._$SliceBarMoveStopSerializer, A._$AutostapleSerializer, A._$AutobreakSerializer, A._$ZoomSpeedSetSerializer, A._$OxdnaExportSerializer, A._$OxviewExportSerializer, A._$OxExportOnlySelectedStrandsSetSerializer, A._$ConvertExtensionsToBoundDomainsSerializer, A.SkipUndoBuilder, A.UndoBuilder, A.RedoBuilder, A.BatchActionBuilder, A.ThrottledActionFastBuilder, A.ThrottledActionNonFastBuilder, A.LocalStorageDesignChoiceSetBuilder, A.ClearHelixSelectionWhenLoadingNewDesignSetBuilder, A.EditModeToggleBuilder, A.EditModesSetBuilder, A.SelectModeToggleBuilder, A.SelectModesAddBuilder, A.SelectModesSetBuilder, A.StrandNameSetBuilder, A.StrandLabelSetBuilder, A.SubstrandNameSetBuilder, A.SubstrandLabelSetBuilder, A.SetAppUIStateStorableBuilder, A.ShowDNASetBuilder, A.ShowDomainNamesSetBuilder, A.ShowStrandNamesSetBuilder, A.ShowStrandLabelsSetBuilder, A.ShowDomainLabelsSetBuilder, A.ShowModificationsSetBuilder, A.DomainNameFontSizeSetBuilder, A.DomainLabelFontSizeSetBuilder, A.StrandNameFontSizeSetBuilder, A.StrandLabelFontSizeSetBuilder, A.ModificationFontSizeSetBuilder, A.MajorTickOffsetFontSizeSetBuilder, A.MajorTickWidthFontSizeSetBuilder, A.StrokeWidthSetBuilder, A.CrossoverOpacitySetBuilder, A.CrossoverOpacitySameHelixSetBuilder, A.SetModificationDisplayConnectorBuilder, A.ShowMismatchesSetBuilder, A.ShowDomainNameMismatchesSetBuilder, A.ShowUnpairedInsertionDeletionsSetBuilder, A.OxviewShowSetBuilder, A.SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixBuilder, A.DisplayMajorTicksOffsetsSetBuilder, A.SetDisplayMajorTickWidthsAllHelicesBuilder, A.SetDisplayMajorTickWidthsBuilder, A.SetOnlyDisplaySelectedHelicesBuilder, A.InvertYSetBuilder, A.DynamicHelixUpdateSetBuilder, A.WarnOnExitIfUnsavedSetBuilder, A.ConfirmBeforeReplacingDesignSetBuilder, A.CopySelectedStandsToClipboardImageBuilder, A.SaveDNAFileBuilder, A.LoadDNAFileBuilder, A.PrepareToLoadDNAFileBuilder, A.NewDesignSetBuilder, A.ExportCadnanoFileBuilder, A.ShowMouseoverDataSetBuilder, A.MouseoverDataClearBuilder, A.MouseoverDataUpdateBuilder, A.HelixRollSetBuilder, A.HelixRollSetAtOtherBuilder, A.RelaxHelixRollsBuilder, A.ErrorMessageSetBuilder, A.SelectionBoxCreateBuilder, A.SelectionBoxSizeChangeBuilder, A.SelectionBoxRemoveBuilder, A.SelectionRopeCreateBuilder, A.SelectionRopeMouseMoveBuilder, A.SelectionRopeAddPointBuilder, A.MouseGridPositionSideUpdateBuilder, A.MouseGridPositionSideClearBuilder, A.MousePositionSideUpdateBuilder, A.MousePositionSideClearBuilder, A.GeometrySetBuilder, A.GeometryHelixGroupSetBuilder, A.SelectionBoxIntersectionRuleSetBuilder, A.SelectBuilder, A.SelectionsClearBuilder, A.SelectionsAdjustMainViewBuilder, A.SelectOrToggleItemsBuilder, A.SelectAllBuilder, A.SelectAllSelectableBuilder, A.SelectAllStrandsWithSameAsSelectedBuilder, A.DeleteAllSelectedBuilder, A.HelixAddBuilder, A.HelixRemoveBuilder, A.HelixRemoveAllSelectedBuilder, A.HelixSelectBuilder, A.HelixSelectionsClearBuilder, A.HelixSelectionsAdjustBuilder, A.HelixMajorTickDistanceChangeBuilder, A.HelixMajorTickDistanceChangeAllBuilder, A.HelixMajorTickStartChangeBuilder, A.HelixMajorTickStartChangeAllBuilder, A.HelixMajorTicksChangeBuilder, A.HelixMajorTicksChangeAllBuilder, A.HelixMajorTickPeriodicDistancesChangeBuilder, A.HelixMajorTickPeriodicDistancesChangeAllBuilder, A.HelixIdxsChangeBuilder, A.HelixOffsetChangeBuilder, A.HelixMinOffsetSetByDomainsBuilder, A.HelixMaxOffsetSetByDomainsBuilder, A.HelixMinOffsetSetByDomainsAllBuilder, A.HelixMaxOffsetSetByDomainsAllBuilder, A.HelixMaxOffsetSetByDomainsAllSameMaxBuilder, A.HelixOffsetChangeAllBuilder, A.ShowMouseoverRectSetBuilder, A.ExportDNABuilder, A.ExportCanDoDNABuilder, A.ExportSvgBuilder, A.ExportSvgTextSeparatelySetBuilder, A.ExportSvg5pEndsSetBuilder, A.ExportSvg3pEndsSetBuilder, A.ExtensionDisplayLengthAngleSetBuilder, A.ExtensionAddBuilder, A.ExtensionNumBasesChangeBuilder, A.ExtensionsNumBasesChangeBuilder, A.LoopoutLengthChangeBuilder, A.LoopoutsLengthChangeBuilder, A.ConvertCrossoverToLoopoutBuilder, A.ConvertCrossoversToLoopoutsBuilder, A.NickBuilder, A.LigateBuilder, A.JoinStrandsByCrossoverBuilder, A.MoveLinkerBuilder, A.JoinStrandsByMultipleCrossoversBuilder, A.StrandsReflectBuilder, A.ReplaceStrandsBuilder, A.StrandCreateStartBuilder, A.StrandCreateAdjustOffsetBuilder, A.StrandCreateStopBuilder, A.StrandCreateCommitBuilder, A.PotentialCrossoverCreateBuilder, A.PotentialCrossoverMoveBuilder, A.PotentialCrossoverRemoveBuilder, A.ManualPasteInitiateBuilder, A.AutoPasteInitiateBuilder, A.CopySelectedStrandsBuilder, A.StrandsMoveStartBuilder, A.StrandsMoveStartSelectedStrandsBuilder, A.StrandsMoveStopBuilder, A.StrandsMoveAdjustAddressBuilder, A.StrandsMoveCommitBuilder, A.DomainsMoveStartSelectedDomainsBuilder, A.DomainsMoveStopBuilder, A.DomainsMoveAdjustAddressBuilder, A.DomainsMoveCommitBuilder, A.DNAEndsMoveStartBuilder, A.DNAEndsMoveSetSelectedEndsBuilder, A.DNAEndsMoveAdjustOffsetBuilder, A.DNAEndsMoveCommitBuilder, A.DNAExtensionsMoveStartBuilder, A.DNAExtensionsMoveSetSelectedExtensionEndsBuilder, A.DNAExtensionsMoveAdjustPositionBuilder, A.DNAExtensionsMoveCommitBuilder, A.HelixGroupMoveStartBuilder, A.HelixGroupMoveCreateBuilder, A.HelixGroupMoveAdjustTranslationBuilder, A.HelixGroupMoveStopBuilder, A.HelixGroupMoveCommitBuilder, A.AssignDNABuilder, A.AssignDNAComplementFromBoundStrandsBuilder, A.AssignDomainNameComplementFromBoundStrandsBuilder, A.AssignDomainNameComplementFromBoundDomainsBuilder, A.RemoveDNABuilder, A.InsertionAddBuilder, A.InsertionLengthChangeBuilder, A.InsertionsLengthChangeBuilder, A.DeletionAddBuilder, A.InsertionRemoveBuilder, A.DeletionRemoveBuilder, A.ScalePurificationVendorFieldsAssignBuilder, A.PlateWellVendorFieldsAssignBuilder, A.PlateWellVendorFieldsRemoveBuilder, A.VendorFieldsRemoveBuilder, A.ModificationAddBuilder, A.ModificationRemoveBuilder, A.ModificationConnectorLengthSetBuilder, A.ModificationEditBuilder, A.Modifications5PrimeEditBuilder, A.Modifications3PrimeEditBuilder, A.ModificationsInternalEditBuilder, A.GridChangeBuilder, A.GroupDisplayedChangeBuilder, A.GroupAddBuilder, A.GroupRemoveBuilder, A.GroupChangeBuilder, A.MoveHelicesToGroupBuilder, A.DialogShowBuilder, A.DialogHideBuilder, A.ContextMenuShowBuilder, A.ContextMenuHideBuilder, A.StrandOrSubstrandColorPickerShowBuilder, A.StrandOrSubstrandColorPickerHideBuilder, A.ScaffoldSetBuilder, A.StrandOrSubstrandColorSetBuilder, A.StrandPasteKeepColorSetBuilder, A.ExampleDesignsLoadBuilder, A.BasePairTypeSetBuilder, A.HelixPositionSetBuilder, A.HelixGridPositionSetBuilder, A.HelicesPositionsSetBasedOnCrossoversBuilder, A.InlineInsertionsDeletionsBuilder, A.DefaultCrossoverTypeForSettingHelixRollsSetBuilder, A.AutofitSetBuilder, A.ShowHelixCirclesMainViewSetBuilder, A.ShowHelixComponentsMainViewSetBuilder, A.ShowGridCoordinatesSideViewSetBuilder, A.ShowAxisArrowsSetBuilder, A.ShowLoopoutExtensionLengthSetBuilder, A.LoadDnaSequenceImageUriBuilder, A.SetIsZoomAboveThresholdBuilder, A.SetExportSvgActionDelayedForPngCacheBuilder, A.ShowBasePairLinesSetBuilder, A.ExportBasePairLinesIfOtherStrandNotSelectedSetBuilder, A.ShowBasePairLinesWithMismatchesSetBuilder, A.ShowSliceBarSetBuilder, A.SliceBarOffsetSetBuilder, A.DisablePngCachingDnaSequencesSetBuilder, A.RetainStrandColorOnSelectionSetBuilder, A.DisplayReverseDNARightSideUpSetBuilder, A.SliceBarMoveStartBuilder, A.SliceBarMoveStopBuilder, A.AutostapleBuilder, A.AutobreakBuilder, A.ZoomSpeedSetBuilder, A.OxdnaExportBuilder, A.OxviewExportBuilder, A.OxExportOnlySelectedStrandsSetBuilder, A.ConvertExtensionsToBoundDomainsBuilder, A._$DNAFileTypeSerializer, A._$DNASequencePredefinedSerializer, A.NoIndent, A.SuppressableIndentEncoder, A.Replacer, A.BuiltJsonSerializable, A.PointSerializer, A.ColorSerializer, A._Address_Object_BuiltJsonSerializable, A._AddressDifference_Object_BuiltJsonSerializable, A._$AddressSerializer, A._$AddressDifferenceSerializer, A.AddressBuilder, A.AddressDifferenceBuilder, A.AppState, A.AppStateBuilder, A._AppUIState_Object_BuiltJsonSerializable, A._$AppUIStateSerializer, A.AppUIStateBuilder, A._AppUIStateStorables_Object_BuiltJsonSerializable, A._$AppUIStateStorablesSerializer, A.AppUIStateStorablesBuilder, A._$BasePairDisplayTypeSerializer, A.BrowserClipboard, A._ContextMenu_Object_BuiltJsonSerializable, A._ContextMenuItem_Object_BuiltJsonSerializable, A._$ContextMenuSerializer, A._$ContextMenuItemSerializer, A.ContextMenuBuilder, A.ContextMenuItemBuilder, A._CopyInfo_Object_BuiltJsonSerializable, A._$CopyInfoSerializer, A.CopyInfoBuilder, A._Crossover_Object_SelectableMixin, A._$CrossoverSerializer, A.CrossoverBuilder, A._Design_Object_UnusedFields, A.Mismatch, A.IllegalDesignError, A.IllegalCadnanoDesignError, A.HelixPitchYaw, A.DesignBuilder, A._DesignSideRotationParams_Object_BuiltJsonSerializable, A._DesignSideRotationData_Object_BuiltJsonSerializable, A._$DesignSideRotationParamsSerializer, A._$DesignSideRotationDataSerializer, A.DesignSideRotationParamsBuilder, A.DesignSideRotationDataBuilder, A._Dialog_Object_BuiltJsonSerializable, A._DialogInteger_Object_BuiltJsonSerializable, A._DialogFloat_Object_BuiltJsonSerializable, A._DialogText_Object_BuiltJsonSerializable, A._DialogTextArea_Object_BuiltJsonSerializable, A._DialogCheckbox_Object_BuiltJsonSerializable, A._DialogRadio_Object_BuiltJsonSerializable, A._DialogLink_Object_BuiltJsonSerializable, A._DialogLabel_Object_BuiltJsonSerializable, A._$DialogTypeSerializer, A._$DialogSerializer, A._$DialogIntegerSerializer, A._$DialogFloatSerializer, A._$DialogTextSerializer, A._$DialogTextAreaSerializer, A._$DialogCheckboxSerializer, A._$DialogRadioSerializer, A._$DialogLinkSerializer, A.DialogBuilder, A.DialogIntegerBuilder, A.DialogFloatBuilder, A.DialogTextBuilder, A.DialogTextAreaBuilder, A.DialogCheckboxBuilder, A.DialogRadioBuilder, A.DialogLinkBuilder, A.DialogLabelBuilder, A._DNAAssignOptions_Object_BuiltJsonSerializable, A._$DNAAssignOptionsSerializer, A.DNAAssignOptionsBuilder, A._DNAEnd_Object_SelectableMixin, A._$DNAEndSerializer, A.DNAEndBuilder, A._DNAEndsMove_Object_BuiltJsonSerializable, A._DNAEndMove_Object_BuiltJsonSerializable, A._$DNAEndsMoveSerializer, A._$DNAEndMoveSerializer, A.DNAEndsMoveBuilder, A.DNAEndMoveBuilder, A._DNAExtensionsMove_Object_BuiltJsonSerializable, A._DNAExtensionMove_Object_BuiltJsonSerializable, A._$DNAExtensionsMoveSerializer, A._$DNAExtensionMoveSerializer, A.DNAExtensionsMoveBuilder, A.DNAExtensionMoveBuilder, A._Insertion_Object_BuiltJsonSerializable, A._Domain_Object_SelectableMixin, A._$InsertionSerializer, A._$DomainSerializer, A.InsertionBuilder, A.DomainBuilder, A._DomainNameMismatch_Object_BuiltJsonSerializable, A._$DomainNameMismatchSerializer, A.DomainNameMismatchBuilder, A._DomainsMove_Object_BuiltJsonSerializable, A._$DomainsMoveSerializer, A.DomainsMoveBuilder, A._$EditModeChoiceSerializer, A._ExampleDesigns_Object_BuiltJsonSerializable, A._$ExampleDesignsSerializer, A.ExampleDesignsBuilder, A.ExportDNAException, A._$ExportDNAFormatSerializer, A._$StrandOrderSerializer, A._Extension_Object_SelectableMixin, A._$ExtensionSerializer, A.ExtensionBuilder, A._Geometry_Object_BuiltJsonSerializable, A._$GeometrySerializer, A.GeometryBuilder, A._$GridSerializer, A._GridPosition_Object_BuiltJsonSerializable, A._$GridPositionSerializer, A.GridPositionBuilder, A._HelixGroup_Object_BuiltJsonSerializable, A._$HelixGroupSerializer, A.HelixGroupBuilder, A._Helix_Object_BuiltJsonSerializable, A._$HelixSerializer, A.HelixBuilder, A._HelixGroupMove_Object_BuiltJsonSerializable, A._$HelixGroupMoveSerializer, A.HelixGroupMoveBuilder, A._LocalStorageDesignChoice_Object_BuiltJsonSerializable, A._$LocalStorageDesignOptionSerializer, A._$LocalStorageDesignChoiceSerializer, A.LocalStorageDesignChoiceBuilder, A._Loopout_Object_SelectableMixin, A._$LoopoutSerializer, A.LoopoutBuilder, A._Modification5Prime_Object_BuiltJsonSerializable, A._Modification3Prime_Object_BuiltJsonSerializable, A._ModificationInternal_Object_BuiltJsonSerializable, A._$Modification5PrimeSerializer, A._$Modification3PrimeSerializer, A._$ModificationInternalSerializer, A.Modification5PrimeBuilder, A.Modification3PrimeBuilder, A.ModificationInternalBuilder, A._$ModificationTypeSerializer, A._MouseoverParams_Object_BuiltJsonSerializable, A._MouseoverData_Object_BuiltJsonSerializable, A._$MouseoverParamsSerializer, A._$MouseoverDataSerializer, A.MouseoverParamsBuilder, A.MouseoverDataBuilder, A._Position3D_Object_BuiltJsonSerializable, A._$Position3DSerializer, A.Position3DBuilder, A._PotentialCrossover_Object_BuiltJsonSerializable, A._$PotentialCrossoverSerializer, A.PotentialCrossoverBuilder, A._PotentialVerticalCrossover_Object_BuiltJsonSerializable, A._$PotentialVerticalCrossoverSerializer, A.PotentialVerticalCrossoverBuilder, A._$SelectModeChoiceSerializer, A.SelectModeState, A._$SelectModeStateSerializer, A.SelectModeStateBuilder, A._SelectablesStore_Object_BuiltJsonSerializable, A._SelectableDeletion_Object_SelectableMixin, A._SelectableInsertion_Object_SelectableMixin, A.SelectableModification, A._SelectableModification5Prime_Object_SelectableModification, A._SelectableModification3Prime_Object_SelectableModification, A._SelectableModificationInternal_Object_SelectableModification, A.SelectableMixin, A._$SelectablesStoreSerializer, A._$SelectableDeletionSerializer, A._$SelectableInsertionSerializer, A._$SelectableModification5PrimeSerializer, A._$SelectableModification3PrimeSerializer, A._$SelectableModificationInternalSerializer, A._$SelectableTraitSerializer, A.SelectablesStoreBuilder, A.SelectableDeletionBuilder, A.SelectableInsertionBuilder, A.SelectableModification5PrimeBuilder, A.SelectableModification3PrimeBuilder, A.SelectableModificationInternalBuilder, A._SelectionBox_Object_BuiltJsonSerializable, A._$SelectionBoxSerializer, A.SelectionBoxBuilder, A._SelectionRope_Object_BuiltJsonSerializable, A._Line_Object_BuiltJsonSerializable, A._$SelectionRopeSerializer, A._$LineSerializer, A.SelectionRopeBuilder, A.LineBuilder, A._Strand_Object_SelectableMixin, A._$StrandSerializer, A.StrandBuilder, A._StrandCreation_Object_BuiltJsonSerializable, A._$StrandCreationSerializer, A.StrandCreationBuilder, A._StrandsMove_Object_BuiltJsonSerializable, A._$StrandsMoveSerializer, A.StrandsMoveBuilder, A._UndoRedo_Object_BuiltJsonSerializable, A._UndoRedoItem_Object_BuiltJsonSerializable, A._$UndoRedoItemSerializer, A.UndoRedoBuilder, A.UndoRedoItemBuilder, A.UnusedFields, A._VendorFields_Object_BuiltJsonSerializable, A._$VendorFieldsSerializer, A.VendorFieldsBuilder, A.ColorCycler, A.Version, A._FixedListIterator, A.Box, A.App, A.RollXY, A.OxdnaVector, A.OxdnaNucleotide, A.OxdnaStrand, A.OxdnaSystem, A.End3PrimeProps, A.$End3PrimeProps, A.End5PrimeProps, A.$End5PrimeProps, A.AxisArrowsMainProps, A.$AxisArrowsMainProps, A.AxisArrowsSideProps, A.$AxisArrowsSideProps, A.DesignViewComponent, A.DesignContextMenuProps, A.DesignContextMenuState, A.DesignContextSubmenuProps, A.DesignContextSubmenuState, A.$DesignContextMenuProps, A.$DesignContextSubmenuProps, A.$DesignContextMenuState, A.$DesignContextSubmenuState, A.DesignDialogFormProps, A.DesignDialogFormState, A.$DesignDialogFormProps, A.$DesignDialogFormState, A.DesignFooterProps, A.$DesignFooterProps, A.DesignLoadingDialogProps, A.$DesignLoadingDialogProps, A.DesignMainProps, A.$DesignMainProps, A.DesignMainBasePairLinesProps, A.$DesignMainBasePairLinesProps, A.DesignMainBasePairRectangleProps, A.$DesignMainBasePairRectangleProps, A.DesignMainDNAMismatchesProps, A.$DesignMainDNAMismatchesProps, A.DesignMainDNASequenceProps, A.$DesignMainDNASequenceProps, A.DesignMainDNASequencesProps, A.$DesignMainDNASequencesProps, A.DesignMainDomainMovingProps, A.$DesignMainDomainMovingProps, A.DesignMainDomainNameMismatchesProps, A.$DesignMainDomainNameMismatchesProps, A.DesignMainDomainsMovingProps, A.$DesignMainDomainsMovingProps, A.DesignMainErrorBoundaryStateMixin, A.$DesignMainErrorBoundaryStateMixin, A.DesignMainHelicesProps, A.$DesignMainHelicesProps, A.DesignMainHelixProps, A.$DesignMainHelixProps, A.DesignMainLoopoutExtensionLengthProps, A.$DesignMainLoopoutExtensionLengthProps, A.DesignMainLoopoutExtensionLengthsProps, A.$DesignMainLoopoutExtensionLengthsProps, A.DesignMainPotentialVerticalCrossoverProps, A.$DesignMainPotentialVerticalCrossoverProps, A.DesignMainPotentialVerticalCrossoversProps, A.$DesignMainPotentialVerticalCrossoversProps, A.DesignMainSliceBarProps, A.$DesignMainSliceBarProps, A.DesignMainStrandProps, A.$DesignMainStrandProps, A.DesignMainStrandAndDomainTextsProps, A.$DesignMainStrandAndDomainTextsProps, A.DesignMainStrandCreatingProps, A.$DesignMainStrandCreatingProps, A.DesignMainStrandCrossoverProps, A.DesignMainStrandCrossoverState, A.$DesignMainStrandCrossoverProps, A.$DesignMainStrandCrossoverState, A.DesignMainStrandDeletionPropsMixin, A.$DesignMainStrandDeletionPropsMixin, A.DesignMainDNAEndPropsMixin, A.$DesignMainDNAEndPropsMixin, A.EndMovingProps, A.$EndMovingProps, A.ExtensionEndMovingProps, A.$ExtensionEndMovingProps, A.DesignMainDomainProps, A.$DesignMainDomainProps, A.DesignMainStrandDomainTextProps, A.$DesignMainStrandDomainTextProps, A.DesignMainExtensionProps, A.$DesignMainExtensionProps, A.DesignMainStrandExtensionTextProps, A.$DesignMainStrandExtensionTextProps, A.DesignMainStrandInsertionProps, A.$DesignMainStrandInsertionProps, A.DesignMainLoopoutProps, A.DesignMainLoopoutState, A.$DesignMainLoopoutProps, A.$DesignMainLoopoutState, A.DesignMainStrandLoopoutTextProps, A.$DesignMainStrandLoopoutTextProps, A.DesignMainStrandModificationProps, A.$DesignMainStrandModificationProps, A.DesignMainStrandModificationsProps, A.$DesignMainStrandModificationsProps, A.DesignMainStrandMovingProps, A.$DesignMainStrandMovingProps, A.DesignMainStrandPathsProps, A.$DesignMainStrandPathsProps, A.DesignMainStrandsProps, A.$DesignMainStrandsProps, A.DesignMainStrandsMovingProps, A.$DesignMainStrandsMovingProps, A.DesignMainUnpairedInsertionDeletionsProps, A.$DesignMainUnpairedInsertionDeletionsProps, A.DesignMainWarningStarProps, A.$DesignMainWarningStarProps, A.DesignSideProps, A.$DesignSideProps, A.DesignSideHelixProps, A.$DesignSideHelixProps, A.DesignSidePotentialHelixProps, A.$DesignSidePotentialHelixProps, A.DesignSideRotationProps, A.$DesignSideRotationProps, A.DesignSideRotationArrowProps, A.$DesignSideRotationArrowProps, A.EditAndSelectModesProps, A.$EditAndSelectModesProps, A.EditModeProps, A.$EditModeProps, A.ErrorMessageComponent, A.HelixGroupMovingProps, A.$HelixGroupMovingProps, A.MenuProps, A.$MenuProps, A.MenuBooleanProps, A.$MenuBooleanProps, A.MenuDropdownItemProps, A.$MenuDropdownItemProps, A.MenuDropdownRightProps, A.MenuDropdownRightState, A.$MenuDropdownRightProps, A.$MenuDropdownRightState, A.MenuFormFileProps, A.$MenuFormFileProps, A.MenuNumberPropsMixin, A.$MenuNumberPropsMixin, A.SideMenuProps, A.$SideMenuProps, A.OxviewViewComponent, A.PotentialCrossoverViewProps, A.$PotentialCrossoverViewProps, A.PotentialExtensionsViewProps, A.$PotentialExtensionsViewProps, A.PureComponent, A.RedrawCounterMixin, A.SelectModePropsMixin, A.$SelectModePropsMixin, A.SelectionBoxViewProps, A.$SelectionBoxViewProps, A.SelectionRopeViewProps, A.$SelectionRopeViewProps, A.StrandOrSubstrandColorPickerProps, A.StrandOrSubstrandColorPickerState, A.$StrandOrSubstrandColorPickerProps, A.$StrandOrSubstrandColorPickerState, A.SvgDragHandler, A.View, A.SourceFile, A.SourceLocationMixin, A.SourceSpanMixin, A.Highlighter, A._Highlight, A._Line, A.SourceLocation, A.SourceSpanException, A.SpreadsheetDecoder, A.SpreadsheetTable, A.StringScanner, A.ManagedDisposer, A._ObservableTimer, A.Disposable, A.DtdExternalId, A.XmlEntityMapping, A.XmlException, A.XmlFormatException, A.XmlDescendantsIterator, A.XmlAttributesBase, A.XmlHasAttributes, A.XmlChildrenBase, A.XmlHasChildren, A.XmlHasName, A.XmlParentBase, A.XmlHasParent, A.XmlValueBase, A.XmlHasVisitor, A.XmlHasWriter, A._XmlNode_Object_XmlAttributesBase, A.XmlCache, A._XmlName_Object_XmlHasVisitor, A._XmlWriter_Object_XmlVisitor, A.XmlVisitor, A.XmlAnnotator, A.XmlHasBuffer, A.XmlHasLocation, A.XmlHasParent0, A.__XmlEventEncoderSink_Object_XmlEventVisitor, A.__XmlNodeDecoderSink_Object_XmlEventVisitor, A._XmlEvent_Object_XmlHasParent, A.XmlEventIterator, A.XmlEventParser, A.ConversionSink, A._XmlEventAttribute_Object_XmlNamed, A.XmlNamed, A.XmlEventVisitor]);
+    _inheritMany(A.Object, [A.JS_CONST, J.Interceptor, A.SafeToStringHook, J.ArrayIterator, A.Iterable, A.CastIterator, A.Closure, A.MapBase, A.Error, A.ListBase, A.SentinelValue, A.ListIterator, A.MappedIterator, A.WhereIterator, A.ExpandIterator, A.TakeIterator, A.TakeWhileIterator, A.SkipIterator, A.SkipWhileIterator, A.EmptyIterator, A.WhereTypeIterator, A.FixedLengthListMixin, A.UnmodifiableListMixin, A.Symbol, A._Record, A.MapView, A.ConstantMap, A._KeysOrValuesOrElementsIterator, A.SetBase, A.JSInvocationMirror, A.TypeErrorDecoder, A.NullThrownFromJavaScriptException, A.ExceptionAndStackTrace, A._StackTrace, A._Required, A.LinkedHashMapCell, A.LinkedHashMapKeyIterator, A.LinkedHashMapValueIterator, A.LinkedHashMapEntryIterator, A.JSSyntaxRegExp, A._MatchImplementation, A._AllMatchesIterator, A.StringMatch, A._StringAllMatchesIterator, A._Cell, A._UnmodifiableNativeByteBufferView, A.Rti, A._FunctionParameters, A._Type, A._TimerImpl, A._AsyncAwaitCompleter, A._SyncStarIterator, A.AsyncError, A.Stream, A._BufferingStreamSubscription, A._BroadcastStreamController, A._Completer, A._FutureListener, A._Future, A._AsyncCallbackEntry, A._StreamController, A._AsyncStreamControllerDispatch, A._DelayedEvent, A._DelayedDone, A._PendingEvents, A._DoneStreamSubscription, A._StreamIterator, A._Zone, A._HashMapKeyIterator, A._HashSetIterator, A._LinkedHashSetCell, A._LinkedHashSetIterator, A._MapBaseValueIterator, A._UnmodifiableMapMixin, A._ListQueueIterator, A.Codec, A.Converter, A._Base64Encoder, A._Base64Decoder, A.ByteConversionSink, A.HtmlEscapeMode, A._JsonStringifier, A._JsonPrettyPrintMixin, A._Utf8Encoder, A._Utf8Decoder, A._BigIntImpl, A.DateTime, A.Duration, A._Enum, A.OutOfMemoryError, A.StackOverflowError, A._Exception, A.FormatException, A.IntegerDivisionByZeroException, A.MapEntry, A.Null, A._StringStackTrace, A.RuneIterator, A.StringBuffer, A._Uri, A.UriData, A._SimpleUri, A.Expando, A.CssStyleDeclarationBase, A.EventStreamProvider, A._EventStreamSubscription, A._Html5NodeValidator, A.ImmutableListMixin, A.NodeValidatorBuilder, A._SimpleNodeValidator, A.FixedSizeListIterator, A._DOMWindowCrossFrame, A._WrappedEvent, A._TrustedHtmlTreeSanitizer, A._SameOriginUriPolicy, A._ValidatingTreeSanitizer, A._StructuredClone, A._AcceptStructuredClone, A.JsObject, A.NullRejectionException, A._JSSecureRandom, A.Point, A._RectangleBase, A.Endian, A.ArchiveFile, A.Bz2BitReader, A.BZip2Decoder, A.FileContent, A.Aes, A.CipherParameters, A.BaseKeyDerivator, A.BaseMac, A.BaseDigest, A.Register64, A.BaseBlockCipher, A.InputStreamBase, A.OutputStreamBase, A.ZipDirectory, A.AesHeader, A.ZipFileHeader, A.ZipDecoder, A._ZipFileData, A._ZipEncoderData, A.ZipEncoder, A.Deflate, A._DeflaterConfig, A._HuffmanTree, A._StaticTree, A.HuffmanTable, A.Inflate, A.CopyOnWriteList, A.CopyOnWriteMap, A.CopyOnWriteSet, A.BuiltList, A.ListBuilder, A.BuiltListMultimap, A.ListMultimapBuilder, A.BuiltMap, A.MapBuilder, A.BuiltSet, A.SetBuilder, A.BuiltSetMultimap, A.SetMultimapBuilder, A.EnumClass, A.IndentingBuiltValueToStringHelper, A.JsonObject, A.FullType, A.BigIntSerializer, A.BoolSerializer, A.BuiltJsonSerializers, A.BuiltJsonSerializersBuilder, A.BuiltListMultimapSerializer, A.BuiltListSerializer, A.BuiltMapSerializer, A.BuiltSetMultimapSerializer, A.BuiltSetSerializer, A.DateTimeSerializer, A.DoubleSerializer, A.DurationSerializer, A.Int32Serializer, A.Int64Serializer, A.IntSerializer, A.JsonObjectSerializer, A.ListSerializer, A.MapSerializer, A.NullSerializer, A.NumSerializer, A.RegExpSerializer, A.SetSerializer, A.StringSerializer, A.Uint8ListSerializer, A.UriSerializer, A.StandardJsonPlugin, A.CanonicalizedMap, A.DefaultEquality, A.IterableEquality, A.ListEquality, A._UnorderedEquality, A._MapEntry, A.MapEquality, A.DeepCollectionEquality, A._DelegatingIterableBase, A.Color, A.Int32, A.Int64, A.ClientException, A.BaseClient, A.BaseRequest, A.BaseResponse, A.MediaType, A.Level, A.LogRecord, A.Logger, A.ErrorBoundaryProps, A.ErrorBoundaryState, A.Component2, A._UiState_Object_MapViewMixin, A.$ErrorBoundaryProps, A.$ErrorBoundaryState, A.ErrorBoundaryApi, A.ReactPropsMixin, A.DomPropsMixin, A.SvgPropsMixin, A.UbiquitousDomPropsMixin, A.GeneratedClass, A.PropsMapViewMixin, A.StateMapViewMixin, A.MapViewMixin, A.PropDescriptor, A.PropsMeta, A._AccessorMetaCollection, A.UiStatefulMixin2, A.Component2Bridge, A.ComponentTypeMeta, A.DisposableManagerProxy, A.UiFactoryConfig, A.PropsFactory, A.NotSpecified, A.$ConnectPropsMixin, A.ReduxProviderPropsMixin, A.ReactComponentFactoryProxy, A.ConnectPropsMixin, A.$ReduxProviderPropsMixin, A.CssClassPropsMixin, A.Context2, A.DartValueWrapper0, A.Context1, A.Style, A.ParsedPath, A.PathException, A.Context0, A.ParserException, A.Parser, A.Token, A.MatchesIterator, A.CharacterPredicate, A.Browser, A._HtmlNavigator, A.OperatingSystem, A.Version0, A.NotSpecified0, A.JsBackedMapComponentFactoryMixin, A.Ref, A.Context, A.ComponentStatics2, A.DartValueWrapper, A.Store, A.TypedReducer, A.InsertionDeletionRecord, A.TypedGlobalReducer, A.DesignChangingAction, A.UndoableAction, A._SkipUndo_Object_BuiltJsonSerializable, A._Undo_Object_BuiltJsonSerializable, A._Redo_Object_BuiltJsonSerializable, A._UndoRedoClear_Object_BuiltJsonSerializable, A._BatchAction_Object_UndoableAction, A._ThrottledActionFast_Object_BuiltJsonSerializable, A._ThrottledActionNonFast_Object_BuiltJsonSerializable, A._LocalStorageDesignChoiceSet_Object_BuiltJsonSerializable, A._ResetLocalStorage_Object_BuiltJsonSerializable, A._ClearHelixSelectionWhenLoadingNewDesignSet_Object_BuiltJsonSerializable, A._EditModeToggle_Object_BuiltJsonSerializable, A._EditModesSet_Object_BuiltJsonSerializable, A._SelectModeToggle_Object_BuiltJsonSerializable, A._SelectModesAdd_Object_BuiltJsonSerializable, A._SelectModesSet_Object_BuiltJsonSerializable, A._StrandNameSet_Object_BuiltJsonSerializable, A._StrandLabelSet_Object_BuiltJsonSerializable, A._SubstrandNameSet_Object_BuiltJsonSerializable, A._SubstrandLabelSet_Object_BuiltJsonSerializable, A._SetAppUIStateStorable_Object_BuiltJsonSerializable, A._ShowDNASet_Object_BuiltJsonSerializable, A._ShowDomainNamesSet_Object_BuiltJsonSerializable, A._ShowStrandNamesSet_Object_BuiltJsonSerializable, A._ShowStrandLabelsSet_Object_BuiltJsonSerializable, A._ShowDomainLabelsSet_Object_BuiltJsonSerializable, A._ShowModificationsSet_Object_BuiltJsonSerializable, A._DomainNameFontSizeSet_Object_BuiltJsonSerializable, A._DomainLabelFontSizeSet_Object_BuiltJsonSerializable, A._StrandNameFontSizeSet_Object_BuiltJsonSerializable, A._StrandLabelFontSizeSet_Object_BuiltJsonSerializable, A._ModificationFontSizeSet_Object_BuiltJsonSerializable, A._MajorTickOffsetFontSizeSet_Object_BuiltJsonSerializable, A._MajorTickWidthFontSizeSet_Object_BuiltJsonSerializable, A._StrokeWidthSet_Object_BuiltJsonSerializable, A._CrossoverOpacitySet_Object_BuiltJsonSerializable, A._CrossoverOpacitySameHelixSet_Object_BuiltJsonSerializable, A._SetModificationDisplayConnector_Object_BuiltJsonSerializable, A._ShowMismatchesSet_Object_BuiltJsonSerializable, A._ShowDomainNameMismatchesSet_Object_BuiltJsonSerializable, A._ShowUnpairedInsertionDeletionsSet_Object_BuiltJsonSerializable, A._OxviewShowSet_Object_BuiltJsonSerializable, A._SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_Object_BuiltJsonSerializable, A._DisplayMajorTicksOffsetsSet_Object_BuiltJsonSerializable, A._SetDisplayMajorTickWidthsAllHelices_Object_BuiltJsonSerializable, A._SetDisplayMajorTickWidths_Object_BuiltJsonSerializable, A._SetOnlyDisplaySelectedHelices_Object_BuiltJsonSerializable, A._InvertYSet_Object_BuiltJsonSerializable, A._DynamicHelixUpdateSet_Object_BuiltJsonSerializable, A._WarnOnExitIfUnsavedSet_Object_BuiltJsonSerializable, A._ConfirmBeforeReplacingDesignSet_Object_BuiltJsonSerializable, A._LoadingDialogShow_Object_BuiltJsonSerializable, A._LoadingDialogHide_Object_BuiltJsonSerializable, A._CopySelectedStandsToClipboardImage_Object_BuiltJsonSerializable, A._SaveDNAFile_Object_BuiltJsonSerializable, A._LoadDNAFile_Object_BuiltJsonSerializable, A._PrepareToLoadDNAFile_Object_BuiltJsonSerializable, A._NewDesignSet_Object_BuiltJsonSerializable, A._ExportCadnanoFile_Object_BuiltJsonSerializable, A._ExportCodenanoFile_Object_BuiltJsonSerializable, A._ShowMouseoverDataSet_Object_BuiltJsonSerializable, A._MouseoverDataClear_Object_BuiltJsonSerializable, A._MouseoverDataUpdate_Object_BuiltJsonSerializable, A._HelixRollSet_Object_BuiltJsonSerializable, A._HelixRollSetAtOther_Object_BuiltJsonSerializable, A._RelaxHelixRolls_Object_BuiltJsonSerializable, A._ErrorMessageSet_Object_BuiltJsonSerializable, A._SelectionBoxCreate_Object_BuiltJsonSerializable, A._SelectionBoxSizeChange_Object_BuiltJsonSerializable, A._SelectionBoxRemove_Object_BuiltJsonSerializable, A._SelectionRopeCreate_Object_BuiltJsonSerializable, A._SelectionRopeMouseMove_Object_BuiltJsonSerializable, A._SelectionRopeAddPoint_Object_BuiltJsonSerializable, A._SelectionRopeRemove_Object_BuiltJsonSerializable, A._MouseGridPositionSideUpdate_Object_BuiltJsonSerializable, A._MouseGridPositionSideClear_Object_BuiltJsonSerializable, A._MousePositionSideUpdate_Object_BuiltJsonSerializable, A._MousePositionSideClear_Object_BuiltJsonSerializable, A._GeometrySet_Object_BuiltJsonSerializable, A._GeometryHelixGroupSet_Object_BuiltJsonSerializable, A._SelectionBoxIntersectionRuleSet_Object_BuiltJsonSerializable, A._Select_Object_BuiltJsonSerializable, A._SelectionsClear_Object_BuiltJsonSerializable, A._SelectionsAdjustMainView_Object_BuiltJsonSerializable, A._SelectOrToggleItems_Object_BuiltJsonSerializable, A._SelectAll_Object_BuiltJsonSerializable, A._SelectAllSelectable_Object_BuiltJsonSerializable, A._SelectAllStrandsWithSameAsSelected_Object_BuiltJsonSerializable, A._DeleteAllSelected_Object_BuiltJsonSerializable, A._HelixAdd_Object_BuiltJsonSerializable, A._HelixRemove_Object_BuiltJsonSerializable, A._HelixRemoveAllSelected_Object_BuiltJsonSerializable, A._HelixSelect_Object_BuiltJsonSerializable, A._HelixSelectionsClear_Object_BuiltJsonSerializable, A._HelixSelectionsAdjust_Object_BuiltJsonSerializable, A._HelixMajorTickDistanceChange_Object_BuiltJsonSerializable, A._HelixMajorTickDistanceChangeAll_Object_BuiltJsonSerializable, A._HelixMajorTickStartChange_Object_BuiltJsonSerializable, A._HelixMajorTickStartChangeAll_Object_BuiltJsonSerializable, A._HelixMajorTicksChange_Object_BuiltJsonSerializable, A._HelixMajorTicksChangeAll_Object_BuiltJsonSerializable, A._HelixMajorTickPeriodicDistancesChange_Object_BuiltJsonSerializable, A._HelixMajorTickPeriodicDistancesChangeAll_Object_BuiltJsonSerializable, A._HelixIdxsChange_Object_BuiltJsonSerializable, A._HelixOffsetChange_Object_BuiltJsonSerializable, A._HelixMinOffsetSetByDomains_Object_BuiltJsonSerializable, A._HelixMaxOffsetSetByDomains_Object_BuiltJsonSerializable, A._HelixMinOffsetSetByDomainsAll_Object_BuiltJsonSerializable, A._HelixMaxOffsetSetByDomainsAll_Object_BuiltJsonSerializable, A._HelixMaxOffsetSetByDomainsAllSameMax_Object_BuiltJsonSerializable, A._HelixOffsetChangeAll_Object_BuiltJsonSerializable, A._ShowMouseoverRectSet_Object_BuiltJsonSerializable, A._ShowMouseoverRectToggle_Object_BuiltJsonSerializable, A._ExportDNA_Object_BuiltJsonSerializable, A._ExportCanDoDNA_Object_BuiltJsonSerializable, A._ExportSvg_Object_BuiltJsonSerializable, A._ExportSvgTextSeparatelySet_Object_BuiltJsonSerializable, A._ExportSvg5pEndsSet_Object_BuiltJsonSerializable, A._ExportSvg3pEndsSet_Object_BuiltJsonSerializable, A._ExtensionDisplayLengthAngleSet_Object_BuiltJsonSerializable, A._ExtensionAdd_Object_BuiltJsonSerializable, A._ExtensionNumBasesChange_Object_BuiltJsonSerializable, A._ExtensionsNumBasesChange_Object_BuiltJsonSerializable, A._LoopoutLengthChange_Object_BuiltJsonSerializable, A._LoopoutsLengthChange_Object_BuiltJsonSerializable, A._ConvertCrossoverToLoopout_Object_BuiltJsonSerializable, A._ConvertCrossoversToLoopouts_Object_BuiltJsonSerializable, A._Nick_Object_BuiltJsonSerializable, A._Ligate_Object_BuiltJsonSerializable, A._JoinStrandsByCrossover_Object_BuiltJsonSerializable, A._MoveLinker_Object_BuiltJsonSerializable, A._JoinStrandsByMultipleCrossovers_Object_BuiltJsonSerializable, A._StrandsReflect_Object_BuiltJsonSerializable, A._ReplaceStrands_Object_BuiltJsonSerializable, A._StrandCreateStart_Object_BuiltJsonSerializable, A._StrandCreateAdjustOffset_Object_BuiltJsonSerializable, A._StrandCreateStop_Object_BuiltJsonSerializable, A._StrandCreateCommit_Object_BuiltJsonSerializable, A._PotentialCrossoverCreate_Object_BuiltJsonSerializable, A._PotentialCrossoverMove_Object_BuiltJsonSerializable, A._PotentialCrossoverRemove_Object_BuiltJsonSerializable, A._ManualPasteInitiate_Object_BuiltJsonSerializable, A._AutoPasteInitiate_Object_BuiltJsonSerializable, A._CopySelectedStrands_Object_BuiltJsonSerializable, A._StrandsMoveStart_Object_BuiltJsonSerializable, A._StrandsMoveStartSelectedStrands_Object_BuiltJsonSerializable, A._StrandsMoveStop_Object_BuiltJsonSerializable, A._StrandsMoveAdjustAddress_Object_BuiltJsonSerializable, A._StrandsMoveCommit_Object_BuiltJsonSerializable, A._DomainsMoveStartSelectedDomains_Object_BuiltJsonSerializable, A._DomainsMoveStop_Object_BuiltJsonSerializable, A._DomainsMoveAdjustAddress_Object_BuiltJsonSerializable, A._DomainsMoveCommit_Object_BuiltJsonSerializable, A._DNAEndsMoveStart_Object_BuiltJsonSerializable, A._DNAEndsMoveSetSelectedEnds_Object_BuiltJsonSerializable, A._DNAEndsMoveAdjustOffset_Object_BuiltJsonSerializable, A._DNAEndsMoveStop_Object_BuiltJsonSerializable, A._DNAEndsMoveCommit_Object_BuiltJsonSerializable, A._DNAExtensionsMoveStart_Object_BuiltJsonSerializable, A._DNAExtensionsMoveSetSelectedExtensionEnds_Object_BuiltJsonSerializable, A._DNAExtensionsMoveAdjustPosition_Object_BuiltJsonSerializable, A._DNAExtensionsMoveStop_Object_BuiltJsonSerializable, A._DNAExtensionsMoveCommit_Object_BuiltJsonSerializable, A._HelixGroupMoveStart_Object_BuiltJsonSerializable, A._HelixGroupMoveCreate_Object_BuiltJsonSerializable, A._HelixGroupMoveAdjustTranslation_Object_BuiltJsonSerializable, A._HelixGroupMoveStop_Object_BuiltJsonSerializable, A._HelixGroupMoveCommit_Object_BuiltJsonSerializable, A._AssignDNA_Object_BuiltJsonSerializable, A._AssignDNAComplementFromBoundStrands_Object_BuiltJsonSerializable, A._AssignDomainNameComplementFromBoundStrands_Object_BuiltJsonSerializable, A._AssignDomainNameComplementFromBoundDomains_Object_BuiltJsonSerializable, A._RemoveDNA_Object_BuiltJsonSerializable, A._InsertionAdd_Object_BuiltJsonSerializable, A._InsertionLengthChange_Object_BuiltJsonSerializable, A._InsertionsLengthChange_Object_BuiltJsonSerializable, A._DeletionAdd_Object_BuiltJsonSerializable, A._InsertionRemove_Object_BuiltJsonSerializable, A._DeletionRemove_Object_BuiltJsonSerializable, A._ScalePurificationVendorFieldsAssign_Object_BuiltJsonSerializable, A._PlateWellVendorFieldsAssign_Object_BuiltJsonSerializable, A._PlateWellVendorFieldsRemove_Object_BuiltJsonSerializable, A._VendorFieldsRemove_Object_BuiltJsonSerializable, A._ModificationAdd_Object_BuiltJsonSerializable, A._ModificationRemove_Object_BuiltJsonSerializable, A._ModificationConnectorLengthSet_Object_BuiltJsonSerializable, A._ModificationEdit_Object_BuiltJsonSerializable, A._Modifications5PrimeEdit_Object_BuiltJsonSerializable, A._Modifications3PrimeEdit_Object_BuiltJsonSerializable, A._ModificationsInternalEdit_Object_BuiltJsonSerializable, A._GridChange_Object_BuiltJsonSerializable, A._GroupDisplayedChange_Object_BuiltJsonSerializable, A._GroupAdd_Object_BuiltJsonSerializable, A._GroupRemove_Object_BuiltJsonSerializable, A._GroupChange_Object_BuiltJsonSerializable, A._MoveHelicesToGroup_Object_BuiltJsonSerializable, A._DialogShow_Object_BuiltJsonSerializable, A._DialogHide_Object_BuiltJsonSerializable, A._ContextMenuShow_Object_BuiltJsonSerializable, A._ContextMenuHide_Object_BuiltJsonSerializable, A._StrandOrSubstrandColorPickerShow_Object_BuiltJsonSerializable, A._StrandOrSubstrandColorPickerHide_Object_BuiltJsonSerializable, A._ScaffoldSet_Object_BuiltJsonSerializable, A._StrandOrSubstrandColorSet_Object_BuiltJsonSerializable, A._StrandPasteKeepColorSet_Object_BuiltJsonSerializable, A._ExampleDesignsLoad_Object_BuiltJsonSerializable, A._BasePairTypeSet_Object_BuiltJsonSerializable, A._HelixPositionSet_Object_BuiltJsonSerializable, A._HelixGridPositionSet_Object_BuiltJsonSerializable, A._HelicesPositionsSetBasedOnCrossovers_Object_BuiltJsonSerializable, A._InlineInsertionsDeletions_Object_BuiltJsonSerializable, A._DefaultCrossoverTypeForSettingHelixRollsSet_Object_BuiltJsonSerializable, A._AutofitSet_Object_BuiltJsonSerializable, A._ShowHelixCirclesMainViewSet_Object_BuiltJsonSerializable, A._ShowHelixComponentsMainViewSet_Object_BuiltJsonSerializable, A._ShowEditMenuToggle_Object_BuiltJsonSerializable, A._ShowGridCoordinatesSideViewSet_Object_BuiltJsonSerializable, A._ShowAxisArrowsSet_Object_BuiltJsonSerializable, A._ShowLoopoutExtensionLengthSet_Object_BuiltJsonSerializable, A._LoadDnaSequenceImageUri_Object_BuiltJsonSerializable, A._SetIsZoomAboveThreshold_Object_BuiltJsonSerializable, A._SetExportSvgActionDelayedForPngCache_Object_BuiltJsonSerializable, A._ShowBasePairLinesSet_Object_BuiltJsonSerializable, A._ExportBasePairLinesIfOtherStrandNotSelectedSet_Object_BuiltJsonSerializable, A._ShowBasePairLinesWithMismatchesSet_Object_BuiltJsonSerializable, A._ShowSliceBarSet_Object_BuiltJsonSerializable, A._SliceBarOffsetSet_Object_BuiltJsonSerializable, A._DisablePngCachingDnaSequencesSet_Object_BuiltJsonSerializable, A._RetainStrandColorOnSelectionSet_Object_BuiltJsonSerializable, A._DisplayReverseDNARightSideUpSet_Object_BuiltJsonSerializable, A._SliceBarMoveStart_Object_BuiltJsonSerializable, A._SliceBarMoveStop_Object_BuiltJsonSerializable, A._Autostaple_Object_BuiltJsonSerializable, A._Autobreak_Object_BuiltJsonSerializable, A._ZoomSpeedSet_Object_BuiltJsonSerializable, A._OxdnaExport_Object_BuiltJsonSerializable, A._OxviewExport_Object_BuiltJsonSerializable, A._OxExportOnlySelectedStrandsSet_Object_BuiltJsonSerializable, A._WarnAboutUnassignedDnaAndOxviewOpenSet_Object_BuiltJsonSerializable, A._WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet_Object_BuiltJsonSerializable, A._ConvertExtensionsToBoundDomains_Object_BuiltJsonSerializable, A._$UndoSerializer, A._$RedoSerializer, A._$UndoRedoClearSerializer, A._$BatchActionSerializer, A._$ThrottledActionFastSerializer, A._$ThrottledActionNonFastSerializer, A._$LocalStorageDesignChoiceSetSerializer, A._$ResetLocalStorageSerializer, A._$ClearHelixSelectionWhenLoadingNewDesignSetSerializer, A._$EditModeToggleSerializer, A._$EditModesSetSerializer, A._$SelectModeToggleSerializer, A._$SelectModesAddSerializer, A._$SelectModesSetSerializer, A._$StrandNameSetSerializer, A._$StrandLabelSetSerializer, A._$SubstrandNameSetSerializer, A._$SubstrandLabelSetSerializer, A._$SetAppUIStateStorableSerializer, A._$ShowDNASetSerializer, A._$ShowDomainNamesSetSerializer, A._$ShowStrandNamesSetSerializer, A._$ShowStrandLabelsSetSerializer, A._$ShowDomainLabelsSetSerializer, A._$ShowModificationsSetSerializer, A._$DomainNameFontSizeSetSerializer, A._$DomainLabelFontSizeSetSerializer, A._$StrandNameFontSizeSetSerializer, A._$StrandLabelFontSizeSetSerializer, A._$ModificationFontSizeSetSerializer, A._$MajorTickOffsetFontSizeSetSerializer, A._$MajorTickWidthFontSizeSetSerializer, A._$StrokeWidthSetSerializer, A._$CrossoverOpacitySetSerializer, A._$CrossoverOpacitySameHelixSetSerializer, A._$SetModificationDisplayConnectorSerializer, A._$ShowMismatchesSetSerializer, A._$ShowDomainNameMismatchesSetSerializer, A._$ShowUnpairedInsertionDeletionsSetSerializer, A._$OxviewShowSetSerializer, A._$SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixSerializer, A._$DisplayMajorTicksOffsetsSetSerializer, A._$SetDisplayMajorTickWidthsAllHelicesSerializer, A._$SetDisplayMajorTickWidthsSerializer, A._$SetOnlyDisplaySelectedHelicesSerializer, A._$InvertYSetSerializer, A._$DynamicHelixUpdateSetSerializer, A._$WarnOnExitIfUnsavedSetSerializer, A._$ConfirmBeforeReplacingDesignSetSerializer, A._$LoadingDialogShowSerializer, A._$LoadingDialogHideSerializer, A._$CopySelectedStandsToClipboardImageSerializer, A._$SaveDNAFileSerializer, A._$LoadDNAFileSerializer, A._$PrepareToLoadDNAFileSerializer, A._$NewDesignSetSerializer, A._$ExportCadnanoFileSerializer, A._$ExportCodenanoFileSerializer, A._$ShowMouseoverDataSetSerializer, A._$MouseoverDataClearSerializer, A._$MouseoverDataUpdateSerializer, A._$HelixRollSetSerializer, A._$HelixRollSetAtOtherSerializer, A._$RelaxHelixRollsSerializer, A._$ErrorMessageSetSerializer, A._$SelectionBoxCreateSerializer, A._$SelectionBoxSizeChangeSerializer, A._$SelectionBoxRemoveSerializer, A._$SelectionRopeCreateSerializer, A._$SelectionRopeMouseMoveSerializer, A._$SelectionRopeAddPointSerializer, A._$SelectionRopeRemoveSerializer, A._$MouseGridPositionSideUpdateSerializer, A._$MouseGridPositionSideClearSerializer, A._$MousePositionSideUpdateSerializer, A._$MousePositionSideClearSerializer, A._$GeometrySetSerializer, A._$GeometryHelixGroupSetSerializer, A._$SelectionBoxIntersectionRuleSetSerializer, A._$SelectSerializer, A._$SelectionsClearSerializer, A._$SelectionsAdjustMainViewSerializer, A._$SelectOrToggleItemsSerializer, A._$SelectAllSerializer, A._$SelectAllSelectableSerializer, A._$SelectAllStrandsWithSameAsSelectedSerializer, A._$DeleteAllSelectedSerializer, A._$HelixAddSerializer, A._$HelixRemoveSerializer, A._$HelixRemoveAllSelectedSerializer, A._$HelixSelectSerializer, A._$HelixSelectionsClearSerializer, A._$HelixSelectionsAdjustSerializer, A._$HelixMajorTickDistanceChangeSerializer, A._$HelixMajorTickDistanceChangeAllSerializer, A._$HelixMajorTickStartChangeSerializer, A._$HelixMajorTickStartChangeAllSerializer, A._$HelixMajorTicksChangeSerializer, A._$HelixMajorTicksChangeAllSerializer, A._$HelixMajorTickPeriodicDistancesChangeSerializer, A._$HelixMajorTickPeriodicDistancesChangeAllSerializer, A._$HelixIdxsChangeSerializer, A._$HelixOffsetChangeSerializer, A._$HelixMinOffsetSetByDomainsSerializer, A._$HelixMaxOffsetSetByDomainsSerializer, A._$HelixMinOffsetSetByDomainsAllSerializer, A._$HelixMaxOffsetSetByDomainsAllSerializer, A._$HelixMaxOffsetSetByDomainsAllSameMaxSerializer, A._$HelixOffsetChangeAllSerializer, A._$ShowMouseoverRectSetSerializer, A._$ShowMouseoverRectToggleSerializer, A._$ExportDNASerializer, A._$ExportSvgSerializer, A._$ExportSvgTextSeparatelySetSerializer, A._$ExportSvg5pEndsSetSerializer, A._$ExportSvg3pEndsSetSerializer, A._$ExtensionDisplayLengthAngleSetSerializer, A._$ExtensionAddSerializer, A._$ExtensionNumBasesChangeSerializer, A._$ExtensionsNumBasesChangeSerializer, A._$LoopoutLengthChangeSerializer, A._$LoopoutsLengthChangeSerializer, A._$ConvertCrossoverToLoopoutSerializer, A._$ConvertCrossoversToLoopoutsSerializer, A._$NickSerializer, A._$LigateSerializer, A._$JoinStrandsByCrossoverSerializer, A._$MoveLinkerSerializer, A._$JoinStrandsByMultipleCrossoversSerializer, A._$StrandsReflectSerializer, A._$ReplaceStrandsSerializer, A._$StrandCreateStartSerializer, A._$StrandCreateAdjustOffsetSerializer, A._$StrandCreateStopSerializer, A._$StrandCreateCommitSerializer, A._$PotentialCrossoverCreateSerializer, A._$PotentialCrossoverMoveSerializer, A._$PotentialCrossoverRemoveSerializer, A._$ManualPasteInitiateSerializer, A._$AutoPasteInitiateSerializer, A._$CopySelectedStrandsSerializer, A._$StrandsMoveStartSerializer, A._$StrandsMoveStartSelectedStrandsSerializer, A._$StrandsMoveStopSerializer, A._$StrandsMoveAdjustAddressSerializer, A._$StrandsMoveCommitSerializer, A._$DomainsMoveStartSelectedDomainsSerializer, A._$DomainsMoveStopSerializer, A._$DomainsMoveAdjustAddressSerializer, A._$DomainsMoveCommitSerializer, A._$DNAEndsMoveStartSerializer, A._$DNAEndsMoveSetSelectedEndsSerializer, A._$DNAEndsMoveAdjustOffsetSerializer, A._$DNAEndsMoveStopSerializer, A._$DNAEndsMoveCommitSerializer, A._$DNAExtensionsMoveStartSerializer, A._$DNAExtensionsMoveSetSelectedExtensionEndsSerializer, A._$DNAExtensionsMoveAdjustPositionSerializer, A._$DNAExtensionsMoveStopSerializer, A._$DNAExtensionsMoveCommitSerializer, A._$HelixGroupMoveStartSerializer, A._$HelixGroupMoveCreateSerializer, A._$HelixGroupMoveAdjustTranslationSerializer, A._$HelixGroupMoveStopSerializer, A._$HelixGroupMoveCommitSerializer, A._$AssignDNASerializer, A._$AssignDNAComplementFromBoundStrandsSerializer, A._$AssignDomainNameComplementFromBoundStrandsSerializer, A._$AssignDomainNameComplementFromBoundDomainsSerializer, A._$RemoveDNASerializer, A._$InsertionAddSerializer, A._$InsertionLengthChangeSerializer, A._$InsertionsLengthChangeSerializer, A._$DeletionAddSerializer, A._$InsertionRemoveSerializer, A._$DeletionRemoveSerializer, A._$ScalePurificationVendorFieldsAssignSerializer, A._$PlateWellVendorFieldsAssignSerializer, A._$PlateWellVendorFieldsRemoveSerializer, A._$VendorFieldsRemoveSerializer, A._$ModificationAddSerializer, A._$ModificationRemoveSerializer, A._$ModificationConnectorLengthSetSerializer, A._$ModificationEditSerializer, A._$Modifications5PrimeEditSerializer, A._$Modifications3PrimeEditSerializer, A._$ModificationsInternalEditSerializer, A._$GridChangeSerializer, A._$GroupDisplayedChangeSerializer, A._$GroupAddSerializer, A._$GroupRemoveSerializer, A._$GroupChangeSerializer, A._$MoveHelicesToGroupSerializer, A._$DialogShowSerializer, A._$DialogHideSerializer, A._$ContextMenuShowSerializer, A._$ContextMenuHideSerializer, A._$StrandOrSubstrandColorPickerShowSerializer, A._$StrandOrSubstrandColorPickerHideSerializer, A._$ScaffoldSetSerializer, A._$StrandOrSubstrandColorSetSerializer, A._$StrandPasteKeepColorSetSerializer, A._$ExampleDesignsLoadSerializer, A._$BasePairTypeSetSerializer, A._$HelixPositionSetSerializer, A._$HelixGridPositionSetSerializer, A._$HelicesPositionsSetBasedOnCrossoversSerializer, A._$InlineInsertionsDeletionsSerializer, A._$DefaultCrossoverTypeForSettingHelixRollsSetSerializer, A._$AutofitSetSerializer, A._$ShowHelixCirclesMainViewSetSerializer, A._$ShowHelixComponentsMainViewSetSerializer, A._$ShowEditMenuToggleSerializer, A._$ShowGridCoordinatesSideViewSetSerializer, A._$ShowAxisArrowsSetSerializer, A._$ShowLoopoutExtensionLengthSetSerializer, A._$LoadDnaSequenceImageUriSerializer, A._$SetIsZoomAboveThresholdSerializer, A._$SetExportSvgActionDelayedForPngCacheSerializer, A._$ShowBasePairLinesSetSerializer, A._$ExportBasePairLinesIfOtherStrandNotSelectedSetSerializer, A._$ShowBasePairLinesWithMismatchesSetSerializer, A._$ShowSliceBarSetSerializer, A._$SliceBarOffsetSetSerializer, A._$DisablePngCachingDnaSequencesSetSerializer, A._$RetainStrandColorOnSelectionSetSerializer, A._$DisplayReverseDNARightSideUpSetSerializer, A._$SliceBarMoveStartSerializer, A._$SliceBarMoveStopSerializer, A._$AutostapleSerializer, A._$AutobreakSerializer, A._$ZoomSpeedSetSerializer, A._$OxdnaExportSerializer, A._$OxviewExportSerializer, A._$OxExportOnlySelectedStrandsSetSerializer, A._$ConvertExtensionsToBoundDomainsSerializer, A.SkipUndoBuilder, A.UndoBuilder, A.RedoBuilder, A.BatchActionBuilder, A.ThrottledActionFastBuilder, A.ThrottledActionNonFastBuilder, A.LocalStorageDesignChoiceSetBuilder, A.ClearHelixSelectionWhenLoadingNewDesignSetBuilder, A.EditModeToggleBuilder, A.EditModesSetBuilder, A.SelectModeToggleBuilder, A.SelectModesAddBuilder, A.SelectModesSetBuilder, A.StrandNameSetBuilder, A.StrandLabelSetBuilder, A.SubstrandNameSetBuilder, A.SubstrandLabelSetBuilder, A.SetAppUIStateStorableBuilder, A.ShowDNASetBuilder, A.ShowDomainNamesSetBuilder, A.ShowStrandNamesSetBuilder, A.ShowStrandLabelsSetBuilder, A.ShowDomainLabelsSetBuilder, A.ShowModificationsSetBuilder, A.DomainNameFontSizeSetBuilder, A.DomainLabelFontSizeSetBuilder, A.StrandNameFontSizeSetBuilder, A.StrandLabelFontSizeSetBuilder, A.ModificationFontSizeSetBuilder, A.MajorTickOffsetFontSizeSetBuilder, A.MajorTickWidthFontSizeSetBuilder, A.StrokeWidthSetBuilder, A.CrossoverOpacitySetBuilder, A.CrossoverOpacitySameHelixSetBuilder, A.SetModificationDisplayConnectorBuilder, A.ShowMismatchesSetBuilder, A.ShowDomainNameMismatchesSetBuilder, A.ShowUnpairedInsertionDeletionsSetBuilder, A.OxviewShowSetBuilder, A.SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixBuilder, A.DisplayMajorTicksOffsetsSetBuilder, A.SetDisplayMajorTickWidthsAllHelicesBuilder, A.SetDisplayMajorTickWidthsBuilder, A.SetOnlyDisplaySelectedHelicesBuilder, A.InvertYSetBuilder, A.DynamicHelixUpdateSetBuilder, A.WarnOnExitIfUnsavedSetBuilder, A.ConfirmBeforeReplacingDesignSetBuilder, A.CopySelectedStandsToClipboardImageBuilder, A.SaveDNAFileBuilder, A.LoadDNAFileBuilder, A.PrepareToLoadDNAFileBuilder, A.NewDesignSetBuilder, A.ExportCadnanoFileBuilder, A.ShowMouseoverDataSetBuilder, A.MouseoverDataClearBuilder, A.MouseoverDataUpdateBuilder, A.HelixRollSetBuilder, A.HelixRollSetAtOtherBuilder, A.RelaxHelixRollsBuilder, A.ErrorMessageSetBuilder, A.SelectionBoxCreateBuilder, A.SelectionBoxSizeChangeBuilder, A.SelectionBoxRemoveBuilder, A.SelectionRopeCreateBuilder, A.SelectionRopeMouseMoveBuilder, A.SelectionRopeAddPointBuilder, A.MouseGridPositionSideUpdateBuilder, A.MouseGridPositionSideClearBuilder, A.MousePositionSideUpdateBuilder, A.MousePositionSideClearBuilder, A.GeometrySetBuilder, A.GeometryHelixGroupSetBuilder, A.SelectionBoxIntersectionRuleSetBuilder, A.SelectBuilder, A.SelectionsClearBuilder, A.SelectionsAdjustMainViewBuilder, A.SelectOrToggleItemsBuilder, A.SelectAllBuilder, A.SelectAllSelectableBuilder, A.SelectAllStrandsWithSameAsSelectedBuilder, A.DeleteAllSelectedBuilder, A.HelixAddBuilder, A.HelixRemoveBuilder, A.HelixRemoveAllSelectedBuilder, A.HelixSelectBuilder, A.HelixSelectionsClearBuilder, A.HelixSelectionsAdjustBuilder, A.HelixMajorTickDistanceChangeBuilder, A.HelixMajorTickDistanceChangeAllBuilder, A.HelixMajorTickStartChangeBuilder, A.HelixMajorTickStartChangeAllBuilder, A.HelixMajorTicksChangeBuilder, A.HelixMajorTicksChangeAllBuilder, A.HelixMajorTickPeriodicDistancesChangeBuilder, A.HelixMajorTickPeriodicDistancesChangeAllBuilder, A.HelixIdxsChangeBuilder, A.HelixOffsetChangeBuilder, A.HelixMinOffsetSetByDomainsBuilder, A.HelixMaxOffsetSetByDomainsBuilder, A.HelixMinOffsetSetByDomainsAllBuilder, A.HelixMaxOffsetSetByDomainsAllBuilder, A.HelixMaxOffsetSetByDomainsAllSameMaxBuilder, A.HelixOffsetChangeAllBuilder, A.ShowMouseoverRectSetBuilder, A.ExportDNABuilder, A.ExportCanDoDNABuilder, A.ExportSvgBuilder, A.ExportSvgTextSeparatelySetBuilder, A.ExportSvg5pEndsSetBuilder, A.ExportSvg3pEndsSetBuilder, A.ExtensionDisplayLengthAngleSetBuilder, A.ExtensionAddBuilder, A.ExtensionNumBasesChangeBuilder, A.ExtensionsNumBasesChangeBuilder, A.LoopoutLengthChangeBuilder, A.LoopoutsLengthChangeBuilder, A.ConvertCrossoverToLoopoutBuilder, A.ConvertCrossoversToLoopoutsBuilder, A.NickBuilder, A.LigateBuilder, A.JoinStrandsByCrossoverBuilder, A.MoveLinkerBuilder, A.JoinStrandsByMultipleCrossoversBuilder, A.StrandsReflectBuilder, A.ReplaceStrandsBuilder, A.StrandCreateStartBuilder, A.StrandCreateAdjustOffsetBuilder, A.StrandCreateStopBuilder, A.StrandCreateCommitBuilder, A.PotentialCrossoverCreateBuilder, A.PotentialCrossoverMoveBuilder, A.PotentialCrossoverRemoveBuilder, A.ManualPasteInitiateBuilder, A.AutoPasteInitiateBuilder, A.CopySelectedStrandsBuilder, A.StrandsMoveStartBuilder, A.StrandsMoveStartSelectedStrandsBuilder, A.StrandsMoveStopBuilder, A.StrandsMoveAdjustAddressBuilder, A.StrandsMoveCommitBuilder, A.DomainsMoveStartSelectedDomainsBuilder, A.DomainsMoveStopBuilder, A.DomainsMoveAdjustAddressBuilder, A.DomainsMoveCommitBuilder, A.DNAEndsMoveStartBuilder, A.DNAEndsMoveSetSelectedEndsBuilder, A.DNAEndsMoveAdjustOffsetBuilder, A.DNAEndsMoveCommitBuilder, A.DNAExtensionsMoveStartBuilder, A.DNAExtensionsMoveSetSelectedExtensionEndsBuilder, A.DNAExtensionsMoveAdjustPositionBuilder, A.DNAExtensionsMoveCommitBuilder, A.HelixGroupMoveStartBuilder, A.HelixGroupMoveCreateBuilder, A.HelixGroupMoveAdjustTranslationBuilder, A.HelixGroupMoveStopBuilder, A.HelixGroupMoveCommitBuilder, A.AssignDNABuilder, A.AssignDNAComplementFromBoundStrandsBuilder, A.AssignDomainNameComplementFromBoundStrandsBuilder, A.AssignDomainNameComplementFromBoundDomainsBuilder, A.RemoveDNABuilder, A.InsertionAddBuilder, A.InsertionLengthChangeBuilder, A.InsertionsLengthChangeBuilder, A.DeletionAddBuilder, A.InsertionRemoveBuilder, A.DeletionRemoveBuilder, A.ScalePurificationVendorFieldsAssignBuilder, A.PlateWellVendorFieldsAssignBuilder, A.PlateWellVendorFieldsRemoveBuilder, A.VendorFieldsRemoveBuilder, A.ModificationAddBuilder, A.ModificationRemoveBuilder, A.ModificationConnectorLengthSetBuilder, A.ModificationEditBuilder, A.Modifications5PrimeEditBuilder, A.Modifications3PrimeEditBuilder, A.ModificationsInternalEditBuilder, A.GridChangeBuilder, A.GroupDisplayedChangeBuilder, A.GroupAddBuilder, A.GroupRemoveBuilder, A.GroupChangeBuilder, A.MoveHelicesToGroupBuilder, A.DialogShowBuilder, A.DialogHideBuilder, A.ContextMenuShowBuilder, A.ContextMenuHideBuilder, A.StrandOrSubstrandColorPickerShowBuilder, A.StrandOrSubstrandColorPickerHideBuilder, A.ScaffoldSetBuilder, A.StrandOrSubstrandColorSetBuilder, A.StrandPasteKeepColorSetBuilder, A.ExampleDesignsLoadBuilder, A.BasePairTypeSetBuilder, A.HelixPositionSetBuilder, A.HelixGridPositionSetBuilder, A.HelicesPositionsSetBasedOnCrossoversBuilder, A.InlineInsertionsDeletionsBuilder, A.DefaultCrossoverTypeForSettingHelixRollsSetBuilder, A.AutofitSetBuilder, A.ShowHelixCirclesMainViewSetBuilder, A.ShowHelixComponentsMainViewSetBuilder, A.ShowGridCoordinatesSideViewSetBuilder, A.ShowAxisArrowsSetBuilder, A.ShowLoopoutExtensionLengthSetBuilder, A.LoadDnaSequenceImageUriBuilder, A.SetIsZoomAboveThresholdBuilder, A.SetExportSvgActionDelayedForPngCacheBuilder, A.ShowBasePairLinesSetBuilder, A.ExportBasePairLinesIfOtherStrandNotSelectedSetBuilder, A.ShowBasePairLinesWithMismatchesSetBuilder, A.ShowSliceBarSetBuilder, A.SliceBarOffsetSetBuilder, A.DisablePngCachingDnaSequencesSetBuilder, A.RetainStrandColorOnSelectionSetBuilder, A.DisplayReverseDNARightSideUpSetBuilder, A.SliceBarMoveStartBuilder, A.SliceBarMoveStopBuilder, A.AutostapleBuilder, A.AutobreakBuilder, A.ZoomSpeedSetBuilder, A.OxdnaExportBuilder, A.OxviewExportBuilder, A.OxExportOnlySelectedStrandsSetBuilder, A.ConvertExtensionsToBoundDomainsBuilder, A._$DNAFileTypeSerializer, A._$DNASequencePredefinedSerializer, A.NoIndent, A.SuppressableIndentEncoder, A.Replacer, A.BuiltJsonSerializable, A.PointSerializer, A.ColorSerializer, A._Address_Object_BuiltJsonSerializable, A._AddressDifference_Object_BuiltJsonSerializable, A._$AddressSerializer, A._$AddressDifferenceSerializer, A.AddressBuilder, A.AddressDifferenceBuilder, A.AppState, A.AppStateBuilder, A._AppUIState_Object_BuiltJsonSerializable, A._$AppUIStateSerializer, A.AppUIStateBuilder, A._AppUIStateStorables_Object_BuiltJsonSerializable, A._$AppUIStateStorablesSerializer, A.AppUIStateStorablesBuilder, A._$BasePairDisplayTypeSerializer, A.BrowserClipboard, A._ContextMenu_Object_BuiltJsonSerializable, A._ContextMenuItem_Object_BuiltJsonSerializable, A._$ContextMenuSerializer, A._$ContextMenuItemSerializer, A.ContextMenuBuilder, A.ContextMenuItemBuilder, A._CopyInfo_Object_BuiltJsonSerializable, A._$CopyInfoSerializer, A.CopyInfoBuilder, A._Crossover_Object_SelectableMixin, A._$CrossoverSerializer, A.CrossoverBuilder, A._Design_Object_UnusedFields, A.Mismatch, A.IllegalDesignError, A.IllegalCadnanoDesignError, A.HelixPitchYaw, A.DesignBuilder, A._DesignSideRotationParams_Object_BuiltJsonSerializable, A._DesignSideRotationData_Object_BuiltJsonSerializable, A._$DesignSideRotationParamsSerializer, A._$DesignSideRotationDataSerializer, A.DesignSideRotationParamsBuilder, A.DesignSideRotationDataBuilder, A._Dialog_Object_BuiltJsonSerializable, A._DialogInteger_Object_BuiltJsonSerializable, A._DialogFloat_Object_BuiltJsonSerializable, A._DialogText_Object_BuiltJsonSerializable, A._DialogTextArea_Object_BuiltJsonSerializable, A._DialogCheckbox_Object_BuiltJsonSerializable, A._DialogRadio_Object_BuiltJsonSerializable, A._DialogLink_Object_BuiltJsonSerializable, A._DialogLabel_Object_BuiltJsonSerializable, A._$DialogTypeSerializer, A._$DialogSerializer, A._$DialogIntegerSerializer, A._$DialogFloatSerializer, A._$DialogTextSerializer, A._$DialogTextAreaSerializer, A._$DialogCheckboxSerializer, A._$DialogRadioSerializer, A._$DialogLinkSerializer, A.DialogBuilder, A.DialogIntegerBuilder, A.DialogFloatBuilder, A.DialogTextBuilder, A.DialogTextAreaBuilder, A.DialogCheckboxBuilder, A.DialogRadioBuilder, A.DialogLinkBuilder, A.DialogLabelBuilder, A._DNAAssignOptions_Object_BuiltJsonSerializable, A._$DNAAssignOptionsSerializer, A.DNAAssignOptionsBuilder, A._DNAEnd_Object_SelectableMixin, A._$DNAEndSerializer, A.DNAEndBuilder, A._DNAEndsMove_Object_BuiltJsonSerializable, A._DNAEndMove_Object_BuiltJsonSerializable, A._$DNAEndsMoveSerializer, A._$DNAEndMoveSerializer, A.DNAEndsMoveBuilder, A.DNAEndMoveBuilder, A._DNAExtensionsMove_Object_BuiltJsonSerializable, A._DNAExtensionMove_Object_BuiltJsonSerializable, A._$DNAExtensionsMoveSerializer, A._$DNAExtensionMoveSerializer, A.DNAExtensionsMoveBuilder, A.DNAExtensionMoveBuilder, A._Insertion_Object_BuiltJsonSerializable, A._Domain_Object_SelectableMixin, A._$InsertionSerializer, A._$DomainSerializer, A.InsertionBuilder, A.DomainBuilder, A._DomainNameMismatch_Object_BuiltJsonSerializable, A._$DomainNameMismatchSerializer, A.DomainNameMismatchBuilder, A._DomainsMove_Object_BuiltJsonSerializable, A._$DomainsMoveSerializer, A.DomainsMoveBuilder, A._$EditModeChoiceSerializer, A._ExampleDesigns_Object_BuiltJsonSerializable, A._$ExampleDesignsSerializer, A.ExampleDesignsBuilder, A.ExportDNAException, A._$ExportDNAFormatSerializer, A._$StrandOrderSerializer, A._Extension_Object_SelectableMixin, A._$ExtensionSerializer, A.ExtensionBuilder, A._Geometry_Object_BuiltJsonSerializable, A._$GeometrySerializer, A.GeometryBuilder, A._$GridSerializer, A._GridPosition_Object_BuiltJsonSerializable, A._$GridPositionSerializer, A.GridPositionBuilder, A._HelixGroup_Object_BuiltJsonSerializable, A._$HelixGroupSerializer, A.HelixGroupBuilder, A._Helix_Object_BuiltJsonSerializable, A._$HelixSerializer, A.HelixBuilder, A._HelixGroupMove_Object_BuiltJsonSerializable, A._$HelixGroupMoveSerializer, A.HelixGroupMoveBuilder, A._LocalStorageDesignChoice_Object_BuiltJsonSerializable, A._$LocalStorageDesignOptionSerializer, A._$LocalStorageDesignChoiceSerializer, A.LocalStorageDesignChoiceBuilder, A._Loopout_Object_SelectableMixin, A._$LoopoutSerializer, A.LoopoutBuilder, A._Modification5Prime_Object_BuiltJsonSerializable, A._Modification3Prime_Object_BuiltJsonSerializable, A._ModificationInternal_Object_BuiltJsonSerializable, A._$Modification5PrimeSerializer, A._$Modification3PrimeSerializer, A._$ModificationInternalSerializer, A.Modification5PrimeBuilder, A.Modification3PrimeBuilder, A.ModificationInternalBuilder, A._$ModificationTypeSerializer, A._MouseoverParams_Object_BuiltJsonSerializable, A._MouseoverData_Object_BuiltJsonSerializable, A._$MouseoverParamsSerializer, A._$MouseoverDataSerializer, A.MouseoverParamsBuilder, A.MouseoverDataBuilder, A._Position3D_Object_BuiltJsonSerializable, A._$Position3DSerializer, A.Position3DBuilder, A._PotentialCrossover_Object_BuiltJsonSerializable, A._$PotentialCrossoverSerializer, A.PotentialCrossoverBuilder, A._PotentialVerticalCrossover_Object_BuiltJsonSerializable, A._$PotentialVerticalCrossoverSerializer, A.PotentialVerticalCrossoverBuilder, A._$SelectModeChoiceSerializer, A.SelectModeState, A._$SelectModeStateSerializer, A.SelectModeStateBuilder, A._SelectablesStore_Object_BuiltJsonSerializable, A._SelectableDeletion_Object_SelectableMixin, A._SelectableInsertion_Object_SelectableMixin, A.SelectableModification, A._SelectableModification5Prime_Object_SelectableModification, A._SelectableModification3Prime_Object_SelectableModification, A._SelectableModificationInternal_Object_SelectableModification, A.SelectableMixin, A._$SelectablesStoreSerializer, A._$SelectableDeletionSerializer, A._$SelectableInsertionSerializer, A._$SelectableModification5PrimeSerializer, A._$SelectableModification3PrimeSerializer, A._$SelectableModificationInternalSerializer, A._$SelectableTraitSerializer, A.SelectablesStoreBuilder, A.SelectableDeletionBuilder, A.SelectableInsertionBuilder, A.SelectableModification5PrimeBuilder, A.SelectableModification3PrimeBuilder, A.SelectableModificationInternalBuilder, A._SelectionBox_Object_BuiltJsonSerializable, A._$SelectionBoxSerializer, A.SelectionBoxBuilder, A._SelectionRope_Object_BuiltJsonSerializable, A._Line_Object_BuiltJsonSerializable, A._$SelectionRopeSerializer, A._$LineSerializer, A.SelectionRopeBuilder, A.LineBuilder, A._Strand_Object_SelectableMixin, A._$StrandSerializer, A.StrandBuilder, A._StrandCreation_Object_BuiltJsonSerializable, A._$StrandCreationSerializer, A.StrandCreationBuilder, A._StrandsMove_Object_BuiltJsonSerializable, A._$StrandsMoveSerializer, A.StrandsMoveBuilder, A._UndoRedo_Object_BuiltJsonSerializable, A._UndoRedoItem_Object_BuiltJsonSerializable, A._$UndoRedoItemSerializer, A.UndoRedoBuilder, A.UndoRedoItemBuilder, A.UnusedFields, A._VendorFields_Object_BuiltJsonSerializable, A._$VendorFieldsSerializer, A.VendorFieldsBuilder, A.ColorCycler, A.Version, A._FixedListIterator, A.Box, A.App, A.RollXY, A.OxdnaVector, A.OxdnaNucleotide, A.OxdnaStrand, A.OxdnaSystem, A.End3PrimeProps, A.$End3PrimeProps, A.End5PrimeProps, A.$End5PrimeProps, A.AxisArrowsMainProps, A.$AxisArrowsMainProps, A.AxisArrowsSideProps, A.$AxisArrowsSideProps, A.DesignViewComponent, A.DesignContextMenuProps, A.DesignContextMenuState, A.DesignContextSubmenuProps, A.DesignContextSubmenuState, A.$DesignContextMenuProps, A.$DesignContextSubmenuProps, A.$DesignContextMenuState, A.$DesignContextSubmenuState, A.DesignDialogFormProps, A.DesignDialogFormState, A.$DesignDialogFormProps, A.$DesignDialogFormState, A.DesignFooterProps, A.$DesignFooterProps, A.DesignLoadingDialogProps, A.$DesignLoadingDialogProps, A.DesignMainProps, A.$DesignMainProps, A.DesignMainBasePairLinesProps, A.$DesignMainBasePairLinesProps, A.DesignMainBasePairRectangleProps, A.$DesignMainBasePairRectangleProps, A.DesignMainDNAMismatchesProps, A.$DesignMainDNAMismatchesProps, A.DesignMainDNASequenceProps, A.$DesignMainDNASequenceProps, A.DesignMainDNASequencesProps, A.$DesignMainDNASequencesProps, A.DesignMainDomainMovingProps, A.$DesignMainDomainMovingProps, A.DesignMainDomainNameMismatchesProps, A.$DesignMainDomainNameMismatchesProps, A.DesignMainDomainsMovingProps, A.$DesignMainDomainsMovingProps, A.DesignMainErrorBoundaryStateMixin, A.$DesignMainErrorBoundaryStateMixin, A.DesignMainHelicesProps, A.$DesignMainHelicesProps, A.DesignMainHelixProps, A.$DesignMainHelixProps, A.DesignMainLoopoutExtensionLengthProps, A.$DesignMainLoopoutExtensionLengthProps, A.DesignMainLoopoutExtensionLengthsProps, A.$DesignMainLoopoutExtensionLengthsProps, A.DesignMainPotentialVerticalCrossoverProps, A.$DesignMainPotentialVerticalCrossoverProps, A.DesignMainPotentialVerticalCrossoversProps, A.$DesignMainPotentialVerticalCrossoversProps, A.DesignMainSliceBarProps, A.$DesignMainSliceBarProps, A.DesignMainStrandProps, A.$DesignMainStrandProps, A.DesignMainStrandAndDomainTextsProps, A.$DesignMainStrandAndDomainTextsProps, A.DesignMainStrandCreatingProps, A.$DesignMainStrandCreatingProps, A.DesignMainStrandCrossoverProps, A.DesignMainStrandCrossoverState, A.$DesignMainStrandCrossoverProps, A.$DesignMainStrandCrossoverState, A.DesignMainStrandDeletionPropsMixin, A.$DesignMainStrandDeletionPropsMixin, A.DesignMainDNAEndPropsMixin, A.$DesignMainDNAEndPropsMixin, A.EndMovingProps, A.$EndMovingProps, A.ExtensionEndMovingProps, A.$ExtensionEndMovingProps, A.DesignMainDomainProps, A.$DesignMainDomainProps, A.DesignMainStrandDomainTextProps, A.$DesignMainStrandDomainTextProps, A.DesignMainExtensionProps, A.$DesignMainExtensionProps, A.DesignMainStrandExtensionTextProps, A.$DesignMainStrandExtensionTextProps, A.DesignMainStrandInsertionProps, A.$DesignMainStrandInsertionProps, A.DesignMainLoopoutProps, A.DesignMainLoopoutState, A.$DesignMainLoopoutProps, A.$DesignMainLoopoutState, A.DesignMainStrandLoopoutTextProps, A.$DesignMainStrandLoopoutTextProps, A.DesignMainStrandModificationProps, A.$DesignMainStrandModificationProps, A.DesignMainStrandModificationsProps, A.$DesignMainStrandModificationsProps, A.DesignMainStrandMovingProps, A.$DesignMainStrandMovingProps, A.DesignMainStrandPathsProps, A.$DesignMainStrandPathsProps, A.DesignMainStrandsProps, A.$DesignMainStrandsProps, A.DesignMainStrandsMovingProps, A.$DesignMainStrandsMovingProps, A.DesignMainUnpairedInsertionDeletionsProps, A.$DesignMainUnpairedInsertionDeletionsProps, A.DesignMainWarningStarProps, A.$DesignMainWarningStarProps, A.DesignSideProps, A.$DesignSideProps, A.DesignSideHelixProps, A.$DesignSideHelixProps, A.DesignSidePotentialHelixProps, A.$DesignSidePotentialHelixProps, A.DesignSideRotationProps, A.$DesignSideRotationProps, A.DesignSideRotationArrowProps, A.$DesignSideRotationArrowProps, A.EditAndSelectModesProps, A.$EditAndSelectModesProps, A.EditModeProps, A.$EditModeProps, A.ErrorMessageComponent, A.HelixGroupMovingProps, A.$HelixGroupMovingProps, A.MenuProps, A.$MenuProps, A.MenuBooleanProps, A.$MenuBooleanProps, A.MenuDropdownItemProps, A.$MenuDropdownItemProps, A.MenuDropdownRightProps, A.MenuDropdownRightState, A.$MenuDropdownRightProps, A.$MenuDropdownRightState, A.MenuFormFileProps, A.$MenuFormFileProps, A.MenuNumberPropsMixin, A.$MenuNumberPropsMixin, A.SideMenuProps, A.$SideMenuProps, A.OxviewViewComponent, A.PotentialCrossoverViewProps, A.$PotentialCrossoverViewProps, A.PotentialExtensionsViewProps, A.$PotentialExtensionsViewProps, A.PureComponent, A.RedrawCounterMixin, A.SelectModePropsMixin, A.$SelectModePropsMixin, A.SelectionBoxViewProps, A.$SelectionBoxViewProps, A.ClickDetector, A.SelectionRopeViewProps, A.$SelectionRopeViewProps, A.StrandOrSubstrandColorPickerProps, A.StrandOrSubstrandColorPickerState, A.$StrandOrSubstrandColorPickerProps, A.$StrandOrSubstrandColorPickerState, A.SvgDragHandler, A.View, A.SourceFile, A.SourceLocationMixin, A.SourceSpanMixin, A.Highlighter, A._Highlight, A._Line, A.SourceLocation, A.SourceSpanException, A.SpreadsheetDecoder, A.SpreadsheetTable, A.StringScanner, A.ManagedDisposer, A._ObservableTimer, A.Disposable, A.DtdExternalId, A.XmlEntityMapping, A.XmlException, A.XmlFormatException, A.XmlDescendantsIterator, A.XmlAttributesBase, A.XmlHasAttributes, A.XmlChildrenBase, A.XmlHasChildren, A.XmlHasName, A.XmlParentBase, A.XmlHasParent, A.XmlValueBase, A.XmlHasVisitor, A.XmlHasWriter, A._XmlNode_Object_XmlAttributesBase, A.XmlCache, A._XmlName_Object_XmlHasVisitor, A._XmlWriter_Object_XmlVisitor, A.XmlVisitor, A.XmlAnnotator, A.XmlHasBuffer, A.XmlHasLocation, A.XmlHasParent0, A.__XmlEventEncoderSink_Object_XmlEventVisitor, A.__XmlNodeDecoderSink_Object_XmlEventVisitor, A._XmlEvent_Object_XmlHasParent, A.XmlEventIterator, A.XmlEventParser, A.ConversionSink, A._XmlEventAttribute_Object_XmlNamed, A.XmlNamed, A.XmlEventVisitor]);
     _inheritMany(J.Interceptor, [J.JSBool, J.JSNull, J.JavaScriptObject, J.JavaScriptBigInt, J.JavaScriptSymbol, J.JSNumber, J.JSString]);
     _inheritMany(J.JavaScriptObject, [J.LegacyJavaScriptObject, J.JSArray, A.NativeByteBuffer, A.NativeTypedData, A.EventTarget, A.AccessibleNodeList, A.Event, A.Blob, A.BluetoothRemoteGattDescriptor, A.CacheStorage, A.CanvasRenderingContext2D, A.CssStyleValue, A.CssTransformComponent, A.CssRule, A._CssStyleDeclaration_JavaScriptObject_CssStyleDeclarationBase, A.StyleSheet, A.DataTransfer, A.DataTransferItemList, A.ReportBody, A.DomError, A.DomException, A.DomImplementation, A.DomPointReadOnly, A._DomRectList_JavaScriptObject_ListMixin, A.DomRectReadOnly, A._DomStringList_JavaScriptObject_ListMixin, A.DomTokenList, A._FileList_JavaScriptObject_ListMixin, A.FontFace, A.Gamepad, A.GamepadButton, A.History, A._HtmlCollection_JavaScriptObject_ListMixin, A.ImageData, A.IntersectionObserverEntry, A.Location, A.MediaError, A.MediaList, A._MidiInputMap_JavaScriptObject_MapMixin, A._MidiOutputMap_JavaScriptObject_MapMixin, A.MimeType, A._MimeTypeArray_JavaScriptObject_ListMixin, A.MutationRecord, A.NavigatorUserMediaError, A._NodeList_JavaScriptObject_ListMixin, A.OverconstrainedError, A.PaymentInstruments, A.Plugin, A._PluginArray_JavaScriptObject_ListMixin, A.PositionError, A.ResizeObserverEntry, A._RtcStatsReport_JavaScriptObject_MapMixin, A.SpeechGrammar, A._SpeechGrammarList_JavaScriptObject_ListMixin, A.SpeechRecognitionResult, A._Storage_JavaScriptObject_MapMixin, A._TextTrackCueList_JavaScriptObject_ListMixin, A.TimeRanges, A.Touch, A._TouchList_JavaScriptObject_ListMixin, A.TrackDefaultList, A.Url, A.VREyeParameters, A.__CssRuleList_JavaScriptObject_ListMixin, A.__GamepadList_JavaScriptObject_ListMixin, A.__NamedNodeMap_JavaScriptObject_ListMixin, A.__SpeechRecognitionResultList_JavaScriptObject_ListMixin, A.__StyleSheetList_JavaScriptObject_ListMixin, A.Cursor, A.KeyRange, A.ObjectStore, A.Observation, A.Angle, A.Length, A._LengthList_JavaScriptObject_ListMixin, A.Number, A._NumberList_JavaScriptObject_ListMixin, A.Point0, A.PointList, A._StringList_JavaScriptObject_ListMixin, A.Transform, A._TransformList_JavaScriptObject_ListMixin, A.AudioBuffer, A.AudioParam, A._AudioParamMap_JavaScriptObject_MapMixin]);
     _inheritMany(J.LegacyJavaScriptObject, [J.PlainJavaScriptObject, J.UnknownJavaScriptObject, J.JavaScriptFunction, A._ReduxDevToolsExtensionConnection, A.JsReactRedux, A.JsReactReduxStore, A.JsConnectOptions, A.JsMap, A._JsError, A._Object, A._Reflect, A.React, A.JsRef, A.ReactDomServer, A.PropTypes, A.ReactClass, A.ReactClassConfig, A.ReactElement, A.ReactPortal, A.ReactComponent, A.ReactContext, A.InteropProps, A.ReactErrorInfo, A.JsPropertyDescriptor, A.Promise, A.ReactDOM, A.InteropContextValue, A.ReactDartInteropStatics, A.JsComponentConfig, A.JsComponentConfig2, A.SyntheticEvent, A.NonNativeDataTransfer, A.Pan, A.ReactBootstrap, A.ReactColor, A.JSColor]);
@@ -146753,7 +146822,7 @@
     _inheritMany(A._CastIterableBase, [A.CastIterable, A.__CastListBase__CastIterableBase_ListMixin]);
     _inherit(A._EfficientLengthCastIterable, A.CastIterable);
     _inherit(A._CastListBase, A.__CastListBase__CastIterableBase_ListMixin);
-    _inheritMany(A.Closure, [A.Closure2Args, A._CastListBase_removeWhere_closure, A.Closure0Args, A.Instantiation, A.TearOffClosure, A.initHooks_closure, A.initHooks_closure1, A._AsyncRun__initializeScheduleImmediate_internalCallback, A._AsyncRun__initializeScheduleImmediate_closure, A._awaitOnObject_closure, A.Future_wait_closure, A._Future__propagateToListeners_handleWhenCompleteCallback_closure, A.Stream_length_closure, A._RootZone_bindUnaryCallbackGuarded_closure, A._HashMap_values_closure, A._CustomHashMap_closure, A._LinkedCustomHashMap_closure, A._JsonMap_values_closure, A._BigIntImpl_hashCode_finish, A.DateTime_parse_parseIntOrZero, A.DateTime_parse_parseMilliAndMicroseconds, A.CanvasElement_toBlob_closure, A.Element_Element$html_closure, A.HttpRequest_getString_closure, A.HttpRequest_request_closure, A._EventStreamSubscription_closure, A.NodeValidatorBuilder_allowsElement_closure, A.NodeValidatorBuilder_allowsAttribute_closure, A._SimpleNodeValidator_closure, A._SimpleNodeValidator_closure0, A._TemplatingNodeValidator_closure, A._convertDartToNative_Value_closure, A.CssClassSetImpl_add_closure, A.CssClassSetImpl_removeAll_closure, A.FilteredElementList__iterable_closure, A.FilteredElementList__iterable_closure0, A.FilteredElementList_removeRange_closure, A._completeRequest_closure, A._convertToJS_closure, A._convertToJS_closure0, A._wrapToDart_closure, A._wrapToDart_closure0, A._wrapToDart_closure1, A.jsify__convert, A.promiseToFuture_closure, A.promiseToFuture_closure0, A.BuiltListMultimap_BuiltListMultimap_closure, A.BuiltListMultimap_hashCode_closure, A.ListMultimapBuilder_replace_closure, A.BuiltMap_BuiltMap_closure, A.BuiltMap_BuiltMap$from_closure, A.BuiltMap_BuiltMap$of_closure, A.BuiltMap_hashCode_closure, A.BuiltSet_hashCode_closure, A.BuiltSetMultimap_hashCode_closure, A.SetMultimapBuilder_replace_closure, A.newBuiltValueToStringHelper_closure, A.BuiltListMultimapSerializer_serialize_closure, A.BuiltListMultimapSerializer_deserialize_closure, A.BuiltListSerializer_serialize_closure, A.BuiltListSerializer_deserialize_closure, A.BuiltSetMultimapSerializer_serialize_closure, A.BuiltSetMultimapSerializer_deserialize_closure, A.BuiltSetSerializer_serialize_closure, A.BuiltSetSerializer_deserialize_closure, A.ListSerializer_serialize_closure, A.SetSerializer_serialize_closure, A.StandardJsonPlugin__toList_closure, A.StandardJsonPlugin__toListUsingDiscriminator_closure, A.CanonicalizedMap_keys_closure, A.CanonicalizedMap_values_closure, A.post_closure, A.BaseRequest_closure0, A.BrowserClient_send_closure, A._bodyToStream_closure, A.ByteStream_toBytes_closure, A.MediaType_toString__closure, A.expectQuotedString_closure, A.UiProps_call_closure, A._AccessorMetaCollection_keys_closure, A.UiComponent2_addUnconsumedProps_closure, A.connect_closure, A.connect_closure0, A.connect_wrapWithConnect, A.connect_wrapWithConnect_jsMapFromProps, A.connect_wrapWithConnect_jsPropsToTProps, A.connect_wrapWithConnect_allowInteropWithArgCount, A.connect_wrapWithConnect_handleMapStateToProps, A.connect_wrapWithConnect_handleMakeMapStateToProps_handleMakeMapStateToPropsFactory, A.connect_wrapWithConnect_handleMapDispatchToProps, A.connect_wrapWithConnect_handleMakeMapDispatchToProps_handleMakeMapDispatchToPropsFactory, A.connect_wrapWithConnect_connectedFactory, A._reduxifyStore_closure0, A._reduxifyStore__closure, A._reduxifyStore_closure1, A._$ReduxProviderConfig_closure, A._$ReduxProviderConfig_closure0, A.uiJsComponent__uiFactory, A._indentString_closure, A._prettyObj_closure, A._prettyObj_closure0, A._prettyObj_closure1, A._prettyObj_closure_renderSubKey, A._prettyObj__closure, A._prettyObj_closure2, A._prettyObj_closure3, A.Context_joinAll_closure, A.Context_split_closure, A._validateArgList_closure, A.ParsedPath__splitExtension_closure, A.pattern_closure, A._createParser_closure, A._createParser_closure0, A.toReadableString_closure, A.optimizedString_closure, A.RecordParserExtension2_map2_closure, A.RecordParserExtension3_map3_closure, A.RecordParserExtension4_map4_closure, A.RecordParserExtension5_map5_closure, A.RecordParserExtension8_map8_closure, A.string_closure, A.string_closure0, A.Browser_getCurrentBrowser_closure, A.Browser_UnknownBrowser_closure, A.Browser_UnknownBrowser_closure0, A.OperatingSystem_getCurrentOperatingSystem_closure, A.OperatingSystem_UnknownOS_closure, A.linux_closure, A.mac_closure, A.unix_closure, A.windows_closure, A.chrome_closure, A.Version__splitParts_closure, A.zip_closure, A.zip_closure0, A.zip_closure1, A.ReactComponentFactoryProxy_call_closure, A.ReactJsContextComponentFactoryProxy_build_closure, A.JsBackedMap__values_closure, A._convertDataTree__convert, A.convertRefValue2_closure, A.Store__createReduceAndNotify_closure, A.Store__createDispatchers_closure, A.app_state_reducer_closure, A.app_state_reducer_closure0, A.ui_state_local_reducer_closure, A.example_designs_idx_set_reducer_closure, A.app_ui_state_storable_global_reducer_closure, A.app_ui_state_storable_global_reducer_closure0, A.app_ui_state_storable_global_reducer_closure1, A.app_ui_state_storable_local_reducer_closure, A.ui_state_global_reducer_closure, A.compute_domain_name_complements_closure, A.compute_domain_name_complements_closure0, A.compute_domain_name_complements_for_bound_domains_closure, A.compute_domain_name_complements_for_bound_domains_closure0, A.compute_dna_complement_from_itself_closure, A.compute_dna_complement_from_itself_closure0, A.compute_dna_complement_from_itself_closure1, A.compute_dna_complement_from_itself_closure2, A.convert_crossover_to_loopout_reducer_closure, A.convert_crossovers_to_loopouts_reducer_closure0, A.loopouts_length_change_reducer_closure0, A.loopouts_length_change_reducer_closure1, A.extensions_num_bases_change_reducer_closure, A.extensions_num_bases_change_reducer_closure0, A.loopout_length_change_reducer_closure, A.loopout_length_change_reducer_closure0, A.extension_num_bases_change_reducer_closure, A.extension_num_bases_change_reducer_closure0, A.extension_display_length_angle_change_reducer_closure, A.extension_display_length_angle_change_reducer_closure0, A.delete_all_reducer_closure, A.delete_all_reducer_closure0, A.delete_all_reducer_closure1, A.delete_all_reducer_closure2, A.delete_all_reducer_closure3, A.delete_all_reducer_closure4, A.delete_all_reducer_closure5, A.delete_all_reducer_closure6, A.delete_all_reducer_closure7, A.delete_all_reducer_closure8, A._remove_strands_closure, A._remove_strands__closure, A.remove_linkers_from_strand_closure0, A.create_new_strands_from_substrand_lists_closure, A.create_new_strands_from_substrand_lists_closure0, A.create_new_strands_from_substrand_lists_closure1, A._remove_extension_from_strand_closure, A._remove_domains_from_strand_closure, A.remove_deletions_and_insertions_closure, A.remove_deletions_and_insertions_closure0, A.remove_deletions_and_insertions_closure1, A.remove_modifications_closure, A.design_composed_local_reducer_closure, A.design_composed_global_reducer_closure, A.design_geometry_set_reducer_closure, A._convert_extensions_to_bound_domains_closure, A._convert_extensions_to_bound_domains_closure0, A._convert_extensions_to_bound_domains_closure2, A._replace_extension_with_domain_closure, A.dna_ends_move_adjust_reducer_closure, A.dna_extensions_move_adjust_reducer_closure, A.domains_move_start_selected_domains_reducer_closure, A.domains_adjust_address_reducer_closure, A.domains_adjust_address_reducer_closure0, A.is_allowable_closure3, A.is_allowable_closure4, A.is_allowable_closure5, A.is_allowable_closure6, A.move_domain_closure, A.move_domain__closure, A.move_domain__closure0, A.move_domain___closure, A.toggle_edit_mode_reducer_closure, A.toggle_edit_mode_reducer_closure0, A.grid_change_reducer__closure, A.geometry_helix_group_set_reducer__closure, A.group_add_reducer_closure, A.group_remove_reducer_closure, A.group_change_reducer_closure, A.move_helices_to_group_groups_reducer_closure, A.move_helices_to_group_groups_reducer_closure0, A.helix_idx_change_reducer_closure0, A.helix_idx_change_reducer_closure1, A.helix_idx_change_reducer_closure2, A.helix_idx_change_reducer_closure3, A.helix_idx_change_reducer_closure4, A.helix_idx_change_reducer_closure5, A.change_groups_closure, A._change_offset_one_helix_closure, A.helix_offset_change_all_with_moving_strands_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure0, A.helix_offset_change_all_while_creating_strand_reducer_closure1, A.helix_offset_change_all_while_creating_strand_reducer_closure2, A.first_replace_strands_reducer_closure, A.first_replace_strands_reducer_closure0, A.reset_helices_offsets_closure, A.reset_helices_offsets_closure0, A._min_offset_set_by_domains_one_helix_closure, A._max_offset_set_by_domains_one_helix_closure, A.helix_max_offset_set_by_domains_all_same_max_reducer__closure, A._change_major_tick_distance_one_helix_closure, A._change_major_tick_start_one_helix_closure, A._change_major_tick_periodic_distances_one_helix_closure, A._change_major_ticks_one_helix_closure, A.helix_roll_set_reducer_closure, A.helix_roll_set_at_other_reducer_closure, A.helix_add_design_reducer_closure, A.helix_add_design_reducer_closure0, A.helix_remove_design_global_reducer_closure, A.helix_remove_design_global_reducer_closure0, A.helix_remove_all_selected_design_global_reducer_closure, A.helix_remove_all_selected_design_global_reducer_closure0, A.remove_helix_assuming_no_domains_closure, A.remove_helices_assuming_no_domains_closure, A.helix_group_change_reducer__closure, A.helix_individual_grid_position_set_reducer_closure, A.helix_individual_position_set_reducer_closure, A.move_helices_to_group_helices_reducer_closure, A.helix_group_move_adjust_translation_reducer_closure, A.helix_group_move_commit_global_reducer_closure, A.helix_group_move_commit_global_reducer_closure0, A.inline_insertions_deletions_reducer_closure, A.inline_insertions_deletions_reducer_closure0, A.inline_insertions_deletions_reducer_closure1, A._inline_deletions_insertions_on_helix_closure0, A._inline_deletions_insertions_on_helix_closure1, A._inline_deletions_insertions_on_helix_closure2, A._inline_deletions_insertions_on_helix_closure3, A._inline_deletions_insertions_on_helix_closure5, A.replace_domain_keeping_bases_closure, A.insertion_add_reducer_closure0, A.insertion_remove_reducer_closure, A.deletion_add_reducer_closure, A.deletion_remove_reducer_closure, A.insertion_length_change_reducer_closure, A.insertion_length_change_reducer_closure0, A.insertions_length_change_reducer_closure, A.insertions_length_change_reducer_closure0, A.load_dna_file_reducer_closure, A.load_dna_file_reducer_closure0, A.load_dna_file_reducer__closure0, A.load_dna_file_reducer_closure1, A.load_dna_file_reducer_closure2, A.load_dna_file_reducer__closure, A._update_mouseover_datas_with_helix_rotation_closure, A._update_mouseover_datas_with_helix_rotation_closure0, A.nick_reducer_closure, A.nick_reducer_closure0, A.nick_reducer_closure1, A.nick_reducer_closure2, A.nick_reducer_closure3, A.nick_reducer_closure4, A.nick_reducer_closure8, A.ligate_reducer_closure, A._join_strands_with_crossover_closure, A._join_strands_with_crossover_closure0, A._join_strands_with_crossover_closure1, A.potential_crossover_move_reducer_closure, A.select_all_selectables_reducer_closure, A.select_all_selectables_reducer_closure0, A.select_all_selectables_reducer_closure1, A.select_all_selectables_reducer_closure2, A.select_all_with_same_reducer_closure, A.helix_selections_adjust_reducer_closure, A.helix_selections_adjust_reducer_closure0, A.helix_select_reducer_closure, A.helix_select_reducer_closure0, A.helix_remove_selected_reducer_closure, A.selection_box_size_changed_reducer_closure, A.selection_rope_mouse_move_reducer_closure, A.selection_rope_mouse_move_reducer_closure0, A.selection_rope_add_point_reducer_closure, A.selection_rope_add_point_reducer_closure0, A.strand_create_adjust_offset_reducer_closure, A.strand_create_adjust_offset_reducer_closure0, A.parse_strands_and_helices_view_order_from_clipboard_closure, A.compute_default_next_address_closure, A.compute_default_next_address_closure0, A.compute_default_next_address_closure1, A.compute_default_next_address_closure2, A.manual_paste_copy_info_reducer_closure, A.manual_paste_copy_info_reducer_closure0, A.strands_move_start_selected_strands_reducer_closure, A.strands_adjust_address_reducer_closure, A.strands_adjust_address_reducer_closure0, A.is_allowable_closure, A.is_allowable_closure0, A.is_allowable_closure1, A.is_allowable_closure2, A.substrand_name_set_reducer_closure, A.substrand_name_set_reducer_closure0, A.substrand_name_set_reducer_closure1, A.substrand_name_set_reducer_closure2, A.substrand_label_set_reducer_closure, A.substrand_label_set_reducer_closure0, A.substrand_label_set_reducer_closure1, A.substrand_label_set_reducer_closure2, A.one_strand_strands_move_copy_commit_reducer_closure, A.move_strand_closure, A.move_strand__closure, A.move_strand__closure0, A.move_strand___closure, A.move_strand_closure0, A.one_strand_domains_move_commit_reducer_closure, A.strands_dna_ends_move_commit_reducer_closure, A.strands_dna_ends_move_commit_reducer_closure0, A.strands_dna_ends_move_commit_reducer_closure1, A.strands_dna_ends_move_commit_reducer__closure, A.strands_dna_ends_move_commit_reducer__closure0, A.strands_dna_extensions_move_commit_reducer_closure, A.strands_dna_extensions_move_commit_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure, A.single_strand_dna_ends_commit_stop_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure1, A.single_strand_dna_ends_commit_stop_reducer_closure2, A.single_strand_dna_ends_commit_stop_reducer_closure3, A.single_strand_dna_ends_commit_stop_reducer_closure4, A.single_strand_dna_ends_commit_stop_reducer_closure5, A.single_strand_dna_ends_commit_stop_reducer_closure6, A.get_remaining_deletions_closure, A.get_remaining_insertions_closure, A.strand_create_closure, A.strands_single_strand_reducer_closure, A.replace_modifications_with_same_vendor_code_closure2, A.replace_modifications_with_same_vendor_code_closure3, A.vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_assign_reducer_closure, A.scale_purification_vendor_fields_assign_reducer_closure, A.strand_name_set_reducer_closure, A.strand_label_set_reducer_closure, A.extension_add_reducer_closure, A.modification_add_reducer_closure, A.modification_add_reducer_closure0, A.modification_add_reducer_closure1, A.modification_remove_reducer_closure, A.modification_remove_reducer_closure0, A.modification_remove_reducer_closure1, A.modification_edit_reducer_closure, A.modification_edit_reducer_closure0, A.modification_edit_reducer_closure1, A.scaffold_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure0, A.strand_or_substrand_color_set_reducer_closure1, A.strand_or_substrand_color_set_reducer_closure2, A.strand_or_substrand_color_set_reducer_closure3, A.modifications_5p_edit_reducer_closure, A.modifications_3p_edit_reducer_closure, A.modifications_int_edit_reducer_closure, A.create_new_state_with_new_design_and_undo_redo_closure, A.create_new_state_with_new_design_and_undo_redo__closure, A.create_new_state_with_new_design_and_undo_redo__closure0, A.redo_reducer_closure, A.redo_reducer__closure, A.redo_reducer__closure0, A.undo_redo_clear_reducer_closure, A.undoable_action_typed_reducer_closure, A.undoable_action_typed_reducer__closure, A.combineGlobalReducers_closure, A.SkipUndo_SkipUndo_closure, A.Undo_Undo_closure, A.Redo_Redo_closure, A.BatchAction_BatchAction_closure, A.ThrottledActionFast_ThrottledActionFast_closure, A.ThrottledActionNonFast_ThrottledActionNonFast_closure, A.EditModeToggle_EditModeToggle_closure, A.SelectModeToggle_SelectModeToggle_closure, A.SetAppUIStateStorable_SetAppUIStateStorable_closure, A.ShowDNASet_ShowDNASet_closure, A.ShowDomainNamesSet_ShowDomainNamesSet_closure, A.ShowStrandNamesSet_ShowStrandNamesSet_closure, A.ShowStrandLabelsSet_ShowStrandLabelsSet_closure, A.ShowDomainLabelsSet_ShowDomainLabelsSet_closure, A.ShowModificationsSet_ShowModificationsSet_closure, A.ModificationFontSizeSet_ModificationFontSizeSet_closure, A.MajorTickOffsetFontSizeSet_MajorTickOffsetFontSizeSet_closure, A.MajorTickWidthFontSizeSet_MajorTickWidthFontSizeSet_closure, A.SetModificationDisplayConnector_SetModificationDisplayConnector_closure, A.ShowMismatchesSet_ShowMismatchesSet_closure, A.ShowDomainNameMismatchesSet_ShowDomainNameMismatchesSet_closure, A.ShowUnpairedInsertionDeletionsSet_ShowUnpairedInsertionDeletionsSet_closure, A.OxviewShowSet_OxviewShowSet_closure, A.SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_closure, A.DisplayMajorTicksOffsetsSet_DisplayMajorTicksOffsetsSet_closure, A.SetDisplayMajorTickWidthsAllHelices_SetDisplayMajorTickWidthsAllHelices_closure, A.SetDisplayMajorTickWidths_SetDisplayMajorTickWidths_closure, A.SetOnlyDisplaySelectedHelices_SetOnlyDisplaySelectedHelices_closure, A.LoadDNAFile_LoadDNAFile_closure, A.PrepareToLoadDNAFile_PrepareToLoadDNAFile_closure, A.NewDesignSet_NewDesignSet_closure, A.ShowMouseoverDataSet_ShowMouseoverDataSet_closure, A.HelixRollSetAtOther_HelixRollSetAtOther_closure, A.ErrorMessageSet_ErrorMessageSet_closure, A.SelectionBoxCreate_SelectionBoxCreate_closure, A.SelectionBoxSizeChange_SelectionBoxSizeChange_closure, A.SelectionBoxRemove_SelectionBoxRemove_closure, A.MouseGridPositionSideUpdate_MouseGridPositionSideUpdate_closure, A.MouseGridPositionSideClear_MouseGridPositionSideClear_closure, A.Select_Select_closure, A.SelectionsClear_SelectionsClear_closure, A.SelectAllSelectable_SelectAllSelectable_closure, A.DeleteAllSelected_DeleteAllSelected_closure, A.HelixAdd_HelixAdd_closure, A.HelixAdd_HelixAdd_closure0, A.HelixRemove_HelixRemove_closure, A.HelixSelect_HelixSelect_closure, A.HelixSelectionsClear_HelixSelectionsClear_closure, A.HelixSelectionsAdjust_HelixSelectionsAdjust_closure, A.HelixIdxsChange_HelixIdxsChange_closure, A.ExportDNA_ExportDNA_closure, A.ExportCanDoDNA_ExportCanDoDNA_closure, A.ExportSvgTextSeparatelySet_ExportSvgTextSeparatelySet_closure, A.ExportSvg5pEndsSet_ExportSvg5pEndsSet_closure, A.ExportSvg3pEndsSet_ExportSvg3pEndsSet_closure, A.ExtensionDisplayLengthAngleSet_ExtensionDisplayLengthAngleSet_closure, A.ExtensionAdd_ExtensionAdd_closure, A.ExtensionNumBasesChange_ExtensionNumBasesChange_closure, A.ExtensionsNumBasesChange_ExtensionsNumBasesChange_closure, A.LoopoutLengthChange_LoopoutLengthChange_closure, A.LoopoutsLengthChange_LoopoutsLengthChange_closure, A.ConvertCrossoverToLoopout_ConvertCrossoverToLoopout_closure, A.ConvertCrossoversToLoopouts_ConvertCrossoversToLoopouts_closure, A.ManualPasteInitiate_ManualPasteInitiate_closure, A.AutoPasteInitiate_AutoPasteInitiate_closure, A.AssignDNAComplementFromBoundStrands_AssignDNAComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundStrands_AssignDomainNameComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundDomains_AssignDomainNameComplementFromBoundDomains_closure, A.InsertionAdd_clone_for_other_domain_closure, A.InsertionLengthChange_clone_for_other_domain_closure, A.InsertionLengthChange_InsertionLengthChange_closure, A.InsertionsLengthChange_InsertionsLengthChange_closure, A.DeletionAdd_clone_for_other_domain_closure, A.InsertionRemove_clone_for_other_domain_closure, A.InsertionRemove_InsertionRemove_closure, A.DeletionRemove_DeletionRemove_closure, A.Modifications5PrimeEdit_Modifications5PrimeEdit_closure, A.Modifications3PrimeEdit_Modifications3PrimeEdit_closure, A.ModificationsInternalEdit_ModificationsInternalEdit_closure, A.StrandOrSubstrandColorPickerHide_StrandOrSubstrandColorPickerHide_closure, A.LoadDnaSequenceImageUri_LoadDnaSequenceImageUri_closure, A.SetIsZoomAboveThreshold_SetIsZoomAboveThreshold_closure, A.SetExportSvgActionDelayedForPngCache_SetExportSvgActionDelayedForPngCache_closure, A.ShowSliceBarSet_ShowSliceBarSet_closure, A.SliceBarOffsetSet_SliceBarOffsetSet_closure, A.DisablePngCachingDnaSequencesSet_DisablePngCachingDnaSequencesSet_closure, A.RetainStrandColorOnSelectionSet_RetainStrandColorOnSelectionSet_closure, A.DisplayReverseDNARightSideUpSet_DisplayReverseDNARightSideUpSet_closure, A.Autobreak_Autobreak_closure, A.OxdnaExport_OxdnaExport_closure, A.OxviewExport_OxviewExport_closure, A.ConvertExtensionsToBoundDomains_ConvertExtensionsToBoundDomains_closure, A.ContextMenuItem_ContextMenuItem_closure, A.CopyInfo_CopyInfo_closure, A.CopyInfo_create_strands_move_closure, A.CopyInfo_create_strands_move_closure0, A.Crossover_Crossover_closure, A.Design_Design_closure, A.Design_Design_closure0, A.Design__initializeBuilder_closure, A.Design_max_offset_closure, A.Design_min_offset_closure, A.Design_add_strand_closure, A.Design_add_strands_closure, A.Design_remove_strand_closure, A.Design_remove_strands_closure, A.Design_remove_strands__closure, A.Design_current_version_of_modification_closure, A.Design_has_nondefault_min_offset_closure, A.Design__groups_from_json_closure, A.Design__groups_from_json_closure0, A.Design_from_json_closure, A.Design_assign_modifications_to_strands_closure, A.Design_assign_modifications_to_strands_closure0, A.Design_assign_modifications_to_strands_closure1, A.Design_check_strands_overlap_legally_err_msg, A.Design_domains_on_helix_closure, A.Design_domains_on_helix_overlapping_closure, A.Design_domain_name_mismatches_closure, A.Design_base_pairs_with_domain_strand_closure, A.Design_base_pairs_with_domain_strand_closure0, A.Design_base_pairs_with_domain_strand_closure1, A.Design_base_pairs_with_domain_strand_closure2, A.Design__base_pairs_closure, A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure, A.Design__get_strand_sets_for_helix_closure, A.Design__get_strand_sets_for_helix_closure0, A.Design_potential_crossover_list_closure, A.Design_assign_dna_sequence_to_design_closure, A.Design_autostaple_closure0, A.Design_autostaple_closure1, A.Design_add_half_crossover_closure, A.Design_add_half_crossover_closure0, A.Design_add_half_crossover_closure1, A.Design_add_deletion_closure, A._calculate_groups_from_helix_builders_closure, A.DesignSideRotationParams_DesignSideRotationParams_closure, A.DesignSideRotationData_DesignSideRotationData_closure, A.Dialog_Dialog_closure, A.DialogInteger_DialogInteger_closure, A.DialogFloat_DialogFloat_closure, A.DialogText_DialogText_closure, A.DialogTextArea_DialogTextArea_closure, A.DialogCheckbox_DialogCheckbox_closure, A.DialogRadio_DialogRadio_closure, A.DialogLink_DialogLink_closure, A.DialogLabel_DialogLabel_closure, A.DNAAssignOptions_DNAAssignOptions_closure, A.DNAEnd_DNAEnd_closure, A.Insertion_Insertion_closure, A.Domain_Domain_closure, A.Domain_set_dna_sequence_closure, A.Domain_to_json_serializable_closure, A.Domain_parse_json_insertions_closure, A.Domain_dna_length_in_closure, A.Domain_dna_length_in_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_offset_out_of_bounds, A.Domain_net_ins_del_length_increase_from_5p_to_closure, A.Domain_net_ins_del_length_increase_from_5p_to_closure0, A.DomainsMove_DomainsMove_closure, A.csv_export_closure, A.idt_bulk_export_closure, A.Extension_Extension_closure, A.Extension_set_dna_sequence_closure, A.Geometry_Geometry_closure, A.Geometry_from_json_closure, A.Geometry_from_json_closure0, A.GridPosition_GridPosition_closure, A.HelixGroup_HelixGroup_closure, A.Helix_Helix_closure, A.Helix_relax_roll_closure, A.HelixGroupMove_HelixGroupMove_closure, A.HelixGroupMove_current_position_closure, A.LocalStorageDesignChoice_LocalStorageDesignChoice_closure, A.LocalStorageDesignChoice_to_on_edit_closure, A.LocalStorageDesignChoice_to_on_exit_closure, A.LocalStorageDesignChoice_to_never_closure, A.LocalStorageDesignChoice_to_periodic_closure, A.LocalStorageDesignChoice_change_period_closure, A.Loopout_Loopout_closure, A.Loopout_set_dna_sequence_closure, A.Modification_from_json_closure, A.Modification_from_json_closure0, A.Modification_from_json_closure1, A.Modification5Prime_Modification5Prime_closure, A.Modification3Prime_Modification3Prime_closure, A.ModificationInternal_ModificationInternal_closure, A.MouseoverParams_MouseoverParams_closure, A.MouseoverData_MouseoverData_closure, A.Position3D_Position3D_closure, A.PotentialCrossover_PotentialCrossover_closure, A.SelectModeState_add_mode_closure, A.SelectModeState_remove_mode_closure, A.SelectModeState_add_modes_closure, A.SelectModeState_remove_modes_closure, A.SelectModeState_set_modes_closure, A.SelectablesStore_selected_strands_closure, A.SelectablesStore_selected_crossovers_closure, A.SelectablesStore_selected_loopouts_closure, A.SelectablesStore_selected_extensions_closure, A.SelectablesStore_selected_domains_closure, A.SelectablesStore_selected_dna_ends_closure, A.SelectablesStore_selected_dna_ends_on_domains_closure, A.SelectablesStore_selected_dna_ends_on_extensions_closure, A.SelectablesStore_selected_deletions_closure, A.SelectablesStore_selected_insertions_closure, A.SelectablesStore_selected_modifications_closure, A.SelectablesStore_select_closure, A.SelectablesStore_unselect_closure, A.SelectablesStore_clear_closure, A.SelectablesStore_select_all_closure, A.SelectablesStore_toggle_all_closure, A.SelectionBox_SelectionBox_closure, A.SelectionRope_SelectionRope_closure, A.Line_Line_closure, A.Strand_Strand_closure, A.Strand__finalizeBuilder_closure, A.Strand__finalizeBuilder_closure0, A.Strand__finalizeBuilder_closure1, A.Strand__finalizeBuilder_closure2, A.Strand__rebuild_substrands_with_new_fields_based_on_strand_closure, A.Strand__rebuild_domain_with_new_fields_based_on_strand_closure, A.Strand__rebuild_loopout_with_new_fields_based_on_strand_closure, A.Strand__rebuild_extension_with_new_fields_based_on_strand_closure, A.Strand__rebuild_substrands_with_new_dna_sequences_based_on_strand_closure, A.Strand__at_least_one_substrand_has_dna_sequence_closure, A.Strand_remove_dna_sequence_closure, A.Strand_set_dna_sequence_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure0, A.Strand_from_json_closure, A.Strand_from_json_closure0, A.Strand_from_json_closure1, A.StrandCreation_StrandCreation_closure, A.StrandsMove_StrandsMove_closure, A.UndoRedo_UndoRedo_closure, A.UndoRedoItem_UndoRedoItem_closure, A.VendorFields_VendorFields_closure, A.VendorFields_from_json_closure, A.are_all_close_closure, A.add_if_not_null_closure, A.get_text_file_content_closure, A.get_binary_file_content_closure, A.wc_closure, A.App_setup_warning_before_unload_closure, A.App_setup_save_design_to_localStorage_before_unload_closure, A.App_setup_view_closure, A.setup_undo_redo_keyboard_listeners_closure, A.setup_save_open_dna_file_keyboard_listeners_closure, A.copy_selected_strands_to_clipboard_image_keyboard_listeners_closure, A.horizontal_reflection_of_strands_closure, A.horizontal_reflection_of_strands_closure0, A.reflect_insertions_closure, A.vertical_reflection_of_strands_closure, A.vertical_reflection_of_strands_closure0, A.find_allowable_offset_closure, A.find_allowable_offset_closure0, A.find_allowable_offset_closure1, A.export_dna_sequences_middleware_closure, A.export_dna_sequences_middleware_closure0, A.export_dna_sequences_middleware_closure1, A.export_dna_closure, A.export_dna_closure0, A.cando_compatible_csv_export_closure, A.get_svg_elements_of_base_pairs_closure, A.make_portable_closure, A._remove_end_elements_if_needed_closure, A._remove_end_elements_if_needed_closure0, A.forbid_create_circular_strand_no_crossovers_middleware_closure, A._first_crossover_addresses_between_helices_closure, A._first_crossover_addresses_between_helices_closure0, A._calculate_rolls_and_positions_closure, A.helix_idxs_change_middleware_closure, A.helix_idxs_change_middleware_closure0, A.start_timer_periodic_design_save_local_storage_closure, A.dialog_closure, A.dialog__closure, A.copy_svg_as_png_closure, A.svg_to_png_data_closure, A.ConnectedAxisArrowsMain_closure, A.ConnectedAxisArrowsSide_closure, A.DesignViewComponent_drag_gesture_in_progress_closure, A.DesignViewComponent_install_drag_handlers_closure, A.DesignViewComponent_install_drag_handlers_closure0, A.DesignViewComponent_install_drag_handlers_closure1, A.DesignViewComponent_install_drag_handlers_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure, A.DesignViewComponent_handle_keyboard_mouse_events_closure0, A.DesignViewComponent_handle_keyboard_mouse_events_closure1, A.DesignViewComponent_handle_keyboard_mouse_events_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure3, A.DesignViewComponent_handle_keyboard_mouse_events_closure4, A.DesignViewComponent_handle_keyboard_mouse_events_closure5, A.DesignViewComponent_handle_keyboard_mouse_events_closure6, A.DesignViewComponent_handle_keyboard_mouse_events_closure7, A.DesignViewComponent_handle_keyboard_mouse_events_closure8, A.paste_strands_manually_closure, A.paste_strands_auto_closure, A.ConnectedDesignContextMenu_closure, A.context_menu_to_ul_closure, A.ConnectedDesignDialogForm_closure, A.DesignDialogFormComponent_getDerivedStateFromProps_closure, A.DesignDialogFormComponent_render_closure, A.DesignDialogFormComponent_dialog_for_closure, A.DesignDialogFormComponent_dialog_for__closure6, A.DesignDialogFormComponent_dialog_for__closure7, A.DesignDialogFormComponent_dialog_for_closure0, A.DesignDialogFormComponent_dialog_for__closure5, A.DesignDialogFormComponent_dialog_for_closure1, A.DesignDialogFormComponent_dialog_for__closure4, A.DesignDialogFormComponent_dialog_for_closure2, A.DesignDialogFormComponent_dialog_for__closure3, A.DesignDialogFormComponent_dialog_for_closure3, A.DesignDialogFormComponent_dialog_for__closure2, A.DesignDialogFormComponent_dialog_for_closure4, A.DesignDialogFormComponent_dialog_for__closure1, A.DesignDialogFormComponent_dialog_for_closure5, A.DesignDialogFormComponent_dialog_for__closure0, A.DesignDialogFormComponent_dialog_for_closure6, A.DesignDialogFormComponent_dialog_for__closure, A.ConnectedDesignFooter_closure, A.ConnectedLoadingDialog_closure, A.ConnectedDesignMain_closure, A.ConnectedDesignMainDomainsMoving_closure, A.DesignMainHelixComponent_render_closure, A.DesignMainHelixComponent_render_closure0, A.DesignMainHelixComponent_render_closure1, A.DesignMainHelixComponent_render_closure2, A.DesignMainHelixComponent_render_closure3, A.DesignMainHelixComponent_render_closure4, A.DesignMainPotentialVerticalCrossoverComponent_render_closure, A.DesignMainSliceBarComponent_render_closure, A.DesignMainStrandComponent_reflect_closure, A.DesignMainStrandComponent_context_menu_strand_closure1, A.DesignMainStrandComponent_context_menu_strand_closure2, A.DesignMainStrandComponent_context_menu_strand_closure4, A.DesignMainStrandComponent_context_menu_strand__closure3, A.DesignMainStrandComponent_context_menu_strand__closure2, A.DesignMainStrandComponent_context_menu_strand__closure1, A.DesignMainStrandComponent_context_menu_strand__closure0, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_custom_scale_value_closure, A.DesignMainStrandComponent_custom_purification_value_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_select_plate_number_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure0, A.DesignMainStrandComponent_ask_for_domain_names_closure, A.ask_for_label_closure, A.batch_if_multiple_selected_closure, A.get_selected_domains_closure, A.get_selected_domains_closure0, A.scaffold_set_strand_action_creator_closure, A.remove_dna_strand_action_creator_closure, A.name_set_strand_action_creator_closure, A.label_set_strand_action_creator_closure, A.DesignMainStrandCrossoverComponent_render_closure, A.DesignMainStrandCrossoverComponent_render_closure0, A.DesignMainStrandCrossoverComponent_render_closure1, A.DesignMainStrandCrossoverComponent_render_closure2, A.DesignMainStrandDeletionComponent_render_closure, A.DesignMainStrandDeletionComponent_render_closure0, A.DesignMainStrandDeletionComponent_render_closure1, A.DesignMainStrandDeletionComponent_render_closure2, A.DesignMainDomainComponent_render_closure, A.DesignMainDomainComponent_render_closure0, A.DesignMainDomainComponent_render_closure1, A.DesignMainExtensionComponent_convert_extensions_to_bound_domains_closure, A.DesignMainExtensionComponent_ask_for_extension_name_closure, A.DesignMainExtensionComponent_context_menu_extension__closure0, A.DesignMainExtensionComponent_context_menu_extension__closure, A.DesignMainStrandInsertionComponent_render_closure, A.DesignMainStrandInsertionComponent_render_closure0, A.DesignMainStrandInsertionComponent__insertion_background_closure, A.DesignMainLoopoutComponent_render_closure, A.DesignMainLoopoutComponent_render_closure0, A.DesignMainLoopoutComponent_render_closure1, A.DesignMainLoopoutComponent_render_closure2, A.DesignMainLoopoutComponent_context_menu_loopout__closure0, A.DesignMainLoopoutComponent_context_menu_loopout__closure, A.DesignMainLoopoutComponent_ask_for_loopout_name_closure, A.DesignMainStrandModificationComponent_render_closure, A.DesignMainStrandModificationComponent_render_closure0, A.edit_modification_closure, A.edit_modification_closure0, A.edit_modification_closure1, A.ConnectedDesignMainStrands_closure, A.DesignMainStrandsComponent_render_closure, A.ConnectedDesignMainStrandsMoving_closure, A.ConnectedDesignSide_closure, A.DesignSideHelixComponent_render_closure, A.DesignSideHelixComponent_render_closure0, A.ConnectedEditAndSelectModes_closure, A.EditAndSelectModesComponent_render_closure, A.EditModeComponent__button_for_choice_closure, A.parse_major_ticks_and_check_validity_closure, A.parse_major_ticks_and_check_validity_closure0, A.parse_major_ticks_and_check_validity_closure1, A.parse_major_tick_distances_and_check_validity_closure, A.parse_helix_idxs_and_check_validity_closure, A.ConnectedHelixGroupMoving_closure, A.HelixGroupMovingComponent_render_closure, A.ConnectedMenu_closure, A.MenuComponent_no_grid_is_none_closure, A.MenuComponent_file_menu_closure, A.MenuComponent_file_menu_closure0, A.MenuComponent_file_menu_closure1, A.MenuComponent_file_menu_closure2, A.MenuComponent_file_menu_closure3, A.MenuComponent_file_menu_closure4, A.MenuComponent_file_menu_closure5, A.MenuComponent_file_menu_closure6, A.MenuComponent_file_menu_closure7, A.MenuComponent_file_menu_save_design_local_storage_options_closure, A.MenuComponent_file_menu_save_design_local_storage_options_closure0, A.MenuComponent_file_menu_save_design_local_storage_options_closure1, A.MenuComponent_file_menu_save_design_local_storage_options_closure2, A.MenuComponent_file_menu_save_design_local_storage_options_closure3, A.MenuComponent_edit_menu_closure, A.MenuComponent_edit_menu_closure0, A.MenuComponent_edit_menu_closure1, A.MenuComponent_edit_menu_closure2, A.MenuComponent_edit_menu_closure3, A.MenuComponent_edit_menu_closure4, A.MenuComponent_undo_dropdowns_closure, A.MenuComponent_redo_dropdowns_closure, A.MenuComponent_undo_or_redo_dropdown_closure, A.MenuComponent_edit_menu_copy_paste_closure, A.MenuComponent_edit_menu_copy_paste_closure0, A.MenuComponent_edit_menu_copy_paste_closure1, A.MenuComponent_edit_menu_copy_paste_closure2, A.MenuComponent_edit_menu_copy_paste_closure3, A.MenuComponent_edit_menu_copy_paste_closure4, A.MenuComponent_edit_menu_copy_paste_closure5, A.MenuComponent_edit_menu_copy_paste_closure6, A.MenuComponent_edit_menu_copy_paste_closure7, A.MenuComponent_edit_menu_helix_rolls_closure, A.MenuComponent_edit_menu_helix_rolls_closure0, A.MenuComponent_edit_menu_helix_rolls_closure1, A.MenuComponent_edit_menu_helix_rolls_closure2, A.MenuComponent_edit_menu_helix_rolls_closure3, A.MenuComponent_view_menu_autofit_closure, A.MenuComponent_view_menu_autofit_closure0, A.MenuComponent_view_menu_warnings_closure, A.MenuComponent_view_menu_warnings_closure0, A.MenuComponent_view_menu_warnings_closure1, A.MenuComponent_view_menu_warnings_closure2, A.MenuComponent_view_menu_warnings_closure3, A.MenuComponent_view_menu_show_labels_closure, A.MenuComponent_view_menu_show_labels_closure0, A.MenuComponent_view_menu_show_labels_closure1, A.MenuComponent_view_menu_show_labels_closure2, A.MenuComponent_view_menu_show_labels_closure3, A.MenuComponent_view_menu_show_labels_closure4, A.MenuComponent_view_menu_show_labels_closure5, A.MenuComponent_view_menu_show_labels_closure6, A.MenuComponent_view_menu_strands_closure, A.MenuComponent_view_menu_strands_closure0, A.MenuComponent_view_menu_strands_closure1, A.MenuComponent_view_menu_mods_closure, A.MenuComponent_view_menu_mods_closure0, A.MenuComponent_view_menu_mods_closure1, A.MenuComponent_view_menu_helices_closure, A.MenuComponent_view_menu_helices_closure0, A.MenuComponent_view_menu_helices_closure1, A.MenuComponent_view_menu_helices_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure, A.MenuComponent_view_menu_display_major_ticks_options_closure0, A.MenuComponent_view_menu_display_major_ticks_options_closure1, A.MenuComponent_view_menu_display_major_ticks_options_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure3, A.MenuComponent_view_menu_display_major_ticks_options_closure4, A.MenuComponent_view_menu_base_pairs_closure, A.MenuComponent_view_menu_base_pairs_closure0, A.MenuComponent_view_menu_base_pairs_closure1, A.MenuComponent_view_menu_base_pairs_closure2, A.MenuComponent_view_menu_dna_closure, A.MenuComponent_view_menu_dna_closure0, A.MenuComponent_view_menu_show_oxview_closure, A.MenuComponent_view_menu_zoom_speed_closure, A.MenuComponent_view_menu_misc_closure, A.MenuComponent_view_menu_misc_closure0, A.MenuComponent_view_menu_misc_closure1, A.MenuComponent_view_menu_misc_closure2, A.MenuComponent_view_menu_misc_closure3, A.MenuComponent_view_menu_misc_closure4, A.MenuComponent_view_menu_misc_closure5, A.MenuComponent_export_menu_closure, A.MenuComponent_export_menu_closure0, A.MenuComponent_export_menu_closure1, A.MenuComponent_export_menu_closure2, A.MenuComponent_export_menu_closure3, A.MenuComponent_export_menu_closure4, A.MenuComponent_export_menu_closure5, A.MenuComponent_export_menu_closure6, A.MenuComponent_export_menu_closure7, A.MenuComponent_export_menu_closure8, A.MenuComponent_export_menu_closure9, A.MenuComponent_export_menu_closure10, A.MenuComponent_export_menu_closure11, A.MenuComponent_help_menu_closure, A.request_load_file_from_file_chooser_closure, A.request_load_file_from_file_chooser_closure0, A.MenuFormFileComponent_render_closure, A.MenuNumberComponent_render_closure, A.ConnectedSideMenu_closure, A.SideMenuComponent_groups_menu_closure, A.SideMenuComponent_groups_menu_closure0, A.SideMenuComponent_groups_menu_closure1, A.SideMenuComponent_groups_menu_closure2, A.SideMenuComponent_groups_menu_closure3, A.SideMenuComponent_groups_menu_closure4, A.SideMenuComponent_grid_menu_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group__closure, A.ConnectedPotentialCrossoverView_closure, A.PotentialExtensionsViewComponent_render_closure, A.SelectModeComponent_render_closure, A.SelectModeComponent_render_closure0, A.ConnectedStrandOrSubstrandColorPicker_closure, A.StrandOrSubstrandColorPickerComponent_color_set_strand_action_creator_closure, A.StrandOrSubstrandColorPickerComponent_batch_if_multiple_selected_strands_closure, A.setup_file_drag_and_drop_listener_closure, A.setup_file_drag_and_drop_listener_closure0, A.setup_file_drag_and_drop_listener__closure, A.setup_file_drag_and_drop_listener__closure0, A.setup_file_drag_and_drop_listener__closure1, A.Highlighter$__closure, A.Highlighter$___closure, A.Highlighter$__closure0, A.Highlighter__collateLines_closure, A.Highlighter__collateLines_closure1, A.Highlighter__collateLines__closure, A.Highlighter_highlight_closure, A.OdsDecoder__parseContent_closure, A.OdsDecoder__parseStyles_closure, A.OdsDecoder__parseTable_closure, A.OdsDecoder__parseTable_closure0, A.OdsDecoder__parseRow_closure, A.OdsDecoder__parseRow_closure0, A.OdsDecoder__readCell_closure, A.cellCoordsFromCellId_closure, A.XlsxDecoder_insertRow_closure, A.XlsxDecoder_insertRow_closure0, A.XlsxDecoder_insertRow__closure, A.XlsxDecoder__parseRelations_closure, A.XlsxDecoder__parseStyles_closure, A.XlsxDecoder__parseSharedStrings_closure, A.XlsxDecoder__parseSharedString_closure, A.XlsxDecoder__parseContent_closure, A.XlsxDecoder__parseTable_closure, A.XlsxDecoder__parseRow_closure, A.ManagedDisposer_dispose_closure, A.Disposable__addObservableTimerDisposable_closure0, A._asNumericCharacterReferences_closure, A.XmlDeclaration_copy_closure, A.XmlDocument_copy_closure, A.XmlElement_copy_closure, A.XmlElement_copy_closure0, A.createNameMatcher_closure, A.createNameMatcher_closure0, A.createNameMatcher_closure1, A.createNameMatcher_closure2, A.createNameMatcher_closure3, A.XmlNodeList__expandFragment_closure, A.XmlPrettyWriter_visitElement_closure, A._XmlNodeDecoderSink_convertAttributes_closure, A.XmlEventParser_characterData_closure, A.XmlEventParser_startElement_closure, A.XmlEventParser_attribute_closure, A.XmlEventParser_attributeAssignment_closure, A.XmlEventParser_attributeValueDoubleQuote_closure, A.XmlEventParser_attributeValueSingleQuote_closure, A.XmlEventParser_attributeValueNoQuote_closure, A.XmlEventParser_endElement_closure, A.XmlEventParser_comment_closure, A.XmlEventParser_cdata_closure, A.XmlEventParser_declaration_closure, A.XmlEventParser_processing_closure0, A.XmlEventParser_doctype_closure, A.XmlEventParser_doctypeExternalIdSystem_closure, A.XmlEventParser_doctypeExternalIdPublic_closure, A.XmlEventParser_doctypeIntSubset_closure, A.eventParserCache_closure]);
+    _inheritMany(A.Closure, [A.Closure2Args, A._CastListBase_removeWhere_closure, A.Closure0Args, A.Instantiation, A.TearOffClosure, A.initHooks_closure, A.initHooks_closure1, A._AsyncRun__initializeScheduleImmediate_internalCallback, A._AsyncRun__initializeScheduleImmediate_closure, A._awaitOnObject_closure, A.Future_wait_closure, A._Future__propagateToListeners_handleWhenCompleteCallback_closure, A.Stream_length_closure, A._RootZone_bindUnaryCallbackGuarded_closure, A._HashMap_values_closure, A._CustomHashMap_closure, A._LinkedCustomHashMap_closure, A._JsonMap_values_closure, A._BigIntImpl_hashCode_finish, A.DateTime_parse_parseIntOrZero, A.DateTime_parse_parseMilliAndMicroseconds, A.CanvasElement_toBlob_closure, A.Element_Element$html_closure, A.HttpRequest_getString_closure, A.HttpRequest_request_closure, A._EventStreamSubscription_closure, A.NodeValidatorBuilder_allowsElement_closure, A.NodeValidatorBuilder_allowsAttribute_closure, A._SimpleNodeValidator_closure, A._SimpleNodeValidator_closure0, A._TemplatingNodeValidator_closure, A._convertDartToNative_Value_closure, A.CssClassSetImpl_add_closure, A.CssClassSetImpl_removeAll_closure, A.FilteredElementList__iterable_closure, A.FilteredElementList__iterable_closure0, A.FilteredElementList_removeRange_closure, A._completeRequest_closure, A._convertToJS_closure, A._convertToJS_closure0, A._wrapToDart_closure, A._wrapToDart_closure0, A._wrapToDart_closure1, A.jsify__convert, A.promiseToFuture_closure, A.promiseToFuture_closure0, A.BuiltListMultimap_BuiltListMultimap_closure, A.BuiltListMultimap_hashCode_closure, A.ListMultimapBuilder_replace_closure, A.BuiltMap_BuiltMap_closure, A.BuiltMap_BuiltMap$from_closure, A.BuiltMap_BuiltMap$of_closure, A.BuiltMap_hashCode_closure, A.BuiltSet_hashCode_closure, A.BuiltSetMultimap_hashCode_closure, A.SetMultimapBuilder_replace_closure, A.newBuiltValueToStringHelper_closure, A.BuiltListMultimapSerializer_serialize_closure, A.BuiltListMultimapSerializer_deserialize_closure, A.BuiltListSerializer_serialize_closure, A.BuiltListSerializer_deserialize_closure, A.BuiltSetMultimapSerializer_serialize_closure, A.BuiltSetMultimapSerializer_deserialize_closure, A.BuiltSetSerializer_serialize_closure, A.BuiltSetSerializer_deserialize_closure, A.ListSerializer_serialize_closure, A.SetSerializer_serialize_closure, A.StandardJsonPlugin__toList_closure, A.StandardJsonPlugin__toListUsingDiscriminator_closure, A.CanonicalizedMap_keys_closure, A.CanonicalizedMap_values_closure, A.post_closure, A.BaseRequest_closure0, A.BrowserClient_send_closure, A._bodyToStream_closure, A.ByteStream_toBytes_closure, A.MediaType_toString__closure, A.expectQuotedString_closure, A.UiProps_call_closure, A._AccessorMetaCollection_keys_closure, A.UiComponent2_addUnconsumedProps_closure, A.connect_closure, A.connect_closure0, A.connect_wrapWithConnect, A.connect_wrapWithConnect_jsMapFromProps, A.connect_wrapWithConnect_jsPropsToTProps, A.connect_wrapWithConnect_allowInteropWithArgCount, A.connect_wrapWithConnect_handleMapStateToProps, A.connect_wrapWithConnect_handleMakeMapStateToProps_handleMakeMapStateToPropsFactory, A.connect_wrapWithConnect_handleMapDispatchToProps, A.connect_wrapWithConnect_handleMakeMapDispatchToProps_handleMakeMapDispatchToPropsFactory, A.connect_wrapWithConnect_connectedFactory, A._reduxifyStore_closure0, A._reduxifyStore__closure, A._reduxifyStore_closure1, A._$ReduxProviderConfig_closure, A._$ReduxProviderConfig_closure0, A.uiJsComponent__uiFactory, A._indentString_closure, A._prettyObj_closure, A._prettyObj_closure0, A._prettyObj_closure1, A._prettyObj_closure_renderSubKey, A._prettyObj__closure, A._prettyObj_closure2, A._prettyObj_closure3, A.Context_joinAll_closure, A.Context_split_closure, A._validateArgList_closure, A.ParsedPath__splitExtension_closure, A.pattern_closure, A._createParser_closure, A._createParser_closure0, A.toReadableString_closure, A.optimizedString_closure, A.RecordParserExtension2_map2_closure, A.RecordParserExtension3_map3_closure, A.RecordParserExtension4_map4_closure, A.RecordParserExtension5_map5_closure, A.RecordParserExtension8_map8_closure, A.string_closure, A.string_closure0, A.Browser_getCurrentBrowser_closure, A.Browser_UnknownBrowser_closure, A.Browser_UnknownBrowser_closure0, A.OperatingSystem_getCurrentOperatingSystem_closure, A.OperatingSystem_UnknownOS_closure, A.linux_closure, A.mac_closure, A.unix_closure, A.windows_closure, A.chrome_closure, A.Version__splitParts_closure, A.zip_closure, A.zip_closure0, A.zip_closure1, A.ReactComponentFactoryProxy_call_closure, A.ReactJsContextComponentFactoryProxy_build_closure, A.JsBackedMap__values_closure, A._convertDataTree__convert, A.convertRefValue2_closure, A.Store__createReduceAndNotify_closure, A.Store__createDispatchers_closure, A.app_state_reducer_closure, A.app_state_reducer_closure0, A.ui_state_local_reducer_closure, A.example_designs_idx_set_reducer_closure, A.app_ui_state_storable_global_reducer_closure, A.app_ui_state_storable_global_reducer_closure0, A.app_ui_state_storable_global_reducer_closure1, A.app_ui_state_storable_local_reducer_closure, A.ui_state_global_reducer_closure, A.compute_domain_name_complements_closure, A.compute_domain_name_complements_closure0, A.compute_domain_name_complements_for_bound_domains_closure, A.compute_domain_name_complements_for_bound_domains_closure0, A.compute_dna_complement_from_itself_closure, A.compute_dna_complement_from_itself_closure0, A.compute_dna_complement_from_itself_closure1, A.compute_dna_complement_from_itself_closure2, A.convert_crossover_to_loopout_reducer_closure, A.convert_crossovers_to_loopouts_reducer_closure0, A.loopouts_length_change_reducer_closure0, A.loopouts_length_change_reducer_closure1, A.extensions_num_bases_change_reducer_closure, A.extensions_num_bases_change_reducer_closure0, A.loopout_length_change_reducer_closure, A.loopout_length_change_reducer_closure0, A.extension_num_bases_change_reducer_closure, A.extension_num_bases_change_reducer_closure0, A.extension_display_length_angle_change_reducer_closure, A.extension_display_length_angle_change_reducer_closure0, A.delete_all_reducer_closure, A.delete_all_reducer_closure0, A.delete_all_reducer_closure1, A.delete_all_reducer_closure2, A.delete_all_reducer_closure3, A.delete_all_reducer_closure4, A.delete_all_reducer_closure5, A.delete_all_reducer_closure6, A.delete_all_reducer_closure7, A.delete_all_reducer_closure8, A._remove_strands_closure, A._remove_strands__closure, A.remove_linkers_from_strand_closure0, A.create_new_strands_from_substrand_lists_closure, A.create_new_strands_from_substrand_lists_closure0, A.create_new_strands_from_substrand_lists_closure1, A._remove_extension_from_strand_closure, A._remove_domains_from_strand_closure, A.remove_deletions_and_insertions_closure, A.remove_deletions_and_insertions_closure0, A.remove_deletions_and_insertions_closure1, A.remove_modifications_closure, A.design_composed_local_reducer_closure, A.design_composed_global_reducer_closure, A.design_geometry_set_reducer_closure, A._convert_extensions_to_bound_domains_closure, A._convert_extensions_to_bound_domains_closure0, A._convert_extensions_to_bound_domains_closure2, A._replace_extension_with_domain_closure, A.dna_ends_move_adjust_reducer_closure, A.dna_extensions_move_adjust_reducer_closure, A.domains_move_start_selected_domains_reducer_closure, A.domains_adjust_address_reducer_closure, A.domains_adjust_address_reducer_closure0, A.is_allowable_closure3, A.is_allowable_closure4, A.is_allowable_closure5, A.is_allowable_closure6, A.move_domain_closure, A.move_domain__closure, A.move_domain__closure0, A.move_domain___closure, A.toggle_edit_mode_reducer_closure, A.toggle_edit_mode_reducer_closure0, A.grid_change_reducer__closure, A.geometry_helix_group_set_reducer__closure, A.group_add_reducer_closure, A.group_remove_reducer_closure, A.group_change_reducer_closure, A.move_helices_to_group_groups_reducer_closure, A.move_helices_to_group_groups_reducer_closure0, A.helix_idx_change_reducer_closure0, A.helix_idx_change_reducer_closure1, A.helix_idx_change_reducer_closure2, A.helix_idx_change_reducer_closure3, A.helix_idx_change_reducer_closure4, A.helix_idx_change_reducer_closure5, A.change_groups_closure, A._change_offset_one_helix_closure, A.helix_offset_change_all_with_moving_strands_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure, A.helix_offset_change_all_while_creating_strand_reducer_closure0, A.helix_offset_change_all_while_creating_strand_reducer_closure1, A.helix_offset_change_all_while_creating_strand_reducer_closure2, A.first_replace_strands_reducer_closure, A.first_replace_strands_reducer_closure0, A.reset_helices_offsets_closure, A.reset_helices_offsets_closure0, A._min_offset_set_by_domains_one_helix_closure, A._max_offset_set_by_domains_one_helix_closure, A.helix_max_offset_set_by_domains_all_same_max_reducer__closure, A._change_major_tick_distance_one_helix_closure, A._change_major_tick_start_one_helix_closure, A._change_major_tick_periodic_distances_one_helix_closure, A._change_major_ticks_one_helix_closure, A.helix_roll_set_reducer_closure, A.helix_roll_set_at_other_reducer_closure, A.helix_add_design_reducer_closure, A.helix_add_design_reducer_closure0, A.helix_remove_design_global_reducer_closure, A.helix_remove_design_global_reducer_closure0, A.helix_remove_all_selected_design_global_reducer_closure, A.helix_remove_all_selected_design_global_reducer_closure0, A.remove_helix_assuming_no_domains_closure, A.remove_helices_assuming_no_domains_closure, A.helix_group_change_reducer__closure, A.helix_individual_grid_position_set_reducer_closure, A.helix_individual_position_set_reducer_closure, A.move_helices_to_group_helices_reducer_closure, A.helix_group_move_adjust_translation_reducer_closure, A.helix_group_move_commit_global_reducer_closure, A.helix_group_move_commit_global_reducer_closure0, A.inline_insertions_deletions_reducer_closure, A.inline_insertions_deletions_reducer_closure0, A.inline_insertions_deletions_reducer_closure1, A._inline_deletions_insertions_on_helix_closure0, A._inline_deletions_insertions_on_helix_closure1, A._inline_deletions_insertions_on_helix_closure2, A._inline_deletions_insertions_on_helix_closure3, A._inline_deletions_insertions_on_helix_closure5, A.replace_domain_keeping_bases_closure, A.insertion_add_reducer_closure0, A.insertion_remove_reducer_closure, A.deletion_add_reducer_closure, A.deletion_remove_reducer_closure, A.insertion_length_change_reducer_closure, A.insertion_length_change_reducer_closure0, A.insertions_length_change_reducer_closure, A.insertions_length_change_reducer_closure0, A.load_dna_file_reducer_closure, A.load_dna_file_reducer_closure0, A.load_dna_file_reducer__closure0, A.load_dna_file_reducer_closure1, A.load_dna_file_reducer_closure2, A.load_dna_file_reducer__closure, A._update_mouseover_datas_with_helix_rotation_closure, A._update_mouseover_datas_with_helix_rotation_closure0, A.nick_reducer_closure, A.nick_reducer_closure0, A.nick_reducer_closure1, A.nick_reducer_closure2, A.nick_reducer_closure3, A.nick_reducer_closure4, A.nick_reducer_closure8, A.ligate_reducer_closure, A._join_strands_with_crossover_closure, A._join_strands_with_crossover_closure0, A._join_strands_with_crossover_closure1, A.potential_crossover_move_reducer_closure, A.select_all_selectables_reducer_closure, A.select_all_selectables_reducer_closure0, A.select_all_selectables_reducer_closure1, A.select_all_selectables_reducer_closure2, A.select_all_with_same_reducer_closure, A.helix_selections_adjust_reducer_closure, A.helix_selections_adjust_reducer_closure0, A.helix_select_reducer_closure, A.helix_select_reducer_closure0, A.helix_remove_selected_reducer_closure, A.selection_box_size_changed_reducer_closure, A.selection_rope_mouse_move_reducer_closure, A.selection_rope_mouse_move_reducer_closure0, A.selection_rope_add_point_reducer_closure, A.selection_rope_add_point_reducer_closure0, A.strand_create_adjust_offset_reducer_closure, A.strand_create_adjust_offset_reducer_closure0, A.parse_strands_and_helices_view_order_from_clipboard_closure, A.compute_default_next_address_closure, A.compute_default_next_address_closure0, A.compute_default_next_address_closure1, A.compute_default_next_address_closure2, A.manual_paste_copy_info_reducer_closure, A.manual_paste_copy_info_reducer_closure0, A.strands_move_start_selected_strands_reducer_closure, A.strands_adjust_address_reducer_closure, A.strands_adjust_address_reducer_closure0, A.is_allowable_closure, A.is_allowable_closure0, A.is_allowable_closure1, A.is_allowable_closure2, A.substrand_name_set_reducer_closure, A.substrand_name_set_reducer_closure0, A.substrand_name_set_reducer_closure1, A.substrand_name_set_reducer_closure2, A.substrand_label_set_reducer_closure, A.substrand_label_set_reducer_closure0, A.substrand_label_set_reducer_closure1, A.substrand_label_set_reducer_closure2, A.one_strand_strands_move_copy_commit_reducer_closure, A.move_strand_closure, A.move_strand__closure, A.move_strand__closure0, A.move_strand___closure, A.move_strand_closure0, A.one_strand_domains_move_commit_reducer_closure, A.strands_dna_ends_move_commit_reducer_closure, A.strands_dna_ends_move_commit_reducer_closure0, A.strands_dna_ends_move_commit_reducer_closure1, A.strands_dna_ends_move_commit_reducer__closure, A.strands_dna_ends_move_commit_reducer__closure0, A.strands_dna_extensions_move_commit_reducer_closure, A.strands_dna_extensions_move_commit_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure, A.single_strand_dna_ends_commit_stop_reducer_closure0, A.single_strand_dna_ends_commit_stop_reducer_closure1, A.single_strand_dna_ends_commit_stop_reducer_closure2, A.single_strand_dna_ends_commit_stop_reducer_closure3, A.single_strand_dna_ends_commit_stop_reducer_closure4, A.single_strand_dna_ends_commit_stop_reducer_closure5, A.single_strand_dna_ends_commit_stop_reducer_closure6, A.get_remaining_deletions_closure, A.get_remaining_insertions_closure, A.strand_create_closure, A.strands_single_strand_reducer_closure, A.replace_modifications_with_same_vendor_code_closure2, A.replace_modifications_with_same_vendor_code_closure3, A.vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_remove_reducer_closure, A.plate_well_vendor_fields_assign_reducer_closure, A.scale_purification_vendor_fields_assign_reducer_closure, A.strand_name_set_reducer_closure, A.strand_label_set_reducer_closure, A.extension_add_reducer_closure, A.modification_add_reducer_closure, A.modification_add_reducer_closure0, A.modification_add_reducer_closure1, A.modification_remove_reducer_closure, A.modification_remove_reducer_closure0, A.modification_remove_reducer_closure1, A.modification_edit_reducer_closure, A.modification_edit_reducer_closure0, A.modification_edit_reducer_closure1, A.scaffold_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure, A.strand_or_substrand_color_set_reducer_closure0, A.strand_or_substrand_color_set_reducer_closure1, A.strand_or_substrand_color_set_reducer_closure2, A.strand_or_substrand_color_set_reducer_closure3, A.modifications_5p_edit_reducer_closure, A.modifications_3p_edit_reducer_closure, A.modifications_int_edit_reducer_closure, A.create_new_state_with_new_design_and_undo_redo_closure, A.create_new_state_with_new_design_and_undo_redo__closure, A.create_new_state_with_new_design_and_undo_redo__closure0, A.redo_reducer_closure, A.redo_reducer__closure, A.redo_reducer__closure0, A.undo_redo_clear_reducer_closure, A.undoable_action_typed_reducer_closure, A.undoable_action_typed_reducer__closure, A.combineGlobalReducers_closure, A.SkipUndo_SkipUndo_closure, A.Undo_Undo_closure, A.Redo_Redo_closure, A.BatchAction_BatchAction_closure, A.ThrottledActionFast_ThrottledActionFast_closure, A.ThrottledActionNonFast_ThrottledActionNonFast_closure, A.EditModeToggle_EditModeToggle_closure, A.SelectModeToggle_SelectModeToggle_closure, A.SetAppUIStateStorable_SetAppUIStateStorable_closure, A.ShowDNASet_ShowDNASet_closure, A.ShowDomainNamesSet_ShowDomainNamesSet_closure, A.ShowStrandNamesSet_ShowStrandNamesSet_closure, A.ShowStrandLabelsSet_ShowStrandLabelsSet_closure, A.ShowDomainLabelsSet_ShowDomainLabelsSet_closure, A.ShowModificationsSet_ShowModificationsSet_closure, A.ModificationFontSizeSet_ModificationFontSizeSet_closure, A.MajorTickOffsetFontSizeSet_MajorTickOffsetFontSizeSet_closure, A.MajorTickWidthFontSizeSet_MajorTickWidthFontSizeSet_closure, A.SetModificationDisplayConnector_SetModificationDisplayConnector_closure, A.ShowMismatchesSet_ShowMismatchesSet_closure, A.ShowDomainNameMismatchesSet_ShowDomainNameMismatchesSet_closure, A.ShowUnpairedInsertionDeletionsSet_ShowUnpairedInsertionDeletionsSet_closure, A.OxviewShowSet_OxviewShowSet_closure, A.SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix_closure, A.DisplayMajorTicksOffsetsSet_DisplayMajorTicksOffsetsSet_closure, A.SetDisplayMajorTickWidthsAllHelices_SetDisplayMajorTickWidthsAllHelices_closure, A.SetDisplayMajorTickWidths_SetDisplayMajorTickWidths_closure, A.SetOnlyDisplaySelectedHelices_SetOnlyDisplaySelectedHelices_closure, A.LoadDNAFile_LoadDNAFile_closure, A.PrepareToLoadDNAFile_PrepareToLoadDNAFile_closure, A.NewDesignSet_NewDesignSet_closure, A.ShowMouseoverDataSet_ShowMouseoverDataSet_closure, A.HelixRollSetAtOther_HelixRollSetAtOther_closure, A.ErrorMessageSet_ErrorMessageSet_closure, A.SelectionBoxCreate_SelectionBoxCreate_closure, A.SelectionBoxSizeChange_SelectionBoxSizeChange_closure, A.SelectionBoxRemove_SelectionBoxRemove_closure, A.MouseGridPositionSideUpdate_MouseGridPositionSideUpdate_closure, A.MouseGridPositionSideClear_MouseGridPositionSideClear_closure, A.Select_Select_closure, A.SelectionsClear_SelectionsClear_closure, A.SelectAllSelectable_SelectAllSelectable_closure, A.DeleteAllSelected_DeleteAllSelected_closure, A.HelixAdd_HelixAdd_closure, A.HelixAdd_HelixAdd_closure0, A.HelixRemove_HelixRemove_closure, A.HelixSelect_HelixSelect_closure, A.HelixSelectionsClear_HelixSelectionsClear_closure, A.HelixSelectionsAdjust_HelixSelectionsAdjust_closure, A.HelixIdxsChange_HelixIdxsChange_closure, A.ExportDNA_ExportDNA_closure, A.ExportCanDoDNA_ExportCanDoDNA_closure, A.ExportSvgTextSeparatelySet_ExportSvgTextSeparatelySet_closure, A.ExportSvg5pEndsSet_ExportSvg5pEndsSet_closure, A.ExportSvg3pEndsSet_ExportSvg3pEndsSet_closure, A.ExtensionDisplayLengthAngleSet_ExtensionDisplayLengthAngleSet_closure, A.ExtensionAdd_ExtensionAdd_closure, A.ExtensionNumBasesChange_ExtensionNumBasesChange_closure, A.ExtensionsNumBasesChange_ExtensionsNumBasesChange_closure, A.LoopoutLengthChange_LoopoutLengthChange_closure, A.LoopoutsLengthChange_LoopoutsLengthChange_closure, A.ConvertCrossoverToLoopout_ConvertCrossoverToLoopout_closure, A.ConvertCrossoversToLoopouts_ConvertCrossoversToLoopouts_closure, A.ManualPasteInitiate_ManualPasteInitiate_closure, A.AutoPasteInitiate_AutoPasteInitiate_closure, A.AssignDNAComplementFromBoundStrands_AssignDNAComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundStrands_AssignDomainNameComplementFromBoundStrands_closure, A.AssignDomainNameComplementFromBoundDomains_AssignDomainNameComplementFromBoundDomains_closure, A.InsertionAdd_clone_for_other_domain_closure, A.InsertionLengthChange_clone_for_other_domain_closure, A.InsertionLengthChange_InsertionLengthChange_closure, A.InsertionsLengthChange_InsertionsLengthChange_closure, A.DeletionAdd_clone_for_other_domain_closure, A.InsertionRemove_clone_for_other_domain_closure, A.InsertionRemove_InsertionRemove_closure, A.DeletionRemove_DeletionRemove_closure, A.Modifications5PrimeEdit_Modifications5PrimeEdit_closure, A.Modifications3PrimeEdit_Modifications3PrimeEdit_closure, A.ModificationsInternalEdit_ModificationsInternalEdit_closure, A.StrandOrSubstrandColorPickerHide_StrandOrSubstrandColorPickerHide_closure, A.LoadDnaSequenceImageUri_LoadDnaSequenceImageUri_closure, A.SetIsZoomAboveThreshold_SetIsZoomAboveThreshold_closure, A.SetExportSvgActionDelayedForPngCache_SetExportSvgActionDelayedForPngCache_closure, A.ShowSliceBarSet_ShowSliceBarSet_closure, A.SliceBarOffsetSet_SliceBarOffsetSet_closure, A.DisablePngCachingDnaSequencesSet_DisablePngCachingDnaSequencesSet_closure, A.RetainStrandColorOnSelectionSet_RetainStrandColorOnSelectionSet_closure, A.DisplayReverseDNARightSideUpSet_DisplayReverseDNARightSideUpSet_closure, A.Autobreak_Autobreak_closure, A.OxdnaExport_OxdnaExport_closure, A.OxviewExport_OxviewExport_closure, A.ConvertExtensionsToBoundDomains_ConvertExtensionsToBoundDomains_closure, A.ContextMenuItem_ContextMenuItem_closure, A.CopyInfo_CopyInfo_closure, A.CopyInfo_create_strands_move_closure, A.CopyInfo_create_strands_move_closure0, A.Crossover_Crossover_closure, A.Design_Design_closure, A.Design_Design_closure0, A.Design__initializeBuilder_closure, A.Design_max_offset_closure, A.Design_min_offset_closure, A.Design_add_strand_closure, A.Design_add_strands_closure, A.Design_remove_strand_closure, A.Design_remove_strands_closure, A.Design_remove_strands__closure, A.Design_current_version_of_modification_closure, A.Design_has_nondefault_min_offset_closure, A.Design__groups_from_json_closure, A.Design__groups_from_json_closure0, A.Design_from_json_closure, A.Design_assign_modifications_to_strands_closure, A.Design_assign_modifications_to_strands_closure0, A.Design_assign_modifications_to_strands_closure1, A.Design_check_strands_overlap_legally_err_msg, A.Design_domains_on_helix_closure, A.Design_domains_on_helix_overlapping_closure, A.Design_domain_name_mismatches_closure, A.Design_base_pairs_with_domain_strand_closure, A.Design_base_pairs_with_domain_strand_closure0, A.Design_base_pairs_with_domain_strand_closure1, A.Design_base_pairs_with_domain_strand_closure2, A.Design__base_pairs_closure, A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure, A.Design__get_strand_sets_for_helix_closure, A.Design__get_strand_sets_for_helix_closure0, A.Design_potential_crossover_list_closure, A.Design_assign_dna_sequence_to_design_closure, A.Design_autostaple_closure0, A.Design_autostaple_closure1, A.Design_add_half_crossover_closure, A.Design_add_half_crossover_closure0, A.Design_add_half_crossover_closure1, A.Design_add_deletion_closure, A._calculate_groups_from_helix_builders_closure, A.DesignSideRotationParams_DesignSideRotationParams_closure, A.DesignSideRotationData_DesignSideRotationData_closure, A.Dialog_Dialog_closure, A.DialogInteger_DialogInteger_closure, A.DialogFloat_DialogFloat_closure, A.DialogText_DialogText_closure, A.DialogTextArea_DialogTextArea_closure, A.DialogCheckbox_DialogCheckbox_closure, A.DialogRadio_DialogRadio_closure, A.DialogLink_DialogLink_closure, A.DialogLabel_DialogLabel_closure, A.DNAAssignOptions_DNAAssignOptions_closure, A.DNAEnd_DNAEnd_closure, A.Insertion_Insertion_closure, A.Domain_Domain_closure, A.Domain_set_dna_sequence_closure, A.Domain_to_json_serializable_closure, A.Domain_parse_json_insertions_closure, A.Domain_dna_length_in_closure, A.Domain_dna_length_in_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure, A.Domain_dna_sequence_deletions_insertions_to_spaces_closure0, A.Domain_dna_sequence_deletions_insertions_to_spaces_offset_out_of_bounds, A.Domain_net_ins_del_length_increase_from_5p_to_closure, A.Domain_net_ins_del_length_increase_from_5p_to_closure0, A.DomainsMove_DomainsMove_closure, A.csv_export_closure, A.idt_bulk_export_closure, A.Extension_Extension_closure, A.Extension_set_dna_sequence_closure, A.Geometry_Geometry_closure, A.Geometry_from_json_closure, A.Geometry_from_json_closure0, A.GridPosition_GridPosition_closure, A.HelixGroup_HelixGroup_closure, A.Helix_Helix_closure, A.Helix_relax_roll_closure, A.HelixGroupMove_HelixGroupMove_closure, A.HelixGroupMove_current_position_closure, A.LocalStorageDesignChoice_LocalStorageDesignChoice_closure, A.LocalStorageDesignChoice_to_on_edit_closure, A.LocalStorageDesignChoice_to_on_exit_closure, A.LocalStorageDesignChoice_to_never_closure, A.LocalStorageDesignChoice_to_periodic_closure, A.LocalStorageDesignChoice_change_period_closure, A.Loopout_Loopout_closure, A.Loopout_set_dna_sequence_closure, A.Modification_from_json_closure, A.Modification_from_json_closure0, A.Modification_from_json_closure1, A.Modification5Prime_Modification5Prime_closure, A.Modification3Prime_Modification3Prime_closure, A.ModificationInternal_ModificationInternal_closure, A.MouseoverParams_MouseoverParams_closure, A.MouseoverData_MouseoverData_closure, A.Position3D_Position3D_closure, A.PotentialCrossover_PotentialCrossover_closure, A.SelectModeState_add_mode_closure, A.SelectModeState_remove_mode_closure, A.SelectModeState_add_modes_closure, A.SelectModeState_remove_modes_closure, A.SelectModeState_set_modes_closure, A.SelectablesStore_selected_strands_closure, A.SelectablesStore_selected_crossovers_closure, A.SelectablesStore_selected_loopouts_closure, A.SelectablesStore_selected_extensions_closure, A.SelectablesStore_selected_domains_closure, A.SelectablesStore_selected_dna_ends_closure, A.SelectablesStore_selected_dna_ends_on_domains_closure, A.SelectablesStore_selected_dna_ends_on_extensions_closure, A.SelectablesStore_selected_deletions_closure, A.SelectablesStore_selected_insertions_closure, A.SelectablesStore_selected_modifications_closure, A.SelectablesStore_select_closure, A.SelectablesStore_unselect_closure, A.SelectablesStore_clear_closure, A.SelectablesStore_select_all_closure, A.SelectablesStore_toggle_all_closure, A.SelectionBox_SelectionBox_closure, A.SelectionRope_SelectionRope_closure, A.Line_Line_closure, A.Strand_Strand_closure, A.Strand__finalizeBuilder_closure, A.Strand__finalizeBuilder_closure0, A.Strand__finalizeBuilder_closure1, A.Strand__finalizeBuilder_closure2, A.Strand__rebuild_substrands_with_new_fields_based_on_strand_closure, A.Strand__rebuild_domain_with_new_fields_based_on_strand_closure, A.Strand__rebuild_loopout_with_new_fields_based_on_strand_closure, A.Strand__rebuild_extension_with_new_fields_based_on_strand_closure, A.Strand__rebuild_substrands_with_new_dna_sequences_based_on_strand_closure, A.Strand__at_least_one_substrand_has_dna_sequence_closure, A.Strand_remove_dna_sequence_closure, A.Strand_set_dna_sequence_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure, A.Strand__net_ins_del_length_increase_from_5p_to_closure0, A.Strand_from_json_closure, A.Strand_from_json_closure0, A.Strand_from_json_closure1, A.StrandCreation_StrandCreation_closure, A.StrandsMove_StrandsMove_closure, A.UndoRedo_UndoRedo_closure, A.UndoRedoItem_UndoRedoItem_closure, A.VendorFields_VendorFields_closure, A.VendorFields_from_json_closure, A.are_all_close_closure, A.add_if_not_null_closure, A.get_text_file_content_closure, A.get_binary_file_content_closure, A.wc_closure, A.App_setup_warning_before_unload_closure, A.App_setup_save_design_to_localStorage_before_unload_closure, A.App_setup_view_closure, A.setup_undo_redo_keyboard_listeners_closure, A.setup_save_open_dna_file_keyboard_listeners_closure, A.copy_selected_strands_to_clipboard_image_keyboard_listeners_closure, A.horizontal_reflection_of_strands_closure, A.horizontal_reflection_of_strands_closure0, A.reflect_insertions_closure, A.vertical_reflection_of_strands_closure, A.vertical_reflection_of_strands_closure0, A.find_allowable_offset_closure, A.find_allowable_offset_closure0, A.find_allowable_offset_closure1, A.export_dna_sequences_middleware_closure, A.export_dna_sequences_middleware_closure0, A.export_dna_sequences_middleware_closure1, A.export_dna_closure, A.export_dna_closure0, A.cando_compatible_csv_export_closure, A.get_svg_elements_of_base_pairs_closure, A.make_portable_closure, A._remove_end_elements_if_needed_closure, A._remove_end_elements_if_needed_closure0, A.forbid_create_circular_strand_no_crossovers_middleware_closure, A._first_crossover_addresses_between_helices_closure, A._first_crossover_addresses_between_helices_closure0, A._calculate_rolls_and_positions_closure, A.helix_idxs_change_middleware_closure, A.helix_idxs_change_middleware_closure0, A.start_timer_periodic_design_save_local_storage_closure, A.dialog_closure, A.dialog__closure, A.copy_svg_as_png_closure, A.svg_to_png_data_closure, A.ConnectedAxisArrowsMain_closure, A.ConnectedAxisArrowsSide_closure, A.DesignViewComponent_drag_gesture_in_progress_closure, A.DesignViewComponent_install_drag_handlers_closure, A.DesignViewComponent_install_drag_handlers_closure0, A.DesignViewComponent_install_drag_handlers_closure1, A.DesignViewComponent_install_drag_handlers_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure, A.DesignViewComponent_handle_keyboard_mouse_events_closure0, A.DesignViewComponent_handle_keyboard_mouse_events_closure1, A.DesignViewComponent_handle_keyboard_mouse_events_closure2, A.DesignViewComponent_handle_keyboard_mouse_events_closure3, A.DesignViewComponent_handle_keyboard_mouse_events_closure4, A.DesignViewComponent_handle_keyboard_mouse_events_closure5, A.DesignViewComponent_handle_keyboard_mouse_events_closure6, A.DesignViewComponent_handle_keyboard_mouse_events_closure7, A.DesignViewComponent_handle_keyboard_mouse_events_closure8, A.paste_strands_manually_closure, A.paste_strands_auto_closure, A.ConnectedDesignContextMenu_closure, A.context_menu_to_ul_closure, A.ConnectedDesignDialogForm_closure, A.DesignDialogFormComponent_getDerivedStateFromProps_closure, A.DesignDialogFormComponent_render_closure, A.DesignDialogFormComponent_dialog_for_closure, A.DesignDialogFormComponent_dialog_for__closure6, A.DesignDialogFormComponent_dialog_for__closure7, A.DesignDialogFormComponent_dialog_for_closure0, A.DesignDialogFormComponent_dialog_for__closure5, A.DesignDialogFormComponent_dialog_for_closure1, A.DesignDialogFormComponent_dialog_for__closure4, A.DesignDialogFormComponent_dialog_for_closure2, A.DesignDialogFormComponent_dialog_for__closure3, A.DesignDialogFormComponent_dialog_for_closure3, A.DesignDialogFormComponent_dialog_for__closure2, A.DesignDialogFormComponent_dialog_for_closure4, A.DesignDialogFormComponent_dialog_for__closure1, A.DesignDialogFormComponent_dialog_for_closure5, A.DesignDialogFormComponent_dialog_for__closure0, A.DesignDialogFormComponent_dialog_for_closure6, A.DesignDialogFormComponent_dialog_for__closure, A.ConnectedDesignFooter_closure, A.ConnectedLoadingDialog_closure, A.ConnectedDesignMain_closure, A.ConnectedDesignMainDomainsMoving_closure, A.DesignMainHelixComponent_render_closure, A.DesignMainHelixComponent_render_closure0, A.DesignMainHelixComponent_render_closure1, A.DesignMainHelixComponent_render_closure2, A.DesignMainHelixComponent_render_closure3, A.DesignMainHelixComponent_render_closure4, A.DesignMainPotentialVerticalCrossoverComponent_render_closure, A.DesignMainSliceBarComponent_render_closure, A.DesignMainStrandComponent_reflect_closure, A.DesignMainStrandComponent_context_menu_strand_closure1, A.DesignMainStrandComponent_context_menu_strand_closure2, A.DesignMainStrandComponent_context_menu_strand_closure4, A.DesignMainStrandComponent_context_menu_strand__closure3, A.DesignMainStrandComponent_context_menu_strand__closure2, A.DesignMainStrandComponent_context_menu_strand__closure1, A.DesignMainStrandComponent_context_menu_strand__closure0, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_scale_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_custom_scale_value_closure, A.DesignMainStrandComponent_custom_purification_value_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure, A.DesignMainStrandComponent_select_purification_index_for_multiple_strands_closure0, A.DesignMainStrandComponent_select_plate_number_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure, A.DesignMainStrandComponent_ask_for_assign_scale_purification_fields_closure0, A.DesignMainStrandComponent_ask_for_domain_names_closure, A.ask_for_label_closure, A.batch_if_multiple_selected_closure, A.get_selected_domains_closure, A.get_selected_domains_closure0, A.scaffold_set_strand_action_creator_closure, A.remove_dna_strand_action_creator_closure, A.name_set_strand_action_creator_closure, A.label_set_strand_action_creator_closure, A.DesignMainStrandCrossoverComponent_render_closure, A.DesignMainStrandCrossoverComponent_render_closure0, A.DesignMainStrandCrossoverComponent_render_closure1, A.DesignMainStrandCrossoverComponent_render_closure2, A.DesignMainStrandDeletionComponent_render_closure, A.DesignMainStrandDeletionComponent_render_closure0, A.DesignMainStrandDeletionComponent_render_closure1, A.DesignMainStrandDeletionComponent_render_closure2, A.DesignMainDomainComponent_render_closure, A.DesignMainDomainComponent_render_closure0, A.DesignMainDomainComponent_render_closure1, A.DesignMainExtensionComponent_convert_extensions_to_bound_domains_closure, A.DesignMainExtensionComponent_ask_for_extension_name_closure, A.DesignMainExtensionComponent_context_menu_extension__closure0, A.DesignMainExtensionComponent_context_menu_extension__closure, A.DesignMainStrandInsertionComponent_render_closure, A.DesignMainStrandInsertionComponent_render_closure0, A.DesignMainStrandInsertionComponent__insertion_background_closure, A.DesignMainLoopoutComponent_render_closure, A.DesignMainLoopoutComponent_render_closure0, A.DesignMainLoopoutComponent_render_closure1, A.DesignMainLoopoutComponent_render_closure2, A.DesignMainLoopoutComponent_context_menu_loopout__closure0, A.DesignMainLoopoutComponent_context_menu_loopout__closure, A.DesignMainLoopoutComponent_ask_for_loopout_name_closure, A.DesignMainStrandModificationComponent_render_closure, A.DesignMainStrandModificationComponent_render_closure0, A.edit_modification_closure, A.edit_modification_closure0, A.edit_modification_closure1, A.ConnectedDesignMainStrands_closure, A.DesignMainStrandsComponent_render_closure, A.ConnectedDesignMainStrandsMoving_closure, A.ConnectedDesignSide_closure, A.DesignSideHelixComponent_render_closure, A.DesignSideHelixComponent_render_closure0, A.ConnectedEditAndSelectModes_closure, A.EditAndSelectModesComponent_render_closure, A.EditModeComponent__button_for_choice_closure, A.parse_major_ticks_and_check_validity_closure, A.parse_major_ticks_and_check_validity_closure0, A.parse_major_ticks_and_check_validity_closure1, A.parse_major_tick_distances_and_check_validity_closure, A.parse_helix_idxs_and_check_validity_closure, A.ConnectedHelixGroupMoving_closure, A.HelixGroupMovingComponent_render_closure, A.ConnectedMenu_closure, A.MenuComponent_no_grid_is_none_closure, A.MenuComponent_file_menu_closure, A.MenuComponent_file_menu_closure0, A.MenuComponent_file_menu_closure1, A.MenuComponent_file_menu_closure2, A.MenuComponent_file_menu_closure3, A.MenuComponent_file_menu_closure4, A.MenuComponent_file_menu_closure5, A.MenuComponent_file_menu_closure6, A.MenuComponent_file_menu_closure7, A.MenuComponent_file_menu_save_design_local_storage_options_closure, A.MenuComponent_file_menu_save_design_local_storage_options_closure0, A.MenuComponent_file_menu_save_design_local_storage_options_closure1, A.MenuComponent_file_menu_save_design_local_storage_options_closure2, A.MenuComponent_file_menu_save_design_local_storage_options_closure3, A.MenuComponent_edit_menu_closure, A.MenuComponent_edit_menu_closure0, A.MenuComponent_edit_menu_closure1, A.MenuComponent_edit_menu_closure2, A.MenuComponent_edit_menu_closure3, A.MenuComponent_edit_menu_closure4, A.MenuComponent_undo_dropdowns_closure, A.MenuComponent_redo_dropdowns_closure, A.MenuComponent_undo_or_redo_dropdown_closure, A.MenuComponent_edit_menu_copy_paste_closure, A.MenuComponent_edit_menu_copy_paste_closure0, A.MenuComponent_edit_menu_copy_paste_closure1, A.MenuComponent_edit_menu_copy_paste_closure2, A.MenuComponent_edit_menu_copy_paste_closure3, A.MenuComponent_edit_menu_copy_paste_closure4, A.MenuComponent_edit_menu_copy_paste_closure5, A.MenuComponent_edit_menu_copy_paste_closure6, A.MenuComponent_edit_menu_copy_paste_closure7, A.MenuComponent_edit_menu_helix_rolls_closure, A.MenuComponent_edit_menu_helix_rolls_closure0, A.MenuComponent_edit_menu_helix_rolls_closure1, A.MenuComponent_edit_menu_helix_rolls_closure2, A.MenuComponent_edit_menu_helix_rolls_closure3, A.MenuComponent_view_menu_autofit_closure, A.MenuComponent_view_menu_autofit_closure0, A.MenuComponent_view_menu_warnings_closure, A.MenuComponent_view_menu_warnings_closure0, A.MenuComponent_view_menu_warnings_closure1, A.MenuComponent_view_menu_warnings_closure2, A.MenuComponent_view_menu_warnings_closure3, A.MenuComponent_view_menu_show_labels_closure, A.MenuComponent_view_menu_show_labels_closure0, A.MenuComponent_view_menu_show_labels_closure1, A.MenuComponent_view_menu_show_labels_closure2, A.MenuComponent_view_menu_show_labels_closure3, A.MenuComponent_view_menu_show_labels_closure4, A.MenuComponent_view_menu_show_labels_closure5, A.MenuComponent_view_menu_show_labels_closure6, A.MenuComponent_view_menu_strands_closure, A.MenuComponent_view_menu_strands_closure0, A.MenuComponent_view_menu_strands_closure1, A.MenuComponent_view_menu_mods_closure, A.MenuComponent_view_menu_mods_closure0, A.MenuComponent_view_menu_mods_closure1, A.MenuComponent_view_menu_helices_closure, A.MenuComponent_view_menu_helices_closure0, A.MenuComponent_view_menu_helices_closure1, A.MenuComponent_view_menu_helices_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure, A.MenuComponent_view_menu_display_major_ticks_options_closure0, A.MenuComponent_view_menu_display_major_ticks_options_closure1, A.MenuComponent_view_menu_display_major_ticks_options_closure2, A.MenuComponent_view_menu_display_major_ticks_options_closure3, A.MenuComponent_view_menu_display_major_ticks_options_closure4, A.MenuComponent_view_menu_base_pairs_closure, A.MenuComponent_view_menu_base_pairs_closure0, A.MenuComponent_view_menu_base_pairs_closure1, A.MenuComponent_view_menu_base_pairs_closure2, A.MenuComponent_view_menu_dna_closure, A.MenuComponent_view_menu_dna_closure0, A.MenuComponent_view_menu_show_oxview_closure, A.MenuComponent_view_menu_zoom_speed_closure, A.MenuComponent_view_menu_misc_closure, A.MenuComponent_view_menu_misc_closure0, A.MenuComponent_view_menu_misc_closure1, A.MenuComponent_view_menu_misc_closure2, A.MenuComponent_view_menu_misc_closure3, A.MenuComponent_view_menu_misc_closure4, A.MenuComponent_view_menu_misc_closure5, A.MenuComponent_export_menu_closure, A.MenuComponent_export_menu_closure0, A.MenuComponent_export_menu_closure1, A.MenuComponent_export_menu_closure2, A.MenuComponent_export_menu_closure3, A.MenuComponent_export_menu_closure4, A.MenuComponent_export_menu_closure5, A.MenuComponent_export_menu_closure6, A.MenuComponent_export_menu_closure7, A.MenuComponent_export_menu_closure8, A.MenuComponent_export_menu_closure9, A.MenuComponent_export_menu_closure10, A.MenuComponent_export_menu_closure11, A.MenuComponent_help_menu_closure, A.request_load_file_from_file_chooser_closure, A.request_load_file_from_file_chooser_closure0, A.MenuFormFileComponent_render_closure, A.MenuNumberComponent_render_closure, A.ConnectedSideMenu_closure, A.SideMenuComponent_groups_menu_closure, A.SideMenuComponent_groups_menu_closure0, A.SideMenuComponent_groups_menu_closure1, A.SideMenuComponent_groups_menu_closure2, A.SideMenuComponent_groups_menu_closure3, A.SideMenuComponent_groups_menu_closure4, A.SideMenuComponent_grid_menu_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group_closure, A.SideMenuComponent_ask_new_helix_indices_for_current_group__closure, A.ConnectedPotentialCrossoverView_closure, A.PotentialExtensionsViewComponent_render_closure, A.SelectModeComponent_render_closure, A.SelectModeComponent_render_closure0, A._listen_for_mouse_moves_closure, A.ConnectedStrandOrSubstrandColorPicker_closure, A.StrandOrSubstrandColorPickerComponent_color_set_strand_action_creator_closure, A.StrandOrSubstrandColorPickerComponent_batch_if_multiple_selected_strands_closure, A.setup_file_drag_and_drop_listener_closure, A.setup_file_drag_and_drop_listener_closure0, A.setup_file_drag_and_drop_listener__closure, A.setup_file_drag_and_drop_listener__closure0, A.setup_file_drag_and_drop_listener__closure1, A.Highlighter$__closure, A.Highlighter$___closure, A.Highlighter$__closure0, A.Highlighter__collateLines_closure, A.Highlighter__collateLines_closure1, A.Highlighter__collateLines__closure, A.Highlighter_highlight_closure, A.OdsDecoder__parseContent_closure, A.OdsDecoder__parseStyles_closure, A.OdsDecoder__parseTable_closure, A.OdsDecoder__parseTable_closure0, A.OdsDecoder__parseRow_closure, A.OdsDecoder__parseRow_closure0, A.OdsDecoder__readCell_closure, A.cellCoordsFromCellId_closure, A.XlsxDecoder_insertRow_closure, A.XlsxDecoder_insertRow_closure0, A.XlsxDecoder_insertRow__closure, A.XlsxDecoder__parseRelations_closure, A.XlsxDecoder__parseStyles_closure, A.XlsxDecoder__parseSharedStrings_closure, A.XlsxDecoder__parseSharedString_closure, A.XlsxDecoder__parseContent_closure, A.XlsxDecoder__parseTable_closure, A.XlsxDecoder__parseRow_closure, A.ManagedDisposer_dispose_closure, A.Disposable__addObservableTimerDisposable_closure0, A._asNumericCharacterReferences_closure, A.XmlDeclaration_copy_closure, A.XmlDocument_copy_closure, A.XmlElement_copy_closure, A.XmlElement_copy_closure0, A.createNameMatcher_closure, A.createNameMatcher_closure0, A.createNameMatcher_closure1, A.createNameMatcher_closure2, A.createNameMatcher_closure3, A.XmlNodeList__expandFragment_closure, A.XmlPrettyWriter_visitElement_closure, A._XmlNodeDecoderSink_convertAttributes_closure, A.XmlEventParser_characterData_closure, A.XmlEventParser_startElement_closure, A.XmlEventParser_attribute_closure, A.XmlEventParser_attributeAssignment_closure, A.XmlEventParser_attributeValueDoubleQuote_closure, A.XmlEventParser_attributeValueSingleQuote_closure, A.XmlEventParser_attributeValueNoQuote_closure, A.XmlEventParser_endElement_closure, A.XmlEventParser_comment_closure, A.XmlEventParser_cdata_closure, A.XmlEventParser_declaration_closure, A.XmlEventParser_processing_closure0, A.XmlEventParser_doctype_closure, A.XmlEventParser_doctypeExternalIdSystem_closure, A.XmlEventParser_doctypeExternalIdPublic_closure, A.XmlEventParser_doctypeIntSubset_closure, A.eventParserCache_closure]);
     _inheritMany(A.Closure2Args, [A._CastListBase_sort_closure, A.CastMap_forEach_closure, A.CastMap_removeWhere_closure, A.ConstantMap_map_closure, A.Primitives_functionNoSuchMethod_closure, A.JsLinkedHashMap_addAll_closure, A.initHooks_closure0, A._awaitOnObject_closure0, A._wrapJsFunctionForAsync_closure, A.Future_wait_handleError, A._Future__propagateToListeners_handleWhenCompleteCallback_closure0, A.LinkedHashMap_LinkedHashMap$from_closure, A.MapBase_addAll_closure, A.MapBase_mapToString_closure, A._JsonStringifier_writeMap_closure, A._JsonPrettyPrintMixin_writeMap_closure, A._BigIntImpl_hashCode_combine, A.NoSuchMethodError_toString_closure, A.Uri_parseIPv6Address_error, A.MidiInputMap_keys_closure, A.MidiInputMap_values_closure, A.MidiOutputMap_keys_closure, A.MidiOutputMap_values_closure, A.RtcStatsReport_keys_closure, A.RtcStatsReport_values_closure, A.Storage_keys_closure, A.Storage_values_closure, A._ValidatingTreeSanitizer_sanitizeTree_walk, A._StructuredClone_walk_closure, A._StructuredClone_walk_closure0, A._AcceptStructuredClone_walk_closure, A.convertDartToNative_Dictionary_closure, A.AudioParamMap_keys_closure, A.AudioParamMap_values_closure, A.hashObjects_closure, A.MapBuilder_replace_closure, A.MapBuilder_replace_closure0, A.StandardJsonPlugin__toList_closure0, A.StandardJsonPlugin__toListUsingDiscriminator_closure0, A.CanonicalizedMap_addAll_closure, A.CanonicalizedMap_forEach_closure, A.CanonicalizedMap_map_closure, A.CanonicalizedMap_removeWhere_closure, A.BaseRequest_closure, A.MediaType_toString_closure, A.connect_wrapWithConnect_handleMapStateToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapStateToProps, A.connect_wrapWithConnect_handleMakeMapStateToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapStateToPropsWithOwnProps_handleMakeMapStateToPropsWithOwnPropsFactory, A.connect_wrapWithConnect_handleMapDispatchToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapDispatchToProps, A.connect_wrapWithConnect_handleMakeMapDispatchToPropsWithOwnProps, A.connect_wrapWithConnect_handleMakeMapDispatchToPropsWithOwnProps_handleMakeMapDispatchToPropsWithOwnPropsFactory, A.connect_wrapWithConnect_handleAreOwnPropsEqual, A.connect_wrapWithConnect_handleAreStatePropsEqual, A.connect_wrapWithConnect_handleAreMergedPropsEqual, A.optimizedRanges_closure, A.optimizedRanges_closure0, A.createContext_jsifyCalculateChangedBitsArgs, A.combineReducers_closure, A.convert_crossovers_to_loopouts_reducer_closure, A.loopouts_length_change_reducer_closure, A.remove_linkers_from_strand_closure, A._convert_extensions_to_bound_domains_closure1, A._get_next_helix_idx_closure, A.grid_change_reducer_closure, A.geometry_helix_group_set_reducer_closure, A.helix_idx_change_reducer_closure, A.helix_offset_change_all_with_moving_strands_reducer_map_func, A.helix_offset_change_all_with_moving_strands_reducer_map_func0, A.helix_offset_change_all_reducer_map_func, A.helix_min_offset_set_by_domains_all_reducer_map_func, A.helix_max_offset_set_by_domains_all_reducer_map_func, A.helix_max_offset_set_by_domains_all_same_max_reducer_closure, A.helix_major_tick_distance_change_all_reducer_closure, A.helix_major_ticks_change_all_reducer_closure, A.helix_major_tick_start_change_all_reducer_closure, A.helix_major_tick_periodic_distances_change_all_reducer_closure, A.remove_helices_assuming_no_domains__closure, A.helix_group_change_reducer_closure, A._inline_deletions_insertions_on_helix_closure, A._inline_deletions_insertions_on_helix_closure4, A.insertion_add_reducer_closure, A.nick_reducer_closure5, A.nick_reducer_closure6, A.nick_reducer_closure7, A.nick_reducer_closure9, A.find_end_pairs_to_connect_in_group_closure, A.replace_modifications_with_same_vendor_code__closure, A.BuiltMapValues_map_values_closure, A.Design_helices_in_group_closure, A.Design_address_crossover_pairs_by_helix_idx_closure, A.Design_domain_mismatches_map_closure, A.Design_unpaired_insertion_deletion_map_closure, A.Design_from_json_closure0, A.Design_check_strands_overlap_legally_closure, A.Design_find_overlapping_domains_on_helix_closure, A.Design_find_overlapping_domains_on_helix_closure0, A.assign_default_helices_view_orders_to_groups_closure, A.construct_helix_idx_to_domains_map_closure, A.strands_comparison_function_compare, A.average_angle_closure, A.reflect_insertions_closure0, A.export_dna_sequences_middleware_closure2, A._get_helices_to_process_closure, A.DesignMainComponent_render_closure, A.DesignMainComponent_render_closure0, A.DesignMainComponent_render_closure1, A.DesignMainComponent_render_closure2, A.DesignMainComponent_render_closure3, A.DesignMainComponent_render_closure4, A.set_design_main_domains_moving_props_closure, A.DesignMainPotentialVerticalCrossoversComponent_render_closure, A.DesignMainStrandComponent_render_closure, A.ConnectedEndMoving_closure, A.ConnectedExtensionEndMoving_closure, A.ConnectedPotentialExtensionsView_closure, A.ConnectedSelectionBoxView_closure, A.ConnectedSelectionRopeView_closure, A.StrandOrSubstrandColorPickerComponent_color_set_substrand_action_creator_closure, A.Highlighter__collateLines_closure0, A.SpreadsheetDecoder__isEmptyRow_closure, A.XmlEventParser_processing_closure]);
     _inherit(A.CastList, A._CastListBase);
     _inheritMany(A.MapBase, [A.CastMap, A.JsLinkedHashMap, A._HashMap, A._JsonMap, A._AttributeMap, A._UiProps_MapBase_MapViewMixin, A.JsBackedMap]);
@@ -148770,7 +148839,7 @@
     typeUniverse: {eC: new Map(), tR: {}, eT: {}, tPV: {}, sEA: []},
     mangledGlobalNames: {int: "int", double: "double", num: "num", String: "String", bool: "bool", Null: "Null", List: "List", Object: "Object", Map: "Map", JSObject: "JSObject"},
     mangledNames: {},
-    types: ["~()", "StrandBuilder(StrandBuilder)", "@(SyntheticMouseEvent)", "@(Store<AppState>,@,@(@))", "@(SyntheticFormEvent)", "Future<~>()", "DomainBuilder(DomainBuilder)", "Null(SyntheticFormEvent)", "@()", "HelixBuilder(HelixBuilder)", "bool(Strand)", "bool(Selectable)", "Null()", "@(@)", "DesignBuilder(DesignBuilder)", "bool(Domain)", "bool(int)", "ExtensionBuilder(ExtensionBuilder)", "~(XmlElement)", "Null(SyntheticMouseEvent)", "Null(SyntheticPointerEvent)", "bool(NavigatorProvider)", "bool(Insertion)", "@(num)", "ListBuilder<int>()", "bool(String)", "@(Event)", "HelixGroupBuilder(HelixGroupBuilder)", "Object?(@)", "LoopoutBuilder(LoopoutBuilder)", "String(String)", "~(String,@)", "ListBuilder<Strand>()", "~(MouseEvent)", "~(StrandBuilder)", "Helix(int,Helix)", "AppStateBuilder(AppStateBuilder)", "@(SyntheticPointerEvent)", "~(@)", "MapBuilder<int,int>()", "bool(@)", "~(Event)", "~(@,@)", "StrandsMoveBuilder(StrandsMoveBuilder)", "MapEntry<int,num>(int,Point<double>)", "SelectablesStoreBuilder(SelectablesStoreBuilder)", "int(int,int)", "Parser<String>()", "Null(@)", "int(@)", "Future<~>(SyntheticMouseEvent)", "bool(XmlHasName)", "~(KeyboardEvent)", "bool(Object?,Object?)", "InsertionBuilder(InsertionBuilder)", "Parser<+(String,XmlAttributeType)>()", "AppUIStateStorablesBuilder(AppUIStateStorablesBuilder)", "String(Match)", "~(ProgressEvent)", "bool(Object?)", "int(HelixBuilder)", "LocalStorageDesignChoiceBuilder(LocalStorageDesignChoiceBuilder)", "Parser<@>()", "int(int)", "~(Object?)", "double()", "Null(StrandBuilder)", "SelectModeStateBuilder(SelectModeStateBuilder)", "int(Object?)", "Point<int>(Domain)", "ListBuilder<Domain>()", "AppUIStateBuilder(AppUIStateBuilder)", "AddressBuilder(AddressBuilder)", "bool(int,Helix)", "SelectionRopeBuilder(SelectionRopeBuilder)", "int(Domain,Domain)", "Object?(Object?)", "bool(num,num,num,num)", "int(Helix)", "Helix(@,Helix)", "Null(MapBuilder<String,HelixGroup>)", "UndoRedoBuilder(UndoRedoBuilder)", "Parser<DtdExternalId>()", "MapBuilder<int,BuiltList<int>>()", "MapBuilder<int,Helix>()", "ListBuilder<String>()", "Failure(Failure,Failure)", "int(@,@)", "~(PointerEvent)", "bool(JsMap,JsMap)", "int(DialogRadioBuilder)", "~(Element)", "bool(SetBuilder<Strand>)", "bool(SelectableModification)", "~(String,String)", "@(PointerEvent)", "bool(_Highlight)", "bool(XmlElement)", "~(Object?,Object?)", "Future<@>()", "~(Object,StackTrace)", "String(String,String,String)", "~(~())", "JsMap?()", "SetBuilder<SelectModeChoice>()", "ListBuilder<Strand>(ListBuilder<Strand>)", "bool(Substrand)", "DNAEnd(Domain)", "String(Strand)", "ModificationInternal(StrandBuilder)", "MapBuilder<int,Helix>(MapBuilder<int,Helix>)", "bool(DNAEnd)", "String(int)", "bool(+(Address,Crossover))", "Function?()", "AxisArrowsProps(AppState)", "~(HelixAddBuilder)", "ListBuilder<ContextMenuItem>()", "Null(String?)", "JsMap(@(@),JsMap)", "JsMap(@(@))", "JsMap(Object?,JsMap)", "bool(DialogCheckboxBuilder)", "ListBuilder<DNAEndMove>()", "JsMap(Object?)", "MapEntry<int,double>(int,Point<double>)", "~(List<int>)", "int(Insertion,Insertion)", "Null(@,@)", "bool(NodeValidator)", "ListBuilder<DNAExtensionMove>()", "StrandNameSet(Strand)", "SubstrandNameSet(Domain)", "StrandLabelSet(Strand)", "Future<int>()", "~(int,ModificationInternal)", "SubstrandNameSet(Loopout)", "bool(SetBuilder<int>)", "StrandCreationBuilder(StrandCreationBuilder)", "SetBuilder<EditModeChoice>(SetBuilder<EditModeChoice>)", "bool(SyntheticMouseEvent)", "BuiltList<DialogItem>(BuiltList<DialogItem>)", "Insertion(Insertion)", "CopyInfoBuilder(CopyInfoBuilder)", "int()", "bool(Node)", "MapBuilder<String,HelixGroup>()", "XmlAttribute(XmlAttribute)", "XmlNode(XmlNode)", "int(String?)", "DomainsMoveBuilder(DomainsMoveBuilder)", "SubstrandNameSet(Extension)", "bool(List<Point<double>>,Rectangle<num>)", "ListBuilder<Insertion>()", "+(String,XmlAttributeType)(String,String,String)", "ListBuilder<Selectable>()", "HelixGroup(String,HelixGroup)", "bool(Element,String,String,_Html5NodeValidator)", "0^(0^,0^)<num>", "~(Component2)", "bool(bool,DefaultCrossoverTypeForSettingHelixRollsSet)", "double(double,LoadDnaSequenceImageUri)", "SetBuilder<EditModeChoice>()", "@(String)", "@(FileReader,String)", "SetBuilder<Strand>()", "bool(Modification)", "Box(Helix)", "JsMap(Object?,JsMap)(Object?,JsMap)", "Null(Object,StackTrace)", "SetBuilder<int>(SetBuilder<int>)", "SelectionBoxBuilder(SelectionBoxBuilder)", "~(Symbol0,@)", "JsMap(@(@))(@(@),JsMap)", "JsMap(@(@),JsMap)(@(@),JsMap)", "~(Node,Node?)", "int(Insertion)", "Modification5Prime()", "Modification3Prime()", "ModificationInternal()", "bool(ModificationInternal)", "MapEntry<int,ModificationInternal>(int,ModificationInternal)", "VendorFieldsBuilder(StrandBuilder)", "0&()", "Object?()", "ModificationInternal?(StrandBuilder)", "Function(Function)", "~(SkipUndoBuilder)", "~(UndoBuilder)", "~(RedoBuilder)", "~(BatchActionBuilder)", "~(ThrottledActionFastBuilder)", "~(ThrottledActionNonFastBuilder)", "~(EditModeToggleBuilder)", "~(SelectModeToggleBuilder)", "~(SetAppUIStateStorableBuilder)", "~(ShowDNASetBuilder)", "~(ShowDomainNamesSetBuilder)", "~(ShowStrandNamesSetBuilder)", "~(ShowStrandLabelsSetBuilder)", "~(ShowDomainLabelsSetBuilder)", "~(ShowModificationsSetBuilder)", "~(ModificationFontSizeSetBuilder)", "~(MajorTickOffsetFontSizeSetBuilder)", "~(MajorTickWidthFontSizeSetBuilder)", "~(SetModificationDisplayConnectorBuilder)", "~(ShowMismatchesSetBuilder)", "~(ShowDomainNameMismatchesSetBuilder)", "~(ShowUnpairedInsertionDeletionsSetBuilder)", "~(OxviewShowSetBuilder)", "~(SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixBuilder)", "~(DisplayMajorTicksOffsetsSetBuilder)", "~(SetDisplayMajorTickWidthsAllHelicesBuilder)", "~(SetDisplayMajorTickWidthsBuilder)", "~(SetOnlyDisplaySelectedHelicesBuilder)", "~(LoadDNAFileBuilder)", "~(PrepareToLoadDNAFileBuilder)", "~(NewDesignSetBuilder)", "~(ShowMouseoverDataSetBuilder)", "~(HelixRollSetAtOtherBuilder)", "~(ErrorMessageSetBuilder)", "~(SelectionBoxCreateBuilder)", "~(SelectionBoxSizeChangeBuilder)", "~(SelectionBoxRemoveBuilder)", "~(MouseGridPositionSideUpdateBuilder)", "~(MouseGridPositionSideClearBuilder)", "~(SelectBuilder)", "~(SelectionsClearBuilder)", "~(SelectAllSelectableBuilder)", "~(DeleteAllSelectedBuilder)", "_$$ReduxProviderProps(Map<@,@>)", "~(HelixRemoveBuilder)", "~(HelixSelectBuilder)", "~(HelixSelectionsClearBuilder)", "~(HelixSelectionsAdjustBuilder)", "~(HelixIdxsChangeBuilder)", "~(ExportDNABuilder)", "~(ExportCanDoDNABuilder)", "~(ExportSvgTextSeparatelySetBuilder)", "~(ExportSvg5pEndsSetBuilder)", "~(ExportSvg3pEndsSetBuilder)", "~(ExtensionDisplayLengthAngleSetBuilder)", "~(ExtensionAddBuilder)", "~(ExtensionNumBasesChangeBuilder)", "~(ExtensionsNumBasesChangeBuilder)", "~(LoopoutLengthChangeBuilder)", "~(LoopoutsLengthChangeBuilder)", "~(ConvertCrossoverToLoopoutBuilder)", "~(ConvertCrossoversToLoopoutsBuilder)", "~(ManualPasteInitiateBuilder)", "~(AutoPasteInitiateBuilder)", "~(AssignDNAComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundDomainsBuilder)", "InsertionAddBuilder(InsertionAddBuilder)", "~(InsertionLengthChangeBuilder)", "~(InsertionsLengthChangeBuilder)", "DeletionAddBuilder(DeletionAddBuilder)", "~(InsertionRemoveBuilder)", "~(DeletionRemoveBuilder)", "~(Modifications5PrimeEditBuilder)", "~(Modifications3PrimeEditBuilder)", "~(ModificationsInternalEditBuilder)", "~(StrandOrSubstrandColorPickerHideBuilder)", "~(LoadDnaSequenceImageUriBuilder)", "~(SetIsZoomAboveThresholdBuilder)", "~(SetExportSvgActionDelayedForPngCacheBuilder)", "~(ShowSliceBarSetBuilder)", "~(SliceBarOffsetSetBuilder)", "~(DisablePngCachingDnaSequencesSetBuilder)", "~(RetainStrandColorOnSelectionSetBuilder)", "~(DisplayReverseDNARightSideUpSetBuilder)", "~(AutobreakBuilder)", "~(OxdnaExportBuilder)", "~(OxviewExportBuilder)", "~(ConvertExtensionsToBoundDomainsBuilder)", "MapBuilder<int,BuiltList<String>>()", "_$$ReduxProviderProps(JsBackedMap)", "ListBuilder<Crossover>()", "List<String>()", "String(MapEntry<String,List<String>>)", "String(@)", "ListBuilder<DialogItem>()", "ListBuilder<BuiltList<int>>()", "MapBuilder<int,BuiltMap<int,BuiltList<String>>>()", "String(String?)", "bool(String?)", "List<RangeCharPredicate>(String)", "RangeCharPredicate(String)", "RangeCharPredicate(String,String,String)", "@(@,@)", "RangeCharPredicate(int)", "ListBuilder<Extension>()", "int(RangeCharPredicate,RangeCharPredicate)", "ListBuilder<Loopout>()", "ListBuilder<MouseoverData>()", "ListBuilder<MouseoverParams>()", "ListBuilder<Point<double>>()", "ListBuilder<SelectModeChoice>()", "int(int,RangeCharPredicate)", "ListBuilder<SelectableModification3Prime>()", "ListBuilder<SelectableModification5Prime>()", "ListBuilder<SelectableModificationInternal>()", "ListBuilder<SelectableTrait>()", "bool(Browser)", "ListBuilder<Substrand>()", "MapBuilder<int,ModificationInternal>()", "ListBuilder<UndoableAction>()", "MapBuilder<int,Strand>()", "Browser()", "SetBuilder<int>()", "bool(Set<String>)", "SetBuilder<Selectable>()", "SetBuilder<String>()", "~(ContextMenuItemBuilder)", "~(CopyInfoBuilder)", "~(CrossoverBuilder)", "Helix(HelixBuilder)", "~(DesignBuilder)", "Grid(HelixGroupBuilder)", "int(+(Address,Crossover),+(Address,Crossover))", "~(Domain,ListBuilder<Mismatch>)", "~(Domain,List<Address>)", "Version0(NavigatorProvider)", "Modification()", "int(Domain)", "Geometry(Map<String,@>)", "MapEntry<String,HelixGroup>(String,HelixGroupBuilder)", "String(Domain,Domain,int)", "int(+(int,bool,Domain),+(int,bool,Domain))", "BuiltList<Substrand>(Strand)", "BuiltList<Substrand>(BuiltList<Substrand>)", "bool(OperatingSystem)", "Domain(Substrand)", "int(+(int,Domain,Domain,Strand,Strand))", "List<int>()", "Null(DesignBuilder)", "MapEntry<String,int>(String,HelixGroupBuilder)", "~(DesignSideRotationParamsBuilder)", "~(DesignSideRotationDataBuilder)", "~(DialogBuilder)", "~(DialogIntegerBuilder)", "~(DialogFloatBuilder)", "~(DialogTextBuilder)", "~(DialogTextAreaBuilder)", "~(DialogCheckboxBuilder)", "~(DialogRadioBuilder)", "~(DialogLinkBuilder)", "~(DialogLabelBuilder)", "~(DNAAssignOptionsBuilder)", "~(DNAEndBuilder)", "~(InsertionBuilder)", "~(DomainBuilder)", "@(Insertion)", "Insertion(@)", "OperatingSystem()", "~(DomainsMoveBuilder)", "int(Strand,Strand)", "Object(String)", "~(ExtensionBuilder)", "~(GeometryBuilder)", "double(double)", "GeometryBuilder(GeometryBuilder)", "~(GridPositionBuilder)", "~(HelixGroupBuilder)", "~(HelixBuilder)", "~(HelixGroupMoveBuilder)", "Position3DBuilder(Position3DBuilder)", "~(LocalStorageDesignChoiceBuilder)", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})()", "~(LoopoutBuilder)", "MapBuilder<String,Object?>(Modification5PrimeBuilder)", "MapBuilder<String,Object?>(Modification3PrimeBuilder)", "MapBuilder<String,Object?>(ModificationInternalBuilder)", "~(Modification5PrimeBuilder)", "~(Modification3PrimeBuilder)", "~(ModificationInternalBuilder)", "~(MouseoverParamsBuilder)", "~(MouseoverDataBuilder)", "~(Position3DBuilder)", "~(PotentialCrossoverBuilder)", "@(Object?,Element)()", "SetBuilder<SelectModeChoice>(SelectModeStateBuilder)", "@(@)()", "~(SelectionBoxBuilder)", "~(SelectionRopeBuilder)", "~(LineBuilder)", "MapBuilder<String,Object?>(StrandBuilder)", "~(StrandCreationBuilder)", "~(StrandsMoveBuilder)", "~(UndoRedoBuilder)", "~(UndoRedoItemBuilder)", "~(VendorFieldsBuilder)", "MapBuilder<String,Object?>(VendorFieldsBuilder)", "bool(List<double>)", "ByteBuffer/(HttpRequest)", "double(double,double)", "~(Set<String>)", "int(DNAEnd)", "Null(List<int>)", "String(ExportDNAFormat)", "String(StrandOrder)", "String?(RegExpMatch)", "Element(int)", "~(TextContentElement)", "int(Helix,Helix)", "Component2()", "bool(MapEntry<int,List<int>>)", "String(MapEntry<int,List<int>>)", "bool()", "~(Timer)", "DialogBuilder(DialogBuilder)", "~(List<DialogItem>?)", "Future<Null>(Event)", "_$End3PrimeComponent()", "_$End5PrimeComponent()", "Element(Node)", "_$DesignMainArrowsComponent()", "_$AxisArrowsComponent()", "bool(SvgDragHandler)", "bool(PointerEvent)", "_DummyComponent2()", "@(@,String)", "JsFunction(@)", "DesignContextMenuProps(AppState)", "ExampleDesignsBuilder(ExampleDesignsBuilder)", "_$DesignContextMenuComponent()", "_$DesignContextSubmenuComponent()", "DesignDialogFormProps(AppState)", "JsArray<@>(@)", "MapBuilder<DialogType,BuiltList<DialogItem>>(MapBuilder<DialogType,BuiltList<DialogItem>>)", "JsObject(@)", "0&(String,int?)", "String(DialogTextBuilder)", "String(DialogTextAreaBuilder)", "int(DialogIntegerBuilder)", "double(DialogFloatBuilder)", "int(int,@)", "_$DesignDialogFormComponent()", "DesignFooterProps(AppState)", "_$DesignFooterComponent()", "DesignLoadingDialogProps(AppState)", "_$DesignLoadingDialogComponent()", "DesignMainProps(AppState)", "int(Crossover,Crossover)", "int(Loopout,Loopout)", "_$DesignMainComponent()", "_$DesignMainBasePairLinesComponent()", "_$DesignMainBasePairRectangleComponent()", "_$DesignMainDNAMismatchesComponent()", "_$DesignMainDNASequenceComponent()", "_$DesignMainDNASequencesComponent()", "_$DesignMainDomainMovingComponent()", "_$DesignMainDomainNameMismatchesComponent()", "DesignMainDomainsMovingProps(AppState)", "_$DesignMainDomainsMovingComponent()", "_$DesignMainErrorBoundaryComponent()", "_$DesignMainHelicesComponent()", "IndentingBuiltValueToStringHelper(String)", "ListBuilder<Object>()", "ListMultimapBuilder<Object,Object>()", "_$DesignMainHelixComponent()", "_$DesignMainLoopoutExtensionLengthComponent()", "_$DesignMainLoopoutExtensionLengthsComponent()", "_$DesignMainPotentialVerticalCrossoverComponent()", "_$DesignMainPotentialVerticalCrossoversComponent()", "_$DesignMainSliceBarComponent()", "Domain(Selectable)", "List<ContextMenuItem>(Strand{address!Address,domain!Domain,modification_type:ModificationType})", "MapBuilder<Object,Object>()", "SetBuilder<Object>()", "int(Linker,Linker)", "SetMultimapBuilder<Object,Object>()", "SubstrandLabelSet(Domain)", "SubstrandLabelSet(Substrand)", "BuiltList<Domain>(Strand)", "BuiltList<Domain>(BuiltList<Domain>)", "ScaffoldSet(Strand)", "RemoveDNA(Strand)", "_$DesignMainStrandComponent()", "_$DesignMainStrandAndDomainTextsComponent()", "_$DesignMainStrandCreatingComponent()", "_$DesignMainStrandCrossoverComponent()", "_$DesignMainStrandDeletionComponent()", "_$DesignMainDNAEndComponent()", "EndMovingProps(DNAEndsMove?,EndMovingProps)", "_$EndMovingComponent()", "ExtensionEndMovingProps(DNAExtensionsMove?,ExtensionEndMovingProps)", "_$ExtensionEndMovingComponent()", "_$DesignMainDomainComponent()", "_$DesignMainStrandDomainTextComponent()", "bool(Extension)", "~(Blob?)", "~(@,StackTrace)", "SubstrandLabelSet(Extension)", "_$DesignMainExtensionComponent()", "_$DesignMainStrandExtensionTextComponent()", "_$DesignMainStrandInsertionComponent()", "String(HttpRequest)", "SubstrandLabelSet(Loopout)", "_$DesignMainLoopoutComponent()", "_$DesignMainStrandLoopoutTextComponent()", "DNAEndsMoveBuilder(DNAEndsMoveBuilder)", "_$DesignMainStrandModificationComponent()", "_$DesignMainStrandModificationsComponent()", "_$DesignMainStrandMovingComponent()", "_$DesignMainStrandPathsComponent()", "DesignMainStrandsProps(AppState)", "String(Helix)", "_$DesignMainStrandsComponent()", "DesignMainStrandsMovingProps(AppState)", "_$DesignMainStrandsMovingComponent()", "_$DesignMainUnpairedInsertionDeletionsComponent()", "_$DesignMainWarningStarComponent()", "DesignSideProps(AppState)", "_$DesignSideComponent()", "_$DesignSideHelixComponent()", "_$DesignSidePotentialHelixComponent()", "_$DesignSideRotationComponent()", "_$DesignSideRotationArrowComponent()", "EditAndSelectModesProps(AppState)", "_$EditAndSelectModesComponent()", "_$EditModeComponent()", "HelixGroupMovingProps(HelixGroupMove?)", "_$HelixGroupMovingComponent()", "MenuProps(AppState)", "bool(HelixGroup)", "DNAExtensionsMoveBuilder(DNAExtensionsMoveBuilder)", "Null(@,StackTrace)", "Undo(int)", "Redo(int)", "Future<Response>(Client0)", "~(SyntheticMouseEvent)", "_$MenuComponent()", "_$MenuBooleanComponent()", "_$MenuDropdownItemComponent()", "_$MenuDropdownRightComponent()", "_$MenuFormFileComponent()", "_$MenuNumberComponent()", "SideMenuProps(AppState)", "bool(String,String)", "bool(DialogItem)", "_$SideMenuComponent()", "PotentialCrossoverViewProps(PotentialCrossover?)", "_$PotentialCrossoverViewComponent()", "PotentialExtensionsViewProps(DNAExtensionsMove?,PotentialExtensionsViewProps)", "ReactElement(DNAExtensionMove)", "_$PotentialExtensionsViewComponent()", "_$SelectModeComponent()", "SelectionBoxViewProps(SelectionBox?,SelectionBoxViewProps)", "_$SelectionBoxViewComponent()", "SelectionRopeViewProps(SelectionRope?,SelectionRopeViewProps)", "_$SelectionRopeViewComponent()", "StrandOrSubstrandColorPickerProps(AppState)", "~(JSColor,@)", "StrandOrSubstrandColorSet(Strand)", "StrandOrSubstrandColorSet(Strand,Substrand)", "_$StrandOrSubstrandColorPickerComponent()", "int(String)", "String?()", "int(_Line)", "Null(String,String[Object?])", "Object(_Line)", "Object(_Highlight)", "int(_Highlight,_Highlight)", "List<_Line>(MapEntry<Object,List<_Highlight>>)", "~(MultiStreamController<List<int>>)", "SourceSpanWithContext()", "String(String{color:Object?})", "Future<List<@>>()", "MediaType()", "bool(bool,@)", "Null(Null)", "~(int,@)", "Logger()", "_$ErrorBoundaryComponent()", "bool(XmlNode)", "XmlAttribute(XmlEventAttribute)", "Parser<XmlEvent>()", "Parser<XmlTextEvent>()", "Parser<XmlStartElementEvent>()", "Parser<List<XmlEventAttribute>>()", "Parser<XmlEventAttribute>()", "Object?(@,@)", "Parser<XmlEndElementEvent>()", "Parser<XmlCommentEvent>()", "Parser<XmlCDATAEvent>()", "Parser<XmlDeclarationEvent>()", "Parser<XmlProcessingEvent>()", "Parser<XmlDoctypeEvent>()", "_$RecoverableErrorBoundaryComponent()", "~(Map<@,@>)", "List<String>(ConsumedProps)", "XmlRawTextEvent(String)", "XmlStartElementEvent(String,String,List<XmlEventAttribute>,String,String)", "XmlEventAttribute(String,String,+(String,XmlAttributeType))", "+(String,XmlAttributeType)(String,String,String,+(String,XmlAttributeType))", "HelixGroupMoveBuilder(HelixGroupMoveBuilder)", "+(String,XmlAttributeType)(String)", "XmlEndElementEvent(String,String,String,String)", "XmlCommentEvent(String,String,String)", "XmlCDATAEvent(String,String,String)", "XmlDeclarationEvent(String,List<XmlEventAttribute>,String,String)", "String(String,String)", "XmlProcessingEvent(String,String,String,String)", "XmlDoctypeEvent(String,String,String,DtdExternalId?,String,String?,String,String)", "DtdExternalId(String,String,+(String,XmlAttributeType))", "DtdExternalId(String,String,+(String,XmlAttributeType),String,+(String,XmlAttributeType))", "StrandBuilder(Strand)", "Parser<XmlEvent>(XmlEntityMapping)", "~(XmlEvent)", "Strand(StrandBuilder)", "JsMap(Map<@,@>)", "0^(0^,int)<Function>", "_$$ErrorBoundaryProps([Map<@,@>?])", "_$$RecoverableErrorBoundaryProps([Map<@,@>?])", "UiComponent2BridgeImpl(Component2)", "String(Object?)", "Component2BridgeImpl(Component2)", "int(Object)", "@(Object?,Element)", "Component2(ReactComponent,ComponentStatics2)", "~(SetBuilder<int>)", "bool(Component2,JsMap,JsMap)", "JsMap?(ComponentStatics2,JsMap,JsMap)", "@(Component2,JsMap,JsMap)", "~(Component2,ReactComponent,JsMap,JsMap[@])", "~(Component2,@,ReactErrorInfo)", "JsMap?(ComponentStatics2,@)", "Object?(Component2,JsMap,JsMap,@)", "AppState(AppState,@)", "String?(String?,ErrorMessageSet)", "bool(bool,PotentialCrossoverCreate)", "bool(bool,PotentialCrossoverRemove)", "bool(bool,DNAEndsMoveStart)", "bool(bool,DNAEndsMoveStop)", "bool(bool,DNAExtensionsMoveStart)", "bool(bool,DNAExtensionsMoveStop)", "bool(bool,SliceBarMoveStart)", "bool(bool,SliceBarMoveStop)", "bool(bool,HelixGroupMoveStart)", "bool(bool,HelixGroupMoveStop)", "bool(bool,ConfirmBeforeReplacingDesignSet)", "bool(bool,ShowDNASet)", "bool(bool,LoadingDialogShow)", "@(Store<@>,@,@(@))", "bool(bool,ShowStrandNamesSet)", "bool(bool,ShowStrandLabelsSet)", "bool(bool,ShowDomainNamesSet)", "bool(bool,ShowDomainLabelsSet)", "bool(bool,ShowModificationsSet)", "bool(bool,SetModificationDisplayConnector)", "double(double,ModificationFontSizeSet)", "double(double,ZoomSpeedSet)", "double(double,StrandNameFontSizeSet)", "double(double,DomainNameFontSizeSet)", "double(double,StrandLabelFontSizeSet)", "double(double,DomainLabelFontSizeSet)", "double(double,MajorTickOffsetFontSizeSet)", "double(double,MajorTickWidthFontSizeSet)", "double(double,StrokeWidthSet)", "double(double,CrossoverOpacitySet)", "double(double,CrossoverOpacitySameHelixSet)", "bool(bool,ShowMismatchesSet)", "bool(bool,ShowDomainNameMismatchesSet)", "bool(bool,ShowUnpairedInsertionDeletionsSet)", "bool(bool,InvertYSet)", "bool(bool,DynamicHelixUpdateSet)", "bool(bool,WarnOnExitIfUnsavedSet)", "bool(bool,ShowHelixCirclesMainViewSet)", "bool(bool,ShowHelixComponentsMainViewSet)", "bool(bool,ShowEditMenuToggle)", "bool(bool,ShowGridCoordinatesSideViewSet)", "bool(bool,ShowAxisArrowsSet)", "bool(bool,ShowLoopoutExtensionLengthSet)", "bool(bool,ShowSliceBarSet)", "int?(int?,SliceBarOffsetSet)", "bool(bool,DisablePngCachingDnaSequencesSet)", "bool(bool,RetainStrandColorOnSelectionSet)", "bool(bool,DisplayReverseDNARightSideUpSet)", "bool(bool,DisplayMajorTicksOffsetsSet)", "bool(bool,SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix)", "bool(bool,SetDisplayMajorTickWidthsAllHelices)", "BasePairDisplayType(BasePairDisplayType,BasePairTypeSet)", "bool(bool,ShowBasePairLinesSet)", "bool(bool,ExportBasePairLinesIfOtherStrandNotSelectedSet)", "bool(bool,ShowBasePairLinesWithMismatchesSet)", "bool(bool,ExportSvgTextSeparatelySet)", "bool(bool,ExportSvg5pEndsSet)", "bool(bool,ExportSvg3pEndsSet)", "bool(bool,OxExportOnlySelectedStrandsSet)", "bool(bool,WarnAboutUnassignedDnaAndOxviewOpenSet)", "bool(bool,WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet)", "bool(bool,SetDisplayMajorTickWidths)", "bool(bool,StrandPasteKeepColorSet)", "bool(bool,AutofitSet)", "bool(bool,OxviewShowSet)", "bool(bool,ShowMouseoverDataSet)", "bool(bool,SetOnlyDisplaySelectedHelices)", "~(AppUIStateBuilder)", "DNAAssignOptions(DNAAssignOptions,AssignDNA)", "LocalStorageDesignChoice(LocalStorageDesignChoice,LocalStorageDesignChoiceSet)", "bool(bool,ClearHelixSelectionWhenLoadingNewDesignSet)", "bool(bool,UndoableAction)", "bool(bool,SaveDNAFile)", "ExampleDesigns(ExampleDesigns,ExampleDesignsLoad)", "String(String,AppState,GroupRemove)", "int?(int?,AppState,ShowSliceBarSet)", "int?(int?,AppState,GroupDisplayedChange)", "int?(int?,AppState,GroupRemove)", "int?(int?,AppState,HelixOffsetChange)", "int?(int?,AppState,HelixOffsetChangeAll)", "String(String,GroupDisplayedChange)", "String(String,GroupChange)", "Modification5Prime?(Modification5Prime?,ModificationAdd)", "Modification3Prime?(Modification3Prime?,ModificationAdd)", "ModificationInternal?(ModificationInternal?,ModificationAdd)", "String?(String?,LoadDnaSequenceImageUri)", "MouseoverDataBuilder(MouseoverDataBuilder)", "ExportSvg?(ExportSvg?,SetExportSvgActionDelayedForPngCache)", "bool(bool,SetIsZoomAboveThreshold)", "GridPosition?(GridPosition?,MouseGridPositionSideUpdate)", "GridPosition?(GridPosition?,MouseGridPositionSideClear)", "Point<double>?(Point<double>?,MousePositionSideUpdate)", "Point<double>?(Point<double>?,MousePositionSideClear)", "Strand?(Strand?,StrandOrSubstrandColorPickerShow)", "Strand?(Strand?,StrandOrSubstrandColorPickerHide)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerShow)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerHide)", "bool(bool,SelectionBoxIntersectionRuleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundDomains)", "BuiltList<Strand>(BuiltList<Strand>,RemoveDNA)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNAComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNA)", "int(+(+(int,int),Domain),+(+(int,int),Domain))", "Strand(Strand,ConvertCrossoverToLoopout)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ConvertCrossoversToLoopouts)", "BuiltList<Strand>(BuiltList<Strand>,AppState,LoopoutsLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ExtensionsNumBasesChange)", "Strand(Strand,LoopoutLengthChange)", "Strand(Strand,ExtensionNumBasesChange)", "Strand(Strand,ExtensionDisplayLengthAngleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DeleteAllSelected)", "Design?(Design?,ErrorMessageSet)", "Design?(Design?,AppState,GeometrySet)", "Design?(Design?,NewDesignSet)", "Design?(Design?,AppState,ConvertExtensionsToBoundDomains)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveSetSelectedEnds)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveAdjustOffset)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveStop)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveSetSelectedExtensionEnds)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveAdjustPosition)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveStartSelectedDomains)", "DomainsMove?(DomainsMove?,DomainsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveAdjustAddress)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModeToggle)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModesSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GridChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GeometryHelixGroupSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupAdd)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupRemove)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,AppState,MoveHelicesToGroup)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixIndividualAction)", "Design?(Design?,AppState,HelixIdxsChange)", "Helix(Helix,AppState,HelixOffsetChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandsMoveAdjustAddress)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandCreateAdjustOffset)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,ReplaceStrands)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,SelectionsClear)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixOffsetChangeAll)", "Helix(Helix,AppState,HelixMinOffsetSetByDomains)", "Helix(Helix,AppState,HelixMaxOffsetSetByDomains)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMinOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAllSameMax)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickDistanceChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTicksChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickStartChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickPeriodicDistancesChangeAll)", "Helix(Helix,AppState,HelixMajorTickDistanceChange)", "Helix(Helix,AppState,HelixMajorTickPeriodicDistancesChange)", "Helix(Helix,AppState,HelixMajorTickStartChange)", "Helix(Helix,AppState,HelixMajorTicksChange)", "Helix(Helix,AppState,HelixRollSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixRollSetAtOther)", "Design?(Design?,AppState,HelixAdd)", "Design?(Design?,AppState,HelixRemove)", "Design?(Design?,AppState,HelixRemoveAllSelected)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GridChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,RelaxHelixRolls)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GroupChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixGridPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,MoveHelicesToGroup)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveCreate)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveAdjustTranslation)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveStop)", "Design?(Design?,AppState,HelixGroupMoveCommit)", "Design?(Design?,InlineInsertionsDeletions)", "Strand(Strand,InsertionOrDeletionAction)", "Domain(Domain,InsertionAdd)", "Domain(Domain,InsertionRemove)", "Domain(Domain,DeletionAdd)", "Domain(Domain,DeletionRemove)", "Domain(Domain,InsertionLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,InsertionsLengthChange)", "BuiltList<MouseoverData>(@,MouseoverDataClear)", "BuiltList<MouseoverData>(@,AppState,MouseoverDataUpdate)", "BuiltList<MouseoverData>(BuiltList<MouseoverData>,AppState,HelixRollSetAtOther)", "BuiltList<Strand>(BuiltList<Strand>,AppState,MoveLinker)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Nick)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Ligate)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByMultipleCrossovers)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByCrossover)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverCreate)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverMove)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverRemove)", "SelectablesStore(SelectablesStore,AppState,Select)", "SelectablesStore(SelectablesStore,AppState,SelectAllSelectable)", "SelectablesStore(SelectablesStore,AppState,SelectOrToggleItems)", "SelectablesStore(SelectablesStore,DesignChangingAction)", "SelectablesStore(SelectablesStore,SelectAll)", "SelectablesStore(SelectablesStore,@)", "SelectablesStore(SelectablesStore,AppState,SelectAllStrandsWithSameAsSelected)", "BuiltSet<int>(BuiltSet<int>,AppState,HelixSelectionsAdjust)", "BuiltSet<int>(BuiltSet<int>,HelixSelect)", "BuiltSet<int>(BuiltSet<int>,HelixSelectionsClear)", "BuiltSet<int>(BuiltSet<int>,HelixRemoveAllSelected)", "BuiltSet<int>(BuiltSet<int>,HelixRemove)", "SelectionBox?(SelectionBox?,SelectionBoxCreate)", "SelectionBox?(SelectionBox?,SelectionBoxSizeChange)", "SelectionBox?(SelectionBox?,SelectionBoxRemove)", "SelectionRope?(SelectionRope?,SelectionRopeCreate)", "SelectionRope?(SelectionRope?,SelectionRopeMouseMove)", "SelectionRope?(SelectionRope?,SelectionRopeAddPoint)", "SelectionRope?(SelectionRope?,SelectionRopeRemove)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStart)", "StrandCreation?(StrandCreation?,AppState,StrandCreateAdjustOffset)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStop)", "CopyInfo?(CopyInfo?,AppState,CopySelectedStrands)", "CopyInfo?(CopyInfo?,AppState,ManualPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,AutoPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,StrandsMoveCommit)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStart)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStartSelectedStrands)", "StrandsMove?(StrandsMove?,StrandsMoveStop)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveAdjustAddress)", "int(Point<int>,Point<int>)", "BuiltList<Strand>(BuiltList<Strand>,ReplaceStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandPartAction)", "Strand(Strand,SubstrandNameSet)", "Strand(Strand,SubstrandLabelSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DomainsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAEndsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAExtensionsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandCreateCommit)", "BuiltList<Strand>(BuiltList<Strand>,SingleStrandAction)", "Strand(Strand,VendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsAssign)", "Strand(Strand,ScalePurificationVendorFieldsAssign)", "Strand(Strand,StrandNameSet)", "Strand(Strand,StrandLabelSet)", "Strand(Strand,ExtensionAdd)", "Strand(Strand,ModificationAdd)", "Strand(Strand,ModificationRemove)", "Strand(Strand,ModificationEdit)", "Strand(Strand,ScaffoldSet)", "Strand(Strand,StrandOrSubstrandColorSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications5PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications3PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ModificationsInternalEdit)", "AppState(AppState,Undo)", "AppState(AppState,Redo)", "AppState(AppState,UndoRedoClear)", "AppState(AppState,UndoableAction)", "Grid(String)", "Null(~())", "int(DNAEnd,DNAEnd)", "Element(Element)", "~(bool)", "_$$End3PrimeProps([Map<@,@>?])", "_$$End5PrimeProps([Map<@,@>?])", "_$$AxisArrowsMainProps([Map<@,@>?])", "_$$AxisArrowsSideProps([Map<@,@>?])", "@(MouseEvent)", "_$$DesignContextMenuProps([Map<@,@>?])", "_$$DesignContextSubmenuProps([Map<@,@>?])", "_$$DesignDialogFormProps([Map<@,@>?])", "_$$DesignFooterProps([Map<@,@>?])", "_$$DesignLoadingDialogProps([Map<@,@>?])", "_$$DesignMainProps([Map<@,@>?])", "_$$DesignMainBasePairLinesProps([Map<@,@>?])", "_$$DesignMainBasePairRectangleProps([Map<@,@>?])", "_$$DesignMainDNAMismatchesProps([Map<@,@>?])", "_$$DesignMainDNASequenceProps([Map<@,@>?])", "_$$DesignMainDNASequencesProps([Map<@,@>?])", "_$$DesignMainDomainMovingProps([Map<@,@>?])", "_$$DesignMainDomainNameMismatchesProps([Map<@,@>?])", "_$$DesignMainDomainsMovingProps([Map<@,@>?])", "_$$DesignMainErrorBoundaryProps([Map<@,@>?])", "_$$DesignMainHelicesProps([Map<@,@>?])", "_$$DesignMainHelixProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthsProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoverProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoversProps([Map<@,@>?])", "_$$DesignMainSliceBarProps([Map<@,@>?])", "_$$DesignMainStrandProps([Map<@,@>?])", "_$$DesignMainStrandAndDomainTextsProps([Map<@,@>?])", "_$$DesignMainStrandCreatingProps([Map<@,@>?])", "_$$DesignMainStrandCrossoverProps([Map<@,@>?])", "_$$DesignMainStrandDeletionProps([Map<@,@>?])", "_$$DesignMainDNAEndProps([Map<@,@>?])", "_$$EndMovingProps([Map<@,@>?])", "_$$ExtensionEndMovingProps([Map<@,@>?])", "_$$DesignMainDomainProps([Map<@,@>?])", "_$$DesignMainStrandDomainTextProps([Map<@,@>?])", "_$$DesignMainExtensionProps([Map<@,@>?])", "_$$DesignMainStrandExtensionTextProps([Map<@,@>?])", "_$$DesignMainStrandInsertionProps([Map<@,@>?])", "_$$DesignMainLoopoutProps([Map<@,@>?])", "_$$DesignMainStrandLoopoutTextProps([Map<@,@>?])", "_$$DesignMainStrandModificationProps([Map<@,@>?])", "_$$DesignMainStrandModificationsProps([Map<@,@>?])", "_$$DesignMainStrandMovingProps([Map<@,@>?])", "_$$DesignMainStrandPathsProps([Map<@,@>?])", "_$$DesignMainStrandsProps([Map<@,@>?])", "_$$DesignMainStrandsMovingProps([Map<@,@>?])", "_$$DesignMainUnpairedInsertionDeletionsProps([Map<@,@>?])", "_$$DesignMainWarningStarProps([Map<@,@>?])", "_$$DesignSideProps([Map<@,@>?])", "_$$DesignSideHelixProps([Map<@,@>?])", "_$$DesignSidePotentialHelixProps([Map<@,@>?])", "_$$DesignSideRotationProps([Map<@,@>?])", "_$$DesignSideRotationArrowProps([Map<@,@>?])", "_$$EditAndSelectModesProps([Map<@,@>?])", "_$$EditModeProps([Map<@,@>?])", "_$$HelixGroupMovingProps([Map<@,@>?])", "PotentialCrossoverBuilder(PotentialCrossoverBuilder)", "_$$MenuProps([Map<@,@>?])", "_$$MenuBooleanProps([Map<@,@>?])", "_$$MenuDropdownItemProps([Map<@,@>?])", "_$$MenuDropdownRightProps([Map<@,@>?])", "_$$MenuFormFileProps([Map<@,@>?])", "_$$MenuNumberProps([Map<@,@>?])", "_$$SideMenuProps([Map<@,@>?])", "_$$PotentialCrossoverViewProps([Map<@,@>?])", "_$$PotentialExtensionsViewProps([Map<@,@>?])", "_$$SelectModeProps([Map<@,@>?])", "_$$SelectionBoxViewProps([Map<@,@>?])", "_$$SelectionRopeViewProps([Map<@,@>?])", "_$$StrandOrSubstrandColorPickerProps([Map<@,@>?])", "bool(Map<@,@>,Map<@,@>)", "~(Object[StackTrace?])", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})", "ContextMenu?(ContextMenu?,ContextMenuShow)", "ContextMenu?(ContextMenu?,ContextMenuHide)", "Dialog?(Dialog?,DialogShow)", "Dialog?(Dialog?,DialogHide)", "SelectModeState(SelectModeState,SelectModeToggle)", "SelectModeState(SelectModeState,SelectModesSet)", "SelectModeState(SelectModeState,SelectModesAdd)", "JsMap(Object?)(Object?,JsMap)", "bool(bool,LoadingDialogHide)"],
+    types: ["~()", "StrandBuilder(StrandBuilder)", "@(SyntheticMouseEvent)", "@(Store<AppState>,@,@(@))", "@(SyntheticFormEvent)", "Future<~>()", "DomainBuilder(DomainBuilder)", "Null(SyntheticFormEvent)", "@()", "HelixBuilder(HelixBuilder)", "bool(Strand)", "bool(Selectable)", "Null()", "@(@)", "DesignBuilder(DesignBuilder)", "bool(Domain)", "bool(int)", "ExtensionBuilder(ExtensionBuilder)", "~(XmlElement)", "Null(SyntheticMouseEvent)", "Null(SyntheticPointerEvent)", "bool(NavigatorProvider)", "bool(Insertion)", "@(num)", "ListBuilder<int>()", "bool(String)", "@(Event)", "HelixGroupBuilder(HelixGroupBuilder)", "Object?(@)", "LoopoutBuilder(LoopoutBuilder)", "String(String)", "~(String,@)", "ListBuilder<Strand>()", "~(MouseEvent)", "~(StrandBuilder)", "Helix(int,Helix)", "AppStateBuilder(AppStateBuilder)", "@(SyntheticPointerEvent)", "~(@)", "MapBuilder<int,int>()", "bool(@)", "~(Event)", "~(@,@)", "StrandsMoveBuilder(StrandsMoveBuilder)", "MapEntry<int,num>(int,Point<double>)", "SelectablesStoreBuilder(SelectablesStoreBuilder)", "int(int,int)", "Parser<String>()", "Null(@)", "int(@)", "Future<~>(SyntheticMouseEvent)", "bool(XmlHasName)", "~(KeyboardEvent)", "bool(Object?,Object?)", "InsertionBuilder(InsertionBuilder)", "Parser<+(String,XmlAttributeType)>()", "AppUIStateStorablesBuilder(AppUIStateStorablesBuilder)", "String(Match)", "~(ProgressEvent)", "bool(Object?)", "int(HelixBuilder)", "LocalStorageDesignChoiceBuilder(LocalStorageDesignChoiceBuilder)", "Parser<@>()", "int(int)", "~(Object?)", "double()", "Null(StrandBuilder)", "SelectModeStateBuilder(SelectModeStateBuilder)", "int(Object?)", "Point<int>(Domain)", "ListBuilder<Domain>()", "AppUIStateBuilder(AppUIStateBuilder)", "AddressBuilder(AddressBuilder)", "bool(int,Helix)", "SelectionRopeBuilder(SelectionRopeBuilder)", "int(Domain,Domain)", "Object?(Object?)", "bool(num,num,num,num)", "int(Helix)", "Helix(@,Helix)", "Null(MapBuilder<String,HelixGroup>)", "UndoRedoBuilder(UndoRedoBuilder)", "Parser<DtdExternalId>()", "MapBuilder<int,BuiltList<int>>()", "MapBuilder<int,Helix>()", "ListBuilder<String>()", "Failure(Failure,Failure)", "int(@,@)", "~(PointerEvent)", "bool(JsMap,JsMap)", "int(DialogRadioBuilder)", "~(Element)", "bool(SetBuilder<Strand>)", "bool(SelectableModification)", "~(String,String)", "@(PointerEvent)", "bool(_Highlight)", "bool(XmlElement)", "~(Object?,Object?)", "Future<@>()", "~(Object,StackTrace)", "String(String,String,String)", "~(~())", "JsMap?()", "SetBuilder<SelectModeChoice>()", "ListBuilder<Strand>(ListBuilder<Strand>)", "bool(Substrand)", "DNAEnd(Domain)", "String(Strand)", "ModificationInternal(StrandBuilder)", "MapBuilder<int,Helix>(MapBuilder<int,Helix>)", "bool(DNAEnd)", "String(int)", "bool(+(Address,Crossover))", "Function?()", "AxisArrowsProps(AppState)", "~(HelixAddBuilder)", "ListBuilder<ContextMenuItem>()", "Null(String?)", "JsMap(@(@),JsMap)", "JsMap(@(@))", "JsMap(Object?,JsMap)", "bool(DialogCheckboxBuilder)", "ListBuilder<DNAEndMove>()", "JsMap(Object?)", "MapEntry<int,double>(int,Point<double>)", "~(List<int>)", "int(Insertion,Insertion)", "Null(@,@)", "bool(NodeValidator)", "ListBuilder<DNAExtensionMove>()", "StrandNameSet(Strand)", "SubstrandNameSet(Domain)", "StrandLabelSet(Strand)", "Future<int>()", "~(int,ModificationInternal)", "SubstrandNameSet(Loopout)", "bool(SetBuilder<int>)", "StrandCreationBuilder(StrandCreationBuilder)", "SetBuilder<EditModeChoice>(SetBuilder<EditModeChoice>)", "bool(SyntheticMouseEvent)", "BuiltList<DialogItem>(BuiltList<DialogItem>)", "Insertion(Insertion)", "CopyInfoBuilder(CopyInfoBuilder)", "int()", "bool(Node)", "MapBuilder<String,HelixGroup>()", "XmlAttribute(XmlAttribute)", "XmlNode(XmlNode)", "int(String?)", "DomainsMoveBuilder(DomainsMoveBuilder)", "SubstrandNameSet(Extension)", "bool(List<Point<double>>,Rectangle<num>)", "ListBuilder<Insertion>()", "+(String,XmlAttributeType)(String,String,String)", "ListBuilder<Selectable>()", "HelixGroup(String,HelixGroup)", "bool(Element,String,String,_Html5NodeValidator)", "0^(0^,0^)<num>", "~(Component2)", "bool(bool,DefaultCrossoverTypeForSettingHelixRollsSet)", "double(double,LoadDnaSequenceImageUri)", "SetBuilder<EditModeChoice>()", "@(String)", "@(FileReader,String)", "SetBuilder<Strand>()", "bool(Modification)", "Box(Helix)", "JsMap(Object?,JsMap)(Object?,JsMap)", "Null(Object,StackTrace)", "SetBuilder<int>(SetBuilder<int>)", "SelectionBoxBuilder(SelectionBoxBuilder)", "~(Symbol0,@)", "JsMap(@(@))(@(@),JsMap)", "JsMap(@(@),JsMap)(@(@),JsMap)", "~(Node,Node?)", "int(Insertion)", "Modification5Prime()", "Modification3Prime()", "ModificationInternal()", "bool(ModificationInternal)", "MapEntry<int,ModificationInternal>(int,ModificationInternal)", "VendorFieldsBuilder(StrandBuilder)", "0&()", "Object?()", "ModificationInternal?(StrandBuilder)", "Function(Function)", "~(SkipUndoBuilder)", "~(UndoBuilder)", "~(RedoBuilder)", "~(BatchActionBuilder)", "~(ThrottledActionFastBuilder)", "~(ThrottledActionNonFastBuilder)", "~(EditModeToggleBuilder)", "~(SelectModeToggleBuilder)", "~(SetAppUIStateStorableBuilder)", "~(ShowDNASetBuilder)", "~(ShowDomainNamesSetBuilder)", "~(ShowStrandNamesSetBuilder)", "~(ShowStrandLabelsSetBuilder)", "~(ShowDomainLabelsSetBuilder)", "~(ShowModificationsSetBuilder)", "~(ModificationFontSizeSetBuilder)", "~(MajorTickOffsetFontSizeSetBuilder)", "~(MajorTickWidthFontSizeSetBuilder)", "~(SetModificationDisplayConnectorBuilder)", "~(ShowMismatchesSetBuilder)", "~(ShowDomainNameMismatchesSetBuilder)", "~(ShowUnpairedInsertionDeletionsSetBuilder)", "~(OxviewShowSetBuilder)", "~(SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixBuilder)", "~(DisplayMajorTicksOffsetsSetBuilder)", "~(SetDisplayMajorTickWidthsAllHelicesBuilder)", "~(SetDisplayMajorTickWidthsBuilder)", "~(SetOnlyDisplaySelectedHelicesBuilder)", "~(LoadDNAFileBuilder)", "~(PrepareToLoadDNAFileBuilder)", "~(NewDesignSetBuilder)", "~(ShowMouseoverDataSetBuilder)", "~(HelixRollSetAtOtherBuilder)", "~(ErrorMessageSetBuilder)", "~(SelectionBoxCreateBuilder)", "~(SelectionBoxSizeChangeBuilder)", "~(SelectionBoxRemoveBuilder)", "~(MouseGridPositionSideUpdateBuilder)", "~(MouseGridPositionSideClearBuilder)", "~(SelectBuilder)", "~(SelectionsClearBuilder)", "~(SelectAllSelectableBuilder)", "~(DeleteAllSelectedBuilder)", "_$$ReduxProviderProps(Map<@,@>)", "~(HelixRemoveBuilder)", "~(HelixSelectBuilder)", "~(HelixSelectionsClearBuilder)", "~(HelixSelectionsAdjustBuilder)", "~(HelixIdxsChangeBuilder)", "~(ExportDNABuilder)", "~(ExportCanDoDNABuilder)", "~(ExportSvgTextSeparatelySetBuilder)", "~(ExportSvg5pEndsSetBuilder)", "~(ExportSvg3pEndsSetBuilder)", "~(ExtensionDisplayLengthAngleSetBuilder)", "~(ExtensionAddBuilder)", "~(ExtensionNumBasesChangeBuilder)", "~(ExtensionsNumBasesChangeBuilder)", "~(LoopoutLengthChangeBuilder)", "~(LoopoutsLengthChangeBuilder)", "~(ConvertCrossoverToLoopoutBuilder)", "~(ConvertCrossoversToLoopoutsBuilder)", "~(ManualPasteInitiateBuilder)", "~(AutoPasteInitiateBuilder)", "~(AssignDNAComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundStrandsBuilder)", "~(AssignDomainNameComplementFromBoundDomainsBuilder)", "InsertionAddBuilder(InsertionAddBuilder)", "~(InsertionLengthChangeBuilder)", "~(InsertionsLengthChangeBuilder)", "DeletionAddBuilder(DeletionAddBuilder)", "~(InsertionRemoveBuilder)", "~(DeletionRemoveBuilder)", "~(Modifications5PrimeEditBuilder)", "~(Modifications3PrimeEditBuilder)", "~(ModificationsInternalEditBuilder)", "~(StrandOrSubstrandColorPickerHideBuilder)", "~(LoadDnaSequenceImageUriBuilder)", "~(SetIsZoomAboveThresholdBuilder)", "~(SetExportSvgActionDelayedForPngCacheBuilder)", "~(ShowSliceBarSetBuilder)", "~(SliceBarOffsetSetBuilder)", "~(DisablePngCachingDnaSequencesSetBuilder)", "~(RetainStrandColorOnSelectionSetBuilder)", "~(DisplayReverseDNARightSideUpSetBuilder)", "~(AutobreakBuilder)", "~(OxdnaExportBuilder)", "~(OxviewExportBuilder)", "~(ConvertExtensionsToBoundDomainsBuilder)", "MapBuilder<int,BuiltList<String>>()", "_$$ReduxProviderProps(JsBackedMap)", "ListBuilder<Crossover>()", "List<String>()", "String(MapEntry<String,List<String>>)", "String(@)", "ListBuilder<DialogItem>()", "ListBuilder<BuiltList<int>>()", "MapBuilder<int,BuiltMap<int,BuiltList<String>>>()", "String(String?)", "bool(String?)", "List<RangeCharPredicate>(String)", "RangeCharPredicate(String)", "RangeCharPredicate(String,String,String)", "@(@,@)", "RangeCharPredicate(int)", "ListBuilder<Extension>()", "int(RangeCharPredicate,RangeCharPredicate)", "ListBuilder<Loopout>()", "ListBuilder<MouseoverData>()", "ListBuilder<MouseoverParams>()", "ListBuilder<Point<double>>()", "ListBuilder<SelectModeChoice>()", "int(int,RangeCharPredicate)", "ListBuilder<SelectableModification3Prime>()", "ListBuilder<SelectableModification5Prime>()", "ListBuilder<SelectableModificationInternal>()", "ListBuilder<SelectableTrait>()", "bool(Browser)", "ListBuilder<Substrand>()", "MapBuilder<int,ModificationInternal>()", "ListBuilder<UndoableAction>()", "MapBuilder<int,Strand>()", "Browser()", "SetBuilder<int>()", "bool(Set<String>)", "SetBuilder<Selectable>()", "SetBuilder<String>()", "~(ContextMenuItemBuilder)", "~(CopyInfoBuilder)", "~(CrossoverBuilder)", "Helix(HelixBuilder)", "~(DesignBuilder)", "Grid(HelixGroupBuilder)", "int(+(Address,Crossover),+(Address,Crossover))", "~(Domain,ListBuilder<Mismatch>)", "~(Domain,List<Address>)", "Version0(NavigatorProvider)", "Modification()", "int(Domain)", "Geometry(Map<String,@>)", "MapEntry<String,HelixGroup>(String,HelixGroupBuilder)", "String(Domain,Domain,int)", "int(+(int,bool,Domain),+(int,bool,Domain))", "BuiltList<Substrand>(Strand)", "BuiltList<Substrand>(BuiltList<Substrand>)", "bool(OperatingSystem)", "Domain(Substrand)", "int(+(int,Domain,Domain,Strand,Strand))", "List<int>()", "Null(DesignBuilder)", "MapEntry<String,int>(String,HelixGroupBuilder)", "~(DesignSideRotationParamsBuilder)", "~(DesignSideRotationDataBuilder)", "~(DialogBuilder)", "~(DialogIntegerBuilder)", "~(DialogFloatBuilder)", "~(DialogTextBuilder)", "~(DialogTextAreaBuilder)", "~(DialogCheckboxBuilder)", "~(DialogRadioBuilder)", "~(DialogLinkBuilder)", "~(DialogLabelBuilder)", "~(DNAAssignOptionsBuilder)", "~(DNAEndBuilder)", "~(InsertionBuilder)", "~(DomainBuilder)", "@(Insertion)", "Insertion(@)", "OperatingSystem()", "~(DomainsMoveBuilder)", "int(Strand,Strand)", "Object(String)", "~(ExtensionBuilder)", "~(GeometryBuilder)", "double(double)", "GeometryBuilder(GeometryBuilder)", "~(GridPositionBuilder)", "~(HelixGroupBuilder)", "~(HelixBuilder)", "~(HelixGroupMoveBuilder)", "Position3DBuilder(Position3DBuilder)", "~(LocalStorageDesignChoiceBuilder)", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})()", "~(LoopoutBuilder)", "MapBuilder<String,Object?>(Modification5PrimeBuilder)", "MapBuilder<String,Object?>(Modification3PrimeBuilder)", "MapBuilder<String,Object?>(ModificationInternalBuilder)", "~(Modification5PrimeBuilder)", "~(Modification3PrimeBuilder)", "~(ModificationInternalBuilder)", "~(MouseoverParamsBuilder)", "~(MouseoverDataBuilder)", "~(Position3DBuilder)", "~(PotentialCrossoverBuilder)", "@(Object?,Element)()", "SetBuilder<SelectModeChoice>(SelectModeStateBuilder)", "@(@)()", "~(SelectionBoxBuilder)", "~(SelectionRopeBuilder)", "~(LineBuilder)", "MapBuilder<String,Object?>(StrandBuilder)", "~(StrandCreationBuilder)", "~(StrandsMoveBuilder)", "~(UndoRedoBuilder)", "~(UndoRedoItemBuilder)", "~(VendorFieldsBuilder)", "MapBuilder<String,Object?>(VendorFieldsBuilder)", "bool(List<double>)", "ByteBuffer/(HttpRequest)", "double(double,double)", "~(Set<String>)", "int(DNAEnd)", "Null(List<int>)", "String(ExportDNAFormat)", "String(StrandOrder)", "String?(RegExpMatch)", "Element(int)", "~(TextContentElement)", "int(Helix,Helix)", "Component2()", "bool(MapEntry<int,List<int>>)", "String(MapEntry<int,List<int>>)", "bool()", "~(Timer)", "DialogBuilder(DialogBuilder)", "~(List<DialogItem>?)", "Future<Null>(Event)", "_$End3PrimeComponent()", "_$End5PrimeComponent()", "Element(Node)", "_$DesignMainArrowsComponent()", "_$AxisArrowsComponent()", "bool(SvgDragHandler)", "bool(PointerEvent)", "_DummyComponent2()", "@(@,String)", "JsFunction(@)", "DesignContextMenuProps(AppState)", "ExampleDesignsBuilder(ExampleDesignsBuilder)", "_$DesignContextMenuComponent()", "_$DesignContextSubmenuComponent()", "DesignDialogFormProps(AppState)", "JsArray<@>(@)", "MapBuilder<DialogType,BuiltList<DialogItem>>(MapBuilder<DialogType,BuiltList<DialogItem>>)", "JsObject(@)", "0&(String,int?)", "String(DialogTextBuilder)", "String(DialogTextAreaBuilder)", "int(DialogIntegerBuilder)", "double(DialogFloatBuilder)", "int(int,@)", "_$DesignDialogFormComponent()", "DesignFooterProps(AppState)", "_$DesignFooterComponent()", "DesignLoadingDialogProps(AppState)", "_$DesignLoadingDialogComponent()", "DesignMainProps(AppState)", "int(Crossover,Crossover)", "int(Loopout,Loopout)", "_$DesignMainComponent()", "_$DesignMainBasePairLinesComponent()", "_$DesignMainBasePairRectangleComponent()", "_$DesignMainDNAMismatchesComponent()", "_$DesignMainDNASequenceComponent()", "_$DesignMainDNASequencesComponent()", "_$DesignMainDomainMovingComponent()", "_$DesignMainDomainNameMismatchesComponent()", "DesignMainDomainsMovingProps(AppState)", "_$DesignMainDomainsMovingComponent()", "_$DesignMainErrorBoundaryComponent()", "_$DesignMainHelicesComponent()", "IndentingBuiltValueToStringHelper(String)", "ListBuilder<Object>()", "ListMultimapBuilder<Object,Object>()", "_$DesignMainHelixComponent()", "_$DesignMainLoopoutExtensionLengthComponent()", "_$DesignMainLoopoutExtensionLengthsComponent()", "_$DesignMainPotentialVerticalCrossoverComponent()", "_$DesignMainPotentialVerticalCrossoversComponent()", "_$DesignMainSliceBarComponent()", "Domain(Selectable)", "List<ContextMenuItem>(Strand{address!Address,domain!Domain,modification_type:ModificationType})", "MapBuilder<Object,Object>()", "SetBuilder<Object>()", "int(Linker,Linker)", "SetMultimapBuilder<Object,Object>()", "SubstrandLabelSet(Domain)", "SubstrandLabelSet(Substrand)", "BuiltList<Domain>(Strand)", "BuiltList<Domain>(BuiltList<Domain>)", "ScaffoldSet(Strand)", "RemoveDNA(Strand)", "_$DesignMainStrandComponent()", "_$DesignMainStrandAndDomainTextsComponent()", "_$DesignMainStrandCreatingComponent()", "_$DesignMainStrandCrossoverComponent()", "_$DesignMainStrandDeletionComponent()", "_$DesignMainDNAEndComponent()", "EndMovingProps(DNAEndsMove?,EndMovingProps)", "_$EndMovingComponent()", "ExtensionEndMovingProps(DNAExtensionsMove?,ExtensionEndMovingProps)", "_$ExtensionEndMovingComponent()", "_$DesignMainDomainComponent()", "_$DesignMainStrandDomainTextComponent()", "bool(Extension)", "~(Blob?)", "~(@,StackTrace)", "SubstrandLabelSet(Extension)", "_$DesignMainExtensionComponent()", "_$DesignMainStrandExtensionTextComponent()", "_$DesignMainStrandInsertionComponent()", "String(HttpRequest)", "SubstrandLabelSet(Loopout)", "_$DesignMainLoopoutComponent()", "_$DesignMainStrandLoopoutTextComponent()", "DNAEndsMoveBuilder(DNAEndsMoveBuilder)", "_$DesignMainStrandModificationComponent()", "_$DesignMainStrandModificationsComponent()", "_$DesignMainStrandMovingComponent()", "_$DesignMainStrandPathsComponent()", "DesignMainStrandsProps(AppState)", "String(Helix)", "_$DesignMainStrandsComponent()", "DesignMainStrandsMovingProps(AppState)", "_$DesignMainStrandsMovingComponent()", "_$DesignMainUnpairedInsertionDeletionsComponent()", "_$DesignMainWarningStarComponent()", "DesignSideProps(AppState)", "_$DesignSideComponent()", "_$DesignSideHelixComponent()", "_$DesignSidePotentialHelixComponent()", "_$DesignSideRotationComponent()", "_$DesignSideRotationArrowComponent()", "EditAndSelectModesProps(AppState)", "_$EditAndSelectModesComponent()", "_$EditModeComponent()", "HelixGroupMovingProps(HelixGroupMove?)", "_$HelixGroupMovingComponent()", "MenuProps(AppState)", "bool(HelixGroup)", "DNAExtensionsMoveBuilder(DNAExtensionsMoveBuilder)", "Null(@,StackTrace)", "Undo(int)", "Redo(int)", "Future<Response>(Client0)", "~(SyntheticMouseEvent)", "_$MenuComponent()", "_$MenuBooleanComponent()", "_$MenuDropdownItemComponent()", "_$MenuDropdownRightComponent()", "_$MenuFormFileComponent()", "_$MenuNumberComponent()", "SideMenuProps(AppState)", "bool(String,String)", "bool(DialogItem)", "_$SideMenuComponent()", "PotentialCrossoverViewProps(PotentialCrossover?)", "_$PotentialCrossoverViewComponent()", "PotentialExtensionsViewProps(DNAExtensionsMove?,PotentialExtensionsViewProps)", "ReactElement(DNAExtensionMove)", "_$PotentialExtensionsViewComponent()", "_$SelectModeComponent()", "SelectionBoxViewProps(SelectionBox?,SelectionBoxViewProps)", "_$SelectionBoxViewComponent()", "Null(Event)", "SelectionRopeViewProps(SelectionRope?,SelectionRopeViewProps)", "_$SelectionRopeViewComponent()", "StrandOrSubstrandColorPickerProps(AppState)", "~(JSColor,@)", "StrandOrSubstrandColorSet(Strand)", "StrandOrSubstrandColorSet(Strand,Substrand)", "_$StrandOrSubstrandColorPickerComponent()", "int(String)", "String?()", "int(_Line)", "Null(String,String[Object?])", "Object(_Line)", "Object(_Highlight)", "int(_Highlight,_Highlight)", "List<_Line>(MapEntry<Object,List<_Highlight>>)", "~(MultiStreamController<List<int>>)", "SourceSpanWithContext()", "String(String{color:Object?})", "Future<List<@>>()", "MediaType()", "bool(bool,@)", "Null(Null)", "~(int,@)", "Logger()", "_$ErrorBoundaryComponent()", "bool(XmlNode)", "XmlAttribute(XmlEventAttribute)", "Parser<XmlEvent>()", "Parser<XmlTextEvent>()", "Parser<XmlStartElementEvent>()", "Parser<List<XmlEventAttribute>>()", "Parser<XmlEventAttribute>()", "Object?(@,@)", "Parser<XmlEndElementEvent>()", "Parser<XmlCommentEvent>()", "Parser<XmlCDATAEvent>()", "Parser<XmlDeclarationEvent>()", "Parser<XmlProcessingEvent>()", "Parser<XmlDoctypeEvent>()", "_$RecoverableErrorBoundaryComponent()", "~(Map<@,@>)", "List<String>(ConsumedProps)", "XmlRawTextEvent(String)", "XmlStartElementEvent(String,String,List<XmlEventAttribute>,String,String)", "XmlEventAttribute(String,String,+(String,XmlAttributeType))", "+(String,XmlAttributeType)(String,String,String,+(String,XmlAttributeType))", "HelixGroupMoveBuilder(HelixGroupMoveBuilder)", "+(String,XmlAttributeType)(String)", "XmlEndElementEvent(String,String,String,String)", "XmlCommentEvent(String,String,String)", "XmlCDATAEvent(String,String,String)", "XmlDeclarationEvent(String,List<XmlEventAttribute>,String,String)", "String(String,String)", "XmlProcessingEvent(String,String,String,String)", "XmlDoctypeEvent(String,String,String,DtdExternalId?,String,String?,String,String)", "DtdExternalId(String,String,+(String,XmlAttributeType))", "DtdExternalId(String,String,+(String,XmlAttributeType),String,+(String,XmlAttributeType))", "StrandBuilder(Strand)", "Parser<XmlEvent>(XmlEntityMapping)", "~(XmlEvent)", "Strand(StrandBuilder)", "JsMap(Map<@,@>)", "0^(0^,int)<Function>", "_$$ErrorBoundaryProps([Map<@,@>?])", "_$$RecoverableErrorBoundaryProps([Map<@,@>?])", "UiComponent2BridgeImpl(Component2)", "String(Object?)", "Component2BridgeImpl(Component2)", "int(Object)", "@(Object?,Element)", "Component2(ReactComponent,ComponentStatics2)", "~(SetBuilder<int>)", "bool(Component2,JsMap,JsMap)", "JsMap?(ComponentStatics2,JsMap,JsMap)", "@(Component2,JsMap,JsMap)", "~(Component2,ReactComponent,JsMap,JsMap[@])", "~(Component2,@,ReactErrorInfo)", "JsMap?(ComponentStatics2,@)", "Object?(Component2,JsMap,JsMap,@)", "AppState(AppState,@)", "String?(String?,ErrorMessageSet)", "bool(bool,PotentialCrossoverCreate)", "bool(bool,PotentialCrossoverRemove)", "bool(bool,DNAEndsMoveStart)", "bool(bool,DNAEndsMoveStop)", "bool(bool,DNAExtensionsMoveStart)", "bool(bool,DNAExtensionsMoveStop)", "bool(bool,SliceBarMoveStart)", "bool(bool,SliceBarMoveStop)", "bool(bool,HelixGroupMoveStart)", "bool(bool,HelixGroupMoveStop)", "bool(bool,ConfirmBeforeReplacingDesignSet)", "bool(bool,ShowDNASet)", "@(Store<@>,@,@(@))", "bool(bool,LoadingDialogHide)", "bool(bool,ShowStrandNamesSet)", "bool(bool,ShowStrandLabelsSet)", "bool(bool,ShowDomainNamesSet)", "bool(bool,ShowDomainLabelsSet)", "bool(bool,ShowModificationsSet)", "bool(bool,SetModificationDisplayConnector)", "double(double,ModificationFontSizeSet)", "double(double,ZoomSpeedSet)", "double(double,StrandNameFontSizeSet)", "double(double,DomainNameFontSizeSet)", "double(double,StrandLabelFontSizeSet)", "double(double,DomainLabelFontSizeSet)", "double(double,MajorTickOffsetFontSizeSet)", "double(double,MajorTickWidthFontSizeSet)", "double(double,StrokeWidthSet)", "double(double,CrossoverOpacitySet)", "double(double,CrossoverOpacitySameHelixSet)", "bool(bool,ShowMismatchesSet)", "bool(bool,ShowDomainNameMismatchesSet)", "bool(bool,ShowUnpairedInsertionDeletionsSet)", "bool(bool,InvertYSet)", "bool(bool,DynamicHelixUpdateSet)", "bool(bool,WarnOnExitIfUnsavedSet)", "bool(bool,ShowHelixCirclesMainViewSet)", "bool(bool,ShowHelixComponentsMainViewSet)", "bool(bool,ShowEditMenuToggle)", "bool(bool,ShowGridCoordinatesSideViewSet)", "bool(bool,ShowAxisArrowsSet)", "bool(bool,ShowLoopoutExtensionLengthSet)", "bool(bool,ShowSliceBarSet)", "int?(int?,SliceBarOffsetSet)", "bool(bool,DisablePngCachingDnaSequencesSet)", "bool(bool,RetainStrandColorOnSelectionSet)", "bool(bool,DisplayReverseDNARightSideUpSet)", "bool(bool,DisplayMajorTicksOffsetsSet)", "bool(bool,SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix)", "bool(bool,SetDisplayMajorTickWidthsAllHelices)", "BasePairDisplayType(BasePairDisplayType,BasePairTypeSet)", "bool(bool,ShowBasePairLinesSet)", "bool(bool,ExportBasePairLinesIfOtherStrandNotSelectedSet)", "bool(bool,ShowBasePairLinesWithMismatchesSet)", "bool(bool,ExportSvgTextSeparatelySet)", "bool(bool,ExportSvg5pEndsSet)", "bool(bool,ExportSvg3pEndsSet)", "bool(bool,OxExportOnlySelectedStrandsSet)", "bool(bool,WarnAboutUnassignedDnaAndOxviewOpenSet)", "bool(bool,WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet)", "bool(bool,SetDisplayMajorTickWidths)", "bool(bool,StrandPasteKeepColorSet)", "bool(bool,AutofitSet)", "bool(bool,OxviewShowSet)", "bool(bool,ShowMouseoverDataSet)", "bool(bool,SetOnlyDisplaySelectedHelices)", "~(AppUIStateBuilder)", "DNAAssignOptions(DNAAssignOptions,AssignDNA)", "LocalStorageDesignChoice(LocalStorageDesignChoice,LocalStorageDesignChoiceSet)", "bool(bool,ClearHelixSelectionWhenLoadingNewDesignSet)", "bool(bool,UndoableAction)", "bool(bool,SaveDNAFile)", "ExampleDesigns(ExampleDesigns,ExampleDesignsLoad)", "String(String,AppState,GroupRemove)", "int?(int?,AppState,ShowSliceBarSet)", "int?(int?,AppState,GroupDisplayedChange)", "int?(int?,AppState,GroupRemove)", "int?(int?,AppState,HelixOffsetChange)", "int?(int?,AppState,HelixOffsetChangeAll)", "String(String,GroupDisplayedChange)", "String(String,GroupChange)", "Modification5Prime?(Modification5Prime?,ModificationAdd)", "Modification3Prime?(Modification3Prime?,ModificationAdd)", "ModificationInternal?(ModificationInternal?,ModificationAdd)", "String?(String?,LoadDnaSequenceImageUri)", "MouseoverDataBuilder(MouseoverDataBuilder)", "ExportSvg?(ExportSvg?,SetExportSvgActionDelayedForPngCache)", "bool(bool,SetIsZoomAboveThreshold)", "GridPosition?(GridPosition?,MouseGridPositionSideUpdate)", "GridPosition?(GridPosition?,MouseGridPositionSideClear)", "Point<double>?(Point<double>?,MousePositionSideUpdate)", "Point<double>?(Point<double>?,MousePositionSideClear)", "Strand?(Strand?,StrandOrSubstrandColorPickerShow)", "Strand?(Strand?,StrandOrSubstrandColorPickerHide)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerShow)", "Substrand?(Substrand?,StrandOrSubstrandColorPickerHide)", "bool(bool,SelectionBoxIntersectionRuleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDomainNameComplementFromBoundDomains)", "BuiltList<Strand>(BuiltList<Strand>,RemoveDNA)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNAComplementFromBoundStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,AssignDNA)", "int(+(+(int,int),Domain),+(+(int,int),Domain))", "Strand(Strand,ConvertCrossoverToLoopout)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ConvertCrossoversToLoopouts)", "BuiltList<Strand>(BuiltList<Strand>,AppState,LoopoutsLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ExtensionsNumBasesChange)", "Strand(Strand,LoopoutLengthChange)", "Strand(Strand,ExtensionNumBasesChange)", "Strand(Strand,ExtensionDisplayLengthAngleSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DeleteAllSelected)", "Design?(Design?,ErrorMessageSet)", "Design?(Design?,AppState,GeometrySet)", "Design?(Design?,NewDesignSet)", "Design?(Design?,AppState,ConvertExtensionsToBoundDomains)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveSetSelectedEnds)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveAdjustOffset)", "DNAEndsMove?(DNAEndsMove?,DNAEndsMoveStop)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveSetSelectedExtensionEnds)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveAdjustPosition)", "DNAExtensionsMove?(DNAExtensionsMove?,DNAExtensionsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveStartSelectedDomains)", "DomainsMove?(DomainsMove?,DomainsMoveStop)", "DomainsMove?(DomainsMove?,AppState,DomainsMoveAdjustAddress)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModeToggle)", "BuiltSet<EditModeChoice>(BuiltSet<EditModeChoice>,EditModesSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GridChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GeometryHelixGroupSet)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupAdd)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupRemove)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,GroupChange)", "BuiltMap<String,HelixGroup>(BuiltMap<String,HelixGroup>,AppState,MoveHelicesToGroup)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixIndividualAction)", "Design?(Design?,AppState,HelixIdxsChange)", "Helix(Helix,AppState,HelixOffsetChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandsMoveAdjustAddress)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,StrandCreateAdjustOffset)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,ReplaceStrands)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,SelectionsClear)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixOffsetChangeAll)", "Helix(Helix,AppState,HelixMinOffsetSetByDomains)", "Helix(Helix,AppState,HelixMaxOffsetSetByDomains)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMinOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixMaxOffsetSetByDomainsAllSameMax)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickDistanceChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTicksChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickStartChangeAll)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,HelixMajorTickPeriodicDistancesChangeAll)", "Helix(Helix,AppState,HelixMajorTickDistanceChange)", "Helix(Helix,AppState,HelixMajorTickPeriodicDistancesChange)", "Helix(Helix,AppState,HelixMajorTickStartChange)", "Helix(Helix,AppState,HelixMajorTicksChange)", "Helix(Helix,AppState,HelixRollSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixRollSetAtOther)", "Design?(Design?,AppState,HelixAdd)", "Design?(Design?,AppState,HelixRemove)", "Design?(Design?,AppState,HelixRemoveAllSelected)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GridChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,RelaxHelixRolls)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,GroupChange)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixGridPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,AppState,HelixPositionSet)", "BuiltMap<int,Helix>(BuiltMap<int,Helix>,MoveHelicesToGroup)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveCreate)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveAdjustTranslation)", "HelixGroupMove?(HelixGroupMove?,HelixGroupMoveStop)", "Design?(Design?,AppState,HelixGroupMoveCommit)", "Design?(Design?,InlineInsertionsDeletions)", "Strand(Strand,InsertionOrDeletionAction)", "Domain(Domain,InsertionAdd)", "Domain(Domain,InsertionRemove)", "Domain(Domain,DeletionAdd)", "Domain(Domain,DeletionRemove)", "Domain(Domain,InsertionLengthChange)", "BuiltList<Strand>(BuiltList<Strand>,AppState,InsertionsLengthChange)", "BuiltList<MouseoverData>(@,MouseoverDataClear)", "BuiltList<MouseoverData>(@,AppState,MouseoverDataUpdate)", "BuiltList<MouseoverData>(BuiltList<MouseoverData>,AppState,HelixRollSetAtOther)", "BuiltList<Strand>(BuiltList<Strand>,AppState,MoveLinker)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Nick)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Ligate)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByMultipleCrossovers)", "BuiltList<Strand>(BuiltList<Strand>,AppState,JoinStrandsByCrossover)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverCreate)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverMove)", "PotentialCrossover?(PotentialCrossover?,PotentialCrossoverRemove)", "SelectablesStore(SelectablesStore,AppState,Select)", "SelectablesStore(SelectablesStore,AppState,SelectAllSelectable)", "SelectablesStore(SelectablesStore,AppState,SelectOrToggleItems)", "SelectablesStore(SelectablesStore,DesignChangingAction)", "SelectablesStore(SelectablesStore,SelectAll)", "SelectablesStore(SelectablesStore,@)", "SelectablesStore(SelectablesStore,AppState,SelectAllStrandsWithSameAsSelected)", "BuiltSet<int>(BuiltSet<int>,AppState,HelixSelectionsAdjust)", "BuiltSet<int>(BuiltSet<int>,HelixSelect)", "BuiltSet<int>(BuiltSet<int>,HelixSelectionsClear)", "BuiltSet<int>(BuiltSet<int>,HelixRemoveAllSelected)", "BuiltSet<int>(BuiltSet<int>,HelixRemove)", "SelectionBox?(SelectionBox?,SelectionBoxCreate)", "SelectionBox?(SelectionBox?,SelectionBoxSizeChange)", "SelectionBox?(SelectionBox?,SelectionBoxRemove)", "SelectionRope?(SelectionRope?,SelectionRopeCreate)", "SelectionRope?(SelectionRope?,SelectionRopeMouseMove)", "SelectionRope?(SelectionRope?,SelectionRopeAddPoint)", "SelectionRope?(SelectionRope?,SelectionRopeRemove)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStart)", "StrandCreation?(StrandCreation?,AppState,StrandCreateAdjustOffset)", "StrandCreation?(StrandCreation?,AppState,StrandCreateStop)", "CopyInfo?(CopyInfo?,AppState,CopySelectedStrands)", "CopyInfo?(CopyInfo?,AppState,ManualPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,AutoPasteInitiate)", "CopyInfo?(CopyInfo?,AppState,StrandsMoveCommit)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStart)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveStartSelectedStrands)", "StrandsMove?(StrandsMove?,StrandsMoveStop)", "StrandsMove?(StrandsMove?,AppState,StrandsMoveAdjustAddress)", "int(Point<int>,Point<int>)", "BuiltList<Strand>(BuiltList<Strand>,ReplaceStrands)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandPartAction)", "Strand(Strand,SubstrandNameSet)", "Strand(Strand,SubstrandLabelSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DomainsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAEndsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,DNAExtensionsMoveCommit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,StrandCreateCommit)", "BuiltList<Strand>(BuiltList<Strand>,SingleStrandAction)", "Strand(Strand,VendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsRemove)", "Strand(Strand,PlateWellVendorFieldsAssign)", "Strand(Strand,ScalePurificationVendorFieldsAssign)", "Strand(Strand,StrandNameSet)", "Strand(Strand,StrandLabelSet)", "Strand(Strand,ExtensionAdd)", "Strand(Strand,ModificationAdd)", "Strand(Strand,ModificationRemove)", "Strand(Strand,ModificationEdit)", "Strand(Strand,ScaffoldSet)", "Strand(Strand,StrandOrSubstrandColorSet)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications5PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,Modifications3PrimeEdit)", "BuiltList<Strand>(BuiltList<Strand>,AppState,ModificationsInternalEdit)", "AppState(AppState,Undo)", "AppState(AppState,Redo)", "AppState(AppState,UndoRedoClear)", "AppState(AppState,UndoableAction)", "Grid(String)", "Null(~())", "int(DNAEnd,DNAEnd)", "Element(Element)", "~(bool)", "_$$End3PrimeProps([Map<@,@>?])", "_$$End5PrimeProps([Map<@,@>?])", "_$$AxisArrowsMainProps([Map<@,@>?])", "_$$AxisArrowsSideProps([Map<@,@>?])", "@(MouseEvent)", "_$$DesignContextMenuProps([Map<@,@>?])", "_$$DesignContextSubmenuProps([Map<@,@>?])", "_$$DesignDialogFormProps([Map<@,@>?])", "_$$DesignFooterProps([Map<@,@>?])", "_$$DesignLoadingDialogProps([Map<@,@>?])", "_$$DesignMainProps([Map<@,@>?])", "_$$DesignMainBasePairLinesProps([Map<@,@>?])", "_$$DesignMainBasePairRectangleProps([Map<@,@>?])", "_$$DesignMainDNAMismatchesProps([Map<@,@>?])", "_$$DesignMainDNASequenceProps([Map<@,@>?])", "_$$DesignMainDNASequencesProps([Map<@,@>?])", "_$$DesignMainDomainMovingProps([Map<@,@>?])", "_$$DesignMainDomainNameMismatchesProps([Map<@,@>?])", "_$$DesignMainDomainsMovingProps([Map<@,@>?])", "_$$DesignMainErrorBoundaryProps([Map<@,@>?])", "_$$DesignMainHelicesProps([Map<@,@>?])", "_$$DesignMainHelixProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthProps([Map<@,@>?])", "_$$DesignMainLoopoutExtensionLengthsProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoverProps([Map<@,@>?])", "_$$DesignMainPotentialVerticalCrossoversProps([Map<@,@>?])", "_$$DesignMainSliceBarProps([Map<@,@>?])", "_$$DesignMainStrandProps([Map<@,@>?])", "_$$DesignMainStrandAndDomainTextsProps([Map<@,@>?])", "_$$DesignMainStrandCreatingProps([Map<@,@>?])", "_$$DesignMainStrandCrossoverProps([Map<@,@>?])", "_$$DesignMainStrandDeletionProps([Map<@,@>?])", "_$$DesignMainDNAEndProps([Map<@,@>?])", "_$$EndMovingProps([Map<@,@>?])", "_$$ExtensionEndMovingProps([Map<@,@>?])", "_$$DesignMainDomainProps([Map<@,@>?])", "_$$DesignMainStrandDomainTextProps([Map<@,@>?])", "_$$DesignMainExtensionProps([Map<@,@>?])", "_$$DesignMainStrandExtensionTextProps([Map<@,@>?])", "_$$DesignMainStrandInsertionProps([Map<@,@>?])", "_$$DesignMainLoopoutProps([Map<@,@>?])", "_$$DesignMainStrandLoopoutTextProps([Map<@,@>?])", "_$$DesignMainStrandModificationProps([Map<@,@>?])", "_$$DesignMainStrandModificationsProps([Map<@,@>?])", "_$$DesignMainStrandMovingProps([Map<@,@>?])", "_$$DesignMainStrandPathsProps([Map<@,@>?])", "_$$DesignMainStrandsProps([Map<@,@>?])", "_$$DesignMainStrandsMovingProps([Map<@,@>?])", "_$$DesignMainUnpairedInsertionDeletionsProps([Map<@,@>?])", "_$$DesignMainWarningStarProps([Map<@,@>?])", "_$$DesignSideProps([Map<@,@>?])", "_$$DesignSideHelixProps([Map<@,@>?])", "_$$DesignSidePotentialHelixProps([Map<@,@>?])", "_$$DesignSideRotationProps([Map<@,@>?])", "_$$DesignSideRotationArrowProps([Map<@,@>?])", "_$$EditAndSelectModesProps([Map<@,@>?])", "_$$EditModeProps([Map<@,@>?])", "_$$HelixGroupMovingProps([Map<@,@>?])", "PotentialCrossoverBuilder(PotentialCrossoverBuilder)", "_$$MenuProps([Map<@,@>?])", "_$$MenuBooleanProps([Map<@,@>?])", "_$$MenuDropdownItemProps([Map<@,@>?])", "_$$MenuDropdownRightProps([Map<@,@>?])", "_$$MenuFormFileProps([Map<@,@>?])", "_$$MenuNumberProps([Map<@,@>?])", "_$$SideMenuProps([Map<@,@>?])", "_$$PotentialCrossoverViewProps([Map<@,@>?])", "_$$PotentialExtensionsViewProps([Map<@,@>?])", "_$$SelectModeProps([Map<@,@>?])", "_$$SelectionBoxViewProps([Map<@,@>?])", "_$$SelectionRopeViewProps([Map<@,@>?])", "_$$StrandOrSubstrandColorPickerProps([Map<@,@>?])", "bool(Map<@,@>,Map<@,@>)", "~(Object[StackTrace?])", "ReactDartComponentFactoryProxy2<Component2>(Component2(){bridgeFactory:Component2Bridge(Component2)?,skipMethods:Iterable<String>})", "ContextMenu?(ContextMenu?,ContextMenuShow)", "ContextMenu?(ContextMenu?,ContextMenuHide)", "Dialog?(Dialog?,DialogShow)", "Dialog?(Dialog?,DialogHide)", "SelectModeState(SelectModeState,SelectModeToggle)", "SelectModeState(SelectModeState,SelectModesSet)", "SelectModeState(SelectModeState,SelectModesAdd)", "JsMap(Object?)(Object?,JsMap)", "bool(bool,LoadingDialogShow)"],
     interceptorsByTag: null,
     leafTags: null,
     arrayRti: Symbol("$ti"),
@@ -153270,7 +153339,7 @@
     $.__app = A._Cell$named("app");
     $.timer = null;
     $._throttled_types = A.LinkedHashMap_LinkedHashMap$_empty(type$.Type, type$.int);
-    $._mouse_down_position = null;
+    $._listening_for_mouse_moves = false;
     $._spreasheetExtensionMap = function() {
       var t1 = type$.String;
       return A.LinkedHashMap_LinkedHashMap$_literal(["ods", "application/vnd.oasis.opendocument.spreadsheet", "xlsx", string$.applic], t1, t1);
@@ -154740,6 +154809,7 @@
     _lazyFinal($, "$SelectModeComponentFactory", "$get$$SelectModeComponentFactory", () => A.registerComponent2(new A.$SelectModeComponentFactory_closure(), A.select_mode0___$SelectMode$closure(), B.Type_SelectModeComponent_dAB, false, null, B.List_XD8));
     _lazy($, "ConnectedSelectionBoxView", "$get$ConnectedSelectionBoxView", () => A.connect(A.app().context_selection_box, false, null, new A.ConnectedSelectionBoxView_closure(), type$.nullable_SelectionBox, type$.SelectionBoxViewProps).call$1(A.selection_box_view___$SelectionBoxView$closure()));
     _lazyFinal($, "$SelectionBoxViewComponentFactory", "$get$$SelectionBoxViewComponentFactory", () => A.registerComponent2(new A.$SelectionBoxViewComponentFactory_closure(), A.selection_box_view___$SelectionBoxView$closure(), B.Type_SelectionBoxViewComponent_b6J, false, null, B.List_XD8));
+    _lazyFinal($, "_click_detector", "$get$_click_detector", () => new A.ClickDetector());
     _lazy($, "ConnectedSelectionRopeView", "$get$ConnectedSelectionRopeView", () => A.connect(A.app().context_selection_rope, false, null, new A.ConnectedSelectionRopeView_closure(), type$.nullable_SelectionRope, type$.SelectionRopeViewProps).call$1(A.selection_rope_view___$SelectionRopeView$closure()));
     _lazyFinal($, "$SelectionRopeViewComponentFactory", "$get$$SelectionRopeViewComponentFactory", () => A.registerComponent2(new A.$SelectionRopeViewComponentFactory_closure(), A.selection_rope_view___$SelectionRopeView$closure(), B.Type_SelectionRopeViewComponent_cbP, false, null, B.List_XD8));
     _lazy($, "ConnectedStrandOrSubstrandColorPicker", "$get$ConnectedStrandOrSubstrandColorPicker", () => A.connect(null, false, new A.ConnectedStrandOrSubstrandColorPicker_closure(), null, type$.AppState, A.findType("StrandOrSubstrandColorPickerProps")).call$1(A.strand_color_picker___$StrandOrSubstrandColorPicker$closure()));
