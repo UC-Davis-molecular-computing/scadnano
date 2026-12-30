@@ -50,7 +50,10 @@ BuiltList<Strand> assign_dna_reducer_complement_from_bound_strands(
     bool strand_changed = false;
     for (var strand_with_dna in state.design.strands_overlapping[strand_to_assign]!) {
       if (strand_with_dna.dna_sequence != null) {
-        String new_dna = compute_dna_complement_from(state.design, strand_to_assign, strand_with_dna, false);
+        bool bound_to_itself = strand_with_dna == strands[strand_to_assign_idx];
+        String new_dna = bound_to_itself
+            ? compute_dna_complement_from_itself(state.design, strand_to_assign)
+            : compute_dna_complement_from(state.design, strand_to_assign, strand_with_dna, false);
         strand_to_assign = strand_to_assign.set_dna_sequence(new_dna);
         strand_changed = true;
       }
@@ -82,10 +85,15 @@ BuiltList<Strand> assign_dna_reducer(BuiltList<Strand> strands, AppState state, 
   if (action.assign_complements) {
     for (int i = 0; i < strands_builder.length; i++) {
       Strand other_strand = strands_builder[i];
-      // note that possibly strand==other_strand; it might bind to itself at some point and we want to
-      // allow a partial assignment to one substrand to automatically assign the complement to the domain.
-      // However, if there are no wildcards in the assigned sequence we can safely skip strand.
-      if (strand == other_strand && !strand.dna_sequence!.contains(constants.DNA_BASE_WILDCARD)) {
+      if (i == strand_idx) {
+        // The strand might bind to itself at some point and we want to allow a partial assignment to one
+        // substrand to automatically assign the complement to the domain bound to it. But this only replaces
+        // wildcards; the assigned bases are kept even if they are mismatches.
+        if (seq.contains(constants.DNA_BASE_WILDCARD) && other_strand.overlaps(other_strand)) {
+          String complement = compute_dna_complement_from(state.design, other_strand, other_strand, false);
+          String new_dna = util.merge_wildcards_favor_first(seq, complement, constants.DNA_BASE_WILDCARD);
+          strands_builder[i] = other_strand.set_dna_sequence(new_dna);
+        }
         continue;
       }
       if (other_strand.overlaps(strand)) {
@@ -131,7 +139,15 @@ int compare_overlap(((int, int), Domain) o1, ((int, int), Domain) o2) {
 /// with an assigned DNA sequence where they overlap. In this case no error checking
 /// about sequence complementarity is done. This can be used to intentionally assign *mismatching*
 /// DNA sequences to :any:`Strand`'s that are bound on a :any:`Helix`.
-String compute_dna_complement_from(Design design, Strand strand_to, Strand strand_from, bool error_on_change) {
+///
+/// If [only_substrand_idx] is given, only that substrand of [strand_to] is assigned.
+String compute_dna_complement_from(
+  Design design,
+  Strand strand_to,
+  Strand strand_from,
+  bool error_on_change, {
+  int? only_substrand_idx,
+}) {
   assert(strand_from.dna_sequence != null);
 
   bool already_assigned = strand_to.dna_sequence != null;
@@ -150,6 +166,9 @@ String compute_dna_complement_from(Design design, Strand strand_to, Strand stran
   }
 
   for (int ss_idx = 0; ss_idx < strand_to.substrands.length; ss_idx++) {
+    if (only_substrand_idx != null && ss_idx != only_substrand_idx) {
+      continue;
+    }
     Substrand substrand_to = strand_to.substrands[ss_idx];
     String substrand_to_dna_sequence = "NO DNA SEQUENCE YET";
     if (substrand_to is Loopout || substrand_to is Extension) {
@@ -256,6 +275,37 @@ String compute_dna_complement_from(Design design, Strand strand_to, Strand stran
     }
   }
   return new_dna_sequence;
+}
+
+/// Returns DNA sequence for [strand], which is bound to itself and has a DNA sequence, that removes mismatches
+/// between its bound domains. Of two bases bound to each other, the one in the domain closer to the 5' end is
+/// kept, and the other becomes its complement (or vice versa if the first is a wildcard).
+String compute_dna_complement_from_itself(Design design, Strand strand) {
+  for (int i = 0; i < strand.substrands.length; i++) {
+    var domain = strand.substrands[i];
+    if (domain is! Domain || !strand.domains.takeWhile((d) => d != domain).any((d) => d.overlaps(domain))) {
+      continue; // not bound to an earlier domain
+    }
+    // hide the DNA of this and later domains, so that this domain is only complemented from earlier domains
+    var earlier = strand.rebuild(
+      (b) => b
+        ..substrands.replace([
+          for (int j = 0; j < strand.substrands.length; j++)
+            j < i
+                ? strand.substrands[j]
+                : strand.substrands[j].set_dna_sequence(
+                    constants.DNA_BASE_WILDCARD * strand.substrands[j].dna_length(),
+                  ),
+        ]),
+    );
+    String new_dna = compute_dna_complement_from(design, strand, earlier, false, only_substrand_idx: i);
+    int start = strand.get_seq_start_idx(strand.substrands[i]);
+    String new_dna_domain = new_dna.substring(start, start + strand.substrands[i].dna_length());
+    strand = strand.rebuild((b) => b..substrands[i] = strand.substrands[i].set_dna_sequence(new_dna_domain));
+  }
+  // now fill in wildcards in earlier domains from later domains
+  String complement = compute_dna_complement_from(design, strand, strand, false);
+  return util.merge_wildcards_favor_first(strand.dna_sequence!, complement, constants.DNA_BASE_WILDCARD);
 }
 
 String merge_sequences_if_necessary(Strand strand, String seq) {
