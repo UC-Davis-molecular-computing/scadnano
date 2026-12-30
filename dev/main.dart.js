@@ -32604,7 +32604,7 @@
       return new A.OxdnaVector(x, y, z);
     },
     convert_design_to_oxdna_system(design, strands_to_export) {
-      var t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, offset, geometry, idx_helix, grid, geometry0, yaw_axis, pitch_axis, roll_axis, normal, position_in_helix_group, strand_domains, ss_idx, domain, ox_strand, seq, t16, step_rot, _0_0, origin, $forward, t17, deletions, insertions, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, index, t30, t31, mod, i, t32, norm, forw, t33, t34, base, sstrand, _1_0, dstrand, prev_nuc, next_nuc, strand_length, unit, len, loopout_idx, loopout_idx0, old_nuc, len0, sstrand0,
+      var t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, i, geometry, idx_helix, grid, geometry0, yaw_axis, pitch_axis, roll_axis, normal, position_in_helix_group, strand_domains, ss_idx, domain, ox_strand, seq, t16, step_rot, _0_0, origin, $forward, t17, deletions, insertions, t18, t19, t20, offset, t21, t22, t23, t24, t25, t26, t27, t28, t29, index, t30, t31, mod, num_rotations, t32, t33, norm, forw, t34, t35, base, sstrand, _1_0, dstrand, prev_nuc, next_nuc, strand_length, unit, len, loopout_idx, loopout_idx0, old_nuc, len0, sstrand0,
         t1 = A._setArrayType([], type$.JSArray_OxdnaStrand),
         t2 = type$.int,
         mod_map = A.LinkedHashMap_LinkedHashMap$_empty(t2, type$.List_int);
@@ -32650,16 +32650,16 @@
         t6 = t3.__js_helper$_current;
         t7 = t5.$index(0, t6);
         t7.toString;
-        for (offset = t7.min_offset + 1, t7 = t7.max_offset; offset < t7; ++offset) {
+        for (t7 = t7.max_offset - t7.min_offset, i = 1; i < t7; ++i) {
           t8 = mod_map.$index(0, t6);
-          if (!(offset >= 0 && offset < t8.length))
-            return A.ioore(t8, offset);
-          t9 = t8[offset];
+          if (!(i < t8.length))
+            return A.ioore(t8, i);
+          t9 = t8[i];
           t10 = mod_map.$index(0, t6);
-          t11 = offset - 1;
-          if (!(t11 >= 0 && t11 < t10.length))
+          t11 = i - 1;
+          if (!(t11 < t10.length))
             return A.ioore(t10, t11);
-          B.JSArray_methods.$indexSet(t8, offset, t9 + t10[t11]);
+          B.JSArray_methods.$indexSet(t8, i, t9 + t10[t11]);
         }
       }
       t3 = A.LinkedHashMap_LinkedHashMap$_empty(t2, type$.Record_3_OxdnaVector_and_OxdnaVector_and_OxdnaVector);
@@ -32751,23 +32751,24 @@
                 if (!(t31 >= 0 && t31 < t30.length))
                   return A.ioore(t30, t31);
                 mod = t30[t31];
+                num_rotations = t31 + mod;
                 if (insertions.containsKey$1(0, offset)) {
                   t30 = insertions.$index(0, offset);
                   t30.toString;
-                  for (t31 = offset + mod - t30, i = 0; i < t30; ++i) {
-                    t32 = t31 + i;
-                    norm = normal.rotate$2(0, step_rot * t32, $forward);
+                  for (t31 = offset + mod - t30, t32 = num_rotations - t30, i = 0; i < t30; ++i) {
+                    t33 = t31 + i;
+                    norm = normal.rotate$2(0, step_rot * (t32 + i), $forward);
                     forw = t16 ? new A.OxdnaVector(t27, t28, t29) : $forward;
                     if (!(index >= 0 && index < t19))
                       return A.ioore(seq, index);
-                    t33 = seq[index];
-                    t34 = $.$get$_OXDNA_ORIGIN();
-                    B.JSArray_methods.add$1(ox_strand.nucleotides, new A.OxdnaNucleotide(new A.OxdnaVector(t24 + t20 * t32 * t23 * 1.173984503404555, t25 + t21 * t32 * t23 * 1.173984503404555, t26 + t22 * t32 * t23 * 1.173984503404555), norm, forw, t33, t34, t34));
+                    t34 = seq[index];
+                    t35 = $.$get$_OXDNA_ORIGIN();
+                    B.JSArray_methods.add$1(ox_strand.nucleotides, new A.OxdnaNucleotide(new A.OxdnaVector(t24 + t20 * t33 * t23 * 1.173984503404555, t25 + t21 * t33 * t23 * 1.173984503404555, t26 + t22 * t33 * t23 * 1.173984503404555), norm, forw, t34, t35, t35));
                     ++index;
                   }
                 }
                 t30 = offset + mod;
-                norm = normal.rotate$2(0, step_rot * t30, $forward);
+                norm = normal.rotate$2(0, step_rot * num_rotations, $forward);
                 forw = t16 ? new A.OxdnaVector(t27, t28, t29) : $forward;
                 if (!(index >= 0 && index < t19))
                   return A.ioore(seq, index);
@@ -32851,7 +32852,7 @@
       return new A.OxdnaSystem(t1);
     },
     _compute_extension_nucleotides(design, geometry, helix_vectors, is_5p, mod_map, strand) {
-      var offset, origin_forward_normal, origin_, $forward, normal, t3, cen, norm, forw, ext, seq, nucs, t4, i, base, t5,
+      var offset, origin_forward_normal, origin_, $forward, normal, t3, mod, cen, norm, forw, ext, seq, nucs, t4, i, base, t5,
         adj_dom = is_5p ? B.JSArray_methods.get$first(strand.get$domains()._list) : B.JSArray_methods.get$last(strand.get$domains()._list),
         t1 = adj_dom.helix,
         t2 = design.helices._map$_map.$index(0, t1);
@@ -32869,9 +32870,9 @@
       t2 = offset - t2.min_offset;
       if (!(t2 >= 0 && t2 < t1.length))
         return A.ioore(t1, t2);
-      t2 = offset + t1[t2];
-      cen = origin_.$add(0, $forward.$mul(0, t2).$mul(0, geometry.rise_per_base_pair).$mul(0, 1.173984503404555));
-      norm = normal.rotate$2(0, -360 / geometry.bases_per_turn * t2, $forward);
+      mod = t1[t2];
+      cen = origin_.$add(0, $forward.$mul(0, offset + mod).$mul(0, geometry.rise_per_base_pair).$mul(0, 1.173984503404555));
+      norm = normal.rotate$2(0, -360 / geometry.bases_per_turn * (t2 + mod), $forward);
       forw = t3 ? $forward.$negate(0) : $forward;
       t1 = strand.substrands._list;
       ext = is_5p ? B.JSArray_methods.get$first(t1) : B.JSArray_methods.get$last(t1);
