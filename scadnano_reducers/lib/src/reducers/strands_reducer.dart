@@ -419,7 +419,7 @@ BuiltList<Strand> strands_dna_ends_move_commit_reducer(
             ..deletions.removeWhere((d) => !moved_domain.deletions.contains(d))
             ..insertions.removeWhere((ins) => !moved_domain.insertions.contains(ins)),
         );
-        strand = strand.rebuild((b) => b..substrands[i] = new_domain);
+        strand = replace_domain_keeping_bases(strand, i, new_domain);
       }
     }
     strands_builder[strand_idx] = strand.initialize();

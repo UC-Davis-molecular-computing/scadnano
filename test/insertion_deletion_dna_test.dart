@@ -210,7 +210,7 @@ main() {
     });
   });
 
-  group('MovingEndsPastInsertionsDeletions', () {
+  group('MovingEndsPreservesDNA', () {
     // moves given ends (as pairs of strand index and whether it is the 5' end) by delta
     AppState move_ends(Design design, List<(int, bool)> ends, int delta) {
       var domains = [for (var (idx, _) in ends) design.strands[idx].domains[0]];
@@ -239,6 +239,40 @@ main() {
       for (var text in ['A', 'B']) ModificationInternal(display_text: text, vendor_code: '/i${text}/'),
     ];
 
+    // from offset 4 to 12 on helix 0, then to helix 1, with modifications at offset 7 and on second domain
+    Design two_domains({required bool forward}) {
+      var maker = forward
+          ? empty_design().draw_strand(0, 4).move(8).cross(1).move(-8)
+          : empty_design().draw_strand(0, 12).move(-8).cross(1).move(8);
+      return maker
+          .with_sequence('ACGTTGCAGGGGGGGG')
+          .with_modification_internal(forward ? 3 : 4, mods[0])
+          .with_modification_internal(10, mods[1])
+          .commit();
+    }
+
+    for (var (forward, delta, seq, idxs) in [
+      (true, -2, '??ACGTTGCAGGGGGGGG', [5, 12]),
+      (true, 2, 'GTTGCAGGGGGGGG', [1, 8]),
+      (false, 2, '??ACGTTGCAGGGGGGGG', [6, 12]),
+      (false, -2, 'GTTGCAGGGGGGGG', [2, 8]),
+    ]) {
+      test('5p_end__forward_${forward}__delta_${delta}', () {
+        var strand = move_ends(two_domains(forward: forward), [(0, true)], delta).design.strands[0];
+        expect(strand.dna_sequence, seq);
+        expect(strand.modifications_int.toMap(), {idxs[0]: mods[0], idxs[1]: mods[1]});
+      });
+
+      test('3p_end__forward_${forward}__delta_${delta}', () {
+        var maker = forward ? empty_design().draw_strand(0, 4).move(8) : empty_design().draw_strand(0, 12).move(-8);
+        var design = maker.with_sequence('ACGTTGCA').with_modification_internal(6, mods[0]).commit();
+        var strand = move_ends(design, [(0, false)], -delta).design.strands[0];
+        bool longer = seq.length > 16;
+        expect(strand.dna_sequence, longer ? 'ACGTTGCA??' : 'ACGTTG');
+        expect(strand.modifications_int.toMap(), longer ? {6: mods[0]} : {}); // removed with its base
+      });
+    }
+
     // issue #1180
     test('both_ends_move_right_past_insertion', () {
       var design = empty_design().draw_strand(0, 4).move(8).with_insertion(6, 1).with_sequence('ACGTACGTA').commit();
@@ -248,7 +282,7 @@ main() {
       expect((domain.start, domain.end), (7, 15));
       expect(domain.insertions, []);
       expect(state.design.strands[1].domains[0].insertions, []);
-      expect(state.design.strands[0].dna_sequence, 'ACGTACGT');
+      expect(state.design.strands[0].dna_sequence, 'ACGTA???');
     });
 
     test('both_ends_move_left_past_deletion', () {
@@ -271,9 +305,8 @@ main() {
           .commit();
       var strand = move_ends(design, [(0, true), (1, true)], 3).design.strands[1];
       expect(strand.domains[0].insertions, []);
-      // the base of the insertion (index 10) is removed; other bases stay at the same distance from the 5' end
-      expect(strand.dna_sequence, 'ACGTACGTAGTACGTA???');
-      expect(strand.modifications_int.toMap(), {6: mods[0], 11: mods[1]});
+      expect(strand.dna_sequence, '???ACGTACGTAGTACGTA');
+      expect(strand.modifications_int.toMap(), {9: mods[0], 14: mods[1]});
     });
 
     test('5p_and_3p_ends_of_bound_strands_move_together_past_deletion', () {
@@ -305,7 +338,7 @@ main() {
           .commit();
       var strand = move_ends(design, [(0, true), (1, false)], 3).design.strands[1];
       expect(strand.dna_sequence, 'AAAAAAAA???CCCCCCCCCTCCCC');
-      expect(strand.modifications_int.toMap(), {19: mods[0]});
+      expect(strand.modifications_int.toMap(), {22: mods[0]});
     });
   });
 }
