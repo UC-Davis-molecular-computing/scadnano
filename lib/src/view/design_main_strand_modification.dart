@@ -274,6 +274,8 @@ Future<void> ask_for_add_modification(
   String initial_display_text = "";
   String initial_vendor_code = "";
   int initial_connector_length = constants.default_modification_connector_length;
+  bool initial_attached_to_base = true;
+  String initial_allowed_bases = 'ACGT';
   // String initial_id = "";
 
   // if there is a last mod of this type, it auto-populates the dialog inputs
@@ -291,9 +293,16 @@ Future<void> ask_for_add_modification(
     throw AssertionError('should be unreachable');
   }
   if (last_mod != null) {
+    // It might have been edited since it was added. Since adding a modification changes all others with the same
+    // vendor code to match it, using the old version here would undo that edit.
+    last_mod = app.state.design.current_version_of_modification(last_mod);
     initial_display_text = last_mod.display_text;
     initial_vendor_code = last_mod.vendor_code;
     initial_connector_length = last_mod.connector_length;
+    if (last_mod is ModificationInternal) {
+      initial_attached_to_base = last_mod.allowed_bases != null;
+      initial_allowed_bases = last_mod.allowed_bases?.join('') ?? initial_allowed_bases;
+    }
   }
 
   items[display_text_idx] = DialogText(
@@ -320,13 +329,13 @@ Future<void> ask_for_add_modification(
 
   items[attached_to_base_idx] = DialogCheckbox(
     label: 'attached to base?',
-    value: true,
+    value: initial_attached_to_base,
     tooltip: tooltip_attached_to_base_checkbox,
   );
 
   items[allowed_bases_idx] = DialogText(
     label: 'allowed bases',
-    value: 'ACGT',
+    value: initial_allowed_bases,
     tooltip: tooltip_allowed_bases_textfield,
   );
 

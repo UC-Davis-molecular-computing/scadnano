@@ -198,4 +198,19 @@ main() {
       expect_same_after_saving(state);
     }
   });
+
+  // used to fill in the dialog for adding a modification
+  test('current_version_of_modification', () {
+    var old = mod5('B');
+    var design = design_with_5p_mods([old, null]);
+    var state = app_state_reducer(
+      app_state_from_design(design),
+      actions.ModificationEdit(strand: design.strands[0], modification: mod5('Bio')),
+    );
+    expect(state.design.current_version_of_modification(old), mod5('Bio'));
+    // not in design with this vendor code and type
+    for (var mod in [mod5('T', code: '/5BioTEG/'), mod3('B', code: '/5Biosg/'), mod_int('B', code: '/5Biosg/')]) {
+      expect(state.design.current_version_of_modification(mod), mod);
+    }
+  });
 }

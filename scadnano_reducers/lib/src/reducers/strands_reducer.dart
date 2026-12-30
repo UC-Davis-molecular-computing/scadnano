@@ -682,15 +682,17 @@ BuiltList<Strand> replace_modifications_with_same_vendor_code(
   for (var strand in strands) {
     var mod_5p = mods_5p[strand.modification_5p?.vendor_code] ?? strand.modification_5p;
     var mod_3p = mods_3p[strand.modification_3p?.vendor_code] ?? strand.modification_3p;
-    var strand_mods_int = strand.modifications_int.map((idx, mod) => MapEntry(idx, mods_int[mod.vendor_code] ?? mod));
     if (mod_5p != strand.modification_5p ||
         mod_3p != strand.modification_3p ||
-        strand_mods_int != strand.modifications_int) {
+        (mods_int.isNotEmpty &&
+            strand.modifications_int.values.any((mod) => (mods_int[mod.vendor_code] ?? mod) != mod))) {
       strand = strand.rebuild(
         (b) => b
           ..modification_5p = mod_5p?.toBuilder()
           ..modification_3p = mod_3p?.toBuilder()
-          ..modifications_int.replace(strand_mods_int),
+          ..modifications_int.replace(
+            strand.modifications_int.toMap().map((idx, mod) => MapEntry(idx, mods_int[mod.vendor_code] ?? mod)),
+          ),
       );
       strand = strand.initialize();
     }
