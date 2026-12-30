@@ -104430,7 +104430,7 @@
       return strand_idx;
     },
     get$helix_to_crossover_addresses() {
-      var t3, t4, t5, t6, t7, t8, domains_on_strand, t9, num_domains, domain_idx, t10, domain_idx_in_substrands, offset, other_helix_idx, _this = this,
+      var t3, t4, t5, t6, t7, t8, substrands, t9, idx, t10, previous_substrand, next_substrand, _this = this,
         t1 = type$.int,
         t2 = A.LinkedHashMap_LinkedHashMap$_empty(t1, type$.List_Address);
       for (t3 = _this.get$helix_idxs()._list, t4 = A._arrayInstanceType(t3), t3 = new J.ArrayIterator(t3, t3.length, t4._eval$1("ArrayIterator<1>")), t5 = type$.JSArray_Address, t4 = t4._precomputed1; t3.moveNext$0();) {
@@ -104448,48 +104448,41 @@
           t8 = _this.__substrand_to_strand;
           t8 = (t8 == null ? _this.__substrand_to_strand = A.Design.prototype.get$substrand_to_strand.call(_this) : t8)._map$_map.$index(0, t7);
           t8.toString;
-          domains_on_strand = t8.__domains;
-          if (domains_on_strand == null)
-            domains_on_strand = t8.__domains = A.Strand.prototype.get$domains.call(t8);
-          t9 = domains_on_strand._list;
-          num_domains = t9.length;
-          domain_idx = B.JSArray_methods.indexOf$2(t9, domains_on_strand.$ti._precomputed1._as(t7), 0);
-          t8 = t8.substrands;
-          t10 = t8._list;
-          domain_idx_in_substrands = B.JSArray_methods.indexOf$2(t10, t8.$ti._precomputed1._as(t7), 0);
-          if (domain_idx > 0) {
-            t8 = domain_idx_in_substrands - 1;
-            if (!(t8 >= 0 && t8 < t10.length))
-              return A.ioore(t10, t8);
-            if (t10[t8].is_domain$0()) {
-              offset = t7.__offset_5p;
-              if (offset == null)
-                offset = t7.__offset_5p = A.Domain.prototype.get$offset_5p.call(t7);
-              t8 = domain_idx - 1;
-              if (!(t8 < t9.length))
-                return A.ioore(t9, t8);
-              other_helix_idx = t9[t8].helix;
-              t8 = t2.$index(0, t5);
-              t8.toString;
-              B.JSArray_methods.add$1(t8, new A._$Address(other_helix_idx, offset, t7.forward));
-            }
+          substrands = t8.substrands;
+          t9 = substrands._list;
+          idx = B.JSArray_methods.indexOf$2(t9, substrands.$ti._precomputed1._as(t7), 0);
+          if (idx > 0) {
+            t10 = idx - 1;
+            if (!(t10 < t9.length))
+              return A.ioore(t9, t10);
+            previous_substrand = t9[t10];
+          } else
+            previous_substrand = t8.circular ? B.JSArray_methods.get$last(t9) : null;
+          t10 = t9.length;
+          if (idx < t10 - 1) {
+            t8 = idx + 1;
+            if (!(t8 >= 0))
+              return A.ioore(t9, t8);
+            next_substrand = t9[t8];
+          } else
+            next_substrand = t8.circular ? B.JSArray_methods.get$first(t9) : null;
+          if (previous_substrand instanceof A._$Domain) {
+            t8 = t2.$index(0, t5);
+            t8.toString;
+            t9 = previous_substrand.helix;
+            t10 = t7.__offset_5p;
+            if (t10 == null)
+              t10 = t7.__offset_5p = A.Domain.prototype.get$offset_5p.call(t7);
+            B.JSArray_methods.add$1(t8, new A._$Address(t9, t10, t7.forward));
           }
-          if (domain_idx < num_domains - 1) {
-            t8 = domain_idx_in_substrands + 1;
-            if (!(t8 >= 0 && t8 < t10.length))
-              return A.ioore(t10, t8);
-            if (t10[t8].is_domain$0()) {
-              offset = t7.__offset_3p;
-              if (offset == null)
-                offset = t7.__offset_3p = A.Domain.prototype.get$offset_3p.call(t7);
-              t8 = domain_idx + 1;
-              if (!(t8 >= 0 && t8 < t9.length))
-                return A.ioore(t9, t8);
-              other_helix_idx = t9[t8].helix;
-              t8 = t2.$index(0, t5);
-              t8.toString;
-              B.JSArray_methods.add$1(t8, new A._$Address(other_helix_idx, offset, t7.forward));
-            }
+          if (next_substrand instanceof A._$Domain) {
+            t8 = t2.$index(0, t5);
+            t8.toString;
+            t9 = next_substrand.helix;
+            t10 = t7.__offset_3p;
+            if (t10 == null)
+              t10 = t7.__offset_3p = A.Domain.prototype.get$offset_3p.call(t7);
+            B.JSArray_methods.add$1(t8, new A._$Address(t9, t10, t7.forward));
           }
         }
       }
