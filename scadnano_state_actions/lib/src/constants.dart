@@ -7,7 +7,7 @@ import 'state/geometry.dart';
 import 'state/grid.dart';
 
 // WARNING: Do not modify line below, except for the version string.
-const String CURRENT_VERSION = "0.22.0";
+const String CURRENT_VERSION = "0.22.1";
 const String INITIAL_VERSION = "0.1.0";
 
 // Older-versions-deploy feature removed 2026-04-14 — the accumulated per-version
@@ -294,7 +294,8 @@ const color_key = 'color';
 const dna_sequence_key = 'sequence';
 const legacy_dna_sequence_keys = ['dna_sequence'];
 const vendor_fields_key = 'vendor_fields';
-const legacy_vendor_fields_keys = ['idt'];
+// 'vendor' was written by the Python package v0.19.0 to v0.22.0 (see issue #1169)
+const legacy_vendor_fields_keys = ['vendor', 'idt'];
 const is_scaffold_key = 'is_scaffold';
 const substrands_key = 'domains';
 const circular_key = 'circular';

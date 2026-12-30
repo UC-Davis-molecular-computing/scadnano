@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:built_collection/built_collection.dart';
 import 'package:color/color.dart';
+import 'package:scadnano_state_actions/src/json_serializable.dart';
 import 'package:scadnano_state_actions/src/state/domain.dart';
 import 'package:scadnano_state_actions/src/state/export_dna_format.dart';
 import 'package:scadnano_state_actions/src/state/export_dna_format_strand_order.dart';
@@ -324,5 +325,62 @@ col major top-left domain start: ABCDEFLHJGIKMNOPQR
     expect(design.strands.length, 1);
     var strand = design.strands[0];
     expect(strand.name, 'staple1 strand level');
+  });
+
+  // Design with one strand, where vendor_json is spliced in as extra JSON key/value pairs of the strand.
+  Design design_with_vendor_json(String vendor_json) {
+    var json_str =
+        '''
+    {
+      "version": "0.22.0",
+      "grid": "square",
+      "helices": [{"grid_position": [0, 0], "max_offset": 16}],
+      "strands": [
+        {
+          "color": "#f74308",
+          $vendor_json,
+          "domains": [{"helix": 0, "forward": true, "start": 0, "end": 8}]
+        }
+      ]
+    }
+    ''';
+    return Design.from_json_str(json_str)!;
+  }
+
+  // "vendor" was written by the Python package v0.19.0 to v0.22.0; "idt" by older versions of both programs.
+  // https://github.com/UC-Davis-molecular-computing/scadnano/issues/1169
+  for (var key in ['vendor_fields', 'vendor', 'idt']) {
+    test('from_json__vendor_fields_read_from_key_${key}__saved_as_vendor_fields', () {
+      var vendor_fields_json = {'scale': '25nm', 'purification': 'STD', 'plate': 'plate1', 'well': 'A1'};
+      var design = design_with_vendor_json('"$key": ${jsonEncode(vendor_fields_json)}');
+
+      var strand = design.strands[0];
+      expect(strand.vendor_fields, isNotNull);
+      expect(strand.vendor_fields!.scale, '25nm');
+      expect(strand.vendor_fields!.purification, 'STD');
+      expect(strand.vendor_fields!.plate, 'plate1');
+      expect(strand.vendor_fields!.well, 'A1');
+      expect(strand.unused_fields.isEmpty, true);
+
+      var strand_json = jsonDecode(json_encode(design))['strands'][0];
+      expect(strand_json['vendor_fields'], vendor_fields_json);
+      expect(strand_json.containsKey('vendor'), false);
+      expect(strand_json.containsKey('idt'), false);
+    });
+  }
+
+  test('from_json__vendor_fields_takes_precedence_over_vendor', () {
+    var design = design_with_vendor_json(
+      '"vendor": {"scale": "100nm", "purification": "HPLC"}, '
+      '"vendor_fields": {"scale": "25nm", "purification": "STD"}',
+    );
+
+    var strand = design.strands[0];
+    expect(strand.vendor_fields!.scale, '25nm');
+    expect(strand.vendor_fields!.purification, 'STD');
+
+    var strand_json = jsonDecode(json_encode(design))['strands'][0];
+    expect(strand_json['vendor_fields'], {'scale': '25nm', 'purification': 'STD'});
+    expect(strand_json.containsKey('vendor'), false);
   });
 }
