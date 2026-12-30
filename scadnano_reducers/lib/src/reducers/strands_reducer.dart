@@ -194,7 +194,18 @@ BuiltList<Strand> strands_move_commit_reducer(
     // even a trivial move can be wanted if we are copying, i.e., user copied strands, deleted them,
     // and wants to paste them back in same position
     var strands_list = strands.toList();
-    for (var strand in action.strands_move.strands_moving) {
+    var strands_moving = action.strands_move.strands_moving;
+    if (action.strands_move.copy) {
+      // strands pasted from another design might have different modifications with the same vendor code
+      strands_moving = replace_modifications_with_same_vendor_code(strands_moving, [
+        for (var strand in strands) ...[
+          if (strand.modification_5p != null) strand.modification_5p!,
+          if (strand.modification_3p != null) strand.modification_3p!,
+          ...strand.modifications_int.values,
+        ],
+      ]);
+    }
+    for (var strand in strands_moving) {
       Strand new_strand = one_strand_strands_move_copy_commit_reducer(state.design, strand, action.strands_move);
       new_strand = new_strand.initialize();
       if (action.strands_move.copy) {
@@ -618,6 +629,15 @@ BuiltList<Strand> strands_single_strand_reducer(BuiltList<Strand> strands, actio
   Strand strand = action.strand;
   int strand_idx = strands.indexOf(strand);
 
+  if (strand_idx < 0 && action is actions.ModificationAdd) {
+    // If several of these are batched, a previous one may have changed a modification on this strand that has the
+    // same vendor code, so that it no longer equals action.strand.
+    strand_idx = strands.indexWhere((s) => s.id == strand.id);
+    if (strand_idx >= 0) {
+      strand = strands[strand_idx];
+    }
+  }
+
   if (strand_idx < 0) {
     return strands;
   }
@@ -627,7 +647,58 @@ BuiltList<Strand> strands_single_strand_reducer(BuiltList<Strand> strands, actio
 
   var strands_builder = strands.toBuilder();
   strands_builder[strand_idx] = strand;
-  return strands_builder.build();
+  strands = strands_builder.build();
+
+  if (action is actions.ModificationAdd) {
+    strands = replace_modifications_with_same_vendor_code(strands, [action.modification]);
+  } else if (action is actions.ModificationEdit) {
+    strands = replace_modifications_with_same_vendor_code(strands, [action.modification]);
+  }
+  return strands;
+}
+
+/// Replaces each modification in [strands] by the one in [new_mods] at the same location (5', 3', or internal) with
+/// the same vendor code, if there is one. A [Design] stores only one modification per location and vendor code
+/// when it is saved, so if they differed, all but one would be lost (issue #1198). If several in [new_mods] have
+/// the same location and vendor code, the first is used, as when saving.
+BuiltList<Strand> replace_modifications_with_same_vendor_code(
+  Iterable<Strand> strands,
+  Iterable<Modification> new_mods,
+) {
+  Map<String, Modification5Prime> mods_5p = {};
+  Map<String, Modification3Prime> mods_3p = {};
+  Map<String, ModificationInternal> mods_int = {};
+  for (var mod in new_mods) {
+    if (mod is Modification5Prime) {
+      mods_5p.putIfAbsent(mod.vendor_code, () => mod);
+    } else if (mod is Modification3Prime) {
+      mods_3p.putIfAbsent(mod.vendor_code, () => mod);
+    } else if (mod is ModificationInternal) {
+      mods_int.putIfAbsent(mod.vendor_code, () => mod);
+    }
+  }
+
+  List<Strand> new_strands = [];
+  for (var strand in strands) {
+    var mod_5p = mods_5p[strand.modification_5p?.vendor_code] ?? strand.modification_5p;
+    var mod_3p = mods_3p[strand.modification_3p?.vendor_code] ?? strand.modification_3p;
+    if (mod_5p != strand.modification_5p ||
+        mod_3p != strand.modification_3p ||
+        (mods_int.isNotEmpty &&
+            strand.modifications_int.values.any((mod) => (mods_int[mod.vendor_code] ?? mod) != mod))) {
+      strand = strand.rebuild(
+        (b) => b
+          ..modification_5p = mod_5p?.toBuilder()
+          ..modification_3p = mod_3p?.toBuilder()
+          ..modifications_int.replace(
+            strand.modifications_int.toMap().map((idx, mod) => MapEntry(idx, mods_int[mod.vendor_code] ?? mod)),
+          ),
+      );
+      strand = strand.initialize();
+    }
+    new_strands.add(strand);
+  }
+  return new_strands.build();
 }
 
 Reducer<Strand> single_strand_reducer = combineReducers([
@@ -808,7 +879,7 @@ BuiltList<Strand> modifications_5p_edit_reducer(
     new_strands[strand_idx] = strand;
   }
 
-  return new_strands.build();
+  return replace_modifications_with_same_vendor_code(new_strands, [action.new_modification]);
 }
 
 BuiltList<Strand> modifications_3p_edit_reducer(
@@ -827,7 +898,7 @@ BuiltList<Strand> modifications_3p_edit_reducer(
     new_strands[strand_idx] = strand;
   }
 
-  return new_strands.build();
+  return replace_modifications_with_same_vendor_code(new_strands, [action.new_modification]);
 }
 
 BuiltList<Strand> modifications_int_edit_reducer(
@@ -863,5 +934,5 @@ BuiltList<Strand> modifications_int_edit_reducer(
     new_strands[strand_idx] = strand;
   }
 
-  return new_strands.build();
+  return replace_modifications_with_same_vendor_code(new_strands, [action.new_modification]);
 }

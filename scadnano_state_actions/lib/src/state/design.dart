@@ -983,6 +983,20 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     }
   }
 
+  /// Returns the modification in this design of the same type (5', 3', or internal) and with the same vendor code as
+  /// [mod], or [mod] itself if there is none.
+  Modification current_version_of_modification(Modification mod) {
+    ModificationType mod_type;
+    if (mod is Modification5Prime) {
+      mod_type = ModificationType.five_prime;
+    } else if (mod is Modification3Prime) {
+      mod_type = ModificationType.three_prime;
+    } else {
+      mod_type = ModificationType.internal;
+    }
+    return _all_modifications(mod_type).firstWhere((m) => m.vendor_code == mod.vendor_code, orElse: () => mod);
+  }
+
   bool has_nondefault_max_offset(Helix helix) {
     int default_max_end = calculate_default_max_offset(strands);
     return helix.max_offset != default_max_end;
