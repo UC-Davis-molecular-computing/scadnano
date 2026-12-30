@@ -837,5 +837,52 @@ main() {
       var exp_ave_angle = 30.0;
       expect(act_ave_angle, closeTo(exp_ave_angle, epsilon));
     });
+
+    // issue #1200
+    test('circular_strand_crossover_from_last_to_first_domain', () {
+      var helices = [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 20, grid: Grid.square)];
+      var design = Design(helices: helices, grid: Grid.square);
+      var linear = design.draw_strand(0, 0).move(16).cross(1).move(-16).commit();
+      var circular = design.draw_strand(0, 0).move(16).cross(1).move(-16).as_circular().commit();
+
+      expect(linear.helix_to_crossover_addresses[0]!, [Address(helix_idx: 1, offset: 15, forward: true)]);
+      expect(circular.helix_to_crossover_addresses[0]!.toSet(), {
+        Address(helix_idx: 1, offset: 0, forward: true),
+        Address(helix_idx: 1, offset: 15, forward: true),
+      });
+      expect(circular.helix_to_crossover_addresses[1]!.toSet(), {
+        Address(helix_idx: 0, offset: 0, forward: false),
+        Address(helix_idx: 0, offset: 15, forward: false),
+      });
+
+      // relaxed rolls should be the same as if the same two crossovers were on two linear strands
+      var two_strands = design.draw_strand(0, 8).move(8).cross(1).move(-8).commit();
+      two_strands = two_strands.draw_strand(1, 8).move(-8).cross(0).move(8).commit();
+      var rolls = [
+        for (var d in [circular, two_strands])
+          [
+            for (var helix in app_state_reducer(
+              app_state_from_design(d),
+              actions.RelaxHelixRolls(only_selected: false),
+            ).design.helices.values)
+              helix.roll,
+          ],
+      ];
+      for (int i = 0; i < 2; i++) {
+        expect(rolls[0][i], closeTo(rolls[1][i], epsilon));
+      }
+    });
+
+    test('circular_strand_with_loopout_and_with_one_domain', () {
+      var helices = [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 20, grid: Grid.square)];
+      var design = Design(helices: helices, grid: Grid.square);
+      var with_loopout = design.draw_strand(0, 0).move(16).loopout(1, 3).move(-16).as_circular().commit();
+      expect(with_loopout.helix_to_crossover_addresses[0]!, [Address(helix_idx: 1, offset: 0, forward: true)]);
+
+      // crossover from helix to itself
+      var one_domain = design.draw_strand(0, 0).move(16).as_circular().commit();
+      expect(one_domain.helix_to_crossover_addresses[0]!.length, 2);
+      expect(one_domain.helix_to_crossover_addresses_disallow_intrahelix[0]!, []);
+    });
   });
 }
