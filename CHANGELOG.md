@@ -5,6 +5,21 @@ This file is generated automatically from the project's
 by [changelog-from-release](https://github.com/rhysd/changelog-from-release).
 Do not edit it manually; edit the release notes instead.
 
+<a id="v0.22.1"></a>
+## [v0.22.1](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v0.22.1) - 2026-12-30
+
+bugfix
+
+## Commits
+
+- 3f31df5c: Merge pull request [#1170](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1170) from UC-Davis-molecular-computing/dev (David Doty)
+- 32bb8052: bumped version to 0.22.1 (David Doty)
+- 59e25274: fixes [#1169](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1169): read vendor fields from .sc files saved by Python package v0.19.0 to v0.22.0, which use the JSON key "vendor" instead of "vendor_fields" (David Doty)
+
+
+[Changes][v0.22.1]
+
+
 <a id="v0.22.0"></a>
 ## [v0.22.0](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v0.22.0) - 2026-12-29
 
@@ -3041,6 +3056,7 @@ See https://github.com/UC-Davis-molecular-computing/scadnano/blob/master/README.
 [Changes][v0.8.0]
 
 
+[v0.22.1]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.22.0...v0.22.1
 [v0.22.0]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.2...v0.22.0
 [v0.21.2]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.1...v0.21.2
 [v0.21.1]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.0...v0.21.1
