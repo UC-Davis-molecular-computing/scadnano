@@ -5,6 +5,85 @@ This file is generated automatically from the project's
 by [changelog-from-release](https://github.com/rhysd/changelog-from-release).
 Do not edit it manually; edit the release notes instead.
 
+<a id="v1.0.0"></a>
+## [v1.0.0](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v1.0.0) - 2026-12-30
+
+Version 1.0.0 changes how several edits behave, so please read the first section if you use them. The file format is unchanged. v0.23.0 was never released, so this contains everything since v0.22.1.
+
+## Behavior changes
+
+### Selecting
+- **A plain click on a strand or domain now selects only that one** ([#1214](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1214)). To add to the selection, use Shift+click or Ctrl+click. Crossovers, loopouts, and ends already worked this way.
+
+### DNA sequences and modifications
+- **Adding, removing, or resizing an insertion or deletion** keeps the DNA sequence and internal modifications of all other bases of the strand. Previously, the DNA after it in the same domain shifted ([#1172](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1172)).
+- **Dragging a 5' or 3' end** keeps the DNA and internal modifications of all remaining bases at their offsets, and new bases are `?`. Previously, dragging a 5' end shifted the DNA along the helix ([#1231](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1231), part of [#1184](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1184)).
+- **Modifications with the same vendor code** and of the same type (5', 3', or internal) are now always the same. Adding or editing one changes all others with that vendor code, and pasted strands use the version in the current design. Previously they could differ until the design was saved, which kept only one of them ([#1198](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1198)).
+- **Assigning DNA to a strand bound to itself**, such as a hairpin, keeps the assigned bases even where they are mismatched. Previously they were replaced by the complement of the strand's other parts. "assign DNA complement from bound strands" now removes such mismatches, keeping the base closer to the 5' end ([#1193](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1193)).
+
+### Relaxing helix rolls
+"Relax helix rolls" gives different rolls for some designs:
+- It now accounts for insertions, deletions, and `min_offset`, so it agrees with "unstrain backbone here". The backbone angles in the tooltips of the side view are fixed in the same way ([#1173](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1173)).
+- It now counts the crossover that closes a circular strand ([#1200](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1200)).
+
+## Bug fixes
+- Moving both ends of a domain at once no longer leaves insertions or deletions outside of the domain ([#1180](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1180)).
+- Moving an end past an insertion or deletion now changes the right domain of a bound strand that has loopouts or extensions ([#1181](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1181)).
+- Exporting to oxDNA or oxView no longer crashes if a helix has nonzero `min_offset`, and the helix roll is now applied at `min_offset` instead of at offset 0 ([#1175](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1175)).
+- Exporting to oxDNA or oxView now places an extension next to the base it is attached to, also if that is the left end of a domain with an insertion or deletion there ([#1236](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1236)).
+- The desktop app's packages, such as `.deb` and `.rpm`, now have the version of the release. Previously it was always 0.1.0 ([#1235](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1235)).
+
+## Maintenance
+- Updated dependencies, including Electron 44.13 for the desktop app ([#1176](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1176)).
+
+## Commits
+
+- 2775e78b: Merge pull request [#1191](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1191) from UC-Davis-molecular-computing/dev (David Doty)
+- fa0d7073: Merge pull request [#1237](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1237) from UC-Davis-molecular-computing/1233-1234-1235-1236-fix-issues-found-in-review-of-v1.0.0 (David Doty)
+- dfd5c196: fixes [#1233](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1233), fixes [#1234](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1234), fixes [#1235](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1235), fixes [#1236](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1236); fix issues found in review of v1.0.0 (David Doty)
+- 160cb2a4: Merge pull request [#1232](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1232) from UC-Davis-molecular-computing/1198-modifications-with-the-same-vendor-code-can-differ-but-saving-keeps-only-one-of-them (David Doty)
+- 09f7f9e6: fill in add modification dialog with the current version; make adding many modifications faster (David Doty)
+- 534840bf: Merge pull request [#1231](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1231) from UC-Davis-molecular-computing/1184-keep-dna-and-modifications-at-their-offsets-when-moving-strand-ends (David Doty)
+- c06496a0: fixes [#1198](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1198); modifications of the same type with the same vendor code are always the same (David Doty)
+- 072e22c5: keep DNA and internal modifications at their offsets when moving strand ends (part of [#1184](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1184)) (David Doty)
+- 225d0f2a: Merge pull request [#1230](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1230) from UC-Davis-molecular-computing/1172-preserve-dna-in-rest-of-design-when-adding-removing-or-changing-deletions-and-insertions (David Doty)
+- 40f16296: Merge pull request [#1229](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1229) from UC-Davis-molecular-computing/1214-plain-click-on-a-strand-or-domain-adds-it-to-the-selection-instead-of-selecting-only-it (David Doty)
+- 8cfbce5d: Merge pull request [#1228](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1228) from UC-Davis-molecular-computing/1200-relaxing-helix-rolls-ignores-the-crossover-that-closes-a-circular-strand (David Doty)
+- a2bec2d2: Merge pull request [#1227](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1227) from UC-Davis-molecular-computing/1193-assigning-dna-to-a-strand-bound-to-itself-replaces-its-bases-with-the-complement-of-its-other-parts (David Doty)
+- ceb742e8: fixes [#1172](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1172), fixes [#1180](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1180), fixes [#1181](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1181); preserve DNA in rest of design when adding, removing, or changing deletions and insertions (David Doty)
+- 1554cb47: fixes [#1193](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1193); assigning DNA to a strand bound to itself keeps the assigned bases (David Doty)
+- e10d3758: fixes [#1214](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1214); plain click on a strand or domain selects only it, instead of adding it to the selection (David Doty)
+- cd30e47d: fixes [#1200](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1200); relax helix rolls using the crossover that closes a circular strand (David Doty)
+- 98683f3d: bumped version to 1.0.0 (David Doty)
+- c6eb45bc: Merge pull request [#1176](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1176) from UC-Davis-molecular-computing/combine-dependabot-updates (David Doty)
+- f2cd7898: Merge pull request [#1177](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1177) from UC-Davis-molecular-computing/1175-fix-oxdnaoxview-export-of-helices-with-nonzero-min_offset (David Doty)
+- 533d053d: fixes [#1175](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1175); fix oxDNA/oxView export of helices with nonzero min_offset (David Doty)
+- 0600a7d9: Add optional peer packages to the lockfile that npm 11.21 requires for npm ci (David Doty)
+- 5035d506: Combine dependabot dependency updates (David Doty)
+- 6e79c692: Merge pull request [#1174](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1174) from UC-Davis-molecular-computing/1173-relaxing-helix-rolls-ignores-insertions-deletions-and-min_offset (David Doty)
+- 0d96e555: bumped version to 0.23.0 (David Doty)
+- e7408bba: fixes [#1173](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1173); make relaxing helix rolls account for insertions, deletions, and min_offset (David Doty)
+
+
+
+[Changes][v1.0.0]
+
+
+<a id="v0.22.1"></a>
+## [v0.22.1](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v0.22.1) - 2026-12-30
+
+bugfix
+
+## Commits
+
+- 3f31df5c: Merge pull request [#1170](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1170) from UC-Davis-molecular-computing/dev (David Doty)
+- 32bb8052: bumped version to 0.22.1 (David Doty)
+- 59e25274: fixes [#1169](https://github.com/UC-Davis-molecular-computing/scadnano/issues/1169): read vendor fields from .sc files saved by Python package v0.19.0 to v0.22.0, which use the JSON key "vendor" instead of "vendor_fields" (David Doty)
+
+
+[Changes][v0.22.1]
+
+
 <a id="v0.22.0"></a>
 ## [v0.22.0](https://github.com/UC-Davis-molecular-computing/scadnano/releases/tag/v0.22.0) - 2026-12-29
 
@@ -3041,6 +3120,8 @@ See https://github.com/UC-Davis-molecular-computing/scadnano/blob/master/README.
 [Changes][v0.8.0]
 
 
+[v1.0.0]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.22.1...v1.0.0
+[v0.22.1]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.22.0...v0.22.1
 [v0.22.0]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.2...v0.22.0
 [v0.21.2]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.1...v0.21.2
 [v0.21.1]: https://github.com/UC-Davis-molecular-computing/scadnano/compare/v0.21.0...v0.21.1
