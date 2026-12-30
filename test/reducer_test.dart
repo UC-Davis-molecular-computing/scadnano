@@ -6972,7 +6972,7 @@ main() {
                   {"helix": 5, "forward": false, "start": 0, "end": 14},
                   {"helix": 6, "forward": true, "start": 0, "end": 16}
                 ],
-                "internal_modifications": {"7": "/iCy3/", "12": "/iBiodT/", "23": "/iCy3/", "28": "/iBiodT/"}
+                "internal_modifications": {"5": "/iCy3/", "10": "/iBiodT/", "21": "/iCy3/", "26": "/iBiodT/"}
               },
               {
                 "color": "#888888",
@@ -7903,7 +7903,7 @@ main() {
   //   0 ------->
   //     |
   //   1 ----------]
-  //     ???GGGGGGGG
+  //     GGGGGGGG???
   //     domain2
   //
   //   domain1 sequence should remain unchanged, domain2 should pad
@@ -7929,7 +7929,7 @@ main() {
     AppState new_state = app_state_reducer(state, DNAEndsMoveCommit(dna_ends_move: dna_ends_move));
 
     // Expected Result:
-    expect(new_state.design.strands.first.dna_sequence, 'GGGGGGGG???AAAAAAAA');
+    expect(new_state.design.strands.first.dna_sequence, '???GGGGGGGGAAAAAAAA');
   });
 }
 
