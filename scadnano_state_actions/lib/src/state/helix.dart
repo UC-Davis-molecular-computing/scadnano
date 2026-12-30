@@ -390,40 +390,24 @@ abstract class Helix with BuiltJsonSerializable, UnusedFields implements Built<H
     return ticks.build();
   }
 
-  double backbone_angle_at_offset(int offset, bool forward, Geometry geometry) {
-    // Computes the backbone angle at *offset* for the strand in the direction given by *forward*.
-    //
-    // :param offset:
-    //     offset on this helix
-    // :param forward:
-    //     whether to compute angle for the forward or reverse strand
-    // :return:
-    //     backbone angle at *offset* for the strand in the direction given by *forward*.
-    var degrees_per_base = 360 / geometry.bases_per_turn;
-    var angle = this.roll + offset * degrees_per_base;
-    if (!forward) {
-      angle += geometry.minor_groove_angle;
-    }
-    angle %= 360;
-    return angle;
-  }
-
-  Helix relax_roll(BuiltMap<int, Helix> helices, BuiltList<Address> crossover_addresses, Geometry geometry) {
-    var roll_delta = compute_relaxed_roll_delta(helices, crossover_addresses, geometry);
+  /// [design] is the [Design] containing this [Helix]; it is needed to find the insertions and deletions
+  /// on this [Helix], since they affect the backbone angles at the crossovers.
+  Helix relax_roll(Design design, BuiltList<Address> crossover_addresses, Geometry geometry) {
+    var roll_delta = compute_relaxed_roll_delta(design, crossover_addresses, geometry);
     var new_helix = this.rebuild((b) => b..roll = roll + roll_delta);
     return new_helix;
   }
 
-  double compute_relaxed_roll_delta(
-    BuiltMap<int, Helix> helices,
-    BuiltList<Address> crossover_addresses,
-    Geometry geometry,
-  ) {
+  double compute_relaxed_roll_delta(Design design, BuiltList<Address> crossover_addresses, Geometry geometry) {
     List<(double, double)> angles = [];
     for (var address in crossover_addresses) {
-      var other_helix = helices[address.helix_idx]!;
+      var other_helix = design.helices[address.helix_idx]!;
       var angle_of_other_helix = util.angle_from_helix_to_helix(this, other_helix, geometry);
-      var crossover_angle = this.backbone_angle_at_offset(address.offset, address.forward, geometry);
+      // address.helix_idx is the *other* helix, but address.offset and address.forward are on this helix
+      var crossover_angle = design.helix_rotation_forward(this.idx, address.offset, this.roll);
+      if (!address.forward) {
+        crossover_angle = (crossover_angle + geometry.minor_groove_angle) % 360;
+      }
       (double, double) relative_angle = (crossover_angle, angle_of_other_helix);
       angles.add(relative_angle);
     }

@@ -864,4 +864,106 @@ main() {
       expect([for (var nuc in nucleotides) int.parse(nuc[3])], [for (var n5 in expected_n5) n5 ?? -1]);
     });
   });
+
+  // shifting a design along its helices, including min_offset, should only translate the nucleotides
+  group('oxdna_export_nonzero_min_offset', () {
+    const eps = 0.0000001;
+
+    OxdnaSystem shifted_system(int shift) {
+      var helices = [
+        for (int i = 0; i < 2; i++)
+          Helix(idx: i, min_offset: shift, max_offset: shift + 20, roll: 30, grid: Grid.square),
+      ];
+      var design = Design(helices: helices, grid: Grid.square);
+      design = design
+          .draw_strand(0, shift)
+          .extension_5p(3)
+          .move(16)
+          .cross(1)
+          .move(-16)
+          .extension_3p(3)
+          .add_deletion(0, shift + 4)
+          .add_insertion(0, shift + 6, 3)
+          .add_insertion(1, shift + 15, 2)
+          .commit();
+      design = design
+          .draw_strand(0, shift + 16)
+          .move(-16)
+          .add_deletion(0, shift + 4)
+          .add_insertion(0, shift + 6, 3)
+          .commit();
+      return convert_design_to_oxdna_system(design);
+    }
+
+    void expect_close(OxdnaVector actual, OxdnaVector expected) {
+      expect(actual.x, closeTo(expected.x, eps));
+      expect(actual.y, closeTo(expected.y, eps));
+      expect(actual.z, closeTo(expected.z, eps));
+    }
+
+    for (int shift in [2, -3, 25]) {
+      test('shift_${shift}', () {
+        var expected_system = shifted_system(0);
+        var actual_system = shifted_system(shift);
+        var translation = OxdnaVector(0, 0, shift * 0.332 * NM_TO_OX_UNITS);
+        expect(actual_system.strands.length, expected_system.strands.length);
+        for (int i = 0; i < expected_system.strands.length; i++) {
+          var expected_nucs = expected_system.strands[i].nucleotides;
+          var actual_nucs = actual_system.strands[i].nucleotides;
+          expect(actual_nucs.length, expected_nucs.length);
+          for (int j = 0; j < expected_nucs.length; j++) {
+            expect_close(actual_nucs[j].center, expected_nucs[j].center + translation);
+            expect_close(actual_nucs[j].normal, expected_nucs[j].normal);
+            expect_close(actual_nucs[j].forward, expected_nucs[j].forward);
+          }
+        }
+      });
+    }
+  });
+
+  // issue #1236
+  group('oxdna_export_extension_next_to_insertion_or_deletion', () {
+    for (var forward in [true, false]) {
+      for (var is_5p in [true, false]) {
+        for (var (name, insertion_length, deletion) in [
+          ('neither', 0, false),
+          ('insertion', 2, false),
+          ('deletion', 0, true),
+        ]) {
+          test('forward_${forward}__5p_${is_5p}__${name}', () {
+            var design = Design(
+              helices: [Helix(idx: 0, min_offset: 2, max_offset: 20, grid: Grid.square)],
+              grid: Grid.square,
+            );
+            // domain has offsets 4 to 11; extension is attached at offset 4 or 11
+            int offset = forward == is_5p ? 4 : 11;
+            var maker = design.draw_strand(0, forward ? 4 : 12);
+            if (is_5p) {
+              maker = maker.extension_5p(1);
+            }
+            maker = maker.move(forward ? 8 : -8);
+            if (insertion_length > 0) {
+              maker = maker.with_insertion(offset, insertion_length);
+            }
+            if (deletion) {
+              maker = maker.with_deletion(offset);
+            }
+            if (!is_5p) {
+              maker = maker.extension_3p(1);
+            }
+            var nucleotides = convert_design_to_oxdna_system(maker.commit()).strands[0].nucleotides;
+            expect(nucleotides.length, 9 + insertion_length - (deletion ? 1 : 0));
+
+            // extension should point away from the helix at the base next to it
+            var extension = is_5p ? nucleotides.first : nucleotides.last;
+            var attached = is_5p ? nucleotides[1] : nucleotides[nucleotides.length - 2];
+            var expected_center = attached.center + attached.normal;
+            expect(extension.center.x, closeTo(expected_center.x, 0.0000001));
+            expect(extension.center.y, closeTo(expected_center.y, 0.0000001));
+            expect(extension.center.z, closeTo(expected_center.z, 0.0000001));
+          });
+        }
+      }
+    }
+  });
 }

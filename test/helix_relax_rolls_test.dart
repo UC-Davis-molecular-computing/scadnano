@@ -1,4 +1,5 @@
 import 'package:color/color.dart';
+import 'package:scadnano_reducers/src/reducers/app_state_reducer.dart';
 import 'package:scadnano_reducers/src/reducers/change_loopout_ext_properties.dart';
 import 'package:scadnano_reducers/src/reducers/delete_reducer.dart';
 import 'package:scadnano_reducers/src/reducers/nick_ligate_join_by_crossover_reducers.dart';
@@ -21,6 +22,8 @@ import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
 import 'package:scadnano_view_middleware/src/util.dart' as util;
 import 'package:scadnano_state_actions/src/constants.dart' as constants;
 import 'package:scadnano_state_actions/src/util_state.dart' as util_state;
+
+import 'utils.dart';
 
 main() {
   group('HelixRollRelax', () {
@@ -408,6 +411,52 @@ main() {
       expect(exp_h1_roll, design2h.helices[1]!.roll);
     });
 
+    group('insertions_deletions_min_offset', () {
+      /*
+        min_offset is 2 on both helices; helix 0 has a deletion (X) at 4 and 3 insertions (I) at 6
+          0123456789
+        0   [-X-I--+
+                   |
+        1   <------+
+      */
+      Design design = Design(helices: [], grid: Grid.square);
+      // from offset 2 up to offset 9 there are 7 - 1 + 3 = 9 bases on helix 0, and 7 on helix 1
+      var exp_h0_roll = (180 - 9 * 360 / 10.5) % 360;
+      var exp_h1_roll = (0 - 150 - 7 * 360 / 10.5) % 360;
+
+      setUp(() {
+        design = Design(
+          helices: [
+            for (int i = 0; i < 2; i++)
+              Helix(min_offset: 2, max_offset: 20, grid: Grid.square, idx: i, grid_position: GridPosition(0, i)),
+          ],
+          grid: Grid.square,
+        );
+        design = design.draw_strand(0, 2).move(8).with_deletion(4).with_insertion(6, 3).cross(1).move(-8).commit();
+      });
+
+      test('relax_design_method', () {
+        var relaxed = design.relax_helix_rolls();
+        expect(relaxed.helices[0]!.roll % 360, closeTo(exp_h0_roll, epsilon));
+        expect(relaxed.helices[1]!.roll % 360, closeTo(exp_h1_roll, epsilon));
+        // backbones point at each other: helix 1 is below helix 0
+        expect(relaxed.helix_rotation_forward(0, 9), closeTo(180, epsilon));
+      });
+
+      test('relax_action_agrees_with_unstrain_backbone', () {
+        var state = app_state_from_design(design);
+
+        var relaxed = app_state_reducer(state, actions.RelaxHelixRolls(only_selected: false)).design;
+        expect(relaxed.helices[0]!.roll % 360, closeTo(exp_h0_roll, epsilon));
+        expect(relaxed.helices[1]!.roll % 360, closeTo(exp_h1_roll, epsilon));
+
+        var unstrained0 = app_state_reducer(state, actions.HelixRollSetAtOther(0, 1, true, 9)).design;
+        var unstrained1 = app_state_reducer(state, actions.HelixRollSetAtOther(1, 0, false, 9)).design;
+        expect(relaxed.helices[0]!.roll % 360, closeTo(unstrained0.helices[0]!.roll, epsilon));
+        expect(relaxed.helices[1]!.roll % 360, closeTo(unstrained1.helices[1]!.roll, epsilon));
+      });
+    });
+
     test('helix_crossover_addresses_3_helix_3_strand', () {
       var xs0 = design3helix3strand.helix_to_crossover_addresses[0]!;
       expect(xs0.length, 3);
@@ -787,6 +836,53 @@ main() {
       var act_ave_angle = util_state.average_angle(angles);
       var exp_ave_angle = 30.0;
       expect(act_ave_angle, closeTo(exp_ave_angle, epsilon));
+    });
+
+    // issue #1200
+    test('circular_strand_crossover_from_last_to_first_domain', () {
+      var helices = [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 20, grid: Grid.square)];
+      var design = Design(helices: helices, grid: Grid.square);
+      var linear = design.draw_strand(0, 0).move(16).cross(1).move(-16).commit();
+      var circular = design.draw_strand(0, 0).move(16).cross(1).move(-16).as_circular().commit();
+
+      expect(linear.helix_to_crossover_addresses[0]!, [Address(helix_idx: 1, offset: 15, forward: true)]);
+      expect(circular.helix_to_crossover_addresses[0]!.toSet(), {
+        Address(helix_idx: 1, offset: 0, forward: true),
+        Address(helix_idx: 1, offset: 15, forward: true),
+      });
+      expect(circular.helix_to_crossover_addresses[1]!.toSet(), {
+        Address(helix_idx: 0, offset: 0, forward: false),
+        Address(helix_idx: 0, offset: 15, forward: false),
+      });
+
+      // relaxed rolls should be the same as if the same two crossovers were on two linear strands
+      var two_strands = design.draw_strand(0, 8).move(8).cross(1).move(-8).commit();
+      two_strands = two_strands.draw_strand(1, 8).move(-8).cross(0).move(8).commit();
+      var rolls = [
+        for (var d in [circular, two_strands])
+          [
+            for (var helix in app_state_reducer(
+              app_state_from_design(d),
+              actions.RelaxHelixRolls(only_selected: false),
+            ).design.helices.values)
+              helix.roll,
+          ],
+      ];
+      for (int i = 0; i < 2; i++) {
+        expect(rolls[0][i], closeTo(rolls[1][i], epsilon));
+      }
+    });
+
+    test('circular_strand_with_loopout_and_with_one_domain', () {
+      var helices = [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 20, grid: Grid.square)];
+      var design = Design(helices: helices, grid: Grid.square);
+      var with_loopout = design.draw_strand(0, 0).move(16).loopout(1, 3).move(-16).as_circular().commit();
+      expect(with_loopout.helix_to_crossover_addresses[0]!, [Address(helix_idx: 1, offset: 0, forward: true)]);
+
+      // crossover from helix to itself
+      var one_domain = design.draw_strand(0, 0).move(16).as_circular().commit();
+      expect(one_domain.helix_to_crossover_addresses[0]!.length, 2);
+      expect(one_domain.helix_to_crossover_addresses_disallow_intrahelix[0]!, []);
     });
   });
 }

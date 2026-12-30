@@ -353,6 +353,21 @@ jobs:
         working-directory: ./standalone
         run: npm ci
 
+      # electron-builder uses the version in package.json for the packages (e.g., .deb and .rpm).
+      # The version there is only a placeholder; CURRENT_VERSION in constants.dart is the real one.
+      - name: Set version of desktop app
+        working-directory: ./standalone
+        shell: bash
+        run: |
+          version=$(sed -nE 's/^const String CURRENT_VERSION = "([^"]+)";.*$/\1/p' \
+            ../scadnano_state_actions/lib/src/constants.dart | head -1)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=scadnano_state_actions/lib/src/constants.dart::could not extract semantic version from the CURRENT_VERSION line (got: '$version')"
+            exit 1
+          fi
+          npm pkg set "version=$version"
+          echo "Desktop app version: $(npm pkg get version)"
+
       - name: Generate icons
         working-directory: ./standalone
         shell: bash

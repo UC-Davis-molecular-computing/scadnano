@@ -720,7 +720,7 @@ BuiltMap<int, Helix> relax_helix_rolls_reducer(
     var geometry = group.geometry ?? state.design.geometry;
     var crossover_addresses =
         state.design.helix_to_crossover_addresses_disallow_intrahelix_disallow_intergroup[helix_idx]!;
-    var helix_relaxed = helix.relax_roll(helices, crossover_addresses, geometry);
+    var helix_relaxed = helix.relax_roll(state.design, crossover_addresses, geometry);
     new_helices_map[helix_idx] = helix_relaxed;
   }
 

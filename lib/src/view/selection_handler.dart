@@ -22,12 +22,64 @@ import 'package:scadnano_state_actions/src/util_state.dart' as util_state;
 /// Call this from view components instead of selectable.handle_selection_mouse_down.
 void handle_selection_mouse_down(Selectable selectable, MouseEvent event) {
   if (event.button == constants.LEFT_CLICK_BUTTON) {
+    _click_detector.mouse_down(event.client);
+    _listen_for_mouse_moves();
     if (event.ctrlKey || event.metaKey) {
       app.dispatch(actions.Select(selectable, toggle: true));
     } else {
       app.dispatch(actions.Select(selectable, toggle: false));
     }
   }
+}
+
+/// Tells a click from a drag. All positions are in client coordinates.
+class ClickDetector {
+  /// Pixels the mouse can move while pressed and still count as a click.
+  static const MAX_CLICK_DISTANCE = 4;
+
+  Point<num>? _down_position;
+  bool _dragged = false;
+
+  /// Whether the mouse was more than [MAX_CLICK_DISTANCE] from where it was last pressed at any time since then,
+  /// even if it moved back.
+  bool get dragged => _dragged;
+
+  void mouse_down(Point<num> position) {
+    _down_position = position;
+    _dragged = false;
+  }
+
+  /// Call this for each move while the mouse is pressed, and when it is released.
+  void mouse_move(Point<num> position) {
+    if (_down_position != null && _down_position!.distanceTo(position) > MAX_CLICK_DISTANCE) {
+      _dragged = true;
+    }
+  }
+}
+
+final _click_detector = ClickDetector();
+bool _listening_for_mouse_moves = false;
+
+void _listen_for_mouse_moves() {
+  if (_listening_for_mouse_moves) {
+    return;
+  }
+  _listening_for_mouse_moves = true;
+  // capture, so that this is called even if something stops propagation of the event
+  window.addEventListener('pointermove', (event) {
+    var mouse_event = event as MouseEvent;
+    if (mouse_event.buttons != 0) {
+      _click_detector.mouse_move(mouse_event.client);
+    }
+  }, true);
+}
+
+/// Whether the mouse moved between being pressed on a [Selectable] and [event].
+/// Unlike [AppUIState.selection_is_moving], this is also true if strands or domains were dragged only to places
+/// where they cannot go, since then the address in the state does not change, or if they were dragged back.
+bool mouse_dragged_since_down(MouseEvent event) {
+  _click_detector.mouse_move(event.client);
+  return _click_detector.dragged;
 }
 
 /// Handles mouse up for selection on any [Selectable].

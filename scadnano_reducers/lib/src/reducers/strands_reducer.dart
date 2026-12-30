@@ -194,7 +194,18 @@ BuiltList<Strand> strands_move_commit_reducer(
     // even a trivial move can be wanted if we are copying, i.e., user copied strands, deleted them,
     // and wants to paste them back in same position
     var strands_list = strands.toList();
-    for (var strand in action.strands_move.strands_moving) {
+    var strands_moving = action.strands_move.strands_moving;
+    if (action.strands_move.copy) {
+      // strands pasted from another design might have different modifications with the same vendor code
+      strands_moving = replace_modifications_with_same_vendor_code(strands_moving, [
+        for (var strand in strands) ...[
+          if (strand.modification_5p != null) strand.modification_5p!,
+          if (strand.modification_3p != null) strand.modification_3p!,
+          ...strand.modifications_int.values,
+        ],
+      ]);
+    }
+    for (var strand in strands_moving) {
       Strand new_strand = one_strand_strands_move_copy_commit_reducer(state.design, strand, action.strands_move);
       new_strand = new_strand.initialize();
       if (action.strands_move.copy) {
@@ -374,31 +385,58 @@ BuiltList<Strand> strands_dna_ends_move_commit_reducer(
   }
 
   List<InsertionDeletionRecord> records = [];
+  Map<int, Strand> moved_strands = {};
 
   for (var strand in strands_affected) {
-    int strand_idx = strands.indexOf(strand);
-    var ret = single_strand_dna_ends_commit_stop_reducer(strand, move, state.design);
-    strand = ret.$1;
-    records.addAll(ret.$2);
-    strand = strand.initialize();
-    strands_builder[strand_idx] = strand;
+    var (moved_strand, strand_records) = single_strand_dna_ends_commit_stop_reducer(strand, move, state.design);
+    moved_strands[strands.indexOf(strand)] = moved_strand;
+    records.addAll(strand_records);
   }
 
+  // Remove insertions and deletions from domains bound to those with moved ends. This is done before moving any
+  // ends, since afterwards the DNA and modifications might no longer be at the same offsets.
   for (var record in records) {
     int offset = record.offset;
     int strand_idx = record.strand_idx;
     int ss_idx = record.substrand_idx;
+    Domain? moved_domain = moved_strands[strand_idx]?.substrands[ss_idx] as Domain?;
+    if (moved_domain != null &&
+        !moved_domain.deletions.contains(offset) &&
+        !moved_domain.insertions.any((i) => i.offset == offset)) {
+      continue; // this domain's own end moves past offset, so it is removed below
+    }
     Strand strand = strands_builder[strand_idx];
-    StrandBuilder strand_builder = strand.toBuilder();
-    Domain substrand = strand.domains[ss_idx];
+    Domain substrand = strand.substrands[ss_idx] as Domain;
     DomainBuilder substrand_builder = substrand.toBuilder();
     if (substrand.deletions.contains(offset)) {
       substrand_builder.deletions.remove(offset);
     } else {
       substrand_builder.insertions.removeWhere((i) => i.offset == offset);
     }
-    strand_builder.substrands[ss_idx] = substrand_builder.build();
-    strands_builder[strand_idx] = strand_builder.build().initialize();
+    strand = replace_domain_keeping_bases(strand, ss_idx, substrand_builder.build());
+    strands_builder[strand_idx] = strand.initialize();
+  }
+
+  for (int strand_idx in moved_strands.keys) {
+    Strand strand = strands_builder[strand_idx];
+    for (int i = 0; i < strand.substrands.length; i++) {
+      Substrand substrand = strand.substrands[i];
+      if (substrand is Domain) {
+        Domain moved_domain = moved_strands[strand_idx]!.substrands[i] as Domain;
+        Domain new_domain = substrand.rebuild(
+          (b) => b
+            ..start = moved_domain.start
+            ..end = moved_domain.end
+            ..deletions.removeWhere((d) => !moved_domain.deletions.contains(d))
+            ..insertions.removeWhere((ins) => !moved_domain.insertions.contains(ins)),
+        );
+        // If this domain has an insertion outside of it (see issue #1180), then replacing it would lose DNA.
+        if (new_domain != substrand) {
+          strand = replace_domain_keeping_bases(strand, i, new_domain);
+        }
+      }
+    }
+    strands_builder[strand_idx] = strand.initialize();
   }
 
   return strands_builder.build();
@@ -466,11 +504,10 @@ class InsertionDeletionRecord {
   Design design,
 ) {
   List<InsertionDeletionRecord> records = [];
-  List<Substrand> substrands = strand.substrands.toList();
+  Strand new_strand = strand;
 
-  for (int i = 0; i < substrands.length; i++) {
-    Substrand substrand = substrands[i];
-    Substrand new_substrand = substrand;
+  for (int i = 0; i < strand.substrands.length; i++) {
+    Substrand substrand = strand.substrands[i];
     if (substrand is Domain) {
       Domain bound_ss = substrand;
       for (var dnaend in [substrand.dnaend_start, substrand.dnaend_end]) {
@@ -478,8 +515,17 @@ class InsertionDeletionRecord {
         if (move != null) {
           int new_offset = all_move.current_capped_offset_of(dnaend)!;
 
-          List<int> remaining_deletions = get_remaining_deletions(substrand, new_offset, dnaend);
-          List<Insertion> remaining_insertions = get_remaining_insertions(substrand, new_offset, dnaend);
+          // if both ends move, the first end may already have removed some of these from bound_ss
+          List<int> remaining_deletions = get_remaining_deletions(
+            substrand,
+            new_offset,
+            dnaend,
+          ).where((d) => bound_ss.deletions.contains(d)).toList();
+          List<Insertion> remaining_insertions = get_remaining_insertions(
+            substrand,
+            new_offset,
+            dnaend,
+          ).where((i) => bound_ss.insertions.contains(i)).toList();
 
           //XXX: make sure to record deletions and insertions before bound_ss changes
           List<int> deletions_removed = bound_ss.deletions.where((d) => !remaining_deletions.contains(d)).toList();
@@ -488,7 +534,8 @@ class InsertionDeletionRecord {
               .map((i) => i.offset)
               .toList();
           for (var offset in deletions_removed + insertion_offsets_removed) {
-            var other_dom = util.find_paired_domain(design, bound_ss, offset);
+            // not bound_ss, which is not in design if the other end already moved
+            var other_dom = util.find_paired_domain(design, substrand, offset);
             if (other_dom != null) {
               Strand other_strand = design.substrand_to_strand[other_dom]!;
               int other_ss_idx = other_strand.substrands.indexOf(other_dom);
@@ -509,12 +556,10 @@ class InsertionDeletionRecord {
           );
         }
       }
-      new_substrand = bound_ss;
+      new_strand = new_strand.rebuild((b) => b..substrands[i] = bound_ss);
     }
-    substrands[i] = new_substrand;
   }
-  strand = strand.rebuild((b) => b..substrands.replace(substrands));
-  return (strand, records);
+  return (new_strand, records);
 }
 
 List<int> get_remaining_deletions(Domain substrand, int new_offset, DNAEnd dnaend) =>
@@ -587,6 +632,15 @@ BuiltList<Strand> strands_single_strand_reducer(BuiltList<Strand> strands, actio
   Strand strand = action.strand;
   int strand_idx = strands.indexOf(strand);
 
+  if (strand_idx < 0 && action is actions.ModificationAdd) {
+    // If several of these are batched, a previous one may have changed a modification on this strand that has the
+    // same vendor code, so that it no longer equals action.strand.
+    strand_idx = strands.indexWhere((s) => s.id == strand.id);
+    if (strand_idx >= 0) {
+      strand = strands[strand_idx];
+    }
+  }
+
   if (strand_idx < 0) {
     return strands;
   }
@@ -596,7 +650,58 @@ BuiltList<Strand> strands_single_strand_reducer(BuiltList<Strand> strands, actio
 
   var strands_builder = strands.toBuilder();
   strands_builder[strand_idx] = strand;
-  return strands_builder.build();
+  strands = strands_builder.build();
+
+  if (action is actions.ModificationAdd) {
+    strands = replace_modifications_with_same_vendor_code(strands, [action.modification]);
+  } else if (action is actions.ModificationEdit) {
+    strands = replace_modifications_with_same_vendor_code(strands, [action.modification]);
+  }
+  return strands;
+}
+
+/// Replaces each modification in [strands] by the one in [new_mods] at the same location (5', 3', or internal) with
+/// the same vendor code, if there is one. A [Design] stores only one modification per location and vendor code
+/// when it is saved, so if they differed, all but one would be lost (issue #1198). If several in [new_mods] have
+/// the same location and vendor code, the first is used, as when saving.
+BuiltList<Strand> replace_modifications_with_same_vendor_code(
+  Iterable<Strand> strands,
+  Iterable<Modification> new_mods,
+) {
+  Map<String, Modification5Prime> mods_5p = {};
+  Map<String, Modification3Prime> mods_3p = {};
+  Map<String, ModificationInternal> mods_int = {};
+  for (var mod in new_mods) {
+    if (mod is Modification5Prime) {
+      mods_5p.putIfAbsent(mod.vendor_code, () => mod);
+    } else if (mod is Modification3Prime) {
+      mods_3p.putIfAbsent(mod.vendor_code, () => mod);
+    } else if (mod is ModificationInternal) {
+      mods_int.putIfAbsent(mod.vendor_code, () => mod);
+    }
+  }
+
+  List<Strand> new_strands = [];
+  for (var strand in strands) {
+    var mod_5p = mods_5p[strand.modification_5p?.vendor_code] ?? strand.modification_5p;
+    var mod_3p = mods_3p[strand.modification_3p?.vendor_code] ?? strand.modification_3p;
+    if (mod_5p != strand.modification_5p ||
+        mod_3p != strand.modification_3p ||
+        (mods_int.isNotEmpty &&
+            strand.modifications_int.values.any((mod) => (mods_int[mod.vendor_code] ?? mod) != mod))) {
+      strand = strand.rebuild(
+        (b) => b
+          ..modification_5p = mod_5p?.toBuilder()
+          ..modification_3p = mod_3p?.toBuilder()
+          ..modifications_int.replace(
+            strand.modifications_int.toMap().map((idx, mod) => MapEntry(idx, mods_int[mod.vendor_code] ?? mod)),
+          ),
+      );
+      strand = strand.initialize();
+    }
+    new_strands.add(strand);
+  }
+  return new_strands.build();
 }
 
 Reducer<Strand> single_strand_reducer = combineReducers([
@@ -777,7 +882,7 @@ BuiltList<Strand> modifications_5p_edit_reducer(
     new_strands[strand_idx] = strand;
   }
 
-  return new_strands.build();
+  return replace_modifications_with_same_vendor_code(new_strands, [action.new_modification]);
 }
 
 BuiltList<Strand> modifications_3p_edit_reducer(
@@ -796,7 +901,7 @@ BuiltList<Strand> modifications_3p_edit_reducer(
     new_strands[strand_idx] = strand;
   }
 
-  return new_strands.build();
+  return replace_modifications_with_same_vendor_code(new_strands, [action.new_modification]);
 }
 
 BuiltList<Strand> modifications_int_edit_reducer(
@@ -832,5 +937,5 @@ BuiltList<Strand> modifications_int_edit_reducer(
     new_strands[strand_idx] = strand;
   }
 
-  return new_strands.build();
+  return replace_modifications_with_same_vendor_code(new_strands, [action.new_modification]);
 }

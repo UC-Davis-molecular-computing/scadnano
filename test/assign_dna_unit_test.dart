@@ -24,6 +24,98 @@ import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
 import 'utils.dart';
 
 main() {
+  group('Assign DNA to strand bound to itself (issue #1193): ', () {
+    // forward from 0 to 8, loopout of length 4, reverse from 8 to 0
+    Design hairpin() => Design(
+      helices: [Helix(idx: 0, max_offset: 20, grid: Grid.square)],
+      grid: Grid.square,
+    ).draw_strand(0, 0).move(8).loopout(0, 4).move(-8).commit();
+
+    String? assign(Design design, String seq, {required bool disable_change}) => app_state_reducer(
+      app_state_from_design(design),
+      AssignDNA(
+        strand: design.strands[0],
+        dna_assign_options: DNAAssignOptions(
+          assign_complements: true,
+          dna_sequence: seq,
+          disable_change_sequence_bound_strand: disable_change,
+        ),
+      ),
+    ).design.strands[0].dna_sequence;
+
+    for (var disable_change in [true, false]) {
+      test('assigned_bases_are_kept__disable_change_${disable_change}', () {
+        expect(assign(hairpin(), 'AAAAAAAATTTTCCCCCCCC', disable_change: disable_change), 'AAAAAAAATTTTCCCCCCCC');
+      });
+
+      test('wildcards_are_filled_from_other_parts__disable_change_${disable_change}', () {
+        expect(assign(hairpin(), 'AACCGGTT', disable_change: disable_change), 'AACCGGTT????AACCGGTT');
+        // mismatch at the 5' end is kept, wildcards on both sides are filled
+        expect(assign(hairpin(), 'AAC?GGTTTTTTAACCG?TC', disable_change: disable_change), 'AACCGGTTTTTTAACCGGTC');
+      });
+    }
+
+    String? complement_from_bound(Design design) => app_state_reducer(
+      app_state_from_design(design),
+      AssignDNAComplementFromBoundStrands([design.strands[0]]),
+    ).design.strands[0].dna_sequence;
+
+    Design hairpin_with(String seq) => Design(
+      helices: [Helix(idx: 0, max_offset: 20, grid: Grid.square)],
+      grid: Grid.square,
+    ).draw_strand(0, 0).move(8).loopout(0, 4).move(-8).with_sequence(seq).commit();
+
+    test('complement_from_bound_strands_fixes_mismatches', () {
+      expect(complement_from_bound(hairpin_with('AAAAAAAATTTTCCCCCCCC')), 'AAAAAAAATTTTTTTTTTTT');
+    });
+
+    test('complement_from_bound_strands_fills_wildcards_on_both_sides', () {
+      expect(complement_from_bound(hairpin_with('AA??GGTTTTTTAACCGG??')), 'AACCGGTTTTTTAACCGGTT');
+    });
+
+    test('complement_from_bound_strands_many_domains_is_fast', () {
+      // forward on each helix, then reverse on each helix, so strand is completely bound to itself
+      int num_helices = 100;
+      var design = Design(
+        helices: [for (int i = 0; i < num_helices; i++) Helix(idx: i, max_offset: 40, grid: Grid.square)],
+        grid: Grid.square,
+      );
+      var maker = design.draw_strand(0, 0).move(32);
+      for (int i = 1; i < num_helices; i++) {
+        maker = maker.cross(i, 0).move(32);
+      }
+      for (int i = num_helices - 1; i >= 0; i--) {
+        maker = maker.cross(i, 32).move(-32);
+      }
+      design = maker.with_sequence('A' * (32 * num_helices) + 'C' * (32 * num_helices)).commit();
+      var stopwatch = Stopwatch()..start();
+      expect(complement_from_bound(design), 'A' * (32 * num_helices) + 'T' * (32 * num_helices));
+      expect(stopwatch.elapsedMilliseconds, lessThan(10000));
+    });
+
+    test('complement_from_bound_strands_uses_other_strand_and_itself', () {
+      // hairpin is bound to itself on 0 to 8 and to another strand on 8 to 12
+      var design = Design(
+        helices: [Helix(idx: 0, max_offset: 20, grid: Grid.square)],
+        grid: Grid.square,
+      );
+      design = design.draw_strand(0, 12).move(-4).with_sequence('ACGT').commit();
+      design = design
+          .draw_strand(0, 0)
+          .move(12)
+          .loopout(0, 4, 8)
+          .move(-8)
+          .with_sequence('AAAAAAAAGGGGTTTTCCCCCCCC')
+          .commit();
+      var state = app_state_reducer(
+        app_state_from_design(design),
+        AssignDNAComplementFromBoundStrands([design.strands[1]]),
+      );
+      expect(state.design.strands[1].dna_sequence, 'AAAAAAAAACGTTTTTTTTTTTTT');
+      expect(state.design.strands[0].dna_sequence, 'ACGT');
+    });
+  });
+
   group('Assign/remove dna test: ', () {
     test('AssignDNA', () {
       //     0               16

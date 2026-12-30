@@ -1,10 +1,13 @@
+import 'dart:math';
+
 import 'package:built_collection/built_collection.dart';
 import 'package:redux/redux.dart';
 import 'package:scadnano_state_actions/src/state/app_state.dart';
 import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
+import 'package:scadnano_state_actions/src/constants.dart' as constants;
 import 'package:scadnano_state_actions/src/state/domain.dart';
+import 'package:scadnano_state_actions/src/state/modification.dart';
 import 'package:scadnano_state_actions/src/state/strand.dart';
-import 'package:scadnano_state_actions/src/state/substrand.dart';
 
 Strand insertion_deletion_reducer(Strand strand, actions.InsertionOrDeletionAction action) {
   Domain domain = action.domain;
@@ -35,9 +38,98 @@ Strand insertion_deletion_reducer(Strand strand, actions.InsertionOrDeletionActi
     return strand;
   }
 
-  List<Substrand> substrands = strand.substrands.toList();
-  substrands[dom_idx] = insertion_deletion_domain_reducer(domain, action);
-  return strand.rebuild((b) => b..substrands.replace(substrands));
+  // use the strand's current domain, not action.domain, which is stale if an earlier action in the same
+  // batch already changed this domain
+  Domain new_domain = insertion_deletion_domain_reducer(strand.substrands[dom_idx] as Domain, action);
+  return replace_domain_keeping_bases(strand, dom_idx, new_domain);
+}
+
+/// Replaces the domain at index [substrand_idx] in [strand.substrands] by [new_domain], which should differ
+/// from it only in its start, end, insertions, and deletions. Every base that is still there keeps its DNA and
+/// its internal modification.
+///
+/// At an offset where the number of bases changes, the leftmost bases (on the helix, for both forward
+/// and reverse domains) are kept. Bases after those are removed, or added as wildcards.
+Strand replace_domain_keeping_bases(Strand strand, int substrand_idx, Domain new_domain) {
+  Domain old_domain = strand.substrands[substrand_idx] as Domain;
+  List<int?> old_idxs = _old_dna_idxs(old_domain, new_domain);
+
+  String? old_seq = old_domain.dna_sequence;
+  if (old_seq != null) {
+    var new_seq = [
+      for (int? idx in old_idxs) idx == null || idx >= old_seq.length ? constants.DNA_BASE_WILDCARD : old_seq[idx],
+    ].join();
+    new_domain = new_domain.set_dna_sequence(new_seq);
+  }
+
+  int domain_start_idx = 0;
+  for (int i = 0; i < substrand_idx; i++) {
+    domain_start_idx += strand.substrands[i].dna_length();
+  }
+  int domain_end_idx = domain_start_idx + old_domain.dna_length();
+  int length_increase = new_domain.dna_length() - old_domain.dna_length();
+  Map<int, ModificationInternal> new_mods = {};
+  for (int idx in strand.modifications_int.keys) {
+    int new_idx = idx;
+    if (idx >= domain_end_idx) {
+      new_idx = idx + length_increase;
+    } else if (idx >= domain_start_idx) {
+      int new_idx_in_domain = old_idxs.indexOf(idx - domain_start_idx);
+      if (new_idx_in_domain < 0) {
+        continue; // the modified base was removed
+      }
+      new_idx = domain_start_idx + new_idx_in_domain;
+    }
+    new_mods[new_idx] = strand.modifications_int[idx]!;
+  }
+
+  return strand.rebuild(
+    (b) => b
+      ..substrands[substrand_idx] = new_domain
+      ..modifications_int.replace(new_mods),
+  );
+}
+
+/// For each base of [new_domain], in 5' to 3' order, the index (also in 5' to 3' order) of the same base in
+/// [old_domain], or null if it is a new base.
+List<int?> _old_dna_idxs(Domain old_domain, Domain new_domain) {
+  int start = min(old_domain.start, new_domain.start);
+  int end = max(old_domain.end, new_domain.end);
+  var old_num_bases = _num_bases_at_offsets(old_domain, start, end);
+  var new_num_bases = _num_bases_at_offsets(new_domain, start, end);
+
+  // indices in left to right order
+  List<int?> old_idxs = [];
+  int old_idx = 0;
+  for (int i = 0; i < old_num_bases.length; i++) {
+    for (int j = 0; j < new_num_bases[i]; j++) {
+      old_idxs.add(j < old_num_bases[i] ? old_idx + j : null);
+    }
+    old_idx += old_num_bases[i];
+  }
+
+  if (!old_domain.forward) {
+    int old_length = old_idx;
+    old_idxs = [for (int? idx in old_idxs.reversed) idx == null ? null : old_length - 1 - idx];
+  }
+  return old_idxs;
+}
+
+/// Number of bases of [domain] at each offset from [start] (inclusive) to [end] (exclusive). Ignores insertions
+/// and deletions outside of the domain, which existing designs can have because of issue #1180.
+List<int> _num_bases_at_offsets(Domain domain, int start, int end) {
+  var num_bases = [for (int offset = start; offset < end; offset++) domain.contains_offset(offset) ? 1 : 0];
+  for (int deletion in domain.deletions) {
+    if (domain.contains_offset(deletion)) {
+      num_bases[deletion - start] -= 1;
+    }
+  }
+  for (var insertion in domain.insertions) {
+    if (domain.contains_offset(insertion.offset)) {
+      num_bases[insertion.offset - start] += insertion.length;
+    }
+  }
+  return num_bases;
 }
 
 Reducer<Domain> insertion_deletion_domain_reducer = combineReducers([
@@ -116,7 +208,7 @@ BuiltList<Strand> insertions_length_change_reducer(
     Strand strand = state.design.strands_by_id[strand_id]!;
     int strand_idx = strands.indexOf(strand);
 
-    var substrands = strand.substrands.toList();
+    var new_strand = strand;
 
     Map<Domain, List<Insertion>> insertions_on_domains = insertions_on_strand_id_domain[strand_id]!;
     for (Domain domain in insertions_on_domains.keys) {
@@ -128,11 +220,10 @@ BuiltList<Strand> insertions_length_change_reducer(
         existing_insertions[idx] = new_insertion;
       }
       Domain new_domain = domain.rebuild((b) => b..insertions.replace(existing_insertions));
-      int domain_idx = substrands.indexOf(domain);
-      substrands[domain_idx] = new_domain;
+      int domain_idx = strand.substrands.indexOf(domain);
+      new_strand = replace_domain_keeping_bases(new_strand, domain_idx, new_domain);
     }
 
-    var new_strand = strand.rebuild((s) => s..substrands.replace(substrands));
     new_strand = new_strand.initialize();
     strands_builder[strand_idx] = new_strand;
   }

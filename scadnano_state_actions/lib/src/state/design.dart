@@ -983,6 +983,20 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     }
   }
 
+  /// Returns the modification in this design of the same type (5', 3', or internal) and with the same vendor code as
+  /// [mod], or [mod] itself if there is none.
+  Modification current_version_of_modification(Modification mod) {
+    ModificationType mod_type;
+    if (mod is Modification5Prime) {
+      mod_type = ModificationType.five_prime;
+    } else if (mod is Modification3Prime) {
+      mod_type = ModificationType.three_prime;
+    } else {
+      mod_type = ModificationType.internal;
+    }
+    return _all_modifications(mod_type).firstWhere((m) => m.vendor_code == mod.vendor_code, orElse: () => mod);
+  }
+
   bool has_nondefault_max_offset(Helix helix) {
     int default_max_end = calculate_default_max_offset(strands);
     return helix.max_offset != default_max_end;
@@ -2714,33 +2728,26 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
       var domains = this.domains_on_helix(helix_idx);
       for (Domain domain in domains) {
         Strand strand = this.substrand_to_strand[domain]!;
-        var domains_on_strand = strand.domains;
-        var num_domains = domains_on_strand.length;
-        var domain_idx = domains_on_strand.indexOf(domain);
-        var domain_idx_in_substrands = strand.substrands.indexOf(domain);
+        var substrands = strand.substrands;
+        var idx = substrands.indexOf(domain);
 
-        // if not first domain, then there is a crossover to the previous domain
-        if (domain_idx > 0) {
-          // ... unless there's a loopout between them
-          var previous_substrand = strand.substrands[domain_idx_in_substrands - 1];
-          if (previous_substrand.is_domain()) {
-            var offset = domain.offset_5p;
-            var other_domain = domains_on_strand[domain_idx - 1];
-            var other_helix_idx = other_domain.helix;
-            ret[helix_idx]!.add(Address(helix_idx: other_helix_idx, offset: offset, forward: domain.forward));
-          }
+        // The previous and next substrands, if any. In a circular strand, there is a crossover from the
+        // last domain to the first.
+        Substrand? previous_substrand = idx > 0 ? substrands[idx - 1] : (strand.circular ? substrands.last : null);
+        Substrand? next_substrand = idx < substrands.length - 1
+            ? substrands[idx + 1]
+            : (strand.circular ? substrands.first : null);
+
+        // there is a crossover to an adjacent domain, but not to an adjacent loopout or extension
+        if (previous_substrand is Domain) {
+          ret[helix_idx]!.add(
+            Address(helix_idx: previous_substrand.helix, offset: domain.offset_5p, forward: domain.forward),
+          );
         }
-
-        // if not last domain, then there is a crossover to the next domain
-        if (domain_idx < num_domains - 1) {
-          // ... unless there's a loopout between them
-          var next_substrand = strand.substrands[domain_idx_in_substrands + 1];
-          if (next_substrand.is_domain()) {
-            var offset = domain.offset_3p;
-            var other_domain = domains_on_strand[domain_idx + 1];
-            var other_helix_idx = other_domain.helix;
-            ret[helix_idx]!.add(Address(helix_idx: other_helix_idx, offset: offset, forward: domain.forward));
-          }
+        if (next_substrand is Domain) {
+          ret[helix_idx]!.add(
+            Address(helix_idx: next_substrand.helix, offset: domain.offset_3p, forward: domain.forward),
+          );
         }
       }
     }
@@ -2792,7 +2799,7 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
       if (crossover_addresses.isNotEmpty) {
         var group = this.groups[helix.group]!;
         var helix_geometry = group.geometry ?? this.geometry;
-        helix = helix.relax_roll(this.helices, crossover_addresses, helix_geometry);
+        helix = helix.relax_roll(this, crossover_addresses, helix_geometry);
         helices_relaxed[helix_idx] = helix;
       }
     }
