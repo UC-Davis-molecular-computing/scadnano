@@ -11463,10 +11463,10 @@
     },
     _$$ErrorBoundaryProps$(backingMap) {
       var _null = null;
-      return new A._$$ErrorBoundaryProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null, _null, _null, _null);
+      return new A._$$ErrorBoundaryProps(_null, _null, _null, _null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$ErrorBoundaryState$(backingMap) {
-      return new A._$$ErrorBoundaryState(backingMap, $, $);
+      return new A._$$ErrorBoundaryState($, $, backingMap);
     },
     ErrorBoundaryProps: function ErrorBoundaryProps() {
     },
@@ -11478,20 +11478,20 @@
     },
     _$$ErrorBoundaryProps: function _$$ErrorBoundaryProps(t0, t1, t2, t3, t4, t5, t6, t7) {
       var _ = this;
-      _.props = t0;
-      _.ErrorBoundaryProps_onComponentDidCatch = t1;
-      _.ErrorBoundaryProps_onComponentIsUnrecoverable = t2;
-      _.ErrorBoundaryProps_fallbackUIRenderer = t3;
-      _.ErrorBoundaryProps_identicalErrorFrequencyTolerance = t4;
-      _.ErrorBoundaryProps_loggerName = t5;
-      _.ErrorBoundaryProps_shouldLogErrors = t6;
-      _.ErrorBoundaryProps_logger = t7;
+      _.ErrorBoundaryProps_onComponentDidCatch = t0;
+      _.ErrorBoundaryProps_onComponentIsUnrecoverable = t1;
+      _.ErrorBoundaryProps_fallbackUIRenderer = t2;
+      _.ErrorBoundaryProps_identicalErrorFrequencyTolerance = t3;
+      _.ErrorBoundaryProps_loggerName = t4;
+      _.ErrorBoundaryProps_shouldLogErrors = t5;
+      _.ErrorBoundaryProps_logger = t6;
+      _.props = t7;
       _.componentFactory = null;
     },
     _$$ErrorBoundaryState: function _$$ErrorBoundaryState(t0, t1, t2) {
-      this.state = t0;
-      this.ErrorBoundaryState___ErrorBoundaryState_hasError_A = t1;
-      this.ErrorBoundaryState___ErrorBoundaryState_showFallbackUIOnError_A = t2;
+      this.ErrorBoundaryState___ErrorBoundaryState_hasError_A = t0;
+      this.ErrorBoundaryState___ErrorBoundaryState_showFallbackUIOnError_A = t1;
+      this.state = t2;
     },
     _$ErrorBoundaryComponent: function _$ErrorBoundaryComponent(t0) {
       var _ = this;
@@ -11505,13 +11505,13 @@
     },
     _ErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi: function _ErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi() {
     },
-    __$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps: function __$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps() {
+    __$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps: function __$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps() {
     },
-    __$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps: function __$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps() {
+    __$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps: function __$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps() {
     },
-    __$$ErrorBoundaryState_UiState_ErrorBoundaryState: function __$$ErrorBoundaryState_UiState_ErrorBoundaryState() {
+    __$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState: function __$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState() {
     },
-    __$$ErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState: function __$$ErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState() {
+    __$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState: function __$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState() {
     },
     ErrorBoundaryApi: function ErrorBoundaryApi() {
     },
@@ -11520,10 +11520,10 @@
     },
     _$$RecoverableErrorBoundaryProps$(backingMap) {
       var _null = null;
-      return new A._$$RecoverableErrorBoundaryProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null, _null, _null, _null);
+      return new A._$$RecoverableErrorBoundaryProps(_null, _null, _null, _null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$RecoverableErrorBoundaryState$(backingMap) {
-      return new A._$$RecoverableErrorBoundaryState(backingMap, $, $);
+      return new A._$$RecoverableErrorBoundaryState($, $, backingMap);
     },
     RecoverableErrorBoundaryComponent: function RecoverableErrorBoundaryComponent() {
     },
@@ -11531,20 +11531,20 @@
     },
     _$$RecoverableErrorBoundaryProps: function _$$RecoverableErrorBoundaryProps(t0, t1, t2, t3, t4, t5, t6, t7) {
       var _ = this;
-      _.props = t0;
-      _.ErrorBoundaryProps_onComponentDidCatch = t1;
-      _.ErrorBoundaryProps_onComponentIsUnrecoverable = t2;
-      _.ErrorBoundaryProps_fallbackUIRenderer = t3;
-      _.ErrorBoundaryProps_identicalErrorFrequencyTolerance = t4;
-      _.ErrorBoundaryProps_loggerName = t5;
-      _.ErrorBoundaryProps_shouldLogErrors = t6;
-      _.ErrorBoundaryProps_logger = t7;
+      _.ErrorBoundaryProps_onComponentDidCatch = t0;
+      _.ErrorBoundaryProps_onComponentIsUnrecoverable = t1;
+      _.ErrorBoundaryProps_fallbackUIRenderer = t2;
+      _.ErrorBoundaryProps_identicalErrorFrequencyTolerance = t3;
+      _.ErrorBoundaryProps_loggerName = t4;
+      _.ErrorBoundaryProps_shouldLogErrors = t5;
+      _.ErrorBoundaryProps_logger = t6;
+      _.props = t7;
       _.componentFactory = null;
     },
     _$$RecoverableErrorBoundaryState: function _$$RecoverableErrorBoundaryState(t0, t1, t2) {
-      this.state = t0;
-      this.ErrorBoundaryState___ErrorBoundaryState_hasError_A = t1;
-      this.ErrorBoundaryState___ErrorBoundaryState_showFallbackUIOnError_A = t2;
+      this.ErrorBoundaryState___ErrorBoundaryState_hasError_A = t0;
+      this.ErrorBoundaryState___ErrorBoundaryState_showFallbackUIOnError_A = t1;
+      this.state = t2;
     },
     _$RecoverableErrorBoundaryComponent: function _$RecoverableErrorBoundaryComponent(t0, t1, t2) {
       var _ = this;
@@ -11558,13 +11558,13 @@
     },
     _RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi: function _RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi() {
     },
-    __$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps: function __$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps() {
+    __$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps: function __$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps() {
     },
-    __$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps: function __$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps() {
+    __$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps: function __$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps() {
     },
-    __$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState: function __$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState() {
+    __$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState: function __$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState() {
     },
-    __$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState: function __$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState() {
+    __$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState: function __$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState() {
     },
     ReactPropsMixin: function ReactPropsMixin() {
     },
@@ -11582,6 +11582,10 @@
     UiProps: function UiProps() {
     },
     UiState: function UiState() {
+    },
+    GeneratedUiProps: function GeneratedUiProps() {
+    },
+    GeneratedUiState: function GeneratedUiState() {
     },
     UngeneratedError: function UngeneratedError(t0) {
       this.message = t0;
@@ -11707,7 +11711,7 @@
       return {getState: t1, dispatch: A.allowInterop(new A._reduxifyStore_closure1(store), type$.dynamic_Function_dynamic), subscribe: t2, dartStore: store};
     },
     _$$ReduxProviderProps$(backingMap) {
-      return new A._$$ReduxProviderProps(backingMap, $, null);
+      return new A._$$ReduxProviderProps($, null, backingMap);
     },
     $ConnectPropsMixin: function $ConnectPropsMixin() {
     },
@@ -11896,14 +11900,14 @@
     },
     _$$ReduxProviderProps: function _$$ReduxProviderProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.ReduxProviderPropsMixin___ReduxProviderPropsMixin_store_A = t1;
-      _.ReduxProviderPropsMixin_context = t2;
+      _.ReduxProviderPropsMixin___ReduxProviderPropsMixin_store_A = t0;
+      _.ReduxProviderPropsMixin_context = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
-    __$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin: function __$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin() {
+    __$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin: function __$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin() {
     },
-    __$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin: function __$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin() {
+    __$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin: function __$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin() {
     },
     CssClassPropsMixin: function CssClassPropsMixin() {
     },
@@ -33480,7 +33484,7 @@
     },
     _$$End3PrimeProps$(backingMap) {
       var _null = null;
-      return new A._$$End3PrimeProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, _null, _null, _null, _null, _null, _null, _null, _null);
+      return new A._$$End3PrimeProps($, $, $, $, _null, _null, _null, _null, _null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     End3PrimeProps: function End3PrimeProps() {
     },
@@ -33490,19 +33494,19 @@
     },
     _$$End3PrimeProps: function _$$End3PrimeProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.End3PrimeProps___End3PrimeProps_classname_A = t1;
-      _.End3PrimeProps___End3PrimeProps_pos_A = t2;
-      _.End3PrimeProps___End3PrimeProps_color_A = t3;
-      _.End3PrimeProps___End3PrimeProps_forward_A = t4;
-      _.End3PrimeProps_on_pointer_down = t5;
-      _.End3PrimeProps_on_pointer_up = t6;
-      _.End3PrimeProps_on_mouse_up = t7;
-      _.End3PrimeProps_on_mouse_move = t8;
-      _.End3PrimeProps_on_mouse_enter = t9;
-      _.End3PrimeProps_on_mouse_leave = t10;
-      _.End3PrimeProps_id_ = t11;
-      _.End3PrimeProps_transform = t12;
+      _.End3PrimeProps___End3PrimeProps_classname_A = t0;
+      _.End3PrimeProps___End3PrimeProps_pos_A = t1;
+      _.End3PrimeProps___End3PrimeProps_color_A = t2;
+      _.End3PrimeProps___End3PrimeProps_forward_A = t3;
+      _.End3PrimeProps_on_pointer_down = t4;
+      _.End3PrimeProps_on_pointer_up = t5;
+      _.End3PrimeProps_on_mouse_up = t6;
+      _.End3PrimeProps_on_mouse_move = t7;
+      _.End3PrimeProps_on_mouse_enter = t8;
+      _.End3PrimeProps_on_mouse_leave = t9;
+      _.End3PrimeProps_id_ = t10;
+      _.End3PrimeProps_transform = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$End3PrimeComponent: function _$End3PrimeComponent(t0) {
@@ -33513,16 +33517,16 @@
     },
     $End3PrimeProps: function $End3PrimeProps() {
     },
-    __$$End3PrimeProps_UiProps_End3PrimeProps: function __$$End3PrimeProps_UiProps_End3PrimeProps() {
+    __$$End3PrimeProps_GeneratedUiProps_End3PrimeProps: function __$$End3PrimeProps_GeneratedUiProps_End3PrimeProps() {
     },
-    __$$End3PrimeProps_UiProps_End3PrimeProps_$End3PrimeProps: function __$$End3PrimeProps_UiProps_End3PrimeProps_$End3PrimeProps() {
+    __$$End3PrimeProps_GeneratedUiProps_End3PrimeProps_$End3PrimeProps: function __$$End3PrimeProps_GeneratedUiProps_End3PrimeProps_$End3PrimeProps() {
     },
     _$End5Prime(backingProps) {
       return A._$$End5PrimeProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$End5PrimeProps$(backingMap) {
       var _null = null;
-      return new A._$$End5PrimeProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, _null, _null, _null, _null, _null, _null, _null, _null);
+      return new A._$$End5PrimeProps($, $, $, $, _null, _null, _null, _null, _null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     End5PrimeProps: function End5PrimeProps() {
     },
@@ -33532,19 +33536,19 @@
     },
     _$$End5PrimeProps: function _$$End5PrimeProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.End5PrimeProps___End5PrimeProps_classname_A = t1;
-      _.End5PrimeProps___End5PrimeProps_pos_A = t2;
-      _.End5PrimeProps___End5PrimeProps_color_A = t3;
-      _.End5PrimeProps___End5PrimeProps_forward_A = t4;
-      _.End5PrimeProps_on_pointer_down = t5;
-      _.End5PrimeProps_on_pointer_up = t6;
-      _.End5PrimeProps_on_mouse_up = t7;
-      _.End5PrimeProps_on_mouse_move = t8;
-      _.End5PrimeProps_on_mouse_enter = t9;
-      _.End5PrimeProps_on_mouse_leave = t10;
-      _.End5PrimeProps_id_ = t11;
-      _.End5PrimeProps_transform = t12;
+      _.End5PrimeProps___End5PrimeProps_classname_A = t0;
+      _.End5PrimeProps___End5PrimeProps_pos_A = t1;
+      _.End5PrimeProps___End5PrimeProps_color_A = t2;
+      _.End5PrimeProps___End5PrimeProps_forward_A = t3;
+      _.End5PrimeProps_on_pointer_down = t4;
+      _.End5PrimeProps_on_pointer_up = t5;
+      _.End5PrimeProps_on_mouse_up = t6;
+      _.End5PrimeProps_on_mouse_move = t7;
+      _.End5PrimeProps_on_mouse_enter = t8;
+      _.End5PrimeProps_on_mouse_leave = t9;
+      _.End5PrimeProps_id_ = t10;
+      _.End5PrimeProps_transform = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$End5PrimeComponent: function _$End5PrimeComponent(t0) {
@@ -33555,15 +33559,15 @@
     },
     $End5PrimeProps: function $End5PrimeProps() {
     },
-    __$$End5PrimeProps_UiProps_End5PrimeProps: function __$$End5PrimeProps_UiProps_End5PrimeProps() {
+    __$$End5PrimeProps_GeneratedUiProps_End5PrimeProps: function __$$End5PrimeProps_GeneratedUiProps_End5PrimeProps() {
     },
-    __$$End5PrimeProps_UiProps_End5PrimeProps_$End5PrimeProps: function __$$End5PrimeProps_UiProps_End5PrimeProps_$End5PrimeProps() {
+    __$$End5PrimeProps_GeneratedUiProps_End5PrimeProps_$End5PrimeProps: function __$$End5PrimeProps_GeneratedUiProps_End5PrimeProps_$End5PrimeProps() {
     },
     _$AxisArrowsMain(backingProps) {
       return A._$$AxisArrowsMainProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$AxisArrowsMainProps$(backingMap) {
-      return new A._$$AxisArrowsMainProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $);
+      return new A._$$AxisArrowsMainProps($, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedAxisArrowsMain_closure: function ConnectedAxisArrowsMain_closure() {
     },
@@ -33575,9 +33579,9 @@
     },
     _$$AxisArrowsMainProps: function _$$AxisArrowsMainProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.AxisArrowsMainProps___AxisArrowsMainProps_invert_y_A = t1;
-      _.AxisArrowsMainProps___AxisArrowsMainProps_show_helices_axis_arrows_A = t2;
+      _.AxisArrowsMainProps___AxisArrowsMainProps_invert_y_A = t0;
+      _.AxisArrowsMainProps___AxisArrowsMainProps_show_helices_axis_arrows_A = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$DesignMainArrowsComponent: function _$DesignMainArrowsComponent(t0) {
@@ -33588,9 +33592,9 @@
     },
     $AxisArrowsMainProps: function $AxisArrowsMainProps() {
     },
-    __$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps: function __$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps() {
+    __$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps: function __$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps() {
     },
-    __$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps_$AxisArrowsMainProps: function __$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps_$AxisArrowsMainProps() {
+    __$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps_$AxisArrowsMainProps: function __$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps_$AxisArrowsMainProps() {
     },
     set_axis_arrows_props(elt, state) {
       var t1 = state.ui_state.storables;
@@ -33602,7 +33606,7 @@
       return A._$$AxisArrowsSideProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$AxisArrowsSideProps$(backingMap) {
-      return new A._$$AxisArrowsSideProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $);
+      return new A._$$AxisArrowsSideProps($, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedAxisArrowsSide_closure: function ConnectedAxisArrowsSide_closure() {
     },
@@ -33614,9 +33618,9 @@
     },
     _$$AxisArrowsSideProps: function _$$AxisArrowsSideProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.AxisArrowsSideProps___AxisArrowsSideProps_invert_y_A = t1;
-      _.AxisArrowsSideProps___AxisArrowsSideProps_show_helices_axis_arrows_A = t2;
+      _.AxisArrowsSideProps___AxisArrowsSideProps_invert_y_A = t0;
+      _.AxisArrowsSideProps___AxisArrowsSideProps_show_helices_axis_arrows_A = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$AxisArrowsComponent: function _$AxisArrowsComponent(t0) {
@@ -33627,9 +33631,9 @@
     },
     $AxisArrowsSideProps: function $AxisArrowsSideProps() {
     },
-    __$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps: function __$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps() {
+    __$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps: function __$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps() {
     },
-    __$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps_$AxisArrowsSideProps: function __$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps_$AxisArrowsSideProps() {
+    __$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps_$AxisArrowsSideProps: function __$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps_$AxisArrowsSideProps() {
     },
     copy_selected_strands() {
       var t1 = $.__app._readField$0().__App_store_F;
@@ -33848,19 +33852,19 @@
       return A._$$DesignContextMenuProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignContextMenuProps$(backingMap) {
-      return new A._$$DesignContextMenuProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null);
+      return new A._$$DesignContextMenuProps(null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$DesignContextMenuState$(backingMap) {
-      return new A._$$DesignContextMenuState(backingMap, $, $, $);
+      return new A._$$DesignContextMenuState($, $, $, backingMap);
     },
     _$DesignContextSubmenu(backingProps) {
       return A._$$DesignContextSubmenuProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignContextSubmenuProps$(backingMap) {
-      return new A._$$DesignContextSubmenuProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $);
+      return new A._$$DesignContextSubmenuProps($, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$DesignContextSubmenuState$(backingMap) {
-      return new A._$$DesignContextSubmenuState(backingMap, $, $, $, $, $);
+      return new A._$$DesignContextSubmenuState($, $, $, $, $, backingMap);
     },
     ConnectedDesignContextMenu_closure: function ConnectedDesignContextMenu_closure() {
     },
@@ -33882,16 +33886,16 @@
     $DesignContextMenuComponentFactory_closure: function $DesignContextMenuComponentFactory_closure() {
     },
     _$$DesignContextMenuProps: function _$$DesignContextMenuProps(t0, t1) {
-      this.props = t0;
-      this.DesignContextMenuProps_context_menu = t1;
+      this.DesignContextMenuProps_context_menu = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$$DesignContextMenuState: function _$$DesignContextMenuState(t0, t1, t2, t3) {
       var _ = this;
-      _.state = t0;
-      _.DesignContextMenuState___DesignContextMenuState_width_A = t1;
-      _.DesignContextMenuState___DesignContextMenuState_height_A = t2;
-      _.DesignContextMenuState___DesignContextMenuState_menu_HTML_element_ref_A = t3;
+      _.DesignContextMenuState___DesignContextMenuState_width_A = t0;
+      _.DesignContextMenuState___DesignContextMenuState_height_A = t1;
+      _.DesignContextMenuState___DesignContextMenuState_menu_HTML_element_ref_A = t2;
+      _.state = t3;
     },
     _$DesignContextMenuComponent: function _$DesignContextMenuComponent(t0) {
       var _ = this;
@@ -33902,18 +33906,18 @@
     $DesignContextSubmenuComponentFactory_closure: function $DesignContextSubmenuComponentFactory_closure() {
     },
     _$$DesignContextSubmenuProps: function _$$DesignContextSubmenuProps(t0, t1) {
-      this.props = t0;
-      this.DesignContextSubmenuProps___DesignContextSubmenuProps_context_menu_A = t1;
+      this.DesignContextSubmenuProps___DesignContextSubmenuProps_context_menu_A = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$$DesignContextSubmenuState: function _$$DesignContextSubmenuState(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.state = t0;
-      _.DesignContextSubmenuState___DesignContextSubmenuState_width_A = t1;
-      _.DesignContextSubmenuState___DesignContextSubmenuState_height_A = t2;
-      _.DesignContextSubmenuState___DesignContextSubmenuState_left_A = t3;
-      _.DesignContextSubmenuState___DesignContextSubmenuState_top_A = t4;
-      _.DesignContextSubmenuState___DesignContextSubmenuState_submenu_HTML_element_ref_A = t5;
+      _.DesignContextSubmenuState___DesignContextSubmenuState_width_A = t0;
+      _.DesignContextSubmenuState___DesignContextSubmenuState_height_A = t1;
+      _.DesignContextSubmenuState___DesignContextSubmenuState_left_A = t2;
+      _.DesignContextSubmenuState___DesignContextSubmenuState_top_A = t3;
+      _.DesignContextSubmenuState___DesignContextSubmenuState_submenu_HTML_element_ref_A = t4;
+      _.state = t5;
     },
     _$DesignContextSubmenuComponent: function _$DesignContextSubmenuComponent(t0) {
       var _ = this;
@@ -33933,30 +33937,30 @@
     },
     _DesignContextSubmenuComponent_UiStatefulComponent2_PureComponent: function _DesignContextSubmenuComponent_UiStatefulComponent2_PureComponent() {
     },
-    __$$DesignContextMenuProps_UiProps_DesignContextMenuProps: function __$$DesignContextMenuProps_UiProps_DesignContextMenuProps() {
+    __$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps: function __$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps() {
     },
-    __$$DesignContextMenuProps_UiProps_DesignContextMenuProps_$DesignContextMenuProps: function __$$DesignContextMenuProps_UiProps_DesignContextMenuProps_$DesignContextMenuProps() {
+    __$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps_$DesignContextMenuProps: function __$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps_$DesignContextMenuProps() {
     },
-    __$$DesignContextMenuState_UiState_DesignContextMenuState: function __$$DesignContextMenuState_UiState_DesignContextMenuState() {
+    __$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState: function __$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState() {
     },
-    __$$DesignContextMenuState_UiState_DesignContextMenuState_$DesignContextMenuState: function __$$DesignContextMenuState_UiState_DesignContextMenuState_$DesignContextMenuState() {
+    __$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState_$DesignContextMenuState: function __$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState_$DesignContextMenuState() {
     },
-    __$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps: function __$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps() {
+    __$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps: function __$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps() {
     },
-    __$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps: function __$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps() {
+    __$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps: function __$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps() {
     },
-    __$$DesignContextSubmenuState_UiState_DesignContextSubmenuState: function __$$DesignContextSubmenuState_UiState_DesignContextSubmenuState() {
+    __$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState: function __$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState() {
     },
-    __$$DesignContextSubmenuState_UiState_DesignContextSubmenuState_$DesignContextSubmenuState: function __$$DesignContextSubmenuState_UiState_DesignContextSubmenuState_$DesignContextSubmenuState() {
+    __$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState_$DesignContextSubmenuState: function __$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState_$DesignContextSubmenuState() {
     },
     _$DesignDialogForm(backingProps) {
       return A._$$DesignDialogFormProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignDialogFormProps$(backingMap) {
-      return new A._$$DesignDialogFormProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null);
+      return new A._$$DesignDialogFormProps(null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$DesignDialogFormState$(backingMap) {
-      return new A._$$DesignDialogFormState(backingMap, null, null, $);
+      return new A._$$DesignDialogFormState(null, null, $, backingMap);
     },
     ConnectedDesignDialogForm_closure: function ConnectedDesignDialogForm_closure() {
     },
@@ -34046,16 +34050,16 @@
     $DesignDialogFormComponentFactory_closure: function $DesignDialogFormComponentFactory_closure() {
     },
     _$$DesignDialogFormProps: function _$$DesignDialogFormProps(t0, t1) {
-      this.props = t0;
-      this.DesignDialogFormProps_dialog = t1;
+      this.DesignDialogFormProps_dialog = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$$DesignDialogFormState: function _$$DesignDialogFormState(t0, t1, t2, t3) {
       var _ = this;
-      _.state = t0;
-      _.DesignDialogFormState_current_responses = t1;
-      _.DesignDialogFormState_dialog_type = t2;
-      _.DesignDialogFormState___DesignDialogFormState_saved_responses_A = t3;
+      _.DesignDialogFormState_current_responses = t0;
+      _.DesignDialogFormState_dialog_type = t1;
+      _.DesignDialogFormState___DesignDialogFormState_saved_responses_A = t2;
+      _.state = t3;
     },
     _$DesignDialogFormComponent: function _$DesignDialogFormComponent(t0) {
       var _ = this;
@@ -34069,13 +34073,13 @@
     },
     _DesignDialogFormComponent_UiStatefulComponent2_PureComponent: function _DesignDialogFormComponent_UiStatefulComponent2_PureComponent() {
     },
-    __$$DesignDialogFormProps_UiProps_DesignDialogFormProps: function __$$DesignDialogFormProps_UiProps_DesignDialogFormProps() {
+    __$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps: function __$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps() {
     },
-    __$$DesignDialogFormProps_UiProps_DesignDialogFormProps_$DesignDialogFormProps: function __$$DesignDialogFormProps_UiProps_DesignDialogFormProps_$DesignDialogFormProps() {
+    __$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps_$DesignDialogFormProps: function __$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps_$DesignDialogFormProps() {
     },
-    __$$DesignDialogFormState_UiState_DesignDialogFormState: function __$$DesignDialogFormState_UiState_DesignDialogFormState() {
+    __$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState: function __$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState() {
     },
-    __$$DesignDialogFormState_UiState_DesignDialogFormState_$DesignDialogFormState: function __$$DesignDialogFormState_UiState_DesignDialogFormState_$DesignDialogFormState() {
+    __$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState_$DesignDialogFormState: function __$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState_$DesignDialogFormState() {
     },
     set_design_footer_props(elt, state) {
       var t3,
@@ -34095,7 +34099,7 @@
       return A._$$DesignFooterProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignFooterProps$(backingMap) {
-      return new A._$$DesignFooterProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, null, null);
+      return new A._$$DesignFooterProps($, null, null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedDesignFooter_closure: function ConnectedDesignFooter_closure() {
     },
@@ -34107,10 +34111,10 @@
     },
     _$$DesignFooterProps: function _$$DesignFooterProps(t0, t1, t2, t3) {
       var _ = this;
-      _.props = t0;
-      _.DesignFooterProps___DesignFooterProps_mouseover_datas_A = t1;
-      _.DesignFooterProps_strand_first_mouseover_data = t2;
-      _.DesignFooterProps_loaded_filename = t3;
+      _.DesignFooterProps___DesignFooterProps_mouseover_datas_A = t0;
+      _.DesignFooterProps_strand_first_mouseover_data = t1;
+      _.DesignFooterProps_loaded_filename = t2;
+      _.props = t3;
       _.componentFactory = null;
     },
     _$DesignFooterComponent: function _$DesignFooterComponent(t0) {
@@ -34121,15 +34125,15 @@
     },
     $DesignFooterProps: function $DesignFooterProps() {
     },
-    __$$DesignFooterProps_UiProps_DesignFooterProps: function __$$DesignFooterProps_UiProps_DesignFooterProps() {
+    __$$DesignFooterProps_GeneratedUiProps_DesignFooterProps: function __$$DesignFooterProps_GeneratedUiProps_DesignFooterProps() {
     },
-    __$$DesignFooterProps_UiProps_DesignFooterProps_$DesignFooterProps: function __$$DesignFooterProps_UiProps_DesignFooterProps_$DesignFooterProps() {
+    __$$DesignFooterProps_GeneratedUiProps_DesignFooterProps_$DesignFooterProps: function __$$DesignFooterProps_GeneratedUiProps_DesignFooterProps_$DesignFooterProps() {
     },
     _$DesignLoadingDialog(backingProps) {
       return A._$$DesignLoadingDialogProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignLoadingDialogProps$(backingMap) {
-      return new A._$$DesignLoadingDialogProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $);
+      return new A._$$DesignLoadingDialogProps($, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedLoadingDialog_closure: function ConnectedLoadingDialog_closure() {
     },
@@ -34140,8 +34144,8 @@
     $DesignLoadingDialogComponentFactory_closure: function $DesignLoadingDialogComponentFactory_closure() {
     },
     _$$DesignLoadingDialogProps: function _$$DesignLoadingDialogProps(t0, t1) {
-      this.props = t0;
-      this.DesignLoadingDialogProps___DesignLoadingDialogProps_show_A = t1;
+      this.DesignLoadingDialogProps___DesignLoadingDialogProps_show_A = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$DesignLoadingDialogComponent: function _$DesignLoadingDialogComponent(t0) {
@@ -34152,15 +34156,15 @@
     },
     $DesignLoadingDialogProps: function $DesignLoadingDialogProps() {
     },
-    __$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps: function __$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps() {
+    __$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps: function __$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps() {
     },
-    __$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps: function __$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps() {
+    __$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps: function __$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps() {
     },
     _$DesignMain(backingProps) {
       return A._$$DesignMainProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainProps$(backingMap) {
-      return new A._$$DesignMainProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $);
+      return new A._$$DesignMainProps($, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedDesignMain_closure: function ConnectedDesignMain_closure() {
     },
@@ -34187,8 +34191,8 @@
     $DesignMainComponentFactory_closure: function $DesignMainComponentFactory_closure() {
     },
     _$$DesignMainProps: function _$$DesignMainProps(t0, t1) {
-      this.props = t0;
-      this.DesignMainProps___DesignMainProps_state_A = t1;
+      this.DesignMainProps___DesignMainProps_state_A = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$DesignMainComponent: function _$DesignMainComponent(t0) {
@@ -34199,15 +34203,15 @@
     },
     $DesignMainProps: function $DesignMainProps() {
     },
-    __$$DesignMainProps_UiProps_DesignMainProps: function __$$DesignMainProps_UiProps_DesignMainProps() {
+    __$$DesignMainProps_GeneratedUiProps_DesignMainProps: function __$$DesignMainProps_GeneratedUiProps_DesignMainProps() {
     },
-    __$$DesignMainProps_UiProps_DesignMainProps_$DesignMainProps: function __$$DesignMainProps_UiProps_DesignMainProps_$DesignMainProps() {
+    __$$DesignMainProps_GeneratedUiProps_DesignMainProps_$DesignMainProps: function __$$DesignMainProps_GeneratedUiProps_DesignMainProps_$DesignMainProps() {
     },
     _$DesignMainBasePairLines(backingProps) {
       return A._$$DesignMainBasePairLinesProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainBasePairLinesProps$(backingMap) {
-      return new A._$$DesignMainBasePairLinesProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $);
+      return new A._$$DesignMainBasePairLinesProps($, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainBasePairLinesProps: function DesignMainBasePairLinesProps() {
     },
@@ -34217,12 +34221,12 @@
     },
     _$$DesignMainBasePairLinesProps: function _$$DesignMainBasePairLinesProps(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_with_mismatches_A = t1;
-      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_design_A = t2;
-      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_only_display_selected_helices_A = t3;
-      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_side_selected_helix_idxs_A = t4;
-      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_helix_idx_to_svg_position_y_map_A = t5;
+      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_with_mismatches_A = t0;
+      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_design_A = t1;
+      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_only_display_selected_helices_A = t2;
+      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_side_selected_helix_idxs_A = t3;
+      _.DesignMainBasePairLinesProps___DesignMainBasePairLinesProps_helix_idx_to_svg_position_y_map_A = t4;
+      _.props = t5;
       _.componentFactory = null;
     },
     _$DesignMainBasePairLinesComponent: function _$DesignMainBasePairLinesComponent(t0) {
@@ -34235,15 +34239,15 @@
     },
     _DesignMainBasePairLinesComponent_UiComponent2_PureComponent: function _DesignMainBasePairLinesComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps: function __$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps() {
+    __$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps: function __$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps() {
     },
-    __$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps: function __$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps() {
+    __$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps: function __$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps() {
     },
     _$DesignMainBasePairRectangle(backingProps) {
       return A._$$DesignMainBasePairRectangleProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainBasePairRectangleProps$(backingMap) {
-      return new A._$$DesignMainBasePairRectangleProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $);
+      return new A._$$DesignMainBasePairRectangleProps($, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainBasePairRectangleProps: function DesignMainBasePairRectangleProps() {
     },
@@ -34253,12 +34257,12 @@
     },
     _$$DesignMainBasePairRectangleProps: function _$$DesignMainBasePairRectangleProps(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_with_mismatches_A = t1;
-      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_design_A = t2;
-      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_only_display_selected_helices_A = t3;
-      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_side_selected_helix_idxs_A = t4;
-      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_helix_idx_to_svg_position_y_map_A = t5;
+      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_with_mismatches_A = t0;
+      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_design_A = t1;
+      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_only_display_selected_helices_A = t2;
+      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_side_selected_helix_idxs_A = t3;
+      _.DesignMainBasePairRectangleProps___DesignMainBasePairRectangleProps_helix_idx_to_svg_position_y_map_A = t4;
+      _.props = t5;
       _.componentFactory = null;
     },
     _$DesignMainBasePairRectangleComponent: function _$DesignMainBasePairRectangleComponent(t0) {
@@ -34271,15 +34275,15 @@
     },
     _DesignMainBasePairRectangleComponent_UiComponent2_PureComponent: function _DesignMainBasePairRectangleComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps: function __$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps() {
+    __$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps: function __$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps() {
     },
-    __$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps: function __$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps() {
+    __$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps: function __$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps() {
     },
     _$DesignMainDNAMismatches(backingProps) {
       return A._$$DesignMainDNAMismatchesProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDNAMismatchesProps$(backingMap) {
-      return new A._$$DesignMainDNAMismatchesProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $);
+      return new A._$$DesignMainDNAMismatchesProps($, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDNAMismatchesProps: function DesignMainDNAMismatchesProps() {
     },
@@ -34289,11 +34293,11 @@
     },
     _$$DesignMainDNAMismatchesProps: function _$$DesignMainDNAMismatchesProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_design_A = t1;
-      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_only_display_selected_helices_A = t2;
-      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_side_selected_helix_idxs_A = t3;
-      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_helix_idx_to_svg_position_y_map_A = t4;
+      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_design_A = t0;
+      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_only_display_selected_helices_A = t1;
+      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_side_selected_helix_idxs_A = t2;
+      _.DesignMainDNAMismatchesProps___DesignMainDNAMismatchesProps_helix_idx_to_svg_position_y_map_A = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$DesignMainDNAMismatchesComponent: function _$DesignMainDNAMismatchesComponent(t0) {
@@ -34306,15 +34310,15 @@
     },
     _DesignMainDNAMismatchesComponent_UiComponent2_PureComponent: function _DesignMainDNAMismatchesComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps: function __$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps() {
+    __$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps: function __$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps() {
     },
-    __$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps: function __$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps() {
+    __$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps: function __$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps() {
     },
     _$DesignMainDNASequence(backingProps) {
       return A._$$DesignMainDNASequenceProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDNASequenceProps$(backingMap) {
-      return new A._$$DesignMainDNASequenceProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainDNASequenceProps($, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDNASequenceProps: function DesignMainDNASequenceProps() {
     },
@@ -34324,15 +34328,15 @@
     },
     _$$DesignMainDNASequenceProps: function _$$DesignMainDNASequenceProps(t0, t1, t2, t3, t4, t5, t6, t7, t8) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_strand_A = t1;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_side_selected_helix_idxs_A = t2;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_only_display_selected_helices_A = t3;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_display_reverse_DNA_right_side_up_A = t4;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_helices_A = t5;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_groups_A = t6;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_geometry_A = t7;
-      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_helix_idx_to_svg_position_map_A = t8;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_strand_A = t0;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_side_selected_helix_idxs_A = t1;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_only_display_selected_helices_A = t2;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_display_reverse_DNA_right_side_up_A = t3;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_helices_A = t4;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_groups_A = t5;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_geometry_A = t6;
+      _.DesignMainDNASequenceProps___DesignMainDNASequenceProps_helix_idx_to_svg_position_map_A = t7;
+      _.props = t8;
       _.componentFactory = null;
     },
     _$DesignMainDNASequenceComponent: function _$DesignMainDNASequenceComponent(t0) {
@@ -34345,15 +34349,15 @@
     },
     _DesignMainDNASequenceComponent_UiComponent2_PureComponent: function _DesignMainDNASequenceComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps: function __$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps() {
+    __$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps: function __$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps() {
     },
-    __$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps: function __$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps() {
+    __$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps: function __$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps() {
     },
     _$DesignMainDNASequences(backingProps) {
       return A._$$DesignMainDNASequencesProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDNASequencesProps$(backingMap) {
-      return new A._$$DesignMainDNASequencesProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, null, $, $, $, null, $, $, $, $, $);
+      return new A._$$DesignMainDNASequencesProps($, $, $, $, $, null, $, $, $, null, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDNASequencesProps: function DesignMainDNASequencesProps() {
     },
@@ -34363,22 +34367,22 @@
     },
     _$$DesignMainDNASequencesProps: function _$$DesignMainDNASequencesProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_helices_A = t1;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_groups_A = t2;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_geometry_A = t3;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_strands_A = t4;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_side_selected_helix_idxs_A = t5;
-      _.DesignMainDNASequencesProps_dna_sequence_png_uri = t6;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_dna_sequence_png_horizontal_offset_A = t7;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_dna_sequence_png_vertical_offset_A = t8;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_is_zoom_above_threshold_A = t9;
-      _.DesignMainDNASequencesProps_export_svg_action_delayed_for_png_cache = t10;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_only_display_selected_helices_A = t11;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_helix_idx_to_svg_position_map_A = t12;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_disable_png_caching_dna_sequences_A = t13;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_retain_strand_color_on_selection_A = t14;
-      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_display_reverse_DNA_right_side_up_A = t15;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_helices_A = t0;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_groups_A = t1;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_geometry_A = t2;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_strands_A = t3;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_side_selected_helix_idxs_A = t4;
+      _.DesignMainDNASequencesProps_dna_sequence_png_uri = t5;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_dna_sequence_png_horizontal_offset_A = t6;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_dna_sequence_png_vertical_offset_A = t7;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_is_zoom_above_threshold_A = t8;
+      _.DesignMainDNASequencesProps_export_svg_action_delayed_for_png_cache = t9;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_only_display_selected_helices_A = t10;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_helix_idx_to_svg_position_map_A = t11;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_disable_png_caching_dna_sequences_A = t12;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_retain_strand_color_on_selection_A = t13;
+      _.DesignMainDNASequencesProps___DesignMainDNASequencesProps_display_reverse_DNA_right_side_up_A = t14;
+      _.props = t15;
       _.componentFactory = null;
     },
     _$DesignMainDNASequencesComponent: function _$DesignMainDNASequencesComponent(t0) {
@@ -34391,15 +34395,15 @@
     },
     _DesignMainDNASequencesComponent_UiComponent2_PureComponent: function _DesignMainDNASequencesComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps: function __$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps() {
+    __$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps: function __$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps() {
     },
-    __$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps: function __$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps() {
+    __$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps: function __$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps() {
     },
     _$DesignMainDomainMoving(backingProps) {
       return A._$$DesignMainDomainMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDomainMovingProps$(backingMap) {
-      return new A._$$DesignMainDomainMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainDomainMovingProps($, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDomainMovingProps: function DesignMainDomainMovingProps() {
     },
@@ -34409,20 +34413,20 @@
     },
     _$$DesignMainDomainMovingProps: function _$$DesignMainDomainMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_domain_moved_A = t1;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_color_A = t2;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_original_group_A = t3;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_current_group_A = t4;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_side_selected_helix_idxs_A = t5;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_delta_view_order_A = t6;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_delta_offset_A = t7;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_delta_forward_A = t8;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_allowable_A = t9;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_helices_A = t10;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_groups_A = t11;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_geometry_A = t12;
-      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_domain_helix_svg_position_y_A = t13;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_domain_moved_A = t0;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_color_A = t1;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_original_group_A = t2;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_current_group_A = t3;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_side_selected_helix_idxs_A = t4;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_delta_view_order_A = t5;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_delta_offset_A = t6;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_delta_forward_A = t7;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_allowable_A = t8;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_helices_A = t9;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_groups_A = t10;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_geometry_A = t11;
+      _.DesignMainDomainMovingProps___DesignMainDomainMovingProps_domain_helix_svg_position_y_A = t12;
+      _.props = t13;
       _.componentFactory = null;
     },
     _$DesignMainDomainMovingComponent: function _$DesignMainDomainMovingComponent(t0) {
@@ -34435,15 +34439,15 @@
     },
     _DesignMainDomainMovingComponent_UiComponent2_PureComponent: function _DesignMainDomainMovingComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps: function __$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps() {
+    __$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps: function __$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps() {
     },
-    __$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps: function __$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps() {
+    __$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps: function __$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps() {
     },
     _$DesignMainDomainNameMismatches(backingProps) {
       return A._$$DesignMainDomainNameMismatchesProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDomainNameMismatchesProps$(backingMap) {
-      return new A._$$DesignMainDomainNameMismatchesProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $);
+      return new A._$$DesignMainDomainNameMismatchesProps($, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDomainNameMismatchesProps: function DesignMainDomainNameMismatchesProps() {
     },
@@ -34453,11 +34457,11 @@
     },
     _$$DesignMainDomainNameMismatchesProps: function _$$DesignMainDomainNameMismatchesProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_design_A = t1;
-      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_only_display_selected_helices_A = t2;
-      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_side_selected_helix_idxs_A = t3;
-      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_helix_idx_to_svg_position_y_map_A = t4;
+      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_design_A = t0;
+      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_only_display_selected_helices_A = t1;
+      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_side_selected_helix_idxs_A = t2;
+      _.DesignMainDomainNameMismatchesProps___DesignMainDomainNameMismatchesProps_helix_idx_to_svg_position_y_map_A = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$DesignMainDomainNameMismatchesComponent: function _$DesignMainDomainNameMismatchesComponent(t0) {
@@ -34470,9 +34474,9 @@
     },
     _DesignMainDomainNameMismatchesComponent_UiComponent2_PureComponent: function _DesignMainDomainNameMismatchesComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps: function __$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps() {
+    __$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps: function __$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps() {
     },
-    __$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps: function __$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps() {
+    __$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps: function __$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps() {
     },
     set_design_main_domains_moving_props(elt, state) {
       var original_group, current_group, t3, geometry, t4, _null = null,
@@ -34516,7 +34520,7 @@
       return A._$$DesignMainDomainsMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDomainsMovingProps$(backingMap) {
-      return new A._$$DesignMainDomainsMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainDomainsMovingProps(null, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     set_design_main_domains_moving_props_closure: function set_design_main_domains_moving_props_closure() {
     },
@@ -34530,16 +34534,16 @@
     },
     _$$DesignMainDomainsMovingProps: function _$$DesignMainDomainsMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDomainsMovingProps_domains_move = t1;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_color_of_domain_A = t2;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_original_group_A = t3;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_current_group_A = t4;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_helices_A = t5;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_groups_A = t6;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_side_selected_helix_idxs_A = t7;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_geometry_A = t8;
-      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_helix_idx_to_svg_position_y_map_A = t9;
+      _.DesignMainDomainsMovingProps_domains_move = t0;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_color_of_domain_A = t1;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_original_group_A = t2;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_current_group_A = t3;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_helices_A = t4;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_groups_A = t5;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_side_selected_helix_idxs_A = t6;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_geometry_A = t7;
+      _.DesignMainDomainsMovingProps___DesignMainDomainsMovingProps_helix_idx_to_svg_position_y_map_A = t8;
+      _.props = t9;
       _.componentFactory = null;
     },
     _$DesignMainDomainsMovingComponent: function _$DesignMainDomainsMovingComponent(t0) {
@@ -34552,9 +34556,9 @@
     },
     _DesignMainDomainsMovingComponent_UiComponent2_PureComponent: function _DesignMainDomainsMovingComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps: function __$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps() {
+    __$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps: function __$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps() {
     },
-    __$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps: function __$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps() {
+    __$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps: function __$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps() {
     },
     send_error(escaped_error_message) {
       var $async$goto = 0,
@@ -34589,10 +34593,10 @@
     },
     _$$DesignMainErrorBoundaryProps$(backingMap) {
       var _null = null;
-      return new A._$$DesignMainErrorBoundaryProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null, _null, _null, _null);
+      return new A._$$DesignMainErrorBoundaryProps(_null, _null, _null, _null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$DesignMainErrorBoundaryState$(backingMap) {
-      return new A._$$DesignMainErrorBoundaryState(backingMap, null, $, $);
+      return new A._$$DesignMainErrorBoundaryState(null, $, $, backingMap);
     },
     DesignMainErrorBoundaryStateMixin: function DesignMainErrorBoundaryStateMixin() {
     },
@@ -34602,22 +34606,22 @@
     },
     _$$DesignMainErrorBoundaryProps: function _$$DesignMainErrorBoundaryProps(t0, t1, t2, t3, t4, t5, t6, t7) {
       var _ = this;
-      _.props = t0;
-      _.ErrorBoundaryProps_onComponentDidCatch = t1;
-      _.ErrorBoundaryProps_onComponentIsUnrecoverable = t2;
-      _.ErrorBoundaryProps_fallbackUIRenderer = t3;
-      _.ErrorBoundaryProps_identicalErrorFrequencyTolerance = t4;
-      _.ErrorBoundaryProps_loggerName = t5;
-      _.ErrorBoundaryProps_shouldLogErrors = t6;
-      _.ErrorBoundaryProps_logger = t7;
+      _.ErrorBoundaryProps_onComponentDidCatch = t0;
+      _.ErrorBoundaryProps_onComponentIsUnrecoverable = t1;
+      _.ErrorBoundaryProps_fallbackUIRenderer = t2;
+      _.ErrorBoundaryProps_identicalErrorFrequencyTolerance = t3;
+      _.ErrorBoundaryProps_loggerName = t4;
+      _.ErrorBoundaryProps_shouldLogErrors = t5;
+      _.ErrorBoundaryProps_logger = t6;
+      _.props = t7;
       _.componentFactory = null;
     },
     _$$DesignMainErrorBoundaryState: function _$$DesignMainErrorBoundaryState(t0, t1, t2, t3) {
       var _ = this;
-      _.state = t0;
-      _.DesignMainErrorBoundaryStateMixin_error = t1;
-      _.ErrorBoundaryState___ErrorBoundaryState_hasError_A = t2;
-      _.ErrorBoundaryState___ErrorBoundaryState_showFallbackUIOnError_A = t3;
+      _.DesignMainErrorBoundaryStateMixin_error = t0;
+      _.ErrorBoundaryState___ErrorBoundaryState_hasError_A = t1;
+      _.ErrorBoundaryState___ErrorBoundaryState_showFallbackUIOnError_A = t2;
+      _.state = t3;
     },
     _$DesignMainErrorBoundaryComponent: function _$DesignMainErrorBoundaryComponent(t0) {
       var _ = this;
@@ -34629,23 +34633,23 @@
     },
     _DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi: function _DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi() {
     },
-    __$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps: function __$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps() {
+    __$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps: function __$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps() {
     },
-    __$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps: function __$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps() {
+    __$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps: function __$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps() {
     },
-    __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState: function __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState() {
+    __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState: function __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState() {
     },
-    __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState: function __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState() {
+    __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState: function __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState() {
     },
-    __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin: function __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin() {
+    __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin: function __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin() {
     },
-    __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin: function __$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin() {
+    __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin: function __$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin() {
     },
     _$DesignMainHelices(backingProps) {
       return A._$$DesignMainHelicesProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainHelicesProps$(backingMap) {
-      return new A._$$DesignMainHelicesProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainHelicesProps($, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainHelicesProps: function DesignMainHelicesProps() {
     },
@@ -34655,25 +34659,25 @@
     },
     _$$DesignMainHelicesProps: function _$$DesignMainHelicesProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_helices_A = t1;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_helix_idxs_in_group_A = t2;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_groups_A = t3;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_side_selected_helix_idxs_A = t4;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_major_tick_offset_font_size_A = t5;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_major_tick_width_font_size_A = t6;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_only_display_selected_helices_A = t7;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_helix_change_apply_to_all_A = t8;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_show_dna_A = t9;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_show_domain_labels_A = t10;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_display_base_offsets_of_major_ticks_A = t11;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_display_base_offsets_of_major_ticks_only_first_helix_A = t12;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_display_major_tick_widths_A = t13;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_display_major_tick_widths_all_helices_A = t14;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_geometry_A = t15;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_show_helix_circles_A = t16;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_helix_idx_to_svg_position_map_A = t17;
-      _.DesignMainHelicesProps___DesignMainHelicesProps_invert_y_A = t18;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_helices_A = t0;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_helix_idxs_in_group_A = t1;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_groups_A = t2;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_side_selected_helix_idxs_A = t3;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_major_tick_offset_font_size_A = t4;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_major_tick_width_font_size_A = t5;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_only_display_selected_helices_A = t6;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_helix_change_apply_to_all_A = t7;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_show_dna_A = t8;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_show_domain_labels_A = t9;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_display_base_offsets_of_major_ticks_A = t10;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_display_base_offsets_of_major_ticks_only_first_helix_A = t11;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_display_major_tick_widths_A = t12;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_display_major_tick_widths_all_helices_A = t13;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_geometry_A = t14;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_show_helix_circles_A = t15;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_helix_idx_to_svg_position_map_A = t16;
+      _.DesignMainHelicesProps___DesignMainHelicesProps_invert_y_A = t17;
+      _.props = t18;
       _.componentFactory = null;
     },
     _$DesignMainHelicesComponent: function _$DesignMainHelicesComponent(t0) {
@@ -34686,15 +34690,15 @@
     },
     _DesignMainHelicesComponent_UiComponent2_PureComponent: function _DesignMainHelicesComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps: function __$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps() {
+    __$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps: function __$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps() {
     },
-    __$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps_$DesignMainHelicesProps: function __$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps_$DesignMainHelicesProps() {
+    __$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps_$DesignMainHelicesProps: function __$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps_$DesignMainHelicesProps() {
     },
     _$DesignMainHelix(backingProps) {
       return A._$$DesignMainHelixProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainHelixProps$(backingMap) {
-      return new A._$$DesignMainHelixProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainHelixProps($, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainHelixProps: function DesignMainHelixProps() {
     },
@@ -34721,19 +34725,19 @@
     },
     _$$DesignMainHelixProps: function _$$DesignMainHelixProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainHelixProps___DesignMainHelixProps_helix_A = t1;
-      _.DesignMainHelixProps___DesignMainHelixProps_selected_A = t2;
-      _.DesignMainHelixProps___DesignMainHelixProps_major_tick_offset_font_size_A = t3;
-      _.DesignMainHelixProps___DesignMainHelixProps_major_tick_width_font_size_A = t4;
-      _.DesignMainHelixProps___DesignMainHelixProps_helix_change_apply_to_all_A = t5;
-      _.DesignMainHelixProps___DesignMainHelixProps_show_dna_A = t6;
-      _.DesignMainHelixProps___DesignMainHelixProps_show_domain_labels_A = t7;
-      _.DesignMainHelixProps___DesignMainHelixProps_display_base_offsets_of_major_ticks_A = t8;
-      _.DesignMainHelixProps___DesignMainHelixProps_display_major_tick_widths_A = t9;
-      _.DesignMainHelixProps___DesignMainHelixProps_show_helix_circles_A = t10;
-      _.DesignMainHelixProps___DesignMainHelixProps_helix_svg_position_A = t11;
-      _.DesignMainHelixProps___DesignMainHelixProps_geometry_A = t12;
+      _.DesignMainHelixProps___DesignMainHelixProps_helix_A = t0;
+      _.DesignMainHelixProps___DesignMainHelixProps_selected_A = t1;
+      _.DesignMainHelixProps___DesignMainHelixProps_major_tick_offset_font_size_A = t2;
+      _.DesignMainHelixProps___DesignMainHelixProps_major_tick_width_font_size_A = t3;
+      _.DesignMainHelixProps___DesignMainHelixProps_helix_change_apply_to_all_A = t4;
+      _.DesignMainHelixProps___DesignMainHelixProps_show_dna_A = t5;
+      _.DesignMainHelixProps___DesignMainHelixProps_show_domain_labels_A = t6;
+      _.DesignMainHelixProps___DesignMainHelixProps_display_base_offsets_of_major_ticks_A = t7;
+      _.DesignMainHelixProps___DesignMainHelixProps_display_major_tick_widths_A = t8;
+      _.DesignMainHelixProps___DesignMainHelixProps_show_helix_circles_A = t9;
+      _.DesignMainHelixProps___DesignMainHelixProps_helix_svg_position_A = t10;
+      _.DesignMainHelixProps___DesignMainHelixProps_geometry_A = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$DesignMainHelixComponent: function _$DesignMainHelixComponent(t0) {
@@ -34746,15 +34750,15 @@
     },
     _DesignMainHelixComponent_UiComponent2_PureComponent: function _DesignMainHelixComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainHelixProps_UiProps_DesignMainHelixProps: function __$$DesignMainHelixProps_UiProps_DesignMainHelixProps() {
+    __$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps: function __$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps() {
     },
-    __$$DesignMainHelixProps_UiProps_DesignMainHelixProps_$DesignMainHelixProps: function __$$DesignMainHelixProps_UiProps_DesignMainHelixProps_$DesignMainHelixProps() {
+    __$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps_$DesignMainHelixProps: function __$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps_$DesignMainHelixProps() {
     },
     _$DesignMainLoopoutExtensionLength(backingProps) {
       return A._$$DesignMainLoopoutExtensionLengthProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainLoopoutExtensionLengthProps$(backingMap) {
-      return new A._$$DesignMainLoopoutExtensionLengthProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $);
+      return new A._$$DesignMainLoopoutExtensionLengthProps($, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainLoopoutExtensionLengthProps: function DesignMainLoopoutExtensionLengthProps() {
     },
@@ -34764,9 +34768,9 @@
     },
     _$$DesignMainLoopoutExtensionLengthProps: function _$$DesignMainLoopoutExtensionLengthProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainLoopoutExtensionLengthProps___DesignMainLoopoutExtensionLengthProps_geometry_A = t1;
-      _.DesignMainLoopoutExtensionLengthProps___DesignMainLoopoutExtensionLengthProps_substrand_A = t2;
+      _.DesignMainLoopoutExtensionLengthProps___DesignMainLoopoutExtensionLengthProps_geometry_A = t0;
+      _.DesignMainLoopoutExtensionLengthProps___DesignMainLoopoutExtensionLengthProps_substrand_A = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$DesignMainLoopoutExtensionLengthComponent: function _$DesignMainLoopoutExtensionLengthComponent(t0) {
@@ -34779,15 +34783,15 @@
     },
     _DesignMainLoopoutExtensionLengthComponent_UiComponent2_PureComponent: function _DesignMainLoopoutExtensionLengthComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps: function __$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps() {
+    __$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps: function __$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps() {
     },
-    __$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps: function __$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps() {
+    __$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps: function __$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps() {
     },
     _$DesignMainLoopoutExtensionLengths(backingProps) {
       return A._$$DesignMainLoopoutExtensionLengthsProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainLoopoutExtensionLengthsProps$(backingMap) {
-      return new A._$$DesignMainLoopoutExtensionLengthsProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $);
+      return new A._$$DesignMainLoopoutExtensionLengthsProps($, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainLoopoutExtensionLengthsProps: function DesignMainLoopoutExtensionLengthsProps() {
     },
@@ -34797,10 +34801,10 @@
     },
     _$$DesignMainLoopoutExtensionLengthsProps: function _$$DesignMainLoopoutExtensionLengthsProps(t0, t1, t2, t3) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainLoopoutExtensionLengthsProps___DesignMainLoopoutExtensionLengthsProps_geometry_A = t1;
-      _.DesignMainLoopoutExtensionLengthsProps___DesignMainLoopoutExtensionLengthsProps_strands_A = t2;
-      _.DesignMainLoopoutExtensionLengthsProps___DesignMainLoopoutExtensionLengthsProps_show_length_A = t3;
+      _.DesignMainLoopoutExtensionLengthsProps___DesignMainLoopoutExtensionLengthsProps_geometry_A = t0;
+      _.DesignMainLoopoutExtensionLengthsProps___DesignMainLoopoutExtensionLengthsProps_strands_A = t1;
+      _.DesignMainLoopoutExtensionLengthsProps___DesignMainLoopoutExtensionLengthsProps_show_length_A = t2;
+      _.props = t3;
       _.componentFactory = null;
     },
     _$DesignMainLoopoutExtensionLengthsComponent: function _$DesignMainLoopoutExtensionLengthsComponent(t0) {
@@ -34813,15 +34817,15 @@
     },
     _DesignMainLoopoutExtensionLengthsComponent_UiComponent2_PureComponent: function _DesignMainLoopoutExtensionLengthsComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps: function __$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps() {
+    __$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps: function __$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps() {
     },
-    __$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps: function __$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps() {
+    __$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps: function __$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps() {
     },
     _$DesignMainPotentialVerticalCrossover(backingProps) {
       return A._$$DesignMainPotentialVerticalCrossoverProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainPotentialVerticalCrossoverProps$(backingMap) {
-      return new A._$$DesignMainPotentialVerticalCrossoverProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $);
+      return new A._$$DesignMainPotentialVerticalCrossoverProps($, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainPotentialVerticalCrossoverProps: function DesignMainPotentialVerticalCrossoverProps() {
     },
@@ -34834,12 +34838,12 @@
     },
     _$$DesignMainPotentialVerticalCrossoverProps: function _$$DesignMainPotentialVerticalCrossoverProps(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_potential_vertical_crossover_A = t1;
-      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_helices_A = t2;
-      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_groups_A = t3;
-      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_geometry_A = t4;
-      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_helix_idx_to_svg_position_y_map_A = t5;
+      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_potential_vertical_crossover_A = t0;
+      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_helices_A = t1;
+      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_groups_A = t2;
+      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_geometry_A = t3;
+      _.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_helix_idx_to_svg_position_y_map_A = t4;
+      _.props = t5;
       _.componentFactory = null;
     },
     _$DesignMainPotentialVerticalCrossoverComponent: function _$DesignMainPotentialVerticalCrossoverComponent(t0) {
@@ -34852,15 +34856,15 @@
     },
     _DesignMainPotentialVerticalCrossoverComponent_UiComponent2_PureComponent: function _DesignMainPotentialVerticalCrossoverComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps: function __$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps() {
+    __$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps: function __$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps() {
     },
-    __$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps: function __$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps() {
+    __$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps: function __$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps() {
     },
     _$DesignMainPotentialVerticalCrossovers(backingProps) {
       return A._$$DesignMainPotentialVerticalCrossoversProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainPotentialVerticalCrossoversProps$(backingMap) {
-      return new A._$$DesignMainPotentialVerticalCrossoversProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $);
+      return new A._$$DesignMainPotentialVerticalCrossoversProps($, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainPotentialVerticalCrossoversProps: function DesignMainPotentialVerticalCrossoversProps() {
     },
@@ -34874,14 +34878,14 @@
     },
     _$$DesignMainPotentialVerticalCrossoversProps: function _$$DesignMainPotentialVerticalCrossoversProps(t0, t1, t2, t3, t4, t5, t6, t7) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_potential_vertical_crossovers_A = t1;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_helices_A = t2;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_groups_A = t3;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_geometry_A = t4;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_only_display_selected_helices_A = t5;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_side_selected_helix_idxs_A = t6;
-      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_helix_idx_to_svg_position_y_map_A = t7;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_potential_vertical_crossovers_A = t0;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_helices_A = t1;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_groups_A = t2;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_geometry_A = t3;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_only_display_selected_helices_A = t4;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_side_selected_helix_idxs_A = t5;
+      _.DesignMainPotentialVerticalCrossoversProps___DesignMainPotentialVerticalCrossoversProps_helix_idx_to_svg_position_y_map_A = t6;
+      _.props = t7;
       _.componentFactory = null;
     },
     _$DesignMainPotentialVerticalCrossoversComponent: function _$DesignMainPotentialVerticalCrossoversComponent(t0) {
@@ -34892,15 +34896,15 @@
     },
     $DesignMainPotentialVerticalCrossoversProps: function $DesignMainPotentialVerticalCrossoversProps() {
     },
-    __$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps: function __$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps() {
+    __$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps: function __$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps() {
     },
-    __$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps: function __$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps() {
+    __$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps: function __$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps() {
     },
     _$DesignMainSliceBar(backingProps) {
       return A._$$DesignMainSliceBarProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainSliceBarProps$(backingMap) {
-      return new A._$$DesignMainSliceBarProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainSliceBarProps($, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainSliceBarProps: function DesignMainSliceBarProps() {
     },
@@ -34912,16 +34916,16 @@
     },
     _$$DesignMainSliceBarProps: function _$$DesignMainSliceBarProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_slice_bar_offset_A = t1;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_helices_A = t2;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_groups_A = t3;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_geometry_A = t4;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_displayed_group_name_A = t5;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_helix_idxs_in_group_A = t6;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_side_selected_helix_idxs_A = t7;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_only_display_selected_helices_A = t8;
-      _.DesignMainSliceBarProps___DesignMainSliceBarProps_helix_idx_to_svg_position_map_A = t9;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_slice_bar_offset_A = t0;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_helices_A = t1;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_groups_A = t2;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_geometry_A = t3;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_displayed_group_name_A = t4;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_helix_idxs_in_group_A = t5;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_side_selected_helix_idxs_A = t6;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_only_display_selected_helices_A = t7;
+      _.DesignMainSliceBarProps___DesignMainSliceBarProps_helix_idx_to_svg_position_map_A = t8;
+      _.props = t9;
       _.componentFactory = null;
     },
     _$DesignMainSliceBarComponent: function _$DesignMainSliceBarComponent(t0) {
@@ -34934,9 +34938,9 @@
     },
     _DesignMainSliceBarComponent_UiComponent2_PureComponent: function _DesignMainSliceBarComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps: function __$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps() {
+    __$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps: function __$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps() {
     },
-    __$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps: function __$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps() {
+    __$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps: function __$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps() {
     },
     ask_for_label(strand, substrand, selected, $T) {
       var $async$goto = 0,
@@ -35192,7 +35196,7 @@
       return A._$$DesignMainStrandProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandProps$(backingMap) {
-      return new A._$$DesignMainStrandProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, null, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandProps($, null, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandProps: function DesignMainStrandProps() {
     },
@@ -35374,40 +35378,40 @@
     },
     _$$DesignMainStrandProps: function _$$DesignMainStrandProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandProps___DesignMainStrandProps_strand_A = t1;
-      _.DesignMainStrandProps_side_selected_helix_idxs = t2;
-      _.DesignMainStrandProps___DesignMainStrandProps_only_display_selected_helices_A = t3;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_ends_in_strand_A = t4;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_crossovers_in_strand_A = t5;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_loopouts_in_strand_A = t6;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_extensions_in_strand_A = t7;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_domains_in_strand_A = t8;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_deletions_in_strand_A = t9;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_insertions_in_strand_A = t10;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_modifications_in_strand_A = t11;
-      _.DesignMainStrandProps___DesignMainStrandProps_helices_A = t12;
-      _.DesignMainStrandProps___DesignMainStrandProps_groups_A = t13;
-      _.DesignMainStrandProps___DesignMainStrandProps_geometry_A = t14;
-      _.DesignMainStrandProps___DesignMainStrandProps_selected_A = t15;
-      _.DesignMainStrandProps___DesignMainStrandProps_drawing_potential_crossover_A = t16;
-      _.DesignMainStrandProps___DesignMainStrandProps_moving_dna_ends_A = t17;
-      _.DesignMainStrandProps___DesignMainStrandProps_dna_assign_options_A = t18;
-      _.DesignMainStrandProps___DesignMainStrandProps_modification_display_connector_A = t19;
-      _.DesignMainStrandProps___DesignMainStrandProps_show_dna_A = t20;
-      _.DesignMainStrandProps___DesignMainStrandProps_show_modifications_A = t21;
-      _.DesignMainStrandProps___DesignMainStrandProps_display_reverse_DNA_right_side_up_A = t22;
-      _.DesignMainStrandProps___DesignMainStrandProps_show_strand_names_A = t23;
-      _.DesignMainStrandProps___DesignMainStrandProps_show_strand_labels_A = t24;
-      _.DesignMainStrandProps___DesignMainStrandProps_show_domain_names_A = t25;
-      _.DesignMainStrandProps___DesignMainStrandProps_show_domain_labels_A = t26;
-      _.DesignMainStrandProps___DesignMainStrandProps_strand_name_font_size_A = t27;
-      _.DesignMainStrandProps___DesignMainStrandProps_strand_label_font_size_A = t28;
-      _.DesignMainStrandProps___DesignMainStrandProps_domain_name_font_size_A = t29;
-      _.DesignMainStrandProps___DesignMainStrandProps_domain_label_font_size_A = t30;
-      _.DesignMainStrandProps___DesignMainStrandProps_modification_font_size_A = t31;
-      _.DesignMainStrandProps___DesignMainStrandProps_helix_idx_to_svg_position_map_A = t32;
-      _.DesignMainStrandProps___DesignMainStrandProps_retain_strand_color_on_selection_A = t33;
+      _.DesignMainStrandProps___DesignMainStrandProps_strand_A = t0;
+      _.DesignMainStrandProps_side_selected_helix_idxs = t1;
+      _.DesignMainStrandProps___DesignMainStrandProps_only_display_selected_helices_A = t2;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_ends_in_strand_A = t3;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_crossovers_in_strand_A = t4;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_loopouts_in_strand_A = t5;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_extensions_in_strand_A = t6;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_domains_in_strand_A = t7;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_deletions_in_strand_A = t8;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_insertions_in_strand_A = t9;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_modifications_in_strand_A = t10;
+      _.DesignMainStrandProps___DesignMainStrandProps_helices_A = t11;
+      _.DesignMainStrandProps___DesignMainStrandProps_groups_A = t12;
+      _.DesignMainStrandProps___DesignMainStrandProps_geometry_A = t13;
+      _.DesignMainStrandProps___DesignMainStrandProps_selected_A = t14;
+      _.DesignMainStrandProps___DesignMainStrandProps_drawing_potential_crossover_A = t15;
+      _.DesignMainStrandProps___DesignMainStrandProps_moving_dna_ends_A = t16;
+      _.DesignMainStrandProps___DesignMainStrandProps_dna_assign_options_A = t17;
+      _.DesignMainStrandProps___DesignMainStrandProps_modification_display_connector_A = t18;
+      _.DesignMainStrandProps___DesignMainStrandProps_show_dna_A = t19;
+      _.DesignMainStrandProps___DesignMainStrandProps_show_modifications_A = t20;
+      _.DesignMainStrandProps___DesignMainStrandProps_display_reverse_DNA_right_side_up_A = t21;
+      _.DesignMainStrandProps___DesignMainStrandProps_show_strand_names_A = t22;
+      _.DesignMainStrandProps___DesignMainStrandProps_show_strand_labels_A = t23;
+      _.DesignMainStrandProps___DesignMainStrandProps_show_domain_names_A = t24;
+      _.DesignMainStrandProps___DesignMainStrandProps_show_domain_labels_A = t25;
+      _.DesignMainStrandProps___DesignMainStrandProps_strand_name_font_size_A = t26;
+      _.DesignMainStrandProps___DesignMainStrandProps_strand_label_font_size_A = t27;
+      _.DesignMainStrandProps___DesignMainStrandProps_domain_name_font_size_A = t28;
+      _.DesignMainStrandProps___DesignMainStrandProps_domain_label_font_size_A = t29;
+      _.DesignMainStrandProps___DesignMainStrandProps_modification_font_size_A = t30;
+      _.DesignMainStrandProps___DesignMainStrandProps_helix_idx_to_svg_position_map_A = t31;
+      _.DesignMainStrandProps___DesignMainStrandProps_retain_strand_color_on_selection_A = t32;
+      _.props = t33;
       _.componentFactory = null;
     },
     _$DesignMainStrandComponent: function _$DesignMainStrandComponent(t0) {
@@ -35420,15 +35424,15 @@
     },
     _DesignMainStrandComponent_UiComponent2_PureComponent: function _DesignMainStrandComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandProps_UiProps_DesignMainStrandProps: function __$$DesignMainStrandProps_UiProps_DesignMainStrandProps() {
+    __$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps: function __$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps() {
     },
-    __$$DesignMainStrandProps_UiProps_DesignMainStrandProps_$DesignMainStrandProps: function __$$DesignMainStrandProps_UiProps_DesignMainStrandProps_$DesignMainStrandProps() {
+    __$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps_$DesignMainStrandProps: function __$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps_$DesignMainStrandProps() {
     },
     _$DesignMainStrandAndDomainTexts(backingProps) {
       return A._$$DesignMainStrandAndDomainTextsProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandAndDomainTextsProps$(backingMap) {
-      return new A._$$DesignMainStrandAndDomainTextsProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, null, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandAndDomainTextsProps($, $, $, $, null, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandAndDomainTextsProps: function DesignMainStrandAndDomainTextsProps() {
     },
@@ -35438,24 +35442,24 @@
     },
     _$$DesignMainStrandAndDomainTextsProps: function _$$DesignMainStrandAndDomainTextsProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_strand_A = t1;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_helices_A = t2;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_groups_A = t3;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_geometry_A = t4;
-      _.DesignMainStrandAndDomainTextsProps_side_selected_helix_idxs = t5;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_only_display_selected_helices_A = t6;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_dna_A = t7;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_strand_names_A = t8;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_strand_labels_A = t9;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_domain_names_A = t10;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_domain_labels_A = t11;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_strand_name_font_size_A = t12;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_strand_label_font_size_A = t13;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_domain_name_font_size_A = t14;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_domain_label_font_size_A = t15;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_helix_idx_to_svg_position_A = t16;
-      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_context_menu_strand_A = t17;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_strand_A = t0;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_helices_A = t1;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_groups_A = t2;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_geometry_A = t3;
+      _.DesignMainStrandAndDomainTextsProps_side_selected_helix_idxs = t4;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_only_display_selected_helices_A = t5;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_dna_A = t6;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_strand_names_A = t7;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_strand_labels_A = t8;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_domain_names_A = t9;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_show_domain_labels_A = t10;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_strand_name_font_size_A = t11;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_strand_label_font_size_A = t12;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_domain_name_font_size_A = t13;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_domain_label_font_size_A = t14;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_helix_idx_to_svg_position_A = t15;
+      _.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_context_menu_strand_A = t16;
+      _.props = t17;
       _.componentFactory = null;
     },
     _$DesignMainStrandAndDomainTextsComponent: function _$DesignMainStrandAndDomainTextsComponent(t0) {
@@ -35468,15 +35472,15 @@
     },
     _DesignMainStrandAndDomainTextsComponent_UiComponent2_PureComponent: function _DesignMainStrandAndDomainTextsComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps: function __$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps() {
+    __$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps: function __$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps() {
     },
-    __$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps: function __$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps() {
+    __$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps: function __$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps() {
     },
     _$DesignMainStrandCreating(backingProps) {
       return A._$$DesignMainStrandCreatingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandCreatingProps$(backingMap) {
-      return new A._$$DesignMainStrandCreatingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandCreatingProps($, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandCreatingProps: function DesignMainStrandCreatingProps() {
     },
@@ -35486,16 +35490,16 @@
     },
     _$$DesignMainStrandCreatingProps: function _$$DesignMainStrandCreatingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_helix_A = t1;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_forward_A = t2;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_start_A = t3;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_end_A = t4;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_color_A = t5;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_helices_A = t6;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_groups_A = t7;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_geometry_A = t8;
-      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_svg_position_y_A = t9;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_helix_A = t0;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_forward_A = t1;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_start_A = t2;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_end_A = t3;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_color_A = t4;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_helices_A = t5;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_groups_A = t6;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_geometry_A = t7;
+      _.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_svg_position_y_A = t8;
+      _.props = t9;
       _.componentFactory = null;
     },
     _$DesignMainStrandCreatingComponent: function _$DesignMainStrandCreatingComponent(t0) {
@@ -35508,18 +35512,18 @@
     },
     _DesignMainStrandCreatingComponent_UiComponent2_PureComponent: function _DesignMainStrandCreatingComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps: function __$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps() {
+    __$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps: function __$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps() {
     },
-    __$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps: function __$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps() {
+    __$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps: function __$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps() {
     },
     _$DesignMainStrandCrossover(backingProps) {
       return A._$$DesignMainStrandCrossoverProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandCrossoverProps$(backingMap) {
-      return new A._$$DesignMainStrandCrossoverProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandCrossoverProps($, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$DesignMainStrandCrossoverState$(backingMap) {
-      return new A._$$DesignMainStrandCrossoverState(backingMap, $);
+      return new A._$$DesignMainStrandCrossoverState($, backingMap);
     },
     DesignMainStrandCrossoverProps: function DesignMainStrandCrossoverProps() {
     },
@@ -35543,23 +35547,23 @@
     },
     _$$DesignMainStrandCrossoverProps: function _$$DesignMainStrandCrossoverProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_crossover_A = t1;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_strand_A = t2;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_helices_A = t3;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_groups_A = t4;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_selected_A = t5;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_prev_domain_A = t6;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_next_domain_A = t7;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_geometry_A = t8;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_prev_domain_helix_svg_position_y_A = t9;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_next_domain_helix_svg_position_y_A = t10;
-      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_retain_strand_color_on_selection_A = t11;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_crossover_A = t0;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_strand_A = t1;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_helices_A = t2;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_groups_A = t3;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_selected_A = t4;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_prev_domain_A = t5;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_next_domain_A = t6;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_geometry_A = t7;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_prev_domain_helix_svg_position_y_A = t8;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_next_domain_helix_svg_position_y_A = t9;
+      _.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_retain_strand_color_on_selection_A = t10;
+      _.props = t11;
       _.componentFactory = null;
     },
     _$$DesignMainStrandCrossoverState: function _$$DesignMainStrandCrossoverState(t0, t1) {
-      this.state = t0;
-      this.DesignMainStrandCrossoverState___DesignMainStrandCrossoverState_mouse_hover_A = t1;
+      this.DesignMainStrandCrossoverState___DesignMainStrandCrossoverState_mouse_hover_A = t0;
+      this.state = t1;
     },
     _$DesignMainStrandCrossoverComponent: function _$DesignMainStrandCrossoverComponent(t0) {
       var _ = this;
@@ -35574,19 +35578,19 @@
     },
     _DesignMainStrandCrossoverComponent_UiStatefulComponent2_PureComponent: function _DesignMainStrandCrossoverComponent_UiStatefulComponent2_PureComponent() {
     },
-    __$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps: function __$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps() {
+    __$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps: function __$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps() {
     },
-    __$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps: function __$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps() {
+    __$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps: function __$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps() {
     },
-    __$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState: function __$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState() {
+    __$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState: function __$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState() {
     },
-    __$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState: function __$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState() {
+    __$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState: function __$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState() {
     },
     _$DesignMainStrandDeletion(backingProps) {
       return A._$$DesignMainStrandDeletionProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandDeletionProps$(backingMap) {
-      return new A._$$DesignMainStrandDeletionProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandDeletionProps($, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandDeletionPropsMixin: function DesignMainStrandDeletionPropsMixin() {
     },
@@ -35608,14 +35612,14 @@
     },
     _$$DesignMainStrandDeletionProps: function _$$DesignMainStrandDeletionProps(t0, t1, t2, t3, t4, t5, t6, t7) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_selectable_deletion_A = t1;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_helix_A = t2;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_selected_A = t3;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_transform_A = t4;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_svg_position_y_A = t5;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_retain_strand_color_on_selection_A = t6;
-      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_geometry_A = t7;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_selectable_deletion_A = t0;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_helix_A = t1;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_selected_A = t2;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_transform_A = t3;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_svg_position_y_A = t4;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_retain_strand_color_on_selection_A = t5;
+      _.DesignMainStrandDeletionPropsMixin___DesignMainStrandDeletionPropsMixin_geometry_A = t6;
+      _.props = t7;
       _.componentFactory = null;
     },
     _$DesignMainStrandDeletionComponent: function _$DesignMainStrandDeletionComponent(t0) {
@@ -35628,15 +35632,15 @@
     },
     _DesignMainStrandDeletionComponent_UiComponent2_PureComponent: function _DesignMainStrandDeletionComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin: function __$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin() {
+    __$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin: function __$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin() {
     },
-    __$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin: function __$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin() {
+    __$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin: function __$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin() {
     },
     _$DesignMainDNAEnd(backingProps) {
       return A._$$DesignMainDNAEndProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDNAEndProps$(backingMap) {
-      return new A._$$DesignMainDNAEndProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, null, null, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainDNAEndProps($, null, null, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDNAEndPropsMixin: function DesignMainDNAEndPropsMixin() {
     },
@@ -35646,23 +35650,23 @@
     },
     _$$DesignMainDNAEndProps: function _$$DesignMainDNAEndProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_strand_A = t1;
-      _.DesignMainDNAEndPropsMixin_domain = t2;
-      _.DesignMainDNAEndPropsMixin_ext = t3;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_strand_color_A = t4;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_is_5p_A = t5;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_is_scaffold_A = t6;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_transform_A = t7;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_helix_A = t8;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_group_A = t9;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_geometry_A = t10;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_selected_A = t11;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_context_menu_strand_A = t12;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_drawing_potential_crossover_A = t13;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_moving_this_dna_end_A = t14;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_helix_svg_position_A = t15;
-      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_retain_strand_color_on_selection_A = t16;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_strand_A = t0;
+      _.DesignMainDNAEndPropsMixin_domain = t1;
+      _.DesignMainDNAEndPropsMixin_ext = t2;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_strand_color_A = t3;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_is_5p_A = t4;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_is_scaffold_A = t5;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_transform_A = t6;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_helix_A = t7;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_group_A = t8;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_geometry_A = t9;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_selected_A = t10;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_context_menu_strand_A = t11;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_drawing_potential_crossover_A = t12;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_moving_this_dna_end_A = t13;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_helix_svg_position_A = t14;
+      _.DesignMainDNAEndPropsMixin___DesignMainDNAEndPropsMixin_retain_strand_color_on_selection_A = t15;
+      _.props = t16;
       _.componentFactory = null;
     },
     _$DesignMainDNAEndComponent: function _$DesignMainDNAEndComponent(t0) {
@@ -35675,16 +35679,16 @@
     },
     _DesignMainDNAEndComponent_UiComponent2_PureComponent: function _DesignMainDNAEndComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin: function __$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin() {
+    __$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin: function __$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin() {
     },
-    __$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin: function __$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin() {
+    __$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin: function __$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin() {
     },
     _$EndMoving(backingProps) {
       return A._$$EndMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$EndMovingProps$(backingMap) {
       var _null = null;
-      return new A._$$EndMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null, _null, _null, _null, _null, _null, $, $);
+      return new A._$$EndMovingProps(_null, _null, _null, _null, _null, _null, _null, _null, _null, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedEndMoving_closure: function ConnectedEndMoving_closure() {
     },
@@ -35696,18 +35700,18 @@
     },
     _$$EndMovingProps: function _$$EndMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11) {
       var _ = this;
-      _.props = t0;
-      _.EndMovingProps_dna_end = t1;
-      _.EndMovingProps_helix = t2;
-      _.EndMovingProps_color = t3;
-      _.EndMovingProps_forward = t4;
-      _.EndMovingProps_is_5p = t5;
-      _.EndMovingProps_geometry = t6;
-      _.EndMovingProps_current_offset = t7;
-      _.EndMovingProps_svg_position_y = t8;
-      _.EndMovingProps_transform = t9;
-      _.EndMovingProps___EndMovingProps_render_A = t10;
-      _.EndMovingProps___EndMovingProps_allowable_A = t11;
+      _.EndMovingProps_dna_end = t0;
+      _.EndMovingProps_helix = t1;
+      _.EndMovingProps_color = t2;
+      _.EndMovingProps_forward = t3;
+      _.EndMovingProps_is_5p = t4;
+      _.EndMovingProps_geometry = t5;
+      _.EndMovingProps_current_offset = t6;
+      _.EndMovingProps_svg_position_y = t7;
+      _.EndMovingProps_transform = t8;
+      _.EndMovingProps___EndMovingProps_render_A = t9;
+      _.EndMovingProps___EndMovingProps_allowable_A = t10;
+      _.props = t11;
       _.componentFactory = null;
     },
     _$EndMovingComponent: function _$EndMovingComponent(t0) {
@@ -35718,16 +35722,16 @@
     },
     $EndMovingProps: function $EndMovingProps() {
     },
-    __$$EndMovingProps_UiProps_EndMovingProps: function __$$EndMovingProps_UiProps_EndMovingProps() {
+    __$$EndMovingProps_GeneratedUiProps_EndMovingProps: function __$$EndMovingProps_GeneratedUiProps_EndMovingProps() {
     },
-    __$$EndMovingProps_UiProps_EndMovingProps_$EndMovingProps: function __$$EndMovingProps_UiProps_EndMovingProps_$EndMovingProps() {
+    __$$EndMovingProps_GeneratedUiProps_EndMovingProps_$EndMovingProps: function __$$EndMovingProps_GeneratedUiProps_EndMovingProps_$EndMovingProps() {
     },
     _$ExtensionEndMoving(backingProps) {
       return A._$$ExtensionEndMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$ExtensionEndMovingProps$(backingMap) {
       var _null = null;
-      return new A._$$ExtensionEndMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null, _null, _null, _null, _null, _null, _null, $, $);
+      return new A._$$ExtensionEndMovingProps(_null, _null, _null, _null, _null, _null, _null, _null, _null, _null, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedExtensionEndMoving_closure: function ConnectedExtensionEndMoving_closure() {
     },
@@ -35739,19 +35743,19 @@
     },
     _$$ExtensionEndMovingProps: function _$$ExtensionEndMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.ExtensionEndMovingProps_dna_end = t1;
-      _.ExtensionEndMovingProps_ext = t2;
-      _.ExtensionEndMovingProps_geometry = t3;
-      _.ExtensionEndMovingProps_attached_end_svg = t4;
-      _.ExtensionEndMovingProps_helix = t5;
-      _.ExtensionEndMovingProps_group = t6;
-      _.ExtensionEndMovingProps_color = t7;
-      _.ExtensionEndMovingProps_forward = t8;
-      _.ExtensionEndMovingProps_is_5p = t9;
-      _.ExtensionEndMovingProps_current_point = t10;
-      _.ExtensionEndMovingProps___ExtensionEndMovingProps_render_A = t11;
-      _.ExtensionEndMovingProps___ExtensionEndMovingProps_allowable_A = t12;
+      _.ExtensionEndMovingProps_dna_end = t0;
+      _.ExtensionEndMovingProps_ext = t1;
+      _.ExtensionEndMovingProps_geometry = t2;
+      _.ExtensionEndMovingProps_attached_end_svg = t3;
+      _.ExtensionEndMovingProps_helix = t4;
+      _.ExtensionEndMovingProps_group = t5;
+      _.ExtensionEndMovingProps_color = t6;
+      _.ExtensionEndMovingProps_forward = t7;
+      _.ExtensionEndMovingProps_is_5p = t8;
+      _.ExtensionEndMovingProps_current_point = t9;
+      _.ExtensionEndMovingProps___ExtensionEndMovingProps_render_A = t10;
+      _.ExtensionEndMovingProps___ExtensionEndMovingProps_allowable_A = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$ExtensionEndMovingComponent: function _$ExtensionEndMovingComponent(t0) {
@@ -35762,15 +35766,15 @@
     },
     $ExtensionEndMovingProps: function $ExtensionEndMovingProps() {
     },
-    __$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps: function __$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps() {
+    __$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps: function __$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps() {
     },
-    __$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps: function __$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps() {
+    __$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps: function __$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps() {
     },
     _$DesignMainDomain(backingProps) {
       return A._$$DesignMainDomainProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainDomainProps$(backingMap) {
-      return new A._$$DesignMainDomainProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainDomainProps($, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainDomainProps: function DesignMainDomainProps() {
     },
@@ -35788,21 +35792,21 @@
     },
     _$$DesignMainDomainProps: function _$$DesignMainDomainProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainDomainProps___DesignMainDomainProps_domain_A = t1;
-      _.DesignMainDomainProps___DesignMainDomainProps_strand_color_A = t2;
-      _.DesignMainDomainProps___DesignMainDomainProps_is_last_substrand_A = t3;
-      _.DesignMainDomainProps___DesignMainDomainProps_helix_A = t4;
-      _.DesignMainDomainProps___DesignMainDomainProps_strand_tooltip_A = t5;
-      _.DesignMainDomainProps___DesignMainDomainProps_strand_A = t6;
-      _.DesignMainDomainProps___DesignMainDomainProps_transform_A = t7;
-      _.DesignMainDomainProps___DesignMainDomainProps_helix_svg_position_A = t8;
-      _.DesignMainDomainProps___DesignMainDomainProps_context_menu_strand_A = t9;
-      _.DesignMainDomainProps___DesignMainDomainProps_selected_A = t10;
-      _.DesignMainDomainProps___DesignMainDomainProps_helices_A = t11;
-      _.DesignMainDomainProps___DesignMainDomainProps_groups_A = t12;
-      _.DesignMainDomainProps___DesignMainDomainProps_geometry_A = t13;
-      _.DesignMainDomainProps___DesignMainDomainProps_retain_strand_color_on_selection_A = t14;
+      _.DesignMainDomainProps___DesignMainDomainProps_domain_A = t0;
+      _.DesignMainDomainProps___DesignMainDomainProps_strand_color_A = t1;
+      _.DesignMainDomainProps___DesignMainDomainProps_is_last_substrand_A = t2;
+      _.DesignMainDomainProps___DesignMainDomainProps_helix_A = t3;
+      _.DesignMainDomainProps___DesignMainDomainProps_strand_tooltip_A = t4;
+      _.DesignMainDomainProps___DesignMainDomainProps_strand_A = t5;
+      _.DesignMainDomainProps___DesignMainDomainProps_transform_A = t6;
+      _.DesignMainDomainProps___DesignMainDomainProps_helix_svg_position_A = t7;
+      _.DesignMainDomainProps___DesignMainDomainProps_context_menu_strand_A = t8;
+      _.DesignMainDomainProps___DesignMainDomainProps_selected_A = t9;
+      _.DesignMainDomainProps___DesignMainDomainProps_helices_A = t10;
+      _.DesignMainDomainProps___DesignMainDomainProps_groups_A = t11;
+      _.DesignMainDomainProps___DesignMainDomainProps_geometry_A = t12;
+      _.DesignMainDomainProps___DesignMainDomainProps_retain_strand_color_on_selection_A = t13;
+      _.props = t14;
       _.componentFactory = null;
     },
     _$DesignMainDomainComponent: function _$DesignMainDomainComponent(t0) {
@@ -35816,15 +35820,15 @@
     },
     _DesignMainDomainComponent_UiComponent2_PureComponent: function _DesignMainDomainComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainDomainProps_UiProps_DesignMainDomainProps: function __$$DesignMainDomainProps_UiProps_DesignMainDomainProps() {
+    __$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps: function __$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps() {
     },
-    __$$DesignMainDomainProps_UiProps_DesignMainDomainProps_$DesignMainDomainProps: function __$$DesignMainDomainProps_UiProps_DesignMainDomainProps_$DesignMainDomainProps() {
+    __$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps_$DesignMainDomainProps: function __$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps_$DesignMainDomainProps() {
     },
     _$DesignMainStrandDomainText(backingProps) {
       return A._$$DesignMainStrandDomainTextProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandDomainTextProps$(backingMap) {
-      return new A._$$DesignMainStrandDomainTextProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandDomainTextProps($, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandDomainTextProps: function DesignMainStrandDomainTextProps() {
     },
@@ -35834,19 +35838,19 @@
     },
     _$$DesignMainStrandDomainTextProps: function _$$DesignMainStrandDomainTextProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_strand_A = t1;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_domain_A = t2;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_helix_A = t3;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_geometry_A = t4;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_helix_groups_A = t5;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_text_A = t6;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_css_selector_text_A = t7;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_font_size_A = t8;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_num_stacked_A = t9;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_transform_A = t10;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_helix_svg_position_A = t11;
-      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_context_menu_strand_A = t12;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_strand_A = t0;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_domain_A = t1;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_helix_A = t2;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_geometry_A = t3;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_helix_groups_A = t4;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_text_A = t5;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_css_selector_text_A = t6;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_font_size_A = t7;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_num_stacked_A = t8;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_transform_A = t9;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_helix_svg_position_A = t10;
+      _.DesignMainStrandDomainTextProps___DesignMainStrandDomainTextProps_context_menu_strand_A = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$DesignMainStrandDomainTextComponent: function _$DesignMainStrandDomainTextComponent(t0) {
@@ -35859,9 +35863,9 @@
     },
     _DesignMainStrandDomainTextComponent_UiComponent2_PureComponent: function _DesignMainStrandDomainTextComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps: function __$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps() {
+    __$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps: function __$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps() {
     },
-    __$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps: function __$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps() {
+    __$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps: function __$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps() {
     },
     ask_for_num_bases(title, current_num_bases, lower_bound) {
       var $async$goto = 0,
@@ -35912,7 +35916,7 @@
       return A._$$DesignMainExtensionProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainExtensionProps$(backingMap) {
-      return new A._$$DesignMainExtensionProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainExtensionProps($, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainExtensionProps: function DesignMainExtensionProps() {
     },
@@ -35950,20 +35954,20 @@
     },
     _$$DesignMainExtensionProps: function _$$DesignMainExtensionProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_ext_A = t1;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_adjacent_domain_A = t2;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_adjacent_helix_A = t3;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_strand_color_A = t4;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_strand_A = t5;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_strand_tooltip_A = t6;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_transform_A = t7;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_adjacent_helix_svg_position_A = t8;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_selected_A = t9;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_helices_A = t10;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_groups_A = t11;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_geometry_A = t12;
-      _.DesignMainExtensionProps___DesignMainExtensionProps_retain_strand_color_on_selection_A = t13;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_ext_A = t0;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_adjacent_domain_A = t1;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_adjacent_helix_A = t2;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_strand_color_A = t3;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_strand_A = t4;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_strand_tooltip_A = t5;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_transform_A = t6;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_adjacent_helix_svg_position_A = t7;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_selected_A = t8;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_helices_A = t9;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_groups_A = t10;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_geometry_A = t11;
+      _.DesignMainExtensionProps___DesignMainExtensionProps_retain_strand_color_on_selection_A = t12;
+      _.props = t13;
       _.componentFactory = null;
     },
     _$DesignMainExtensionComponent: function _$DesignMainExtensionComponent(t0) {
@@ -35977,15 +35981,15 @@
     },
     _DesignMainExtensionComponent_UiComponent2_PureComponent: function _DesignMainExtensionComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps: function __$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps() {
+    __$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps: function __$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps() {
     },
-    __$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps_$DesignMainExtensionProps: function __$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps_$DesignMainExtensionProps() {
+    __$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps_$DesignMainExtensionProps: function __$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps_$DesignMainExtensionProps() {
     },
     _$DesignMainStrandExtensionText(backingProps) {
       return A._$$DesignMainStrandExtensionTextProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandExtensionTextProps$(backingMap) {
-      return new A._$$DesignMainStrandExtensionTextProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandExtensionTextProps($, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandExtensionTextProps: function DesignMainStrandExtensionTextProps() {
     },
@@ -35995,13 +35999,13 @@
     },
     _$$DesignMainStrandExtensionTextProps: function _$$DesignMainStrandExtensionTextProps(t0, t1, t2, t3, t4, t5, t6) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_ext_A = t1;
-      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_geometry_A = t2;
-      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_text_A = t3;
-      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_css_selector_text_A = t4;
-      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_num_stacked_A = t5;
-      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_font_size_A = t6;
+      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_ext_A = t0;
+      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_geometry_A = t1;
+      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_text_A = t2;
+      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_css_selector_text_A = t3;
+      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_num_stacked_A = t4;
+      _.DesignMainStrandExtensionTextProps___DesignMainStrandExtensionTextProps_font_size_A = t5;
+      _.props = t6;
       _.componentFactory = null;
     },
     _$DesignMainStrandExtensionTextComponent: function _$DesignMainStrandExtensionTextComponent(t0) {
@@ -36014,15 +36018,15 @@
     },
     _DesignMainStrandExtensionTextComponent_UiComponent2_PureComponent: function _DesignMainStrandExtensionTextComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps: function __$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps() {
+    __$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps: function __$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps() {
     },
-    __$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps: function __$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps() {
+    __$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps: function __$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps() {
     },
     _$DesignMainStrandInsertion(backingProps) {
       return A._$$DesignMainStrandInsertionProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandInsertionProps$(backingMap) {
-      return new A._$$DesignMainStrandInsertionProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandInsertionProps($, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandInsertionProps: function DesignMainStrandInsertionProps() {
     },
@@ -36041,16 +36045,16 @@
     },
     _$$DesignMainStrandInsertionProps: function _$$DesignMainStrandInsertionProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_selectable_insertion_A = t1;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_helix_A = t2;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_transform_A = t3;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_color_A = t4;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_selected_A = t5;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_display_reverse_DNA_right_side_up_A = t6;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_svg_position_y_A = t7;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_retain_strand_color_on_selection_A = t8;
-      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_geometry_A = t9;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_selectable_insertion_A = t0;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_helix_A = t1;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_transform_A = t2;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_color_A = t3;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_selected_A = t4;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_display_reverse_DNA_right_side_up_A = t5;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_svg_position_y_A = t6;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_retain_strand_color_on_selection_A = t7;
+      _.DesignMainStrandInsertionProps___DesignMainStrandInsertionProps_geometry_A = t8;
+      _.props = t9;
       _.componentFactory = null;
     },
     _$DesignMainStrandInsertionComponent: function _$DesignMainStrandInsertionComponent(t0) {
@@ -36063,9 +36067,9 @@
     },
     _DesignMainStrandInsertionComponent_UiComponent2_PureComponent: function _DesignMainStrandInsertionComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps: function __$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps() {
+    __$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps: function __$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps() {
     },
-    __$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps: function __$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps() {
+    __$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps: function __$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps() {
     },
     loopout_path_description_within_group(prev_helix, next_helix, prev_domain, next_domain, loopout, include_start_M, show_loopout_labels, prev_helix_svg_position_y, next_helix_svg_position_y, prev_geometry, next_geometry) {
       var prev_offset, next_offset, $forward, prev_svg, next_svg, t1, right_svg, left_svg, t2, t3, $length, h, w, y, t4, c1, c2, t0, bot_dom, top_dom, bot_helix, top_helix, top_dom_is_prev, top_offset, bot_offset, y_offset1, y_offset2, x_offset1, x_offset2, x_offset10, x_offset20, y_offset10, y_offset20,
@@ -36205,10 +36209,10 @@
       return A._$$DesignMainLoopoutProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainLoopoutProps$(backingMap) {
-      return new A._$$DesignMainLoopoutProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainLoopoutProps($, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$DesignMainLoopoutState$(backingMap) {
-      return new A._$$DesignMainLoopoutState(backingMap, $);
+      return new A._$$DesignMainLoopoutState($, backingMap);
     },
     DesignMainLoopoutProps: function DesignMainLoopoutProps() {
     },
@@ -36257,29 +36261,29 @@
     },
     _$$DesignMainLoopoutProps: function _$$DesignMainLoopoutProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_loopout_A = t1;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_strand_A = t2;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_strand_color_A = t3;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_domain_A = t4;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_domain_A = t5;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_helix_A = t6;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_helix_A = t7;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_selected_A = t8;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_show_domain_names_A = t9;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_helices_A = t10;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_groups_A = t11;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_geometry_A = t12;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_geometry_A = t13;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_geometry_A = t14;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_helix_svg_position_y_A = t15;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_helix_svg_position_y_A = t16;
-      _.DesignMainLoopoutProps___DesignMainLoopoutProps_retain_strand_color_on_selection_A = t17;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_loopout_A = t0;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_strand_A = t1;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_strand_color_A = t2;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_domain_A = t3;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_domain_A = t4;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_helix_A = t5;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_helix_A = t6;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_selected_A = t7;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_show_domain_names_A = t8;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_helices_A = t9;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_groups_A = t10;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_geometry_A = t11;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_geometry_A = t12;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_geometry_A = t13;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_prev_helix_svg_position_y_A = t14;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_next_helix_svg_position_y_A = t15;
+      _.DesignMainLoopoutProps___DesignMainLoopoutProps_retain_strand_color_on_selection_A = t16;
+      _.props = t17;
       _.componentFactory = null;
     },
     _$$DesignMainLoopoutState: function _$$DesignMainLoopoutState(t0, t1) {
-      this.state = t0;
-      this.DesignMainLoopoutState___DesignMainLoopoutState_mouse_hover_A = t1;
+      this.DesignMainLoopoutState___DesignMainLoopoutState_mouse_hover_A = t0;
+      this.state = t1;
     },
     _$DesignMainLoopoutComponent: function _$DesignMainLoopoutComponent(t0) {
       var _ = this;
@@ -36294,19 +36298,19 @@
     },
     _DesignMainLoopoutComponent_UiStatefulComponent2_PureComponent: function _DesignMainLoopoutComponent_UiStatefulComponent2_PureComponent() {
     },
-    __$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps: function __$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps() {
+    __$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps: function __$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps() {
     },
-    __$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps: function __$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps() {
+    __$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps: function __$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps() {
     },
-    __$$DesignMainLoopoutState_UiState_DesignMainLoopoutState: function __$$DesignMainLoopoutState_UiState_DesignMainLoopoutState() {
+    __$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState: function __$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState() {
     },
-    __$$DesignMainLoopoutState_UiState_DesignMainLoopoutState_$DesignMainLoopoutState: function __$$DesignMainLoopoutState_UiState_DesignMainLoopoutState_$DesignMainLoopoutState() {
+    __$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState_$DesignMainLoopoutState: function __$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState_$DesignMainLoopoutState() {
     },
     _$DesignMainStrandLoopoutText(backingProps) {
       return A._$$DesignMainStrandLoopoutTextProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandLoopoutTextProps$(backingMap) {
-      return new A._$$DesignMainStrandLoopoutTextProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandLoopoutTextProps($, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandLoopoutTextProps: function DesignMainStrandLoopoutTextProps() {
     },
@@ -36316,15 +36320,15 @@
     },
     _$$DesignMainStrandLoopoutTextProps: function _$$DesignMainStrandLoopoutTextProps(t0, t1, t2, t3, t4, t5, t6, t7, t8) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_loopout_A = t1;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_geometry_A = t2;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_prev_domain_A = t3;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_next_domain_A = t4;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_text_A = t5;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_css_selector_text_A = t6;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_num_stacked_A = t7;
-      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_font_size_A = t8;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_loopout_A = t0;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_geometry_A = t1;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_prev_domain_A = t2;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_next_domain_A = t3;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_text_A = t4;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_css_selector_text_A = t5;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_num_stacked_A = t6;
+      _.DesignMainStrandLoopoutTextProps___DesignMainStrandLoopoutTextProps_font_size_A = t7;
+      _.props = t8;
       _.componentFactory = null;
     },
     _$DesignMainStrandLoopoutTextComponent: function _$DesignMainStrandLoopoutTextComponent(t0) {
@@ -36337,9 +36341,9 @@
     },
     _DesignMainStrandLoopoutTextComponent_UiComponent2_PureComponent: function _DesignMainStrandLoopoutTextComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps: function __$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps() {
+    __$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps: function __$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps() {
     },
-    __$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps: function __$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps() {
+    __$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps: function __$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps() {
     },
     ask_for_add_modification(strand, substrand, address, type) {
       var $async$goto = 0,
@@ -36598,7 +36602,7 @@
       return A._$$DesignMainStrandModificationProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandModificationProps$(backingMap) {
-      return new A._$$DesignMainStrandModificationProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, null, $, $, $, $, $, $, $, null);
+      return new A._$$DesignMainStrandModificationProps($, $, null, $, $, $, $, $, $, $, null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandModificationProps: function DesignMainStrandModificationProps() {
     },
@@ -36623,18 +36627,18 @@
     },
     _$$DesignMainStrandModificationProps: function _$$DesignMainStrandModificationProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_selectable_modification_A = t1;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_helix_A = t2;
-      _.DesignMainStrandModificationProps_ext = t3;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_transform_A = t4;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_font_size_A = t5;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_display_connector_A = t6;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_selected_A = t7;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_geometry_A = t8;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_helix_svg_position_y_A = t9;
-      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_retain_strand_color_on_selection_A = t10;
-      _.DesignMainStrandModificationProps_dna_idx_mod = t11;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_selectable_modification_A = t0;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_helix_A = t1;
+      _.DesignMainStrandModificationProps_ext = t2;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_transform_A = t3;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_font_size_A = t4;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_display_connector_A = t5;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_selected_A = t6;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_geometry_A = t7;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_helix_svg_position_y_A = t8;
+      _.DesignMainStrandModificationProps___DesignMainStrandModificationProps_retain_strand_color_on_selection_A = t9;
+      _.DesignMainStrandModificationProps_dna_idx_mod = t10;
+      _.props = t11;
       _.componentFactory = null;
     },
     _$DesignMainStrandModificationComponent: function _$DesignMainStrandModificationComponent(t0) {
@@ -36645,15 +36649,15 @@
     },
     $DesignMainStrandModificationProps: function $DesignMainStrandModificationProps() {
     },
-    __$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps: function __$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps() {
+    __$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps: function __$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps() {
     },
-    __$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps: function __$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps() {
+    __$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps: function __$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps() {
     },
     _$DesignMainStrandModifications(backingProps) {
       return A._$$DesignMainStrandModificationsProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandModificationsProps$(backingMap) {
-      return new A._$$DesignMainStrandModificationsProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandModificationsProps($, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandModificationsProps: function DesignMainStrandModificationsProps() {
     },
@@ -36663,18 +36667,18 @@
     },
     _$$DesignMainStrandModificationsProps: function _$$DesignMainStrandModificationsProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_strand_A = t1;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_helices_A = t2;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_groups_A = t3;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_side_selected_helix_idxs_A = t4;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_only_display_selected_helices_A = t5;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_selected_modifications_in_strand_A = t6;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_font_size_A = t7;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_display_connector_A = t8;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_helix_idx_to_svg_position_y_map_A = t9;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_retain_strand_color_on_selection_A = t10;
-      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_geometry_A = t11;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_strand_A = t0;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_helices_A = t1;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_groups_A = t2;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_side_selected_helix_idxs_A = t3;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_only_display_selected_helices_A = t4;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_selected_modifications_in_strand_A = t5;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_font_size_A = t6;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_display_connector_A = t7;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_helix_idx_to_svg_position_y_map_A = t8;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_retain_strand_color_on_selection_A = t9;
+      _.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_geometry_A = t10;
+      _.props = t11;
       _.componentFactory = null;
     },
     _$DesignMainStrandModificationsComponent: function _$DesignMainStrandModificationsComponent(t0) {
@@ -36687,15 +36691,15 @@
     },
     _DesignMainStrandModificationsComponent_UiComponent2_PureComponent: function _DesignMainStrandModificationsComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps: function __$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps() {
+    __$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps: function __$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps() {
     },
-    __$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps: function __$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps() {
+    __$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps: function __$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps() {
     },
     _$DesignMainStrandMoving(backingProps) {
       return A._$$DesignMainStrandMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandMovingProps$(backingMap) {
-      return new A._$$DesignMainStrandMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandMovingProps($, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandMovingProps: function DesignMainStrandMovingProps() {
     },
@@ -36705,19 +36709,19 @@
     },
     _$$DesignMainStrandMovingProps: function _$$DesignMainStrandMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_strand_A = t1;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_original_helices_view_order_inverse_A = t2;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_current_group_A = t3;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_side_selected_helix_idxs_A = t4;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_delta_view_order_A = t5;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_delta_offset_A = t6;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_delta_forward_A = t7;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_allowable_A = t8;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_helices_A = t9;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_groups_A = t10;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_geometry_A = t11;
-      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_helix_idx_to_svg_position_map_A = t12;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_strand_A = t0;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_original_helices_view_order_inverse_A = t1;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_current_group_A = t2;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_side_selected_helix_idxs_A = t3;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_delta_view_order_A = t4;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_delta_offset_A = t5;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_delta_forward_A = t6;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_allowable_A = t7;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_helices_A = t8;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_groups_A = t9;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_geometry_A = t10;
+      _.DesignMainStrandMovingProps___DesignMainStrandMovingProps_helix_idx_to_svg_position_map_A = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$DesignMainStrandMovingComponent: function _$DesignMainStrandMovingComponent(t0) {
@@ -36730,9 +36734,9 @@
     },
     _DesignMainStrandMovingComponent_UiComponent2_PureComponent: function _DesignMainStrandMovingComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps: function __$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps() {
+    __$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps: function __$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps() {
     },
-    __$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps: function __$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps() {
+    __$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps: function __$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps() {
     },
     crossover_path_description_within_group(prev_domain, next_domain, helices, geometry, prev_helix_svg_position_y, next_helix_svg_position_y) {
       var start_svg, control, end_svg,
@@ -36775,7 +36779,7 @@
       return A._$$DesignMainStrandPathsProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandPathsProps$(backingMap) {
-      return new A._$$DesignMainStrandPathsProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, null, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandPathsProps($, null, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainStrandPathsProps: function DesignMainStrandPathsProps() {
     },
@@ -36785,25 +36789,25 @@
     },
     _$$DesignMainStrandPathsProps: function _$$DesignMainStrandPathsProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_strand_A = t1;
-      _.DesignMainStrandPathsProps_side_selected_helix_idxs = t2;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_only_display_selected_helices_A = t3;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_ends_in_strand_A = t4;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_crossovers_in_strand_A = t5;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_loopouts_in_strand_A = t6;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_extensions_in_strand_A = t7;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_domains_in_strand_A = t8;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_helices_A = t9;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_groups_A = t10;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_geometry_A = t11;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_show_domain_names_A = t12;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_drawing_potential_crossover_A = t13;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_moving_dna_ends_A = t14;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_strand_tooltip_A = t15;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_context_menu_strand_A = t16;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_helix_idx_to_svg_position_map_A = t17;
-      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_retain_strand_color_on_selection_A = t18;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_strand_A = t0;
+      _.DesignMainStrandPathsProps_side_selected_helix_idxs = t1;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_only_display_selected_helices_A = t2;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_ends_in_strand_A = t3;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_crossovers_in_strand_A = t4;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_loopouts_in_strand_A = t5;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_extensions_in_strand_A = t6;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_selected_domains_in_strand_A = t7;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_helices_A = t8;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_groups_A = t9;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_geometry_A = t10;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_show_domain_names_A = t11;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_drawing_potential_crossover_A = t12;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_moving_dna_ends_A = t13;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_strand_tooltip_A = t14;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_context_menu_strand_A = t15;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_helix_idx_to_svg_position_map_A = t16;
+      _.DesignMainStrandPathsProps___DesignMainStrandPathsProps_retain_strand_color_on_selection_A = t17;
+      _.props = t18;
       _.componentFactory = null;
     },
     _$DesignMainStrandPathsComponent: function _$DesignMainStrandPathsComponent(t0) {
@@ -36816,9 +36820,9 @@
     },
     _DesignMainStrandPathsComponent_UiComponent2_PureComponent: function _DesignMainStrandPathsComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps: function __$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps() {
+    __$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps: function __$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps() {
     },
-    __$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps: function __$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps() {
+    __$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps: function __$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps() {
     },
     set_design_main_strands_props(elt, state) {
       var t3, t4,
@@ -36857,7 +36861,7 @@
       return A._$$DesignMainStrandsProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandsProps$(backingMap) {
-      return new A._$$DesignMainStrandsProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $);
+      return new A._$$DesignMainStrandsProps($, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedDesignMainStrands_closure: function ConnectedDesignMainStrands_closure() {
     },
@@ -36871,32 +36875,32 @@
     },
     _$$DesignMainStrandsProps: function _$$DesignMainStrandsProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_strands_A = t1;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_helices_A = t2;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_groups_A = t3;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_side_selected_helix_idxs_A = t4;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_selectables_store_A = t5;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_show_dna_A = t6;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_show_modifications_A = t7;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_show_strand_names_A = t8;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_show_strand_labels_A = t9;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_show_domain_names_A = t10;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_show_domain_labels_A = t11;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_strand_name_font_size_A = t12;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_strand_label_font_size_A = t13;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_domain_name_font_size_A = t14;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_domain_label_font_size_A = t15;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_modification_font_size_A = t16;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_drawing_potential_crossover_A = t17;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_moving_dna_ends_A = t18;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_dna_assign_options_A = t19;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_only_display_selected_helices_A = t20;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_modification_display_connector_A = t21;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_display_reverse_DNA_right_side_up_A = t22;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_geometry_A = t23;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_helix_idx_to_svg_position_map_A = t24;
-      _.DesignMainStrandsProps___DesignMainStrandsProps_retain_strand_color_on_selection_A = t25;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_strands_A = t0;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_helices_A = t1;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_groups_A = t2;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_side_selected_helix_idxs_A = t3;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_selectables_store_A = t4;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_show_dna_A = t5;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_show_modifications_A = t6;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_show_strand_names_A = t7;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_show_strand_labels_A = t8;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_show_domain_names_A = t9;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_show_domain_labels_A = t10;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_strand_name_font_size_A = t11;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_strand_label_font_size_A = t12;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_domain_name_font_size_A = t13;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_domain_label_font_size_A = t14;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_modification_font_size_A = t15;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_drawing_potential_crossover_A = t16;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_moving_dna_ends_A = t17;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_dna_assign_options_A = t18;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_only_display_selected_helices_A = t19;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_modification_display_connector_A = t20;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_display_reverse_DNA_right_side_up_A = t21;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_geometry_A = t22;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_helix_idx_to_svg_position_map_A = t23;
+      _.DesignMainStrandsProps___DesignMainStrandsProps_retain_strand_color_on_selection_A = t24;
+      _.props = t25;
       _.componentFactory = null;
     },
     _$DesignMainStrandsComponent: function _$DesignMainStrandsComponent(t0) {
@@ -36909,9 +36913,9 @@
     },
     _DesignMainStrandsComponent_UiComponent2_PureComponent: function _DesignMainStrandsComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps: function __$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps() {
+    __$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps: function __$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps() {
     },
-    __$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps_$DesignMainStrandsProps: function __$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps_$DesignMainStrandsProps() {
+    __$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps_$DesignMainStrandsProps: function __$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps_$DesignMainStrandsProps() {
     },
     set_design_main_strands_moving_props(elt, state) {
       var original_helices_view_order_inverse, current_group, group_names, t2, geometry0, t3, t4,
@@ -36953,7 +36957,7 @@
       return A._$$DesignMainStrandsMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainStrandsMovingProps$(backingMap) {
-      return new A._$$DesignMainStrandsMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, null, null, $, $, $, $, $);
+      return new A._$$DesignMainStrandsMovingProps(null, null, null, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedDesignMainStrandsMoving_closure: function ConnectedDesignMainStrandsMoving_closure() {
     },
@@ -36965,15 +36969,15 @@
     },
     _$$DesignMainStrandsMovingProps: function _$$DesignMainStrandsMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainStrandsMovingProps_strands_move = t1;
-      _.DesignMainStrandsMovingProps_original_helices_view_order_inverse = t2;
-      _.DesignMainStrandsMovingProps_current_group = t3;
-      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_helices_A = t4;
-      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_groups_A = t5;
-      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_side_selected_helix_idxs_A = t6;
-      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_geometry_A = t7;
-      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_helix_idx_to_svg_position_map_A = t8;
+      _.DesignMainStrandsMovingProps_strands_move = t0;
+      _.DesignMainStrandsMovingProps_original_helices_view_order_inverse = t1;
+      _.DesignMainStrandsMovingProps_current_group = t2;
+      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_helices_A = t3;
+      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_groups_A = t4;
+      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_side_selected_helix_idxs_A = t5;
+      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_geometry_A = t6;
+      _.DesignMainStrandsMovingProps___DesignMainStrandsMovingProps_helix_idx_to_svg_position_map_A = t7;
+      _.props = t8;
       _.componentFactory = null;
     },
     _$DesignMainStrandsMovingComponent: function _$DesignMainStrandsMovingComponent(t0) {
@@ -36984,15 +36988,15 @@
     },
     $DesignMainStrandsMovingProps: function $DesignMainStrandsMovingProps() {
     },
-    __$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps: function __$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps() {
+    __$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps: function __$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps() {
     },
-    __$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps: function __$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps() {
+    __$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps: function __$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps() {
     },
     _$DesignMainUnpairedInsertionDeletions(backingProps) {
       return A._$$DesignMainUnpairedInsertionDeletionsProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainUnpairedInsertionDeletionsProps$(backingMap) {
-      return new A._$$DesignMainUnpairedInsertionDeletionsProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $);
+      return new A._$$DesignMainUnpairedInsertionDeletionsProps($, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainUnpairedInsertionDeletionsProps: function DesignMainUnpairedInsertionDeletionsProps() {
     },
@@ -37002,11 +37006,11 @@
     },
     _$$DesignMainUnpairedInsertionDeletionsProps: function _$$DesignMainUnpairedInsertionDeletionsProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_design_A = t1;
-      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_only_display_selected_helices_A = t2;
-      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_side_selected_helix_idxs_A = t3;
-      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_helix_idx_to_svg_position_y_map_A = t4;
+      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_design_A = t0;
+      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_only_display_selected_helices_A = t1;
+      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_side_selected_helix_idxs_A = t2;
+      _.DesignMainUnpairedInsertionDeletionsProps___DesignMainUnpairedInsertionDeletionsProps_helix_idx_to_svg_position_y_map_A = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$DesignMainUnpairedInsertionDeletionsComponent: function _$DesignMainUnpairedInsertionDeletionsComponent(t0) {
@@ -37019,15 +37023,15 @@
     },
     _DesignMainUnpairedInsertionDeletionsComponent_UiComponent2_PureComponent: function _DesignMainUnpairedInsertionDeletionsComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps: function __$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps() {
+    __$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps: function __$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps() {
     },
-    __$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps: function __$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps() {
+    __$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps: function __$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps() {
     },
     _$DesignMainWarningStar(backingProps) {
       return A._$$DesignMainWarningStarProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignMainWarningStarProps$(backingMap) {
-      return new A._$$DesignMainWarningStarProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, null);
+      return new A._$$DesignMainWarningStarProps($, $, $, $, null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignMainWarningStarProps: function DesignMainWarningStarProps() {
     },
@@ -37037,12 +37041,12 @@
     },
     _$$DesignMainWarningStarProps: function _$$DesignMainWarningStarProps(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.props = t0;
-      _.DesignMainWarningStarProps___DesignMainWarningStarProps_base_svg_pos_A = t1;
-      _.DesignMainWarningStarProps___DesignMainWarningStarProps_forward_A = t2;
-      _.DesignMainWarningStarProps___DesignMainWarningStarProps_geometry_A = t3;
-      _.DesignMainWarningStarProps___DesignMainWarningStarProps_color_A = t4;
-      _.DesignMainWarningStarProps_domain_name_mismatch = t5;
+      _.DesignMainWarningStarProps___DesignMainWarningStarProps_base_svg_pos_A = t0;
+      _.DesignMainWarningStarProps___DesignMainWarningStarProps_forward_A = t1;
+      _.DesignMainWarningStarProps___DesignMainWarningStarProps_geometry_A = t2;
+      _.DesignMainWarningStarProps___DesignMainWarningStarProps_color_A = t3;
+      _.DesignMainWarningStarProps_domain_name_mismatch = t4;
+      _.props = t5;
       _.componentFactory = null;
     },
     _$DesignMainWarningStarComponent: function _$DesignMainWarningStarComponent(t0) {
@@ -37053,9 +37057,9 @@
     },
     $DesignMainWarningStarProps: function $DesignMainWarningStarProps() {
     },
-    __$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps: function __$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps() {
+    __$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps: function __$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps() {
     },
-    __$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps: function __$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps() {
+    __$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps: function __$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps() {
     },
     set_design_side_props(elt, state) {
       var t5, t6, t7, t8, t9, t10, t11, helices_in_group, geometry,
@@ -37102,7 +37106,7 @@
       return A._$$DesignSideProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignSideProps$(backingMap) {
-      return new A._$$DesignSideProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, $, null, null, null, $, $, $, $);
+      return new A._$$DesignSideProps($, $, $, $, $, null, null, null, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedDesignSide_closure: function ConnectedDesignSide_closure() {
     },
@@ -37116,19 +37120,19 @@
     },
     _$$DesignSideProps: function _$$DesignSideProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12) {
       var _ = this;
-      _.props = t0;
-      _.DesignSideProps___DesignSideProps_helices_A = t1;
-      _.DesignSideProps___DesignSideProps_helix_idxs_selected_A = t2;
-      _.DesignSideProps___DesignSideProps_rotation_datas_A = t3;
-      _.DesignSideProps___DesignSideProps_edit_modes_A = t4;
-      _.DesignSideProps___DesignSideProps_geometry_A = t5;
-      _.DesignSideProps_slice_bar_offset = t6;
-      _.DesignSideProps_mouse_svg_pos = t7;
-      _.DesignSideProps_grid_position_mouse_cursor = t8;
-      _.DesignSideProps___DesignSideProps_invert_y_A = t9;
-      _.DesignSideProps___DesignSideProps_helix_change_apply_to_all_A = t10;
-      _.DesignSideProps___DesignSideProps_show_grid_coordinates_A = t11;
-      _.DesignSideProps___DesignSideProps_displayed_group_A = t12;
+      _.DesignSideProps___DesignSideProps_helices_A = t0;
+      _.DesignSideProps___DesignSideProps_helix_idxs_selected_A = t1;
+      _.DesignSideProps___DesignSideProps_rotation_datas_A = t2;
+      _.DesignSideProps___DesignSideProps_edit_modes_A = t3;
+      _.DesignSideProps___DesignSideProps_geometry_A = t4;
+      _.DesignSideProps_slice_bar_offset = t5;
+      _.DesignSideProps_mouse_svg_pos = t6;
+      _.DesignSideProps_grid_position_mouse_cursor = t7;
+      _.DesignSideProps___DesignSideProps_invert_y_A = t8;
+      _.DesignSideProps___DesignSideProps_helix_change_apply_to_all_A = t9;
+      _.DesignSideProps___DesignSideProps_show_grid_coordinates_A = t10;
+      _.DesignSideProps___DesignSideProps_displayed_group_A = t11;
+      _.props = t12;
       _.componentFactory = null;
     },
     _$DesignSideComponent: function _$DesignSideComponent(t0) {
@@ -37141,15 +37145,15 @@
     },
     _DesignSideComponent_UiComponent2_PureComponent: function _DesignSideComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignSideProps_UiProps_DesignSideProps: function __$$DesignSideProps_UiProps_DesignSideProps() {
+    __$$DesignSideProps_GeneratedUiProps_DesignSideProps: function __$$DesignSideProps_GeneratedUiProps_DesignSideProps() {
     },
-    __$$DesignSideProps_UiProps_DesignSideProps_$DesignSideProps: function __$$DesignSideProps_UiProps_DesignSideProps_$DesignSideProps() {
+    __$$DesignSideProps_GeneratedUiProps_DesignSideProps_$DesignSideProps: function __$$DesignSideProps_GeneratedUiProps_DesignSideProps_$DesignSideProps() {
     },
     _$DesignSideHelix(backingProps) {
       return A._$$DesignSideHelixProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignSideHelixProps$(backingMap) {
-      return new A._$$DesignSideHelixProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, null, $, $, $, $, $, $, null, $, $);
+      return new A._$$DesignSideHelixProps($, null, $, $, $, $, $, $, null, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignSideHelixProps: function DesignSideHelixProps() {
     },
@@ -37165,18 +37169,18 @@
     },
     _$$DesignSideHelixProps: function _$$DesignSideHelixProps(t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11) {
       var _ = this;
-      _.props = t0;
-      _.DesignSideHelixProps___DesignSideHelixProps_helix_A = t1;
-      _.DesignSideHelixProps_slice_bar_offset = t2;
-      _.DesignSideHelixProps___DesignSideHelixProps_selected_A = t3;
-      _.DesignSideHelixProps___DesignSideHelixProps_mouse_is_over_A = t4;
-      _.DesignSideHelixProps___DesignSideHelixProps_helix_change_apply_to_all_A = t5;
-      _.DesignSideHelixProps___DesignSideHelixProps_show_grid_coordinates_A = t6;
-      _.DesignSideHelixProps___DesignSideHelixProps_invert_y_A = t7;
-      _.DesignSideHelixProps___DesignSideHelixProps_grid_A = t8;
-      _.DesignSideHelixProps_rotation_data = t9;
-      _.DesignSideHelixProps___DesignSideHelixProps_edit_modes_A = t10;
-      _.DesignSideHelixProps___DesignSideHelixProps_geometry_A = t11;
+      _.DesignSideHelixProps___DesignSideHelixProps_helix_A = t0;
+      _.DesignSideHelixProps_slice_bar_offset = t1;
+      _.DesignSideHelixProps___DesignSideHelixProps_selected_A = t2;
+      _.DesignSideHelixProps___DesignSideHelixProps_mouse_is_over_A = t3;
+      _.DesignSideHelixProps___DesignSideHelixProps_helix_change_apply_to_all_A = t4;
+      _.DesignSideHelixProps___DesignSideHelixProps_show_grid_coordinates_A = t5;
+      _.DesignSideHelixProps___DesignSideHelixProps_invert_y_A = t6;
+      _.DesignSideHelixProps___DesignSideHelixProps_grid_A = t7;
+      _.DesignSideHelixProps_rotation_data = t8;
+      _.DesignSideHelixProps___DesignSideHelixProps_edit_modes_A = t9;
+      _.DesignSideHelixProps___DesignSideHelixProps_geometry_A = t10;
+      _.props = t11;
       _.componentFactory = null;
     },
     _$DesignSideHelixComponent: function _$DesignSideHelixComponent(t0) {
@@ -37189,15 +37193,15 @@
     },
     _DesignSideHelixComponent_UiComponent2_PureComponent: function _DesignSideHelixComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignSideHelixProps_UiProps_DesignSideHelixProps: function __$$DesignSideHelixProps_UiProps_DesignSideHelixProps() {
+    __$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps: function __$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps() {
     },
-    __$$DesignSideHelixProps_UiProps_DesignSideHelixProps_$DesignSideHelixProps: function __$$DesignSideHelixProps_UiProps_DesignSideHelixProps_$DesignSideHelixProps() {
+    __$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps_$DesignSideHelixProps: function __$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps_$DesignSideHelixProps() {
     },
     _$DesignSidePotentialHelix(backingProps) {
       return A._$$DesignSidePotentialHelixProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignSidePotentialHelixProps$(backingMap) {
-      return new A._$$DesignSidePotentialHelixProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, null, null, $, $);
+      return new A._$$DesignSidePotentialHelixProps($, null, null, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignSidePotentialHelixProps: function DesignSidePotentialHelixProps() {
     },
@@ -37207,12 +37211,12 @@
     },
     _$$DesignSidePotentialHelixProps: function _$$DesignSidePotentialHelixProps(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.props = t0;
-      _.DesignSidePotentialHelixProps___DesignSidePotentialHelixProps_grid_A = t1;
-      _.DesignSidePotentialHelixProps_grid_position = t2;
-      _.DesignSidePotentialHelixProps_mouse_svg_pos = t3;
-      _.DesignSidePotentialHelixProps___DesignSidePotentialHelixProps_invert_y_A = t4;
-      _.DesignSidePotentialHelixProps___DesignSidePotentialHelixProps_geometry_A = t5;
+      _.DesignSidePotentialHelixProps___DesignSidePotentialHelixProps_grid_A = t0;
+      _.DesignSidePotentialHelixProps_grid_position = t1;
+      _.DesignSidePotentialHelixProps_mouse_svg_pos = t2;
+      _.DesignSidePotentialHelixProps___DesignSidePotentialHelixProps_invert_y_A = t3;
+      _.DesignSidePotentialHelixProps___DesignSidePotentialHelixProps_geometry_A = t4;
+      _.props = t5;
       _.componentFactory = null;
     },
     _$DesignSidePotentialHelixComponent: function _$DesignSidePotentialHelixComponent(t0) {
@@ -37223,15 +37227,15 @@
     },
     $DesignSidePotentialHelixProps: function $DesignSidePotentialHelixProps() {
     },
-    __$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps: function __$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps() {
+    __$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps: function __$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps() {
     },
-    __$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps: function __$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps() {
+    __$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps: function __$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps() {
     },
     _$DesignSideRotation(backingProps) {
       return A._$$DesignSideRotationProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignSideRotationProps$(backingMap) {
-      return new A._$$DesignSideRotationProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $);
+      return new A._$$DesignSideRotationProps($, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignSideRotationProps: function DesignSideRotationProps() {
     },
@@ -37241,10 +37245,10 @@
     },
     _$$DesignSideRotationProps: function _$$DesignSideRotationProps(t0, t1, t2, t3) {
       var _ = this;
-      _.props = t0;
-      _.DesignSideRotationProps___DesignSideRotationProps_radius_A = t1;
-      _.DesignSideRotationProps___DesignSideRotationProps_data_A = t2;
-      _.DesignSideRotationProps___DesignSideRotationProps_invert_y_A = t3;
+      _.DesignSideRotationProps___DesignSideRotationProps_radius_A = t0;
+      _.DesignSideRotationProps___DesignSideRotationProps_data_A = t1;
+      _.DesignSideRotationProps___DesignSideRotationProps_invert_y_A = t2;
+      _.props = t3;
       _.componentFactory = null;
     },
     _$DesignSideRotationComponent: function _$DesignSideRotationComponent(t0) {
@@ -37257,15 +37261,15 @@
     },
     _DesignSideRotationComponent_UiComponent2_PureComponent: function _DesignSideRotationComponent_UiComponent2_PureComponent() {
     },
-    __$$DesignSideRotationProps_UiProps_DesignSideRotationProps: function __$$DesignSideRotationProps_UiProps_DesignSideRotationProps() {
+    __$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps: function __$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps() {
     },
-    __$$DesignSideRotationProps_UiProps_DesignSideRotationProps_$DesignSideRotationProps: function __$$DesignSideRotationProps_UiProps_DesignSideRotationProps_$DesignSideRotationProps() {
+    __$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps_$DesignSideRotationProps: function __$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps_$DesignSideRotationProps() {
     },
     _$DesignSideRotationArrow(backingProps) {
       return A._$$DesignSideRotationArrowProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$DesignSideRotationArrowProps$(backingMap) {
-      return new A._$$DesignSideRotationArrowProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $);
+      return new A._$$DesignSideRotationArrowProps($, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     DesignSideRotationArrowProps: function DesignSideRotationArrowProps() {
     },
@@ -37275,11 +37279,11 @@
     },
     _$$DesignSideRotationArrowProps: function _$$DesignSideRotationArrowProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_angle_degrees_A = t1;
-      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_radius_A = t2;
-      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_color_A = t3;
-      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_invert_y_A = t4;
+      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_angle_degrees_A = t0;
+      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_radius_A = t1;
+      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_color_A = t2;
+      _.DesignSideRotationArrowProps___DesignSideRotationArrowProps_invert_y_A = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$DesignSideRotationArrowComponent: function _$DesignSideRotationArrowComponent(t0) {
@@ -37290,9 +37294,9 @@
     },
     $DesignSideRotationArrowProps: function $DesignSideRotationArrowProps() {
     },
-    __$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps: function __$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps() {
+    __$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps: function __$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps() {
     },
-    __$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps: function __$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps() {
+    __$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps: function __$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps() {
     },
     set_edit_and_select_mode_props(elt, state) {
       var t2, t3, t4,
@@ -37311,7 +37315,7 @@
       return A._$$EditAndSelectModesProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$EditAndSelectModesProps$(backingMap) {
-      return new A._$$EditAndSelectModesProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $);
+      return new A._$$EditAndSelectModesProps($, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedEditAndSelectModes_closure: function ConnectedEditAndSelectModes_closure() {
     },
@@ -37325,11 +37329,11 @@
     },
     _$$EditAndSelectModesProps: function _$$EditAndSelectModesProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.EditAndSelectModesProps___EditAndSelectModesProps_edit_modes_A = t1;
-      _.EditAndSelectModesProps___EditAndSelectModesProps_select_mode_state_A = t2;
-      _.EditAndSelectModesProps___EditAndSelectModesProps_is_origami_A = t3;
-      _.EditAndSelectModesProps___EditAndSelectModesProps_edit_mode_menu_visible_A = t4;
+      _.EditAndSelectModesProps___EditAndSelectModesProps_edit_modes_A = t0;
+      _.EditAndSelectModesProps___EditAndSelectModesProps_select_mode_state_A = t1;
+      _.EditAndSelectModesProps___EditAndSelectModesProps_is_origami_A = t2;
+      _.EditAndSelectModesProps___EditAndSelectModesProps_edit_mode_menu_visible_A = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$EditAndSelectModesComponent: function _$EditAndSelectModesComponent(t0, t1, t2, t3) {
@@ -37345,15 +37349,15 @@
     },
     _EditAndSelectModesComponent_UiComponent2_RedrawCounterMixin: function _EditAndSelectModesComponent_UiComponent2_RedrawCounterMixin() {
     },
-    __$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps: function __$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps() {
+    __$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps: function __$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps() {
     },
-    __$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps_$EditAndSelectModesProps: function __$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps_$EditAndSelectModesProps() {
+    __$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps_$EditAndSelectModesProps: function __$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps_$EditAndSelectModesProps() {
     },
     _$EditMode(backingProps) {
       return A._$$EditModeProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$EditModeProps$(backingMap) {
-      return new A._$$EditModeProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $);
+      return new A._$$EditModeProps($, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     EditModeProps: function EditModeProps() {
     },
@@ -37365,8 +37369,8 @@
     $EditModeComponentFactory_closure: function $EditModeComponentFactory_closure() {
     },
     _$$EditModeProps: function _$$EditModeProps(t0, t1) {
-      this.props = t0;
-      this.EditModeProps___EditModeProps_modes_A = t1;
+      this.EditModeProps___EditModeProps_modes_A = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$EditModeComponent: function _$EditModeComponent(t0, t1, t2, t3) {
@@ -37382,9 +37386,9 @@
     },
     _EditModeComponent_UiComponent2_RedrawCounterMixin: function _EditModeComponent_UiComponent2_RedrawCounterMixin() {
     },
-    __$$EditModeProps_UiProps_EditModeProps: function __$$EditModeProps_UiProps_EditModeProps() {
+    __$$EditModeProps_GeneratedUiProps_EditModeProps: function __$$EditModeProps_GeneratedUiProps_EditModeProps() {
     },
-    __$$EditModeProps_UiProps_EditModeProps_$EditModeProps: function __$$EditModeProps_UiProps_EditModeProps_$EditModeProps() {
+    __$$EditModeProps_GeneratedUiProps_EditModeProps_$EditModeProps: function __$$EditModeProps_GeneratedUiProps_EditModeProps_$EditModeProps() {
     },
     ErrorMessageComponent: function ErrorMessageComponent(t0) {
       this.root_element = t0;
@@ -37594,7 +37598,7 @@
       return A._$$HelixGroupMovingProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$HelixGroupMovingProps$(backingMap) {
-      return new A._$$HelixGroupMovingProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, $, $, $, $, $, $, $);
+      return new A._$$HelixGroupMovingProps(null, $, $, $, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedHelixGroupMoving_closure: function ConnectedHelixGroupMoving_closure() {
     },
@@ -37609,15 +37613,15 @@
     },
     _$$HelixGroupMovingProps: function _$$HelixGroupMovingProps(t0, t1, t2, t3, t4, t5, t6, t7, t8) {
       var _ = this;
-      _.props = t0;
-      _.HelixGroupMovingProps_helix_group_move = t1;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_side_selected_helix_idxs_A = t2;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_only_display_selected_helices_A = t3;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_show_helix_circles_A = t4;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_helix_idx_to_svg_position_map_A = t5;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_major_tick_offset_font_size_A = t6;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_major_tick_width_font_size_A = t7;
-      _.HelixGroupMovingProps___HelixGroupMovingProps_show_domain_labels_A = t8;
+      _.HelixGroupMovingProps_helix_group_move = t0;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_side_selected_helix_idxs_A = t1;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_only_display_selected_helices_A = t2;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_show_helix_circles_A = t3;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_helix_idx_to_svg_position_map_A = t4;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_major_tick_offset_font_size_A = t5;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_major_tick_width_font_size_A = t6;
+      _.HelixGroupMovingProps___HelixGroupMovingProps_show_domain_labels_A = t7;
+      _.props = t8;
       _.componentFactory = null;
     },
     _$HelixGroupMovingComponent: function _$HelixGroupMovingComponent(t0) {
@@ -37630,9 +37634,9 @@
     },
     _HelixGroupMovingComponent_UiComponent2_PureComponent: function _HelixGroupMovingComponent_UiComponent2_PureComponent() {
     },
-    __$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps: function __$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps() {
+    __$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps: function __$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps() {
     },
-    __$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps_$HelixGroupMovingProps: function __$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps_$HelixGroupMovingProps() {
+    __$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps_$HelixGroupMovingProps: function __$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps_$HelixGroupMovingProps() {
     },
     ask_for_autobreak_parameters() {
       var $async$goto = 0,
@@ -37787,7 +37791,7 @@
       return A._$$MenuProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$MenuProps$(backingMap) {
-      return new A._$$MenuProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $);
+      return new A._$$MenuProps($, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedMenu_closure: function ConnectedMenu_closure() {
     },
@@ -38063,8 +38067,8 @@
     $MenuComponentFactory_closure: function $MenuComponentFactory_closure() {
     },
     _$$MenuProps: function _$$MenuProps(t0, t1) {
-      this.props = t0;
-      this.MenuProps___MenuProps_state_A = t1;
+      this.MenuProps___MenuProps_state_A = t0;
+      this.props = t1;
       this.componentFactory = null;
     },
     _$MenuComponent: function _$MenuComponent(t0) {
@@ -38075,15 +38079,15 @@
     },
     $MenuProps: function $MenuProps() {
     },
-    __$$MenuProps_UiProps_MenuProps: function __$$MenuProps_UiProps_MenuProps() {
+    __$$MenuProps_GeneratedUiProps_MenuProps: function __$$MenuProps_GeneratedUiProps_MenuProps() {
     },
-    __$$MenuProps_UiProps_MenuProps_$MenuProps: function __$$MenuProps_UiProps_MenuProps_$MenuProps() {
+    __$$MenuProps_GeneratedUiProps_MenuProps_$MenuProps: function __$$MenuProps_GeneratedUiProps_MenuProps_$MenuProps() {
     },
     _$MenuBoolean(backingProps) {
       return A._$$MenuBooleanProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$MenuBooleanProps$(backingMap) {
-      return new A._$$MenuBooleanProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, null, $, $);
+      return new A._$$MenuBooleanProps($, $, $, null, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     MenuBooleanProps: function MenuBooleanProps() {
     },
@@ -38093,13 +38097,13 @@
     },
     _$$MenuBooleanProps: function _$$MenuBooleanProps(t0, t1, t2, t3, t4, t5, t6) {
       var _ = this;
-      _.props = t0;
-      _.MenuBooleanProps___MenuBooleanProps_value_A = t1;
-      _.MenuBooleanProps___MenuBooleanProps_display_A = t2;
-      _.MenuBooleanProps___MenuBooleanProps_on_change_A = t3;
-      _.MenuBooleanProps_name = t4;
-      _.MenuBooleanProps___MenuBooleanProps_hide_A = t5;
-      _.MenuBooleanProps___MenuBooleanProps_tooltip_A = t6;
+      _.MenuBooleanProps___MenuBooleanProps_value_A = t0;
+      _.MenuBooleanProps___MenuBooleanProps_display_A = t1;
+      _.MenuBooleanProps___MenuBooleanProps_on_change_A = t2;
+      _.MenuBooleanProps_name = t3;
+      _.MenuBooleanProps___MenuBooleanProps_hide_A = t4;
+      _.MenuBooleanProps___MenuBooleanProps_tooltip_A = t5;
+      _.props = t6;
       _.componentFactory = null;
     },
     _$MenuBooleanComponent: function _$MenuBooleanComponent(t0) {
@@ -38110,15 +38114,15 @@
     },
     $MenuBooleanProps: function $MenuBooleanProps() {
     },
-    __$$MenuBooleanProps_UiProps_MenuBooleanProps: function __$$MenuBooleanProps_UiProps_MenuBooleanProps() {
+    __$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps: function __$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps() {
     },
-    __$$MenuBooleanProps_UiProps_MenuBooleanProps_$MenuBooleanProps: function __$$MenuBooleanProps_UiProps_MenuBooleanProps_$MenuBooleanProps() {
+    __$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps_$MenuBooleanProps: function __$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps_$MenuBooleanProps() {
     },
     _$MenuDropdownItem(backingProps) {
       return A._$$MenuDropdownItemProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$MenuDropdownItemProps$(backingMap) {
-      return new A._$$MenuDropdownItemProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, null, $, $, $);
+      return new A._$$MenuDropdownItemProps($, $, null, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     MenuDropdownItemProps: function MenuDropdownItemProps() {
     },
@@ -38128,13 +38132,13 @@
     },
     _$$MenuDropdownItemProps: function _$$MenuDropdownItemProps(t0, t1, t2, t3, t4, t5, t6) {
       var _ = this;
-      _.props = t0;
-      _.MenuDropdownItemProps___MenuDropdownItemProps_display_A = t1;
-      _.MenuDropdownItemProps___MenuDropdownItemProps_on_click_A = t2;
-      _.MenuDropdownItemProps_keyboard_shortcut = t3;
-      _.MenuDropdownItemProps___MenuDropdownItemProps_disabled_A = t4;
-      _.MenuDropdownItemProps___MenuDropdownItemProps_active_A = t5;
-      _.MenuDropdownItemProps___MenuDropdownItemProps_tooltip_A = t6;
+      _.MenuDropdownItemProps___MenuDropdownItemProps_display_A = t0;
+      _.MenuDropdownItemProps___MenuDropdownItemProps_on_click_A = t1;
+      _.MenuDropdownItemProps_keyboard_shortcut = t2;
+      _.MenuDropdownItemProps___MenuDropdownItemProps_disabled_A = t3;
+      _.MenuDropdownItemProps___MenuDropdownItemProps_active_A = t4;
+      _.MenuDropdownItemProps___MenuDropdownItemProps_tooltip_A = t5;
+      _.props = t6;
       _.componentFactory = null;
     },
     _$MenuDropdownItemComponent: function _$MenuDropdownItemComponent(t0) {
@@ -38145,18 +38149,18 @@
     },
     $MenuDropdownItemProps: function $MenuDropdownItemProps() {
     },
-    __$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps: function __$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps() {
+    __$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps: function __$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps() {
     },
-    __$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps_$MenuDropdownItemProps: function __$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps_$MenuDropdownItemProps() {
+    __$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps_$MenuDropdownItemProps: function __$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps_$MenuDropdownItemProps() {
     },
     _$MenuDropdownRight(backingProps) {
       return A._$$MenuDropdownRightProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$MenuDropdownRightProps$(backingMap) {
-      return new A._$$MenuDropdownRightProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, null, $, $, $);
+      return new A._$$MenuDropdownRightProps($, $, null, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$MenuDropdownRightState$(backingMap) {
-      return new A._$$MenuDropdownRightState(backingMap, null, $);
+      return new A._$$MenuDropdownRightState(null, $, backingMap);
     },
     MenuDropdownRightProps: function MenuDropdownRightProps() {
     },
@@ -38168,19 +38172,19 @@
     },
     _$$MenuDropdownRightProps: function _$$MenuDropdownRightProps(t0, t1, t2, t3, t4, t5, t6) {
       var _ = this;
-      _.props = t0;
-      _.MenuDropdownRightProps___MenuDropdownRightProps_title__A = t1;
-      _.MenuDropdownRightProps___MenuDropdownRightProps_id__A = t2;
-      _.MenuDropdownRightProps_keyboard_shortcut = t3;
-      _.MenuDropdownRightProps___MenuDropdownRightProps_tooltip_A = t4;
-      _.MenuDropdownRightProps___MenuDropdownRightProps_disabled_A = t5;
-      _.MenuDropdownRightProps___MenuDropdownRightProps_disallow_overflow_A = t6;
+      _.MenuDropdownRightProps___MenuDropdownRightProps_title__A = t0;
+      _.MenuDropdownRightProps___MenuDropdownRightProps_id__A = t1;
+      _.MenuDropdownRightProps_keyboard_shortcut = t2;
+      _.MenuDropdownRightProps___MenuDropdownRightProps_tooltip_A = t3;
+      _.MenuDropdownRightProps___MenuDropdownRightProps_disabled_A = t4;
+      _.MenuDropdownRightProps___MenuDropdownRightProps_disallow_overflow_A = t5;
+      _.props = t6;
       _.componentFactory = null;
     },
     _$$MenuDropdownRightState: function _$$MenuDropdownRightState(t0, t1, t2) {
-      this.state = t0;
-      this.MenuDropdownRightState_top = t1;
-      this.MenuDropdownRightState___MenuDropdownRightState_HTML_element_A = t2;
+      this.MenuDropdownRightState_top = t0;
+      this.MenuDropdownRightState___MenuDropdownRightState_HTML_element_A = t1;
+      this.state = t2;
     },
     _$MenuDropdownRightComponent: function _$MenuDropdownRightComponent(t0) {
       var _ = this;
@@ -38192,19 +38196,19 @@
     },
     $MenuDropdownRightState: function $MenuDropdownRightState() {
     },
-    __$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps: function __$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps() {
+    __$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps: function __$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps() {
     },
-    __$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps_$MenuDropdownRightProps: function __$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps_$MenuDropdownRightProps() {
+    __$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps_$MenuDropdownRightProps: function __$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps_$MenuDropdownRightProps() {
     },
-    __$$MenuDropdownRightState_UiState_MenuDropdownRightState: function __$$MenuDropdownRightState_UiState_MenuDropdownRightState() {
+    __$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState: function __$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState() {
     },
-    __$$MenuDropdownRightState_UiState_MenuDropdownRightState_$MenuDropdownRightState: function __$$MenuDropdownRightState_UiState_MenuDropdownRightState_$MenuDropdownRightState() {
+    __$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState_$MenuDropdownRightState: function __$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState_$MenuDropdownRightState() {
     },
     _$MenuFormFile(backingProps) {
       return A._$$MenuFormFileProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$MenuFormFileProps$(backingMap) {
-      return new A._$$MenuFormFileProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, $, null);
+      return new A._$$MenuFormFileProps($, $, $, $, null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     MenuFormFileProps: function MenuFormFileProps() {
     },
@@ -38216,12 +38220,12 @@
     },
     _$$MenuFormFileProps: function _$$MenuFormFileProps(t0, t1, t2, t3, t4, t5) {
       var _ = this;
-      _.props = t0;
-      _.MenuFormFileProps___MenuFormFileProps_id__A = t1;
-      _.MenuFormFileProps___MenuFormFileProps_accept_A = t2;
-      _.MenuFormFileProps___MenuFormFileProps_on_change_A = t3;
-      _.MenuFormFileProps___MenuFormFileProps_display_A = t4;
-      _.MenuFormFileProps_keyboard_shortcut = t5;
+      _.MenuFormFileProps___MenuFormFileProps_id__A = t0;
+      _.MenuFormFileProps___MenuFormFileProps_accept_A = t1;
+      _.MenuFormFileProps___MenuFormFileProps_on_change_A = t2;
+      _.MenuFormFileProps___MenuFormFileProps_display_A = t3;
+      _.MenuFormFileProps_keyboard_shortcut = t4;
+      _.props = t5;
       _.componentFactory = null;
     },
     _$MenuFormFileComponent: function _$MenuFormFileComponent(t0) {
@@ -38232,15 +38236,15 @@
     },
     $MenuFormFileProps: function $MenuFormFileProps() {
     },
-    __$$MenuFormFileProps_UiProps_MenuFormFileProps: function __$$MenuFormFileProps_UiProps_MenuFormFileProps() {
+    __$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps: function __$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps() {
     },
-    __$$MenuFormFileProps_UiProps_MenuFormFileProps_$MenuFormFileProps: function __$$MenuFormFileProps_UiProps_MenuFormFileProps_$MenuFormFileProps() {
+    __$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps_$MenuFormFileProps: function __$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps_$MenuFormFileProps() {
     },
     _$MenuNumber(backingProps) {
       return A._$$MenuNumberProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$MenuNumberProps$(backingMap) {
-      return new A._$$MenuNumberProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $, $, null, $, $, $, $);
+      return new A._$$MenuNumberProps($, $, $, null, $, $, $, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     MenuNumberPropsMixin: function MenuNumberPropsMixin() {
     },
@@ -38254,15 +38258,15 @@
     },
     _$$MenuNumberProps: function _$$MenuNumberProps(t0, t1, t2, t3, t4, t5, t6, t7, t8) {
       var _ = this;
-      _.props = t0;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_display_A = t1;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_default_value_A = t2;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_on_new_value_A = t3;
-      _.MenuNumberPropsMixin_input_elt_id = t4;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_min_value_A = t5;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_hide_A = t6;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_tooltip_A = t7;
-      _.MenuNumberPropsMixin___MenuNumberPropsMixin_step_A = t8;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_display_A = t0;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_default_value_A = t1;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_on_new_value_A = t2;
+      _.MenuNumberPropsMixin_input_elt_id = t3;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_min_value_A = t4;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_hide_A = t5;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_tooltip_A = t6;
+      _.MenuNumberPropsMixin___MenuNumberPropsMixin_step_A = t7;
+      _.props = t8;
       _.componentFactory = null;
     },
     _$MenuNumberComponent: function _$MenuNumberComponent(t0) {
@@ -38273,9 +38277,9 @@
     },
     $MenuNumberPropsMixin: function $MenuNumberPropsMixin() {
     },
-    __$$MenuNumberProps_UiProps_MenuNumberPropsMixin: function __$$MenuNumberProps_UiProps_MenuNumberPropsMixin() {
+    __$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin: function __$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin() {
     },
-    __$$MenuNumberProps_UiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin: function __$$MenuNumberProps_UiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin() {
+    __$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin: function __$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin() {
     },
     set_side_menu_props(elt, state) {
       var t2, t3,
@@ -38291,7 +38295,7 @@
       return A._$$SideMenuProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$SideMenuProps$(backingMap) {
-      return new A._$$SideMenuProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, $);
+      return new A._$$SideMenuProps(null, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedSideMenu_closure: function ConnectedSideMenu_closure() {
     },
@@ -38349,9 +38353,9 @@
     },
     _$$SideMenuProps: function _$$SideMenuProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.SideMenuProps_groups = t1;
-      _.SideMenuProps___SideMenuProps_displayed_group_name_A = t2;
+      _.SideMenuProps_groups = t0;
+      _.SideMenuProps___SideMenuProps_displayed_group_name_A = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$SideMenuComponent: function _$SideMenuComponent(t0) {
@@ -38362,9 +38366,9 @@
     },
     $SideMenuProps: function $SideMenuProps() {
     },
-    __$$SideMenuProps_UiProps_SideMenuProps: function __$$SideMenuProps_UiProps_SideMenuProps() {
+    __$$SideMenuProps_GeneratedUiProps_SideMenuProps: function __$$SideMenuProps_GeneratedUiProps_SideMenuProps() {
     },
-    __$$SideMenuProps_UiProps_SideMenuProps_$SideMenuProps: function __$$SideMenuProps_UiProps_SideMenuProps_$SideMenuProps() {
+    __$$SideMenuProps_GeneratedUiProps_SideMenuProps_$SideMenuProps: function __$$SideMenuProps_GeneratedUiProps_SideMenuProps_$SideMenuProps() {
     },
     OxviewViewComponent: function OxviewViewComponent() {
       this.__OxviewViewComponent_frame_A = this.__OxviewViewComponent_div_A = $;
@@ -38380,7 +38384,7 @@
       return A._$$PotentialCrossoverViewProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$PotentialCrossoverViewProps$(backingMap) {
-      return new A._$$PotentialCrossoverViewProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, $);
+      return new A._$$PotentialCrossoverViewProps(null, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedPotentialCrossoverView_closure: function ConnectedPotentialCrossoverView_closure() {
     },
@@ -38392,9 +38396,9 @@
     },
     _$$PotentialCrossoverViewProps: function _$$PotentialCrossoverViewProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.PotentialCrossoverViewProps_potential_crossover = t1;
-      _.PotentialCrossoverViewProps___PotentialCrossoverViewProps_id__A = t2;
+      _.PotentialCrossoverViewProps_potential_crossover = t0;
+      _.PotentialCrossoverViewProps___PotentialCrossoverViewProps_id__A = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$PotentialCrossoverViewComponent: function _$PotentialCrossoverViewComponent(t0) {
@@ -38405,15 +38409,15 @@
     },
     $PotentialCrossoverViewProps: function $PotentialCrossoverViewProps() {
     },
-    __$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps: function __$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps() {
+    __$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps: function __$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps() {
     },
-    __$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps: function __$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps() {
+    __$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps: function __$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps() {
     },
     _$PotentialExtensionsView(backingProps) {
       return A._$$PotentialExtensionsViewProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$PotentialExtensionsViewProps$(backingMap) {
-      return new A._$$PotentialExtensionsViewProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, null);
+      return new A._$$PotentialExtensionsViewProps(null, null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedPotentialExtensionsView_closure: function ConnectedPotentialExtensionsView_closure() {
     },
@@ -38429,9 +38433,9 @@
     },
     _$$PotentialExtensionsViewProps: function _$$PotentialExtensionsViewProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.PotentialExtensionsViewProps_potential_extensions = t1;
-      _.PotentialExtensionsViewProps_id_ = t2;
+      _.PotentialExtensionsViewProps_potential_extensions = t0;
+      _.PotentialExtensionsViewProps_id_ = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$PotentialExtensionsViewComponent: function _$PotentialExtensionsViewComponent(t0) {
@@ -38442,9 +38446,9 @@
     },
     $PotentialExtensionsViewProps: function $PotentialExtensionsViewProps() {
     },
-    __$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps: function __$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps() {
+    __$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps: function __$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps() {
     },
-    __$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps: function __$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps() {
+    __$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps: function __$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps() {
     },
     PureComponent: function PureComponent() {
     },
@@ -38458,7 +38462,7 @@
       return A._$$SelectModeProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$SelectModeProps$(backingMap) {
-      return new A._$$SelectModeProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, $, $);
+      return new A._$$SelectModeProps($, $, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     SelectModePropsMixin: function SelectModePropsMixin() {
     },
@@ -38473,9 +38477,9 @@
     },
     _$$SelectModeProps: function _$$SelectModeProps(t0, t1, t2) {
       var _ = this;
-      _.props = t0;
-      _.SelectModePropsMixin___SelectModePropsMixin_select_mode_state_A = t1;
-      _.SelectModePropsMixin___SelectModePropsMixin_is_origami_A = t2;
+      _.SelectModePropsMixin___SelectModePropsMixin_select_mode_state_A = t0;
+      _.SelectModePropsMixin___SelectModePropsMixin_is_origami_A = t1;
+      _.props = t2;
       _.componentFactory = null;
     },
     _$SelectModeComponent: function _$SelectModeComponent(t0, t1, t2, t3) {
@@ -38491,20 +38495,20 @@
     },
     _SelectModeComponent_UiComponent2_RedrawCounterMixin: function _SelectModeComponent_UiComponent2_RedrawCounterMixin() {
     },
-    __$$SelectModeProps_UiProps_SelectModePropsMixin: function __$$SelectModeProps_UiProps_SelectModePropsMixin() {
+    __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin: function __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin() {
     },
-    __$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin: function __$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin() {
+    __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin: function __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin() {
     },
-    __$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin: function __$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin() {
+    __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin: function __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin() {
     },
-    __$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin: function __$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin() {
+    __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin: function __$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin() {
     },
     _$SelectionBoxView(backingProps) {
       return A._$$SelectionBoxViewProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$SelectionBoxViewProps$(backingMap) {
       var _null = null;
-      return new A._$$SelectionBoxViewProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null);
+      return new A._$$SelectionBoxViewProps(_null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedSelectionBoxView_closure: function ConnectedSelectionBoxView_closure() {
     },
@@ -38516,11 +38520,11 @@
     },
     _$$SelectionBoxViewProps: function _$$SelectionBoxViewProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.SelectionBoxViewProps_selection_box = t1;
-      _.SelectionBoxViewProps_stroke_width_getter = t2;
-      _.SelectionBoxViewProps_id_ = t3;
-      _.SelectionBoxViewProps_is_main = t4;
+      _.SelectionBoxViewProps_selection_box = t0;
+      _.SelectionBoxViewProps_stroke_width_getter = t1;
+      _.SelectionBoxViewProps_id_ = t2;
+      _.SelectionBoxViewProps_is_main = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$SelectionBoxViewComponent: function _$SelectionBoxViewComponent(t0) {
@@ -38531,16 +38535,16 @@
     },
     $SelectionBoxViewProps: function $SelectionBoxViewProps() {
     },
-    __$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps: function __$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps() {
+    __$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps: function __$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps() {
     },
-    __$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps_$SelectionBoxViewProps: function __$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps_$SelectionBoxViewProps() {
+    __$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps: function __$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps() {
     },
     _$SelectionRopeView(backingProps) {
       return A._$$SelectionRopeViewProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$SelectionRopeViewProps$(backingMap) {
       var _null = null;
-      return new A._$$SelectionRopeViewProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, _null, _null, _null, _null);
+      return new A._$$SelectionRopeViewProps(_null, _null, _null, _null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     ConnectedSelectionRopeView_closure: function ConnectedSelectionRopeView_closure() {
     },
@@ -38552,11 +38556,11 @@
     },
     _$$SelectionRopeViewProps: function _$$SelectionRopeViewProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.SelectionRopeViewProps_selection_rope = t1;
-      _.SelectionRopeViewProps_stroke_width_getter = t2;
-      _.SelectionRopeViewProps_id_ = t3;
-      _.SelectionRopeViewProps_is_main = t4;
+      _.SelectionRopeViewProps_selection_rope = t0;
+      _.SelectionRopeViewProps_stroke_width_getter = t1;
+      _.SelectionRopeViewProps_id_ = t2;
+      _.SelectionRopeViewProps_is_main = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$SelectionRopeViewComponent: function _$SelectionRopeViewComponent(t0) {
@@ -38567,18 +38571,18 @@
     },
     $SelectionRopeViewProps: function $SelectionRopeViewProps() {
     },
-    __$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps: function __$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps() {
+    __$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps: function __$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps() {
     },
-    __$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps_$SelectionRopeViewProps: function __$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps_$SelectionRopeViewProps() {
+    __$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps_$SelectionRopeViewProps: function __$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps_$SelectionRopeViewProps() {
     },
     _$StrandOrSubstrandColorPicker(backingProps) {
       return A._$$StrandOrSubstrandColorPickerProps$(type$.nullable_Map_dynamic_dynamic._as(backingProps));
     },
     _$$StrandOrSubstrandColorPickerProps$(backingMap) {
-      return new A._$$StrandOrSubstrandColorPickerProps(backingMap == null ? new A.JsBackedMap({}) : backingMap, null, $, null, null);
+      return new A._$$StrandOrSubstrandColorPickerProps(null, $, null, null, backingMap == null ? new A.JsBackedMap({}) : backingMap);
     },
     _$$StrandOrSubstrandColorPickerState$(backingMap) {
-      return new A._$$StrandOrSubstrandColorPickerState(backingMap, null);
+      return new A._$$StrandOrSubstrandColorPickerState(null, backingMap);
     },
     ConnectedStrandOrSubstrandColorPicker_closure: function ConnectedStrandOrSubstrandColorPicker_closure() {
     },
@@ -38603,16 +38607,16 @@
     },
     _$$StrandOrSubstrandColorPickerProps: function _$$StrandOrSubstrandColorPickerProps(t0, t1, t2, t3, t4) {
       var _ = this;
-      _.props = t0;
-      _.StrandOrSubstrandColorPickerProps_color = t1;
-      _.StrandOrSubstrandColorPickerProps___StrandOrSubstrandColorPickerProps_show_A = t2;
-      _.StrandOrSubstrandColorPickerProps_strand = t3;
-      _.StrandOrSubstrandColorPickerProps_substrand = t4;
+      _.StrandOrSubstrandColorPickerProps_color = t0;
+      _.StrandOrSubstrandColorPickerProps___StrandOrSubstrandColorPickerProps_show_A = t1;
+      _.StrandOrSubstrandColorPickerProps_strand = t2;
+      _.StrandOrSubstrandColorPickerProps_substrand = t3;
+      _.props = t4;
       _.componentFactory = null;
     },
     _$$StrandOrSubstrandColorPickerState: function _$$StrandOrSubstrandColorPickerState(t0, t1) {
-      this.state = t0;
-      this.StrandOrSubstrandColorPickerState_color = t1;
+      this.StrandOrSubstrandColorPickerState_color = t0;
+      this.state = t1;
     },
     _$StrandOrSubstrandColorPickerComponent: function _$StrandOrSubstrandColorPickerComponent(t0) {
       var _ = this;
@@ -38624,13 +38628,13 @@
     },
     $StrandOrSubstrandColorPickerState: function $StrandOrSubstrandColorPickerState() {
     },
-    __$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps: function __$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps() {
+    __$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps: function __$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps() {
     },
-    __$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps: function __$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps() {
+    __$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps: function __$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps() {
     },
-    __$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState: function __$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState() {
+    __$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState: function __$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState() {
     },
-    __$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState: function __$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState() {
+    __$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState: function __$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState() {
     },
     SvgDragHandler: function SvgDragHandler(t0, t1, t2, t3, t4, t5) {
       var _ = this;
@@ -64186,7 +64190,7 @@
       return t1;
     },
     $eq(_, other) {
-      var t1, t2, t3, t4, key, _this = this;
+      var t1, t2, t3, t4, key, value, _this = this;
       if (other == null)
         return false;
       if (other === _this)
@@ -64201,7 +64205,10 @@
         return false;
       for (t3 = _this.get$keys(0), t4 = t3._map, t3 = new A.LinkedHashMapKeyIterator(t4, t4._modifications, t4._first, t3.$ti._eval$1("LinkedHashMapKeyIterator<1>")); t3.moveNext$0();) {
         key = t3.__js_helper$_current;
-        if (!J.$eq$(t1.$index(0, key), t2.$index(0, key)))
+        value = t2.$index(0, key);
+        if (!J.$eq$(t1.$index(0, key), value))
+          return false;
+        if (value == null && !t1.containsKey$1(0, key))
           return false;
       }
       return true;
@@ -67923,16 +67930,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$ErrorBoundaryComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$ErrorBoundaryState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$ErrorBoundaryState.prototype = {};
   A._$ErrorBoundaryComponent.prototype = {
     get$props(_) {
       var t1 = this.___$ErrorBoundaryComponent__cachedTypedProps_A;
@@ -67951,7 +67951,7 @@
       this.___$ErrorBoundaryComponent__cachedTypedState_A = A._$$ErrorBoundaryState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$ErrorBoundaryState(backingMap, $, $);
+      return new A._$$ErrorBoundaryState($, $, backingMap);
     },
     get$displayName(_) {
       return "ErrorBoundary";
@@ -68019,10 +68019,10 @@
     }
   };
   A._ErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi.prototype = {};
-  A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps.prototype = {};
-  A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps.prototype = {};
-  A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState.prototype = {};
-  A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState.prototype = {};
+  A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps.prototype = {};
+  A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps.prototype = {};
+  A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState.prototype = {};
+  A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState.prototype = {};
   A.ErrorBoundaryApi.prototype = {};
   A.RecoverableErrorBoundaryComponent.prototype = {
     get$defaultProps(_) {
@@ -68155,7 +68155,7 @@
         _this._startIdenticalErrorTimer$0();
       }
     },
-    _renderStringDomAfterUnrecoverableErrors$2(_, __) {
+    _renderStringDomAfterUnrecoverableErrors$2(__wc0_formal, __) {
       var t2, t3,
         t1 = A.DomProps$($.$get$div(), null);
       t1.set$key(0, "ohnoes");
@@ -68246,16 +68246,9 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$RecoverableErrorBoundaryComponentFactory() : t1;
     },
-    $isRecoverableErrorBoundaryProps: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isRecoverableErrorBoundaryProps: 1
   };
-  A._$$RecoverableErrorBoundaryState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$RecoverableErrorBoundaryState.prototype = {};
   A._$RecoverableErrorBoundaryComponent.prototype = {
     get$props(_) {
       var t1 = this.___$RecoverableErrorBoundaryComponent__cachedTypedProps_A;
@@ -68274,7 +68267,7 @@
       this.___$RecoverableErrorBoundaryComponent__cachedTypedState_A = A._$$RecoverableErrorBoundaryState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$RecoverableErrorBoundaryState(backingMap, $, $);
+      return new A._$$RecoverableErrorBoundaryState($, $, backingMap);
     },
     get$displayName(_) {
       return "RecoverableErrorBoundary";
@@ -68284,10 +68277,10 @@
     }
   };
   A._RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi.prototype = {};
-  A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps.prototype = {};
-  A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps.prototype = {};
-  A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState.prototype = {};
-  A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState.prototype = {};
+  A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps.prototype = {};
+  A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps.prototype = {};
+  A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState.prototype = {};
+  A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState.prototype = {};
   A.ReactPropsMixin.prototype = {
     get$children(_) {
       var _this = this,
@@ -68526,6 +68519,16 @@
       return A.throwExpression(A.UngeneratedError$(B.Symbol_state, null));
     }
   };
+  A.GeneratedUiProps.prototype = {
+    get$props(receiver) {
+      return this.props;
+    }
+  };
+  A.GeneratedUiState.prototype = {
+    get$state(receiver) {
+      return this.state;
+    }
+  };
   A.UngeneratedError.prototype = {
     toString$0(_) {
       return "UngeneratedError: " + B.JSString_methods.trimRight$0(this.message) + ".\n\nEnsure that you're running a build via build_runner.";
@@ -68621,10 +68624,10 @@
   };
   A.StateMapViewMixin.prototype = {
     get$_component_base$_map() {
-      return this.get$state(this);
+      return this.state;
     },
     toString$0(_) {
-      return A.getRuntimeTypeOfDartObject(this).toString$0(0) + ": " + A._prettyObj(this.get$state(this));
+      return A.getRuntimeTypeOfDartObject(this).toString$0(0) + ": " + A._prettyObj(this.state);
     }
   };
   A.MapViewMixin.prototype = {
@@ -69058,7 +69061,7 @@
     $signature: 181
   };
   A._reduxifyStore__closure.prototype = {
-    call$1(_) {
+    call$1(__wc0_formal) {
       this.cb.call$0();
     },
     $signature: 38
@@ -69097,13 +69100,9 @@
     },
     $signature: 272
   };
-  A._$$ReduxProviderProps.prototype = {$isReduxProviderProps: 1,
-    get$props(receiver) {
-      return this.props;
-    }
-  };
-  A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin.prototype = {};
-  A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin.prototype = {};
+  A._$$ReduxProviderProps.prototype = {$isReduxProviderProps: 1};
+  A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin.prototype = {};
+  A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin.prototype = {};
   A.CssClassPropsMixin.prototype = {
     set$className(_, value) {
       J.$indexSet$ax(this.get$props(this), "className", value);
@@ -120973,9 +120972,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$End3PrimeComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$End3PrimeComponent.prototype = {
@@ -121037,8 +121033,8 @@
       J.$indexSet$ax(this.props, "End3PrimeProps.transform", value);
     }
   };
-  A.__$$End3PrimeProps_UiProps_End3PrimeProps.prototype = {};
-  A.__$$End3PrimeProps_UiProps_End3PrimeProps_$End3PrimeProps.prototype = {};
+  A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps.prototype = {};
+  A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps_$End3PrimeProps.prototype = {};
   A.End5PrimeProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.End5PrimeComponent.prototype = {
     render$0(_) {
@@ -121096,9 +121092,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$End5PrimeComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$End5PrimeComponent.prototype = {
@@ -121166,8 +121159,8 @@
       J.$indexSet$ax(this.props, "End5PrimeProps.transform", value);
     }
   };
-  A.__$$End5PrimeProps_UiProps_End5PrimeProps.prototype = {};
-  A.__$$End5PrimeProps_UiProps_End5PrimeProps_$End5PrimeProps.prototype = {};
+  A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps.prototype = {};
+  A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps_$End5PrimeProps.prototype = {};
   A.ConnectedAxisArrowsMain_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -121278,9 +121271,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainArrowsComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainArrowsComponent.prototype = {
@@ -121312,8 +121302,8 @@
       J.$indexSet$ax(this.props, string$.AxisArM, value);
     }
   };
-  A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps.prototype = {};
-  A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps_$AxisArrowsMainProps.prototype = {};
+  A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps.prototype = {};
+  A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps_$AxisArrowsMainProps.prototype = {};
   A.ConnectedAxisArrowsSide_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -121395,9 +121385,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$AxisArrowsComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$AxisArrowsComponent.prototype = {
@@ -121429,8 +121416,8 @@
       J.$indexSet$ax(this.props, string$.AxisArS, value);
     }
   };
-  A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps.prototype = {};
-  A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps_$AxisArrowsSideProps.prototype = {};
+  A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps.prototype = {};
+  A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps_$AxisArrowsSideProps.prototype = {};
   A.DraggableComponent.prototype = {
     _enumToString$0() {
       return "DraggableComponent." + this._core$_name;
@@ -123075,16 +123062,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignContextMenuComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$DesignContextMenuState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$DesignContextMenuState.prototype = {};
   A._$DesignContextMenuComponent.prototype = {
     get$props(_) {
       var t1 = this.___$DesignContextMenuComponent__cachedTypedProps_A;
@@ -123124,16 +123104,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignContextSubmenuComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$DesignContextSubmenuState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$DesignContextSubmenuState.prototype = {};
   A._$DesignContextSubmenuComponent.prototype = {
     get$props(_) {
       var t1 = this.___$DesignContextSubmenuComponent__cachedTypedProps_A;
@@ -123154,7 +123127,7 @@
       this.___$DesignContextSubmenuComponent__cachedTypedState_A = A._$$DesignContextSubmenuState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$DesignContextSubmenuState(backingMap, $, $, $, $, $);
+      return new A._$$DesignContextSubmenuState($, $, $, $, $, backingMap);
     },
     get$displayName(_) {
       return "DesignContextSubmenu";
@@ -123227,14 +123200,14 @@
   };
   A._DesignContextMenuComponent_UiStatefulComponent2_PureComponent.prototype = {};
   A._DesignContextSubmenuComponent_UiStatefulComponent2_PureComponent.prototype = {};
-  A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps.prototype = {};
-  A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps_$DesignContextMenuProps.prototype = {};
-  A.__$$DesignContextMenuState_UiState_DesignContextMenuState.prototype = {};
-  A.__$$DesignContextMenuState_UiState_DesignContextMenuState_$DesignContextMenuState.prototype = {};
-  A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps.prototype = {};
-  A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps.prototype = {};
-  A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState.prototype = {};
-  A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState_$DesignContextSubmenuState.prototype = {};
+  A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps.prototype = {};
+  A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps_$DesignContextMenuProps.prototype = {};
+  A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState.prototype = {};
+  A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState_$DesignContextMenuState.prototype = {};
+  A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps.prototype = {};
+  A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps.prototype = {};
+  A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState.prototype = {};
+  A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState_$DesignContextSubmenuState.prototype = {};
   A.ConnectedDesignDialogForm_closure.prototype = {
     call$1(state) {
       var t1;
@@ -123938,16 +123911,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignDialogFormComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$DesignDialogFormState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$DesignDialogFormState.prototype = {};
   A._$DesignDialogFormComponent.prototype = {
     get$props(_) {
       var t1 = this.___$DesignDialogFormComponent__cachedTypedProps_A;
@@ -124017,10 +123983,10 @@
     }
   };
   A._DesignDialogFormComponent_UiStatefulComponent2_PureComponent.prototype = {};
-  A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps.prototype = {};
-  A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps_$DesignDialogFormProps.prototype = {};
-  A.__$$DesignDialogFormState_UiState_DesignDialogFormState.prototype = {};
-  A.__$$DesignDialogFormState_UiState_DesignDialogFormState_$DesignDialogFormState.prototype = {};
+  A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps.prototype = {};
+  A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps_$DesignDialogFormProps.prototype = {};
+  A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState.prototype = {};
+  A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState_$DesignDialogFormState.prototype = {};
   A.ConnectedDesignFooter_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -124080,9 +124046,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignFooterComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignFooterComponent.prototype = {
@@ -124103,8 +124066,8 @@
     }
   };
   A.$DesignFooterProps.prototype = {};
-  A.__$$DesignFooterProps_UiProps_DesignFooterProps.prototype = {};
-  A.__$$DesignFooterProps_UiProps_DesignFooterProps_$DesignFooterProps.prototype = {};
+  A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps.prototype = {};
+  A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps_$DesignFooterProps.prototype = {};
   A.ConnectedLoadingDialog_closure.prototype = {
     call$1(state) {
       var t1;
@@ -124139,9 +124102,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignLoadingDialogComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignLoadingDialogComponent.prototype = {
@@ -124166,8 +124126,8 @@
       J.$indexSet$ax(this.props, "DesignLoadingDialogProps.show", value);
     }
   };
-  A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps.prototype = {};
-  A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps.prototype = {};
+  A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps.prototype = {};
+  A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps.prototype = {};
   A.ConnectedDesignMain_closure.prototype = {
     call$1(state) {
       var t1;
@@ -124490,9 +124450,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainComponent.prototype = {
@@ -124517,8 +124474,8 @@
       J.$indexSet$ax(this.props, "DesignMainProps.state", value);
     }
   };
-  A.__$$DesignMainProps_UiProps_DesignMainProps.prototype = {};
-  A.__$$DesignMainProps_UiProps_DesignMainProps_$DesignMainProps.prototype = {};
+  A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps.prototype = {};
+  A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps_$DesignMainProps.prototype = {};
   A.DesignMainBasePairLinesProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainBasePairLinesComponent.prototype = {
     render$0(_) {
@@ -124617,9 +124574,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainBasePairLinesComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainBasePairLinesComponent.prototype = {
@@ -124648,8 +124602,8 @@
     }
   };
   A._DesignMainBasePairLinesComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps.prototype = {};
-  A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps.prototype = {};
+  A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps.prototype = {};
+  A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps.prototype = {};
   A.DesignMainBasePairRectangleProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainBasePairRectangleComponent.prototype = {
     render$0(_) {
@@ -124767,9 +124721,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainBasePairRectangleComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainBasePairRectangleComponent.prototype = {
@@ -124798,8 +124749,8 @@
     }
   };
   A._DesignMainBasePairRectangleComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps.prototype = {};
-  A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps.prototype = {};
+  A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps.prototype = {};
+  A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps.prototype = {};
   A.DesignMainDNAMismatchesProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainDNAMismatchesComponent.prototype = {
     render$0(_) {
@@ -124927,9 +124878,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDNAMismatchesComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainDNAMismatchesComponent.prototype = {
@@ -124958,8 +124906,8 @@
     }
   };
   A._DesignMainDNAMismatchesComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps.prototype = {};
-  A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps.prototype = {};
+  A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps.prototype = {};
+  A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps.prototype = {};
   A.DesignMainDNASequenceProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainDNASequenceProps___DesignMainDNASequenceProps_helices_A;
@@ -125345,10 +125293,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDNASequenceComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainDNASequenceComponent.prototype = {
     get$props(_) {
@@ -125394,8 +125339,8 @@
     }
   };
   A._DesignMainDNASequenceComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps.prototype = {};
-  A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps.prototype = {};
+  A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps.prototype = {};
+  A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps.prototype = {};
   A.DesignMainDNASequencesProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainDNASequencesComponent.prototype = {
     componentDidUpdate$3(prevProps, prevState, snapshot) {
@@ -125500,9 +125445,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDNASequencesComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainDNASequencesComponent.prototype = {
@@ -125535,8 +125477,8 @@
     }
   };
   A._DesignMainDNASequencesComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps.prototype = {};
-  A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps.prototype = {};
+  A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps.prototype = {};
+  A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps.prototype = {};
   A.DesignMainDomainMovingProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainDomainMovingProps___DesignMainDomainMovingProps_helices_A;
@@ -125598,10 +125540,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDomainMovingComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainDomainMovingComponent.prototype = {
     get$props(_) {
@@ -125651,8 +125590,8 @@
     }
   };
   A._DesignMainDomainMovingComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps.prototype = {};
-  A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps.prototype = {};
+  A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps.prototype = {};
+  A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps.prototype = {};
   A.DesignMainDomainNameMismatchesProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainDomainNameMismatchesComponent.prototype = {
     render$0(_) {
@@ -125767,9 +125706,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDomainNameMismatchesComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainDomainNameMismatchesComponent.prototype = {
@@ -125798,8 +125734,8 @@
     }
   };
   A._DesignMainDomainNameMismatchesComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps.prototype = {};
-  A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps.prototype = {};
+  A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps.prototype = {};
+  A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps.prototype = {};
   A.set_design_main_domains_moving_props_closure.prototype = {
     call$2(i, p) {
       return new A.MapEntry(A._asInt(i), type$.Point_double._as(p).y, type$.MapEntry_int_num);
@@ -125935,9 +125871,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDomainsMovingComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainDomainsMovingComponent.prototype = {
@@ -125987,8 +125920,8 @@
     }
   };
   A._DesignMainDomainsMovingComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps.prototype = {};
-  A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps.prototype = {};
+  A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps.prototype = {};
+  A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps.prototype = {};
   A.DesignMainErrorBoundaryStateMixin.prototype = {};
   A.DesignMainErrorBoundaryComponent.prototype = {
     get$defaultProps(_) {
@@ -126092,16 +126025,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainErrorBoundaryComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$DesignMainErrorBoundaryState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$DesignMainErrorBoundaryState.prototype = {};
   A._$DesignMainErrorBoundaryComponent.prototype = {
     get$props(_) {
       var t1 = this.___$DesignMainErrorBoundaryComponent__cachedTypedProps_A;
@@ -126120,7 +126046,7 @@
       this.___$DesignMainErrorBoundaryComponent__cachedTypedState_A = A._$$DesignMainErrorBoundaryState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$DesignMainErrorBoundaryState(backingMap, null, $, $);
+      return new A._$$DesignMainErrorBoundaryState(null, $, $, backingMap);
     },
     get$displayName(_) {
       return "DesignMainErrorBoundary";
@@ -126131,12 +126057,12 @@
   };
   A.$DesignMainErrorBoundaryStateMixin.prototype = {};
   A._DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi.prototype = {};
-  A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps.prototype = {};
-  A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps.prototype = {};
-  A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState.prototype = {};
-  A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState.prototype = {};
-  A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin.prototype = {};
-  A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin.prototype = {};
+  A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps.prototype = {};
+  A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps.prototype = {};
+  A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState.prototype = {};
+  A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState.prototype = {};
+  A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin.prototype = {};
+  A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin.prototype = {};
   A.DesignMainHelicesProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainHelicesComponent.prototype = {
     render$0(_) {
@@ -126263,9 +126189,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainHelicesComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainHelicesComponent.prototype = {
@@ -126300,8 +126223,8 @@
     }
   };
   A._DesignMainHelicesComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps.prototype = {};
-  A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps_$DesignMainHelicesProps.prototype = {};
+  A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps.prototype = {};
+  A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps_$DesignMainHelicesProps.prototype = {};
   A.DesignMainHelixProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainHelixComponent.prototype = {
     render$0(_) {
@@ -126685,9 +126608,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainHelixComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainHelixComponent.prototype = {
@@ -126740,8 +126660,8 @@
     }
   };
   A._DesignMainHelixComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps.prototype = {};
-  A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps_$DesignMainHelixProps.prototype = {};
+  A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps.prototype = {};
+  A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps_$DesignMainHelixProps.prototype = {};
   A.DesignMainLoopoutExtensionLengthProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainLoopoutExtensionLengthComponent.prototype = {
     render$0(_) {
@@ -126782,9 +126702,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainLoopoutExtensionLengthComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainLoopoutExtensionLengthComponent.prototype = {
@@ -126813,8 +126730,8 @@
     }
   };
   A._DesignMainLoopoutExtensionLengthComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps.prototype = {};
-  A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps.prototype = {};
+  A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps.prototype = {};
+  A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps.prototype = {};
   A.DesignMainLoopoutExtensionLengthsProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainLoopoutExtensionLengthsComponent.prototype = {
     render$0(_) {
@@ -126873,9 +126790,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainLoopoutExtensionLengthsComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainLoopoutExtensionLengthsComponent.prototype = {
@@ -126897,8 +126811,8 @@
   };
   A.$DesignMainLoopoutExtensionLengthsProps.prototype = {};
   A._DesignMainLoopoutExtensionLengthsComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps.prototype = {};
-  A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps.prototype = {};
+  A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps.prototype = {};
+  A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps.prototype = {};
   A.DesignMainPotentialVerticalCrossoverProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainPotentialVerticalCrossoverProps___DesignMainPotentialVerticalCrossoverProps_helices_A;
@@ -126977,10 +126891,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainPotentialVerticalCrossoverComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainPotentialVerticalCrossoverComponent.prototype = {
     get$props(_) {
@@ -127026,8 +126937,8 @@
     }
   };
   A._DesignMainPotentialVerticalCrossoverComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps.prototype = {};
-  A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps.prototype = {};
+  A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps.prototype = {};
+  A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps.prototype = {};
   A.DesignMainPotentialVerticalCrossoversProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainPotentialVerticalCrossoversComponent.prototype = {
     render$0(_) {
@@ -127131,9 +127042,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainPotentialVerticalCrossoversComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainPotentialVerticalCrossoversComponent.prototype = {
@@ -127154,8 +127062,8 @@
     }
   };
   A.$DesignMainPotentialVerticalCrossoversProps.prototype = {};
-  A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps.prototype = {};
-  A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps.prototype = {};
+  A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps.prototype = {};
+  A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps.prototype = {};
   A.DesignMainSliceBarProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainSliceBarComponent.prototype = {
     render$0(_) {
@@ -127239,9 +127147,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainSliceBarComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainSliceBarComponent.prototype = {
@@ -127290,8 +127195,8 @@
     }
   };
   A._DesignMainSliceBarComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps.prototype = {};
-  A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps.prototype = {};
+  A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps.prototype = {};
+  A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps.prototype = {};
   A.DesignMainStrandProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandProps___DesignMainStrandProps_helices_A;
@@ -128972,10 +128877,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainStrandComponent.prototype = {
     get$props(_) {
@@ -129057,8 +128959,8 @@
     }
   };
   A._DesignMainStrandComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps.prototype = {};
-  A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps_$DesignMainStrandProps.prototype = {};
+  A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps.prototype = {};
+  A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps_$DesignMainStrandProps.prototype = {};
   A.DesignMainStrandAndDomainTextsProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandAndDomainTextsProps___DesignMainStrandAndDomainTextsProps_helices_A;
@@ -129527,10 +129429,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandAndDomainTextsComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainStrandAndDomainTextsComponent.prototype = {
     get$props(_) {
@@ -129618,8 +129517,8 @@
     }
   };
   A._DesignMainStrandAndDomainTextsComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps.prototype = {};
-  A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps.prototype = {};
+  A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps.prototype = {};
+  A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps.prototype = {};
   A.DesignMainStrandCreatingProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandCreatingProps___DesignMainStrandCreatingProps_helices_A;
@@ -129692,10 +129591,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandCreatingComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainStrandCreatingComponent.prototype = {
     get$props(_) {
@@ -129755,8 +129651,8 @@
     }
   };
   A._DesignMainStrandCreatingComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps.prototype = {};
-  A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps.prototype = {};
+  A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps.prototype = {};
+  A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps.prototype = {};
   A.DesignMainStrandCrossoverProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandCrossoverProps___DesignMainStrandCrossoverProps_helices_A;
@@ -130081,16 +129977,9 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandCrossoverComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
-  A._$$DesignMainStrandCrossoverState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$DesignMainStrandCrossoverState.prototype = {};
   A._$DesignMainStrandCrossoverComponent.prototype = {
     get$props(_) {
       var t1 = this.___$DesignMainStrandCrossoverComponent__cachedTypedProps_A;
@@ -130111,7 +130000,7 @@
       this.___$DesignMainStrandCrossoverComponent__cachedTypedState_A = A._$$DesignMainStrandCrossoverState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$DesignMainStrandCrossoverState(backingMap, $);
+      return new A._$$DesignMainStrandCrossoverState($, backingMap);
     },
     get$displayName(_) {
       return "DesignMainStrandCrossover";
@@ -130178,10 +130067,10 @@
     }
   };
   A._DesignMainStrandCrossoverComponent_UiStatefulComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps.prototype = {};
-  A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps.prototype = {};
-  A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState.prototype = {};
-  A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState.prototype = {};
+  A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps.prototype = {};
+  A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps.prototype = {};
+  A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState.prototype = {};
+  A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState.prototype = {};
   A.DesignMainStrandDeletionPropsMixin.prototype = {};
   A.DesignMainStrandDeletionComponent.prototype = {
     render$0(_) {
@@ -130352,9 +130241,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandDeletionComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandDeletionComponent.prototype = {
@@ -130389,8 +130275,8 @@
     }
   };
   A._DesignMainStrandDeletionComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin.prototype = {};
-  A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin.prototype = {};
+  A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin.prototype = {};
+  A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin.prototype = {};
   A.DesignMainDNAEndPropsMixin.prototype = {};
   A.DesignMainDNAEndComponent.prototype = {
     get$dna_end() {
@@ -130844,9 +130730,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDNAEndComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainDNAEndComponent.prototype = {
@@ -130937,8 +130820,8 @@
     }
   };
   A._DesignMainDNAEndComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin.prototype = {};
-  A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin.prototype = {};
+  A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin.prototype = {};
+  A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin.prototype = {};
   A.ConnectedEndMoving_closure.prototype = {
     call$2(dna_ends_move, props) {
       var t1, current_offset, t2;
@@ -131033,9 +130916,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$EndMovingComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$EndMovingComponent.prototype = {
@@ -131113,8 +130993,8 @@
       J.$indexSet$ax(this.props, "EndMovingProps.allowable", value);
     }
   };
-  A.__$$EndMovingProps_UiProps_EndMovingProps.prototype = {};
-  A.__$$EndMovingProps_UiProps_EndMovingProps_$EndMovingProps.prototype = {};
+  A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps.prototype = {};
+  A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps_$EndMovingProps.prototype = {};
   A.ConnectedExtensionEndMoving_closure.prototype = {
     call$2(dna_extensions_move, props) {
       var t1, current_point, t2, t3;
@@ -131219,9 +131099,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$ExtensionEndMovingComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$ExtensionEndMovingComponent.prototype = {
@@ -131320,8 +131197,8 @@
       J.$indexSet$ax(this.props, "ExtensionEndMovingProps.render", value);
     }
   };
-  A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps.prototype = {};
-  A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps.prototype = {};
+  A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps.prototype = {};
+  A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps.prototype = {};
   A.DesignMainDomainProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainDomainComponent.prototype = {
     render$0(_) {
@@ -131654,9 +131531,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainDomainComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainDomainComponent.prototype = {
@@ -131724,8 +131598,8 @@
     }
   };
   A._DesignMainDomainComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps.prototype = {};
-  A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps_$DesignMainDomainProps.prototype = {};
+  A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps.prototype = {};
+  A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps_$DesignMainDomainProps.prototype = {};
   A.DesignMainStrandDomainTextProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainStrandDomainTextComponent.prototype = {
     render$0(_) {
@@ -131810,9 +131684,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandDomainTextComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandDomainTextComponent.prototype = {
@@ -131910,8 +131781,8 @@
     }
   };
   A._DesignMainStrandDomainTextComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps.prototype = {};
-  A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps.prototype = {};
+  A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps.prototype = {};
+  A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps.prototype = {};
   A.DesignMainExtensionProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainExtensionComponent.prototype = {
     render$0(_) {
@@ -132437,9 +132308,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainExtensionComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainExtensionComponent.prototype = {
@@ -132480,8 +132348,8 @@
     }
   };
   A._DesignMainExtensionComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps.prototype = {};
-  A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps_$DesignMainExtensionProps.prototype = {};
+  A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps.prototype = {};
+  A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps_$DesignMainExtensionProps.prototype = {};
   A.DesignMainStrandExtensionTextProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainStrandExtensionTextComponent.prototype = {
     render$0(_) {
@@ -132519,9 +132387,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandExtensionTextComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandExtensionTextComponent.prototype = {
@@ -132556,8 +132421,8 @@
     }
   };
   A._DesignMainStrandExtensionTextComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps.prototype = {};
-  A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps.prototype = {};
+  A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps.prototype = {};
+  A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps.prototype = {};
   A.DesignMainStrandInsertionProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainStrandInsertionComponent.prototype = {
     render$0(_) {
@@ -132849,9 +132714,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandInsertionComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandInsertionComponent.prototype = {
@@ -132896,8 +132758,8 @@
     }
   };
   A._DesignMainStrandInsertionComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps.prototype = {};
-  A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps.prototype = {};
+  A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps.prototype = {};
+  A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps.prototype = {};
   A.DesignMainLoopoutProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainLoopoutProps___DesignMainLoopoutProps_helices_A;
@@ -133369,16 +133231,9 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainLoopoutComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
-  A._$$DesignMainLoopoutState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$DesignMainLoopoutState.prototype = {};
   A._$DesignMainLoopoutComponent.prototype = {
     get$props(_) {
       var t1 = this.___$DesignMainLoopoutComponent__cachedTypedProps_A;
@@ -133399,7 +133254,7 @@
       this.___$DesignMainLoopoutComponent__cachedTypedState_A = A._$$DesignMainLoopoutState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$DesignMainLoopoutState(backingMap, $);
+      return new A._$$DesignMainLoopoutState($, backingMap);
     },
     get$displayName(_) {
       return "DesignMainLoopout";
@@ -133478,10 +133333,10 @@
     }
   };
   A._DesignMainLoopoutComponent_UiStatefulComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps.prototype = {};
-  A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps.prototype = {};
-  A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState.prototype = {};
-  A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState_$DesignMainLoopoutState.prototype = {};
+  A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps.prototype = {};
+  A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps.prototype = {};
+  A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState.prototype = {};
+  A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState_$DesignMainLoopoutState.prototype = {};
   A.DesignMainStrandLoopoutTextProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainStrandLoopoutTextComponent.prototype = {
     render$0(_) {
@@ -133520,9 +133375,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandLoopoutTextComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandLoopoutTextComponent.prototype = {
@@ -133563,8 +133415,8 @@
     }
   };
   A._DesignMainStrandLoopoutTextComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps.prototype = {};
-  A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps.prototype = {};
+  A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps.prototype = {};
+  A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps.prototype = {};
   A.DesignMainStrandModificationProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainStrandModificationComponent.prototype = {
     render$0(_) {
@@ -133817,9 +133669,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandModificationComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandModificationComponent.prototype = {
@@ -133903,8 +133752,8 @@
       return A._asIntQ(t1 == null ? null : t1);
     }
   };
-  A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps.prototype = {};
-  A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps.prototype = {};
+  A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps.prototype = {};
+  A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps.prototype = {};
   A.DesignMainStrandModificationsProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandModificationsProps___DesignMainStrandModificationsProps_helices_A;
@@ -134096,10 +133945,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandModificationsComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainStrandModificationsComponent.prototype = {
     get$props(_) {
@@ -134179,8 +134025,8 @@
     }
   };
   A._DesignMainStrandModificationsComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps.prototype = {};
-  A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps.prototype = {};
+  A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps.prototype = {};
+  A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps.prototype = {};
   A.DesignMainStrandMovingProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandMovingProps___DesignMainStrandMovingProps_helices_A;
@@ -134432,10 +134278,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandMovingComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainStrandMovingComponent.prototype = {
     get$props(_) {
@@ -134497,8 +134340,8 @@
     }
   };
   A._DesignMainStrandMovingComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps.prototype = {};
-  A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps.prototype = {};
+  A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps.prototype = {};
+  A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps.prototype = {};
   A.DesignMainStrandPathsProps.prototype = {
     get$helices() {
       var t1 = this.DesignMainStrandPathsProps___DesignMainStrandPathsProps_helices_A;
@@ -134929,10 +134772,7 @@
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandPathsComponentFactory() : t1;
     },
-    $isTransformByHelixGroupPropsMixin: 1,
-    get$props(receiver) {
-      return this.props;
-    }
+    $isTransformByHelixGroupPropsMixin: 1
   };
   A._$DesignMainStrandPathsComponent.prototype = {
     get$props(_) {
@@ -134984,8 +134824,8 @@
     }
   };
   A._DesignMainStrandPathsComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps.prototype = {};
-  A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps.prototype = {};
+  A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps.prototype = {};
+  A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps.prototype = {};
   A.ConnectedDesignMainStrands_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -135173,9 +135013,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandsComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandsComponent.prototype = {
@@ -135197,8 +135034,8 @@
   };
   A.$DesignMainStrandsProps.prototype = {};
   A._DesignMainStrandsComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps.prototype = {};
-  A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps_$DesignMainStrandsProps.prototype = {};
+  A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps.prototype = {};
+  A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps_$DesignMainStrandsProps.prototype = {};
   A.ConnectedDesignMainStrandsMoving_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -135285,9 +135122,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainStrandsMovingComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainStrandsMovingComponent.prototype = {
@@ -135308,8 +135142,8 @@
     }
   };
   A.$DesignMainStrandsMovingProps.prototype = {};
-  A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps.prototype = {};
-  A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps.prototype = {};
+  A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps.prototype = {};
+  A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps.prototype = {};
   A.DesignMainUnpairedInsertionDeletionsProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainUnpairedInsertionDeletionsComponent.prototype = {
     render$0(_) {
@@ -135446,9 +135280,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainUnpairedInsertionDeletionsComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainUnpairedInsertionDeletionsComponent.prototype = {
@@ -135477,8 +135308,8 @@
     }
   };
   A._DesignMainUnpairedInsertionDeletionsComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps.prototype = {};
-  A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps.prototype = {};
+  A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps.prototype = {};
+  A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps.prototype = {};
   A.DesignMainWarningStarProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignMainWarningStarComponent.prototype = {
     render$0(_) {
@@ -135553,9 +135384,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignMainWarningStarComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignMainWarningStarComponent.prototype = {
@@ -135593,8 +135421,8 @@
       return A._asString(t1 == null ? null : t1);
     }
   };
-  A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps.prototype = {};
-  A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps.prototype = {};
+  A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps.prototype = {};
+  A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps.prototype = {};
   A.ConnectedDesignSide_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -135777,9 +135605,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignSideComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignSideComponent.prototype = {
@@ -135836,8 +135661,8 @@
     }
   };
   A._DesignSideComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignSideProps_UiProps_DesignSideProps.prototype = {};
-  A.__$$DesignSideProps_UiProps_DesignSideProps_$DesignSideProps.prototype = {};
+  A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps.prototype = {};
+  A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps_$DesignSideProps.prototype = {};
   A.DesignSideHelixProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignSideHelixComponent.prototype = {
     render$0(_) {
@@ -136014,9 +135839,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignSideHelixComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignSideHelixComponent.prototype = {
@@ -136067,8 +135889,8 @@
     }
   };
   A._DesignSideHelixComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps.prototype = {};
-  A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps_$DesignSideHelixProps.prototype = {};
+  A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps.prototype = {};
+  A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps_$DesignSideHelixProps.prototype = {};
   A.DesignSidePotentialHelixProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignSidePotentialHelixComponent.prototype = {
     render$0(_) {
@@ -136147,9 +135969,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignSidePotentialHelixComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignSidePotentialHelixComponent.prototype = {
@@ -136199,8 +136018,8 @@
       return type$.Geometry._as(t1);
     }
   };
-  A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps.prototype = {};
-  A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps.prototype = {};
+  A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps.prototype = {};
+  A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps.prototype = {};
   A.DesignSideRotationProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignSideRotationComponent.prototype = {
     render$0(_) {
@@ -136247,9 +136066,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignSideRotationComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignSideRotationComponent.prototype = {
@@ -136286,8 +136102,8 @@
     }
   };
   A._DesignSideRotationComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps.prototype = {};
-  A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps_$DesignSideRotationProps.prototype = {};
+  A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps.prototype = {};
+  A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps_$DesignSideRotationProps.prototype = {};
   A.DesignSideRotationArrowProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.DesignSideRotationArrowComponent.prototype = {
     render$0(_) {
@@ -136324,9 +136140,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$DesignSideRotationArrowComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$DesignSideRotationArrowComponent.prototype = {
@@ -136360,8 +136173,8 @@
       J.$indexSet$ax(this.props, "DesignSideRotationArrowProps.invert_y", value);
     }
   };
-  A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps.prototype = {};
-  A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps.prototype = {};
+  A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps.prototype = {};
+  A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps.prototype = {};
   A.ConnectedEditAndSelectModes_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -136372,7 +136185,7 @@
   A.EditAndSelectModesProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.EditAndSelectModesComponent.prototype = {
     render$0(_) {
-      var select_mode, t2, t3, t4, t5, _this = this, _null = null,
+      var select_mode, t2, t3, t4, _this = this, _null = null,
         _s23_ = "edit-mode-toggle-button",
         t1 = _this.___$EditAndSelectModesComponent__cachedTypedProps_A;
       t1 === $ && A.throwLateFieldNI("_cachedTypedProps");
@@ -136384,12 +136197,12 @@
         if (t3 == null)
           t3 = _null;
         type$.SelectModeState._as(t3);
-        t4 = t2.props;
-        t5 = J.getInterceptor$ax(t4);
-        t5.$indexSet(t4, "SelectModePropsMixin.select_mode_state", t3);
+        t4 = J.getInterceptor$x(t2);
+        J.$indexSet$ax(t4.get$props(t2), "SelectModePropsMixin.select_mode_state", t3);
         t3 = J.$index$asx(_this.___$EditAndSelectModesComponent__cachedTypedProps_A.props, "EditAndSelectModesProps.is_origami");
-        t5.$indexSet(t4, "SelectModePropsMixin.is_origami", A._asBool(t3 == null ? _null : t3));
-        J.set$key$z(t2, "select-modes");
+        t3 = A._asBool(t3 == null ? _null : t3);
+        J.$indexSet$ax(t4.get$props(t2), "SelectModePropsMixin.is_origami", t3);
+        t4.set$key(t2, "select-modes");
         t1.push(t2.call$0());
       }
       if (select_mode && _this.___$EditAndSelectModesComponent__cachedTypedProps_A.get$edit_mode_menu_visible()) {
@@ -136434,9 +136247,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$EditAndSelectModesComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$EditAndSelectModesComponent.prototype = {
@@ -136479,8 +136289,8 @@
       _this.RedrawCounterMixin__didRedraw = new A._AsyncCompleter(new A._Future($.Zone__current, type$._Future_int), type$._AsyncCompleter_int);
     }
   };
-  A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps.prototype = {};
-  A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps_$EditAndSelectModesProps.prototype = {};
+  A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps.prototype = {};
+  A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps_$EditAndSelectModesProps.prototype = {};
   A.EditModeProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.EditModeComponent.prototype = {
     render$0(_) {
@@ -136529,9 +136339,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$EditModeComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$EditModeComponent.prototype = {
@@ -136563,8 +136370,8 @@
       _this.RedrawCounterMixin__didRedraw = new A._AsyncCompleter(new A._Future($.Zone__current, type$._Future_int), type$._AsyncCompleter_int);
     }
   };
-  A.__$$EditModeProps_UiProps_EditModeProps.prototype = {};
-  A.__$$EditModeProps_UiProps_EditModeProps_$EditModeProps.prototype = {};
+  A.__$$EditModeProps_GeneratedUiProps_EditModeProps.prototype = {};
+  A.__$$EditModeProps_GeneratedUiProps_EditModeProps_$EditModeProps.prototype = {};
   A.ErrorMessageComponent.prototype = {};
   A.context_menu_helix_dialog_helix_set_min_offset.prototype = {
     call$0() {
@@ -137252,9 +137059,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$HelixGroupMovingComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$HelixGroupMovingComponent.prototype = {
@@ -137280,8 +137084,8 @@
     }
   };
   A._HelixGroupMovingComponent_UiComponent2_PureComponent.prototype = {};
-  A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps.prototype = {};
-  A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps_$HelixGroupMovingProps.prototype = {};
+  A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps.prototype = {};
+  A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps_$HelixGroupMovingProps.prototype = {};
   A.ConnectedMenu_closure.prototype = {
     call$1(state) {
       var t1;
@@ -139359,9 +139163,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$MenuComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$MenuComponent.prototype = {
@@ -139392,8 +139193,8 @@
       J.$indexSet$ax(this.props, "MenuProps.state", value);
     }
   };
-  A.__$$MenuProps_UiProps_MenuProps.prototype = {};
-  A.__$$MenuProps_UiProps_MenuProps_$MenuProps.prototype = {};
+  A.__$$MenuProps_GeneratedUiProps_MenuProps.prototype = {};
+  A.__$$MenuProps_GeneratedUiProps_MenuProps_$MenuProps.prototype = {};
   A.MenuBooleanProps.prototype = {
     get$value(_) {
       var t1 = this.MenuBooleanProps___MenuBooleanProps_value_A;
@@ -139457,9 +139258,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$MenuBooleanComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$MenuBooleanComponent.prototype = {
@@ -139510,8 +139308,8 @@
       J.$indexSet$ax(this.props, "MenuBooleanProps.tooltip", value);
     }
   };
-  A.__$$MenuBooleanProps_UiProps_MenuBooleanProps.prototype = {};
-  A.__$$MenuBooleanProps_UiProps_MenuBooleanProps_$MenuBooleanProps.prototype = {};
+  A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps.prototype = {};
+  A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps_$MenuBooleanProps.prototype = {};
   A.MenuDropdownItemProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.MenuDropdownItemComponent.prototype = {
     get$defaultProps(_) {
@@ -139556,9 +139354,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$MenuDropdownItemComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$MenuDropdownItemComponent.prototype = {
@@ -139601,8 +139396,8 @@
       J.$indexSet$ax(this.props, "MenuDropdownItemProps.tooltip", value);
     }
   };
-  A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps.prototype = {};
-  A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps_$MenuDropdownItemProps.prototype = {};
+  A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps.prototype = {};
+  A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps_$MenuDropdownItemProps.prototype = {};
   A.MenuDropdownRightProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.MenuDropdownRightState.prototype = {$isMap: 1};
   A.MenuDropdownRightComponent.prototype = {
@@ -139683,16 +139478,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$MenuDropdownRightComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$MenuDropdownRightState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$MenuDropdownRightState.prototype = {};
   A._$MenuDropdownRightComponent.prototype = {
     get$props(_) {
       var t1 = this.___$MenuDropdownRightComponent__cachedTypedProps_A;
@@ -139711,7 +139499,7 @@
       this.___$MenuDropdownRightComponent__cachedTypedState_A = A._$$MenuDropdownRightState$(value);
     },
     typedStateFactoryJs$1(backingMap) {
-      return new A._$$MenuDropdownRightState(backingMap, null, $);
+      return new A._$$MenuDropdownRightState(null, $, backingMap);
     },
     get$displayName(_) {
       return "MenuDropdownRight";
@@ -139767,10 +139555,10 @@
       return type$.Ref_nullable_DivElement._as(t1);
     }
   };
-  A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps.prototype = {};
-  A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps_$MenuDropdownRightProps.prototype = {};
-  A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState.prototype = {};
-  A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState_$MenuDropdownRightState.prototype = {};
+  A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps.prototype = {};
+  A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps_$MenuDropdownRightProps.prototype = {};
+  A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState.prototype = {};
+  A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState_$MenuDropdownRightState.prototype = {};
   A.MenuFormFileProps.prototype = {$isMap: 1, $isUiProps: 1, $isUiProps0: 1};
   A.MenuFormFileComponent.prototype = {
     render$0(_) {
@@ -139815,9 +139603,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$MenuFormFileComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$MenuFormFileComponent.prototype = {
@@ -139851,8 +139636,8 @@
       J.$indexSet$ax(this.props, "MenuFormFileProps.display", value);
     }
   };
-  A.__$$MenuFormFileProps_UiProps_MenuFormFileProps.prototype = {};
-  A.__$$MenuFormFileProps_UiProps_MenuFormFileProps_$MenuFormFileProps.prototype = {};
+  A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps.prototype = {};
+  A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps_$MenuFormFileProps.prototype = {};
   A.MenuNumberPropsMixin.prototype = {};
   A.MenuNumberComponent.prototype = {
     get$defaultProps(_) {
@@ -139924,9 +139709,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$MenuNumberComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$MenuNumberComponent.prototype = {
@@ -139985,8 +139767,8 @@
       return this.get$on_new_value().call$1(arg0);
     }
   };
-  A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin.prototype = {};
-  A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin.prototype = {};
+  A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin.prototype = {};
+  A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin.prototype = {};
   A.ConnectedSideMenu_closure.prototype = {
     call$1(state) {
       type$.AppState._as(state);
@@ -140535,9 +140317,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$SideMenuComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$SideMenuComponent.prototype = {
@@ -140563,8 +140342,8 @@
       return A._asString(t1 == null ? null : t1);
     }
   };
-  A.__$$SideMenuProps_UiProps_SideMenuProps.prototype = {};
-  A.__$$SideMenuProps_UiProps_SideMenuProps_$SideMenuProps.prototype = {};
+  A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps.prototype = {};
+  A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps_$SideMenuProps.prototype = {};
   A.OxviewViewComponent.prototype = {};
   A.ConnectedPotentialCrossoverView_closure.prototype = {
     call$1(potential_crossover) {
@@ -140609,9 +140388,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$PotentialCrossoverViewComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$PotentialCrossoverViewComponent.prototype = {
@@ -140632,8 +140408,8 @@
     }
   };
   A.$PotentialCrossoverViewProps.prototype = {};
-  A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps.prototype = {};
-  A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps.prototype = {};
+  A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps.prototype = {};
+  A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps.prototype = {};
   A.ConnectedPotentialExtensionsView_closure.prototype = {
     call$2(potential_extensions, props) {
       var t1;
@@ -140699,9 +140475,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$PotentialExtensionsViewComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$PotentialExtensionsViewComponent.prototype = {
@@ -140730,8 +140503,8 @@
       J.$indexSet$ax(this.props, "PotentialExtensionsViewProps.id_", value);
     }
   };
-  A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps.prototype = {};
-  A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps.prototype = {};
+  A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps.prototype = {};
+  A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps.prototype = {};
   A.PureComponent.prototype = {
     shouldComponentUpdate$2(nextProps, nextState) {
       var should_update, _this = this,
@@ -140782,7 +140555,8 @@
       t3 = A.DomProps$($.$get$img(), _null);
       t3.set$src(0, "images/select_mode_icons/allends.svg");
       all_ends_button = t1.call$1(t3.call$0());
-      t1 = J.$index$asx(this.___$SelectModeComponent__cachedTypedProps_A.props, "SelectModePropsMixin.is_origami");
+      t1 = this.___$SelectModeComponent__cachedTypedProps_A;
+      t1 = J.$index$asx(t1.get$props(t1), "SelectModePropsMixin.is_origami");
       modes = A._asBool(t1 == null ? _null : t1) ? $.$get$SelectModeChoice_all_choices() : $.$get$SelectModeChoice_non_origami_choices();
       t1 = A.LinkedHashMap_LinkedHashMap$_empty(type$.SelectModeChoice, type$.ReactElement);
       for (t2 = modes._list, t3 = A._arrayInstanceType(t2), t4 = t3._eval$1("ArrayIterator<1>"), t5 = new J.ArrayIterator(t2, t2.length, t4), t6 = type$.SelectModeState, t7 = type$.nullable_dynamic_Function_SyntheticMouseEvent, t3 = t3._precomputed1; t5.moveNext$0();) {
@@ -140795,7 +140569,8 @@
         t9 = new A.DomProps(t9, t10);
         t10.$indexSet(0, "onClick", t7._as(new A.SelectModeComponent_render_closure0(t8)));
         t10.$indexSet(0, "title", t8.get$tooltip());
-        t11 = J.$index$asx(this.___$SelectModeComponent__cachedTypedProps_A.props, "SelectModePropsMixin.select_mode_state");
+        t11 = this.___$SelectModeComponent__cachedTypedProps_A;
+        t11 = J.$index$asx(t11.get$props(t11), "SelectModePropsMixin.select_mode_state");
         t10.$indexSet(0, "className", "mode-button " + (t6._as(t11 == null ? _null : t11).modes._set.contains$1(0, t8) ? _s27_ : _s29_));
         t9.addTestId$1("scadnano.SelectModeComponent.button." + t8.name);
         t12 = t8.get$display_name();
@@ -140846,9 +140621,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$SelectModeComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$SelectModeComponent.prototype = {
@@ -140870,7 +140642,7 @@
   };
   A.$SelectModePropsMixin.prototype = {
     get$select_mode_state() {
-      var t1 = J.$index$asx(this.props, "SelectModePropsMixin.select_mode_state");
+      var t1 = J.$index$asx(this.get$props(this), "SelectModePropsMixin.select_mode_state");
       if (t1 == null)
         t1 = null;
       return type$.SelectModeState._as(t1);
@@ -140887,10 +140659,10 @@
       _this.RedrawCounterMixin__didRedraw = new A._AsyncCompleter(new A._Future($.Zone__current, type$._Future_int), type$._AsyncCompleter_int);
     }
   };
-  A.__$$SelectModeProps_UiProps_SelectModePropsMixin.prototype = {};
-  A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin.prototype = {};
-  A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin.prototype = {};
-  A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin.prototype = {};
+  A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin.prototype = {};
+  A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin.prototype = {};
+  A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin.prototype = {};
+  A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin.prototype = {};
   A.ConnectedSelectionBoxView_closure.prototype = {
     call$2(box, props) {
       var t1;
@@ -140941,9 +140713,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$SelectionBoxViewComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$SelectionBoxViewComponent.prototype = {
@@ -140994,8 +140763,8 @@
       J.$indexSet$ax(this.props, "SelectionBoxViewProps.is_main", value);
     }
   };
-  A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps.prototype = {};
-  A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps_$SelectionBoxViewProps.prototype = {};
+  A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps.prototype = {};
+  A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps.prototype = {};
   A.ConnectedSelectionRopeView_closure.prototype = {
     call$2(rope, props) {
       var t1;
@@ -141076,9 +140845,6 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$SelectionRopeViewComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
   A._$SelectionRopeViewComponent.prototype = {
@@ -141123,8 +140889,8 @@
       J.$indexSet$ax(this.props, "SelectionRopeViewProps.is_main", value);
     }
   };
-  A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps.prototype = {};
-  A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps_$SelectionRopeViewProps.prototype = {};
+  A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps.prototype = {};
+  A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps_$SelectionRopeViewProps.prototype = {};
   A.ConnectedStrandOrSubstrandColorPicker_closure.prototype = {
     call$1(state) {
       var t1, t2, t3, t4, color, t5, t6;
@@ -141361,16 +141127,9 @@
     get$componentFactory() {
       var t1 = this.componentFactory;
       return t1 == null ? $.$get$$StrandOrSubstrandColorPickerComponentFactory() : t1;
-    },
-    get$props(receiver) {
-      return this.props;
     }
   };
-  A._$$StrandOrSubstrandColorPickerState.prototype = {
-    get$state(receiver) {
-      return this.state;
-    }
-  };
+  A._$$StrandOrSubstrandColorPickerState.prototype = {};
   A._$StrandOrSubstrandColorPickerComponent.prototype = {
     get$props(_) {
       var t1 = this.___$StrandOrSubstrandColorPickerComponent__cachedTypedProps_A;
@@ -141420,10 +141179,10 @@
       this.state.jsObject["StrandOrSubstrandColorPickerState.color"] = A.DartValueWrapper_wrapIfNeeded(value);
     }
   };
-  A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps.prototype = {};
-  A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps.prototype = {};
-  A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState.prototype = {};
-  A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState.prototype = {};
+  A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps.prototype = {};
+  A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps.prototype = {};
+  A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState.prototype = {};
+  A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState.prototype = {};
   A.SvgDragHandler.prototype = {
     _handle_pointer_down$1($event) {
       var t1, t2, _this = this;
@@ -146621,7 +146380,7 @@
     _inherit(A.UiProps0, A._UiProps_MapBase_MapViewMixin_PropsMapViewMixin_ReactPropsMixin_UbiquitousDomPropsMixin_CssClassPropsMixin);
     _inherit(A._UiProps_UiProps_GeneratedClass, A.UiProps0);
     _inherit(A.UiProps, A._UiProps_UiProps_GeneratedClass);
-    _inheritMany(A.UiProps, [A._DomProps_UiProps_DomPropsMixin, A._SvgProps_UiProps_DomPropsMixin, A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps, A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps, A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin, A.__$$End3PrimeProps_UiProps_End3PrimeProps, A.__$$End5PrimeProps_UiProps_End5PrimeProps, A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps, A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps, A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps, A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps, A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps, A.__$$DesignFooterProps_UiProps_DesignFooterProps, A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps, A.__$$DesignMainProps_UiProps_DesignMainProps, A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps, A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps, A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps, A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps, A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps, A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps, A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps, A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps, A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps, A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps, A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps, A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps, A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps, A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps, A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps, A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps, A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps, A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps, A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps, A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps, A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin, A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin, A.__$$EndMovingProps_UiProps_EndMovingProps, A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps, A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps, A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps, A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps, A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps, A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps, A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps, A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps, A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps, A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps, A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps, A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps, A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps, A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps, A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps, A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps, A.__$$DesignSideProps_UiProps_DesignSideProps, A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps, A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps, A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps, A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps, A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps, A.__$$EditModeProps_UiProps_EditModeProps, A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps, A.__$$MenuProps_UiProps_MenuProps, A.__$$MenuBooleanProps_UiProps_MenuBooleanProps, A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps, A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps, A.__$$MenuFormFileProps_UiProps_MenuFormFileProps, A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin, A.__$$SideMenuProps_UiProps_SideMenuProps, A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps, A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps, A.__$$SelectModeProps_UiProps_SelectModePropsMixin, A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps, A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps, A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps]);
+    _inheritMany(A.UiProps, [A._DomProps_UiProps_DomPropsMixin, A._SvgProps_UiProps_DomPropsMixin, A.GeneratedUiProps]);
     _inherit(A.DomProps, A._DomProps_UiProps_DomPropsMixin);
     _inherit(A._SvgProps_UiProps_DomPropsMixin_SvgPropsMixin, A._SvgProps_UiProps_DomPropsMixin);
     _inherit(A.SvgProps, A._SvgProps_UiProps_DomPropsMixin_SvgPropsMixin);
@@ -146632,21 +146391,23 @@
     _inherit(A.UiStatefulComponent2, A._UiStatefulComponent2_UiComponent2_UiStatefulMixin2);
     _inheritMany(A.UiStatefulComponent2, [A._ErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi, A._RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi, A._DesignContextMenuComponent_UiStatefulComponent2_PureComponent, A._DesignContextSubmenuComponent_UiStatefulComponent2_PureComponent, A._DesignDialogFormComponent_UiStatefulComponent2_PureComponent, A._DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi, A._DesignMainStrandCrossoverComponent_UiStatefulComponent2_PureComponent, A._DesignMainLoopoutComponent_UiStatefulComponent2_PureComponent, A.MenuDropdownRightComponent, A.StrandOrSubstrandColorPickerComponent]);
     _inherit(A.ErrorBoundaryComponent, A._ErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi);
-    _inherit(A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps);
-    _inherit(A._$$ErrorBoundaryProps, A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps);
+    _inheritMany(A.GeneratedUiProps, [A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps, A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps, A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin, A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps, A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps, A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps, A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps, A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps, A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps, A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps, A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps, A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps, A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps, A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps, A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps, A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps, A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps, A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps, A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps, A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps, A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps, A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps, A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps, A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps, A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps, A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps, A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps, A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps, A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps, A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps, A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps, A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps, A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps, A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin, A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin, A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps, A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps, A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps, A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps, A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps, A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps, A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps, A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps, A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps, A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps, A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps, A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps, A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps, A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps, A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps, A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps, A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps, A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps, A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps, A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps, A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps, A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps, A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps, A.__$$EditModeProps_GeneratedUiProps_EditModeProps, A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps, A.__$$MenuProps_GeneratedUiProps_MenuProps, A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps, A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps, A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps, A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps, A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin, A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps, A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps, A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps, A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin, A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps, A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps, A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps]);
+    _inherit(A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps);
+    _inherit(A._$$ErrorBoundaryProps, A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps);
     _inherit(A._UiState_Object_MapViewMixin_StateMapViewMixin, A._UiState_Object_MapViewMixin);
     _inherit(A.UiState0, A._UiState_Object_MapViewMixin_StateMapViewMixin);
     _inherit(A._UiState_UiState_GeneratedClass, A.UiState0);
     _inherit(A.UiState, A._UiState_UiState_GeneratedClass);
-    _inheritMany(A.UiState, [A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState, A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState, A.__$$DesignContextMenuState_UiState_DesignContextMenuState, A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState, A.__$$DesignDialogFormState_UiState_DesignDialogFormState, A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState, A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState, A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState, A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState, A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState]);
-    _inherit(A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState, A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState);
-    _inherit(A._$$ErrorBoundaryState, A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState);
+    _inherit(A.GeneratedUiState, A.UiState);
+    _inheritMany(A.GeneratedUiState, [A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState, A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState, A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState, A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState, A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState, A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState, A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState, A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState, A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState, A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState]);
+    _inherit(A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState, A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState);
+    _inherit(A._$$ErrorBoundaryState, A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState);
     _inherit(A._$ErrorBoundaryComponent, A.ErrorBoundaryComponent);
     _inherit(A.RecoverableErrorBoundaryComponent, A._RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi);
-    _inherit(A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps);
-    _inherit(A._$$RecoverableErrorBoundaryProps, A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps);
-    _inherit(A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState, A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState);
-    _inherit(A._$$RecoverableErrorBoundaryState, A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState);
+    _inherit(A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps);
+    _inherit(A._$$RecoverableErrorBoundaryProps, A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps);
+    _inherit(A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState, A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState);
+    _inherit(A._$$RecoverableErrorBoundaryState, A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState);
     _inherit(A._$RecoverableErrorBoundaryComponent, A.RecoverableErrorBoundaryComponent);
     _inherit(A.PropsMetaCollection, A._AccessorMetaCollection);
     _inherit(A.Component2BridgeImpl, A.Component2Bridge);
@@ -146655,8 +146416,8 @@
     _inherit(A.ReactJsContextComponentFactoryProxy, A.ReactJsComponentFactoryProxy);
     _inherit(A.ReactJsReactReduxComponentFactoryProxy, A.ReactJsContextComponentFactoryProxy);
     _inherit(A._JsPropertyDescriptor, A.JsMap);
-    _inherit(A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin, A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin);
-    _inherit(A._$$ReduxProviderProps, A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin);
+    _inherit(A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin, A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin);
+    _inherit(A._$$ReduxProviderProps, A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin);
     _inherit(A.InternalStyle, A.Style);
     _inheritMany(A.InternalStyle, [A.PosixStyle, A.UrlStyle, A.WindowsStyle]);
     _inherit(A.Result, A.Context0);
@@ -147393,278 +147154,278 @@
     _inherit(A._VendorFields_Object_BuiltJsonSerializable_UnusedFields, A._VendorFields_Object_BuiltJsonSerializable);
     _inherit(A.VendorFields, A._VendorFields_Object_BuiltJsonSerializable_UnusedFields);
     _inherit(A._$VendorFields, A.VendorFields);
-    _inherit(A.__$$End3PrimeProps_UiProps_End3PrimeProps_$End3PrimeProps, A.__$$End3PrimeProps_UiProps_End3PrimeProps);
-    _inherit(A._$$End3PrimeProps, A.__$$End3PrimeProps_UiProps_End3PrimeProps_$End3PrimeProps);
+    _inherit(A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps_$End3PrimeProps, A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps);
+    _inherit(A._$$End3PrimeProps, A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps_$End3PrimeProps);
     _inherit(A._$End3PrimeComponent, A.End3PrimeComponent);
-    _inherit(A.__$$End5PrimeProps_UiProps_End5PrimeProps_$End5PrimeProps, A.__$$End5PrimeProps_UiProps_End5PrimeProps);
-    _inherit(A._$$End5PrimeProps, A.__$$End5PrimeProps_UiProps_End5PrimeProps_$End5PrimeProps);
+    _inherit(A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps_$End5PrimeProps, A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps);
+    _inherit(A._$$End5PrimeProps, A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps_$End5PrimeProps);
     _inherit(A._$End5PrimeComponent, A.End5PrimeComponent);
-    _inherit(A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps_$AxisArrowsMainProps, A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps);
-    _inherit(A._$$AxisArrowsMainProps, A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps_$AxisArrowsMainProps);
+    _inherit(A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps_$AxisArrowsMainProps, A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps);
+    _inherit(A._$$AxisArrowsMainProps, A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps_$AxisArrowsMainProps);
     _inherit(A._$DesignMainArrowsComponent, A.DesignMainArrowsComponent);
-    _inherit(A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps_$AxisArrowsSideProps, A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps);
-    _inherit(A._$$AxisArrowsSideProps, A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps_$AxisArrowsSideProps);
+    _inherit(A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps_$AxisArrowsSideProps, A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps);
+    _inherit(A._$$AxisArrowsSideProps, A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps_$AxisArrowsSideProps);
     _inherit(A._$AxisArrowsComponent, A.AxisArrowsComponent);
     _inherit(A.DesignContextMenuComponent, A._DesignContextMenuComponent_UiStatefulComponent2_PureComponent);
     _inherit(A.DesignContextSubmenuComponent, A._DesignContextSubmenuComponent_UiStatefulComponent2_PureComponent);
-    _inherit(A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps_$DesignContextMenuProps, A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps);
-    _inherit(A._$$DesignContextMenuProps, A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps_$DesignContextMenuProps);
-    _inherit(A.__$$DesignContextMenuState_UiState_DesignContextMenuState_$DesignContextMenuState, A.__$$DesignContextMenuState_UiState_DesignContextMenuState);
-    _inherit(A._$$DesignContextMenuState, A.__$$DesignContextMenuState_UiState_DesignContextMenuState_$DesignContextMenuState);
+    _inherit(A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps_$DesignContextMenuProps, A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps);
+    _inherit(A._$$DesignContextMenuProps, A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps_$DesignContextMenuProps);
+    _inherit(A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState_$DesignContextMenuState, A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState);
+    _inherit(A._$$DesignContextMenuState, A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState_$DesignContextMenuState);
     _inherit(A._$DesignContextMenuComponent, A.DesignContextMenuComponent);
-    _inherit(A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps, A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps);
-    _inherit(A._$$DesignContextSubmenuProps, A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps);
-    _inherit(A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState_$DesignContextSubmenuState, A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState);
-    _inherit(A._$$DesignContextSubmenuState, A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState_$DesignContextSubmenuState);
+    _inherit(A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps, A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps);
+    _inherit(A._$$DesignContextSubmenuProps, A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps);
+    _inherit(A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState_$DesignContextSubmenuState, A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState);
+    _inherit(A._$$DesignContextSubmenuState, A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState_$DesignContextSubmenuState);
     _inherit(A._$DesignContextSubmenuComponent, A.DesignContextSubmenuComponent);
     _inherit(A.DesignDialogFormComponent, A._DesignDialogFormComponent_UiStatefulComponent2_PureComponent);
-    _inherit(A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps_$DesignDialogFormProps, A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps);
-    _inherit(A._$$DesignDialogFormProps, A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps_$DesignDialogFormProps);
-    _inherit(A.__$$DesignDialogFormState_UiState_DesignDialogFormState_$DesignDialogFormState, A.__$$DesignDialogFormState_UiState_DesignDialogFormState);
-    _inherit(A._$$DesignDialogFormState, A.__$$DesignDialogFormState_UiState_DesignDialogFormState_$DesignDialogFormState);
+    _inherit(A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps_$DesignDialogFormProps, A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps);
+    _inherit(A._$$DesignDialogFormProps, A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps_$DesignDialogFormProps);
+    _inherit(A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState_$DesignDialogFormState, A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState);
+    _inherit(A._$$DesignDialogFormState, A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState_$DesignDialogFormState);
     _inherit(A._$DesignDialogFormComponent, A.DesignDialogFormComponent);
-    _inherit(A.__$$DesignFooterProps_UiProps_DesignFooterProps_$DesignFooterProps, A.__$$DesignFooterProps_UiProps_DesignFooterProps);
-    _inherit(A._$$DesignFooterProps, A.__$$DesignFooterProps_UiProps_DesignFooterProps_$DesignFooterProps);
+    _inherit(A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps_$DesignFooterProps, A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps);
+    _inherit(A._$$DesignFooterProps, A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps_$DesignFooterProps);
     _inherit(A._$DesignFooterComponent, A.DesignFooterComponent);
-    _inherit(A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps, A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps);
-    _inherit(A._$$DesignLoadingDialogProps, A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps);
+    _inherit(A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps, A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps);
+    _inherit(A._$$DesignLoadingDialogProps, A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps);
     _inherit(A._$DesignLoadingDialogComponent, A.DesignLoadingDialogComponent);
-    _inherit(A.__$$DesignMainProps_UiProps_DesignMainProps_$DesignMainProps, A.__$$DesignMainProps_UiProps_DesignMainProps);
-    _inherit(A._$$DesignMainProps, A.__$$DesignMainProps_UiProps_DesignMainProps_$DesignMainProps);
+    _inherit(A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps_$DesignMainProps, A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps);
+    _inherit(A._$$DesignMainProps, A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps_$DesignMainProps);
     _inherit(A._$DesignMainComponent, A.DesignMainComponent);
     _inherit(A.DesignMainBasePairLinesComponent, A._DesignMainBasePairLinesComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps, A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps);
-    _inherit(A._$$DesignMainBasePairLinesProps, A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps);
+    _inherit(A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps, A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps);
+    _inherit(A._$$DesignMainBasePairLinesProps, A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps);
     _inherit(A._$DesignMainBasePairLinesComponent, A.DesignMainBasePairLinesComponent);
     _inherit(A.DesignMainBasePairRectangleComponent, A._DesignMainBasePairRectangleComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps, A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps);
-    _inherit(A._$$DesignMainBasePairRectangleProps, A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps);
+    _inherit(A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps, A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps);
+    _inherit(A._$$DesignMainBasePairRectangleProps, A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps);
     _inherit(A._$DesignMainBasePairRectangleComponent, A.DesignMainBasePairRectangleComponent);
     _inherit(A.DesignMainDNAMismatchesComponent, A._DesignMainDNAMismatchesComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps, A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps);
-    _inherit(A._$$DesignMainDNAMismatchesProps, A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps);
+    _inherit(A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps, A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps);
+    _inherit(A._$$DesignMainDNAMismatchesProps, A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps);
     _inherit(A._$DesignMainDNAMismatchesComponent, A.DesignMainDNAMismatchesComponent);
     _inherit(A.DesignMainDNASequenceComponent, A._DesignMainDNASequenceComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps, A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps);
-    _inherit(A._$$DesignMainDNASequenceProps, A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps);
+    _inherit(A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps, A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps);
+    _inherit(A._$$DesignMainDNASequenceProps, A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps);
     _inherit(A._$DesignMainDNASequenceComponent, A.DesignMainDNASequenceComponent);
     _inherit(A.DesignMainDNASequencesComponent, A._DesignMainDNASequencesComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps, A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps);
-    _inherit(A._$$DesignMainDNASequencesProps, A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps);
+    _inherit(A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps, A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps);
+    _inherit(A._$$DesignMainDNASequencesProps, A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps);
     _inherit(A._$DesignMainDNASequencesComponent, A.DesignMainDNASequencesComponent);
     _inherit(A.DesignMainDomainMovingComponent, A._DesignMainDomainMovingComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps, A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps);
-    _inherit(A._$$DesignMainDomainMovingProps, A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps);
+    _inherit(A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps, A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps);
+    _inherit(A._$$DesignMainDomainMovingProps, A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps);
     _inherit(A._$DesignMainDomainMovingComponent, A.DesignMainDomainMovingComponent);
     _inherit(A.DesignMainDomainNameMismatchesComponent, A._DesignMainDomainNameMismatchesComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps, A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps);
-    _inherit(A._$$DesignMainDomainNameMismatchesProps, A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps);
+    _inherit(A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps, A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps);
+    _inherit(A._$$DesignMainDomainNameMismatchesProps, A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps);
     _inherit(A._$DesignMainDomainNameMismatchesComponent, A.DesignMainDomainNameMismatchesComponent);
     _inherit(A.DesignMainDomainsMovingComponent, A._DesignMainDomainsMovingComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps, A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps);
-    _inherit(A._$$DesignMainDomainsMovingProps, A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps);
+    _inherit(A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps, A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps);
+    _inherit(A._$$DesignMainDomainsMovingProps, A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps);
     _inherit(A._$DesignMainDomainsMovingComponent, A.DesignMainDomainsMovingComponent);
     _inherit(A.DesignMainErrorBoundaryComponent, A._DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi);
-    _inherit(A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps);
-    _inherit(A._$$DesignMainErrorBoundaryProps, A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps);
-    _inherit(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState, A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState);
-    _inherit(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin, A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState);
-    _inherit(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin, A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin);
-    _inherit(A._$$DesignMainErrorBoundaryState, A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin);
+    _inherit(A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps);
+    _inherit(A._$$DesignMainErrorBoundaryProps, A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps);
+    _inherit(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState, A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState);
+    _inherit(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin, A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState);
+    _inherit(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin, A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin);
+    _inherit(A._$$DesignMainErrorBoundaryState, A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin);
     _inherit(A._$DesignMainErrorBoundaryComponent, A.DesignMainErrorBoundaryComponent);
     _inherit(A.DesignMainHelicesComponent, A._DesignMainHelicesComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps_$DesignMainHelicesProps, A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps);
-    _inherit(A._$$DesignMainHelicesProps, A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps_$DesignMainHelicesProps);
+    _inherit(A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps_$DesignMainHelicesProps, A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps);
+    _inherit(A._$$DesignMainHelicesProps, A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps_$DesignMainHelicesProps);
     _inherit(A._$DesignMainHelicesComponent, A.DesignMainHelicesComponent);
     _inherit(A.DesignMainHelixComponent, A._DesignMainHelixComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps_$DesignMainHelixProps, A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps);
-    _inherit(A._$$DesignMainHelixProps, A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps_$DesignMainHelixProps);
+    _inherit(A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps_$DesignMainHelixProps, A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps);
+    _inherit(A._$$DesignMainHelixProps, A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps_$DesignMainHelixProps);
     _inherit(A._$DesignMainHelixComponent, A.DesignMainHelixComponent);
     _inherit(A.DesignMainLoopoutExtensionLengthComponent, A._DesignMainLoopoutExtensionLengthComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps, A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps);
-    _inherit(A._$$DesignMainLoopoutExtensionLengthProps, A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps);
+    _inherit(A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps, A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps);
+    _inherit(A._$$DesignMainLoopoutExtensionLengthProps, A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps);
     _inherit(A._$DesignMainLoopoutExtensionLengthComponent, A.DesignMainLoopoutExtensionLengthComponent);
     _inherit(A.DesignMainLoopoutExtensionLengthsComponent, A._DesignMainLoopoutExtensionLengthsComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps, A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps);
-    _inherit(A._$$DesignMainLoopoutExtensionLengthsProps, A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps);
+    _inherit(A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps, A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps);
+    _inherit(A._$$DesignMainLoopoutExtensionLengthsProps, A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps);
     _inherit(A._$DesignMainLoopoutExtensionLengthsComponent, A.DesignMainLoopoutExtensionLengthsComponent);
     _inherit(A.DesignMainPotentialVerticalCrossoverComponent, A._DesignMainPotentialVerticalCrossoverComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps, A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps);
-    _inherit(A._$$DesignMainPotentialVerticalCrossoverProps, A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps);
+    _inherit(A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps, A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps);
+    _inherit(A._$$DesignMainPotentialVerticalCrossoverProps, A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps);
     _inherit(A._$DesignMainPotentialVerticalCrossoverComponent, A.DesignMainPotentialVerticalCrossoverComponent);
-    _inherit(A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps, A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps);
-    _inherit(A._$$DesignMainPotentialVerticalCrossoversProps, A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps);
+    _inherit(A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps, A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps);
+    _inherit(A._$$DesignMainPotentialVerticalCrossoversProps, A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps);
     _inherit(A._$DesignMainPotentialVerticalCrossoversComponent, A.DesignMainPotentialVerticalCrossoversComponent);
     _inherit(A.DesignMainSliceBarComponent, A._DesignMainSliceBarComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps, A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps);
-    _inherit(A._$$DesignMainSliceBarProps, A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps);
+    _inherit(A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps, A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps);
+    _inherit(A._$$DesignMainSliceBarProps, A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps);
     _inherit(A._$DesignMainSliceBarComponent, A.DesignMainSliceBarComponent);
     _inherit(A.DesignMainStrandComponent, A._DesignMainStrandComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps_$DesignMainStrandProps, A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps);
-    _inherit(A._$$DesignMainStrandProps, A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps_$DesignMainStrandProps);
+    _inherit(A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps_$DesignMainStrandProps, A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps);
+    _inherit(A._$$DesignMainStrandProps, A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps_$DesignMainStrandProps);
     _inherit(A._$DesignMainStrandComponent, A.DesignMainStrandComponent);
     _inherit(A.DesignMainStrandAndDomainTextsComponent, A._DesignMainStrandAndDomainTextsComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps, A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps);
-    _inherit(A._$$DesignMainStrandAndDomainTextsProps, A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps);
+    _inherit(A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps, A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps);
+    _inherit(A._$$DesignMainStrandAndDomainTextsProps, A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps);
     _inherit(A._$DesignMainStrandAndDomainTextsComponent, A.DesignMainStrandAndDomainTextsComponent);
     _inherit(A.DesignMainStrandCreatingComponent, A._DesignMainStrandCreatingComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps, A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps);
-    _inherit(A._$$DesignMainStrandCreatingProps, A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps);
+    _inherit(A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps, A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps);
+    _inherit(A._$$DesignMainStrandCreatingProps, A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps);
     _inherit(A._$DesignMainStrandCreatingComponent, A.DesignMainStrandCreatingComponent);
     _inherit(A.DesignMainStrandCrossoverComponent, A._DesignMainStrandCrossoverComponent_UiStatefulComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps, A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps);
-    _inherit(A._$$DesignMainStrandCrossoverProps, A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps);
-    _inherit(A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState, A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState);
-    _inherit(A._$$DesignMainStrandCrossoverState, A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState);
+    _inherit(A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps, A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps);
+    _inherit(A._$$DesignMainStrandCrossoverProps, A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps);
+    _inherit(A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState, A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState);
+    _inherit(A._$$DesignMainStrandCrossoverState, A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState);
     _inherit(A._$DesignMainStrandCrossoverComponent, A.DesignMainStrandCrossoverComponent);
     _inherit(A.DesignMainStrandDeletionComponent, A._DesignMainStrandDeletionComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin, A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin);
-    _inherit(A._$$DesignMainStrandDeletionProps, A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin);
+    _inherit(A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin, A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin);
+    _inherit(A._$$DesignMainStrandDeletionProps, A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin);
     _inherit(A._$DesignMainStrandDeletionComponent, A.DesignMainStrandDeletionComponent);
     _inherit(A.DesignMainDNAEndComponent, A._DesignMainDNAEndComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin, A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin);
-    _inherit(A._$$DesignMainDNAEndProps, A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin);
+    _inherit(A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin, A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin);
+    _inherit(A._$$DesignMainDNAEndProps, A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin);
     _inherit(A._$DesignMainDNAEndComponent, A.DesignMainDNAEndComponent);
-    _inherit(A.__$$EndMovingProps_UiProps_EndMovingProps_$EndMovingProps, A.__$$EndMovingProps_UiProps_EndMovingProps);
-    _inherit(A._$$EndMovingProps, A.__$$EndMovingProps_UiProps_EndMovingProps_$EndMovingProps);
+    _inherit(A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps_$EndMovingProps, A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps);
+    _inherit(A._$$EndMovingProps, A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps_$EndMovingProps);
     _inherit(A._$EndMovingComponent, A.EndMovingComponent);
-    _inherit(A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps, A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps);
-    _inherit(A._$$ExtensionEndMovingProps, A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps);
+    _inherit(A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps, A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps);
+    _inherit(A._$$ExtensionEndMovingProps, A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps);
     _inherit(A._$ExtensionEndMovingComponent, A.ExtensionEndMovingComponent);
     _inherit(A.DesignMainDomainComponent, A._DesignMainDomainComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps_$DesignMainDomainProps, A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps);
-    _inherit(A._$$DesignMainDomainProps, A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps_$DesignMainDomainProps);
+    _inherit(A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps_$DesignMainDomainProps, A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps);
+    _inherit(A._$$DesignMainDomainProps, A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps_$DesignMainDomainProps);
     _inherit(A._$DesignMainDomainComponent, A.DesignMainDomainComponent);
     _inherit(A.DesignMainStrandDomainTextComponent, A._DesignMainStrandDomainTextComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps, A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps);
-    _inherit(A._$$DesignMainStrandDomainTextProps, A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps);
+    _inherit(A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps, A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps);
+    _inherit(A._$$DesignMainStrandDomainTextProps, A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps);
     _inherit(A._$DesignMainStrandDomainTextComponent, A.DesignMainStrandDomainTextComponent);
     _inherit(A.DesignMainExtensionComponent, A._DesignMainExtensionComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps_$DesignMainExtensionProps, A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps);
-    _inherit(A._$$DesignMainExtensionProps, A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps_$DesignMainExtensionProps);
+    _inherit(A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps_$DesignMainExtensionProps, A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps);
+    _inherit(A._$$DesignMainExtensionProps, A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps_$DesignMainExtensionProps);
     _inherit(A._$DesignMainExtensionComponent, A.DesignMainExtensionComponent);
     _inherit(A.DesignMainStrandExtensionTextComponent, A._DesignMainStrandExtensionTextComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps, A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps);
-    _inherit(A._$$DesignMainStrandExtensionTextProps, A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps);
+    _inherit(A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps, A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps);
+    _inherit(A._$$DesignMainStrandExtensionTextProps, A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps);
     _inherit(A._$DesignMainStrandExtensionTextComponent, A.DesignMainStrandExtensionTextComponent);
     _inherit(A.DesignMainStrandInsertionComponent, A._DesignMainStrandInsertionComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps, A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps);
-    _inherit(A._$$DesignMainStrandInsertionProps, A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps);
+    _inherit(A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps, A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps);
+    _inherit(A._$$DesignMainStrandInsertionProps, A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps);
     _inherit(A._$DesignMainStrandInsertionComponent, A.DesignMainStrandInsertionComponent);
     _inherit(A.DesignMainLoopoutComponent, A._DesignMainLoopoutComponent_UiStatefulComponent2_PureComponent);
-    _inherit(A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps, A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps);
-    _inherit(A._$$DesignMainLoopoutProps, A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps);
-    _inherit(A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState_$DesignMainLoopoutState, A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState);
-    _inherit(A._$$DesignMainLoopoutState, A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState_$DesignMainLoopoutState);
+    _inherit(A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps, A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps);
+    _inherit(A._$$DesignMainLoopoutProps, A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps);
+    _inherit(A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState_$DesignMainLoopoutState, A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState);
+    _inherit(A._$$DesignMainLoopoutState, A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState_$DesignMainLoopoutState);
     _inherit(A._$DesignMainLoopoutComponent, A.DesignMainLoopoutComponent);
     _inherit(A.DesignMainStrandLoopoutTextComponent, A._DesignMainStrandLoopoutTextComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps, A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps);
-    _inherit(A._$$DesignMainStrandLoopoutTextProps, A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps);
+    _inherit(A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps, A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps);
+    _inherit(A._$$DesignMainStrandLoopoutTextProps, A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps);
     _inherit(A._$DesignMainStrandLoopoutTextComponent, A.DesignMainStrandLoopoutTextComponent);
-    _inherit(A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps, A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps);
-    _inherit(A._$$DesignMainStrandModificationProps, A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps);
+    _inherit(A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps, A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps);
+    _inherit(A._$$DesignMainStrandModificationProps, A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps);
     _inherit(A._$DesignMainStrandModificationComponent, A.DesignMainStrandModificationComponent);
     _inherit(A.DesignMainStrandModificationsComponent, A._DesignMainStrandModificationsComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps, A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps);
-    _inherit(A._$$DesignMainStrandModificationsProps, A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps);
+    _inherit(A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps, A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps);
+    _inherit(A._$$DesignMainStrandModificationsProps, A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps);
     _inherit(A._$DesignMainStrandModificationsComponent, A.DesignMainStrandModificationsComponent);
     _inherit(A.DesignMainStrandMovingComponent, A._DesignMainStrandMovingComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps, A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps);
-    _inherit(A._$$DesignMainStrandMovingProps, A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps);
+    _inherit(A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps, A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps);
+    _inherit(A._$$DesignMainStrandMovingProps, A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps);
     _inherit(A._$DesignMainStrandMovingComponent, A.DesignMainStrandMovingComponent);
     _inherit(A.DesignMainStrandPathsComponent, A._DesignMainStrandPathsComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps, A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps);
-    _inherit(A._$$DesignMainStrandPathsProps, A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps);
+    _inherit(A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps, A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps);
+    _inherit(A._$$DesignMainStrandPathsProps, A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps);
     _inherit(A._$DesignMainStrandPathsComponent, A.DesignMainStrandPathsComponent);
     _inherit(A.DesignMainStrandsComponent, A._DesignMainStrandsComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps_$DesignMainStrandsProps, A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps);
-    _inherit(A._$$DesignMainStrandsProps, A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps_$DesignMainStrandsProps);
+    _inherit(A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps_$DesignMainStrandsProps, A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps);
+    _inherit(A._$$DesignMainStrandsProps, A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps_$DesignMainStrandsProps);
     _inherit(A._$DesignMainStrandsComponent, A.DesignMainStrandsComponent);
-    _inherit(A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps, A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps);
-    _inherit(A._$$DesignMainStrandsMovingProps, A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps);
+    _inherit(A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps, A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps);
+    _inherit(A._$$DesignMainStrandsMovingProps, A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps);
     _inherit(A._$DesignMainStrandsMovingComponent, A.DesignMainStrandsMovingComponent);
     _inherit(A.DesignMainUnpairedInsertionDeletionsComponent, A._DesignMainUnpairedInsertionDeletionsComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps, A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps);
-    _inherit(A._$$DesignMainUnpairedInsertionDeletionsProps, A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps);
+    _inherit(A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps, A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps);
+    _inherit(A._$$DesignMainUnpairedInsertionDeletionsProps, A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps);
     _inherit(A._$DesignMainUnpairedInsertionDeletionsComponent, A.DesignMainUnpairedInsertionDeletionsComponent);
-    _inherit(A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps, A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps);
-    _inherit(A._$$DesignMainWarningStarProps, A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps);
+    _inherit(A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps, A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps);
+    _inherit(A._$$DesignMainWarningStarProps, A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps);
     _inherit(A._$DesignMainWarningStarComponent, A.DesignMainWarningStarComponent);
     _inherit(A.DesignSideComponent, A._DesignSideComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignSideProps_UiProps_DesignSideProps_$DesignSideProps, A.__$$DesignSideProps_UiProps_DesignSideProps);
-    _inherit(A._$$DesignSideProps, A.__$$DesignSideProps_UiProps_DesignSideProps_$DesignSideProps);
+    _inherit(A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps_$DesignSideProps, A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps);
+    _inherit(A._$$DesignSideProps, A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps_$DesignSideProps);
     _inherit(A._$DesignSideComponent, A.DesignSideComponent);
     _inherit(A.DesignSideHelixComponent, A._DesignSideHelixComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps_$DesignSideHelixProps, A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps);
-    _inherit(A._$$DesignSideHelixProps, A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps_$DesignSideHelixProps);
+    _inherit(A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps_$DesignSideHelixProps, A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps);
+    _inherit(A._$$DesignSideHelixProps, A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps_$DesignSideHelixProps);
     _inherit(A._$DesignSideHelixComponent, A.DesignSideHelixComponent);
-    _inherit(A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps, A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps);
-    _inherit(A._$$DesignSidePotentialHelixProps, A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps);
+    _inherit(A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps, A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps);
+    _inherit(A._$$DesignSidePotentialHelixProps, A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps);
     _inherit(A._$DesignSidePotentialHelixComponent, A.DesignSidePotentialHelixComponent);
     _inherit(A.DesignSideRotationComponent, A._DesignSideRotationComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps_$DesignSideRotationProps, A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps);
-    _inherit(A._$$DesignSideRotationProps, A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps_$DesignSideRotationProps);
+    _inherit(A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps_$DesignSideRotationProps, A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps);
+    _inherit(A._$$DesignSideRotationProps, A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps_$DesignSideRotationProps);
     _inherit(A._$DesignSideRotationComponent, A.DesignSideRotationComponent);
-    _inherit(A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps, A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps);
-    _inherit(A._$$DesignSideRotationArrowProps, A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps);
+    _inherit(A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps, A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps);
+    _inherit(A._$$DesignSideRotationArrowProps, A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps);
     _inherit(A._$DesignSideRotationArrowComponent, A.DesignSideRotationArrowComponent);
     _inherit(A.EditAndSelectModesComponent, A._EditAndSelectModesComponent_UiComponent2_RedrawCounterMixin);
-    _inherit(A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps_$EditAndSelectModesProps, A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps);
-    _inherit(A._$$EditAndSelectModesProps, A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps_$EditAndSelectModesProps);
+    _inherit(A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps_$EditAndSelectModesProps, A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps);
+    _inherit(A._$$EditAndSelectModesProps, A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps_$EditAndSelectModesProps);
     _inherit(A._$EditAndSelectModesComponent, A.EditAndSelectModesComponent);
     _inherit(A.EditModeComponent, A._EditModeComponent_UiComponent2_RedrawCounterMixin);
-    _inherit(A.__$$EditModeProps_UiProps_EditModeProps_$EditModeProps, A.__$$EditModeProps_UiProps_EditModeProps);
-    _inherit(A._$$EditModeProps, A.__$$EditModeProps_UiProps_EditModeProps_$EditModeProps);
+    _inherit(A.__$$EditModeProps_GeneratedUiProps_EditModeProps_$EditModeProps, A.__$$EditModeProps_GeneratedUiProps_EditModeProps);
+    _inherit(A._$$EditModeProps, A.__$$EditModeProps_GeneratedUiProps_EditModeProps_$EditModeProps);
     _inherit(A._$EditModeComponent, A.EditModeComponent);
     _inherit(A.HelixGroupMovingComponent, A._HelixGroupMovingComponent_UiComponent2_PureComponent);
-    _inherit(A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps_$HelixGroupMovingProps, A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps);
-    _inherit(A._$$HelixGroupMovingProps, A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps_$HelixGroupMovingProps);
+    _inherit(A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps_$HelixGroupMovingProps, A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps);
+    _inherit(A._$$HelixGroupMovingProps, A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps_$HelixGroupMovingProps);
     _inherit(A._$HelixGroupMovingComponent, A.HelixGroupMovingComponent);
-    _inherit(A.__$$MenuProps_UiProps_MenuProps_$MenuProps, A.__$$MenuProps_UiProps_MenuProps);
-    _inherit(A._$$MenuProps, A.__$$MenuProps_UiProps_MenuProps_$MenuProps);
+    _inherit(A.__$$MenuProps_GeneratedUiProps_MenuProps_$MenuProps, A.__$$MenuProps_GeneratedUiProps_MenuProps);
+    _inherit(A._$$MenuProps, A.__$$MenuProps_GeneratedUiProps_MenuProps_$MenuProps);
     _inherit(A._$MenuComponent, A.MenuComponent);
-    _inherit(A.__$$MenuBooleanProps_UiProps_MenuBooleanProps_$MenuBooleanProps, A.__$$MenuBooleanProps_UiProps_MenuBooleanProps);
-    _inherit(A._$$MenuBooleanProps, A.__$$MenuBooleanProps_UiProps_MenuBooleanProps_$MenuBooleanProps);
+    _inherit(A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps_$MenuBooleanProps, A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps);
+    _inherit(A._$$MenuBooleanProps, A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps_$MenuBooleanProps);
     _inherit(A._$MenuBooleanComponent, A.MenuBooleanComponent);
-    _inherit(A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps_$MenuDropdownItemProps, A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps);
-    _inherit(A._$$MenuDropdownItemProps, A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps_$MenuDropdownItemProps);
+    _inherit(A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps_$MenuDropdownItemProps, A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps);
+    _inherit(A._$$MenuDropdownItemProps, A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps_$MenuDropdownItemProps);
     _inherit(A._$MenuDropdownItemComponent, A.MenuDropdownItemComponent);
-    _inherit(A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps_$MenuDropdownRightProps, A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps);
-    _inherit(A._$$MenuDropdownRightProps, A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps_$MenuDropdownRightProps);
-    _inherit(A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState_$MenuDropdownRightState, A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState);
-    _inherit(A._$$MenuDropdownRightState, A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState_$MenuDropdownRightState);
+    _inherit(A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps_$MenuDropdownRightProps, A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps);
+    _inherit(A._$$MenuDropdownRightProps, A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps_$MenuDropdownRightProps);
+    _inherit(A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState_$MenuDropdownRightState, A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState);
+    _inherit(A._$$MenuDropdownRightState, A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState_$MenuDropdownRightState);
     _inherit(A._$MenuDropdownRightComponent, A.MenuDropdownRightComponent);
-    _inherit(A.__$$MenuFormFileProps_UiProps_MenuFormFileProps_$MenuFormFileProps, A.__$$MenuFormFileProps_UiProps_MenuFormFileProps);
-    _inherit(A._$$MenuFormFileProps, A.__$$MenuFormFileProps_UiProps_MenuFormFileProps_$MenuFormFileProps);
+    _inherit(A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps_$MenuFormFileProps, A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps);
+    _inherit(A._$$MenuFormFileProps, A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps_$MenuFormFileProps);
     _inherit(A._$MenuFormFileComponent, A.MenuFormFileComponent);
-    _inherit(A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin, A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin);
-    _inherit(A._$$MenuNumberProps, A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin);
+    _inherit(A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin, A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin);
+    _inherit(A._$$MenuNumberProps, A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin);
     _inherit(A._$MenuNumberComponent, A.MenuNumberComponent);
-    _inherit(A.__$$SideMenuProps_UiProps_SideMenuProps_$SideMenuProps, A.__$$SideMenuProps_UiProps_SideMenuProps);
-    _inherit(A._$$SideMenuProps, A.__$$SideMenuProps_UiProps_SideMenuProps_$SideMenuProps);
+    _inherit(A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps_$SideMenuProps, A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps);
+    _inherit(A._$$SideMenuProps, A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps_$SideMenuProps);
     _inherit(A._$SideMenuComponent, A.SideMenuComponent);
-    _inherit(A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps, A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps);
-    _inherit(A._$$PotentialCrossoverViewProps, A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps);
+    _inherit(A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps, A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps);
+    _inherit(A._$$PotentialCrossoverViewProps, A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps);
     _inherit(A._$PotentialCrossoverViewComponent, A.PotentialCrossoverViewComponent);
-    _inherit(A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps, A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps);
-    _inherit(A._$$PotentialExtensionsViewProps, A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps);
+    _inherit(A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps, A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps);
+    _inherit(A._$$PotentialExtensionsViewProps, A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps);
     _inherit(A._$PotentialExtensionsViewComponent, A.PotentialExtensionsViewComponent);
     _inherit(A.SelectModeComponent, A._SelectModeComponent_UiComponent2_RedrawCounterMixin);
-    _inherit(A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin, A.__$$SelectModeProps_UiProps_SelectModePropsMixin);
-    _inherit(A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin, A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin);
-    _inherit(A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin, A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin);
-    _inherit(A._$$SelectModeProps, A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin);
+    _inherit(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin, A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin);
+    _inherit(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin, A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin);
+    _inherit(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin, A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin);
+    _inherit(A._$$SelectModeProps, A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin);
     _inherit(A._$SelectModeComponent, A.SelectModeComponent);
-    _inherit(A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps_$SelectionBoxViewProps, A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps);
-    _inherit(A._$$SelectionBoxViewProps, A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps_$SelectionBoxViewProps);
+    _inherit(A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps, A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps);
+    _inherit(A._$$SelectionBoxViewProps, A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps);
     _inherit(A._$SelectionBoxViewComponent, A.SelectionBoxViewComponent);
-    _inherit(A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps_$SelectionRopeViewProps, A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps);
-    _inherit(A._$$SelectionRopeViewProps, A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps_$SelectionRopeViewProps);
+    _inherit(A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps_$SelectionRopeViewProps, A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps);
+    _inherit(A._$$SelectionRopeViewProps, A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps_$SelectionRopeViewProps);
     _inherit(A._$SelectionRopeViewComponent, A.SelectionRopeViewComponent);
-    _inherit(A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps, A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps);
-    _inherit(A._$$StrandOrSubstrandColorPickerProps, A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps);
-    _inherit(A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState, A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState);
-    _inherit(A._$$StrandOrSubstrandColorPickerState, A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState);
+    _inherit(A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps, A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps);
+    _inherit(A._$$StrandOrSubstrandColorPickerProps, A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps);
+    _inherit(A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState, A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState);
+    _inherit(A._$$StrandOrSubstrandColorPickerState, A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState);
     _inherit(A._$StrandOrSubstrandColorPickerComponent, A.StrandOrSubstrandColorPickerComponent);
     _inherit(A.FileLocation, A.SourceLocationMixin);
     _inheritMany(A.SourceSpanMixin, [A._FileSpan, A.SourceSpanBase]);
@@ -147774,15 +147535,15 @@
     _mixin(A._SvgProps_UiProps_DomPropsMixin, A.DomPropsMixin);
     _mixin(A._SvgProps_UiProps_DomPropsMixin_SvgPropsMixin, A.SvgPropsMixin);
     _mixin(A._ErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi, A.ErrorBoundaryApi);
-    _mixin(A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps, A.ErrorBoundaryProps);
-    _mixin(A.__$$ErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.$ErrorBoundaryProps);
-    _mixin(A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState, A.ErrorBoundaryState);
-    _mixin(A.__$$ErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState, A.$ErrorBoundaryState);
+    _mixin(A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps, A.ErrorBoundaryProps);
+    _mixin(A.__$$ErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.$ErrorBoundaryProps);
+    _mixin(A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState, A.ErrorBoundaryState);
+    _mixin(A.__$$ErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState, A.$ErrorBoundaryState);
     _mixin(A._RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi, A.ErrorBoundaryApi);
-    _mixin(A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps, A.ErrorBoundaryProps);
-    _mixin(A.__$$RecoverableErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.$ErrorBoundaryProps);
-    _mixin(A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState, A.ErrorBoundaryState);
-    _mixin(A.__$$RecoverableErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState, A.$ErrorBoundaryState);
+    _mixin(A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps, A.ErrorBoundaryProps);
+    _mixin(A.__$$RecoverableErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.$ErrorBoundaryProps);
+    _mixin(A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState, A.ErrorBoundaryState);
+    _mixin(A.__$$RecoverableErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState, A.$ErrorBoundaryState);
     _mixin(A._UiProps_UiProps_GeneratedClass, A.GeneratedClass);
     _mixin(A._UiState_UiState_GeneratedClass, A.GeneratedClass);
     _mixin(A._UiProps_MapBase_MapViewMixin, A.MapViewMixin);
@@ -147795,8 +147556,8 @@
     _mixinHard(A._UiComponent2_Component2_DisposableManagerProxy, A.DisposableManagerProxy);
     _mixin(A._UiComponent2_Component2_DisposableManagerProxy_GeneratedClass, A.GeneratedClass);
     _mixin(A._UiStatefulComponent2_UiComponent2_UiStatefulMixin2, A.UiStatefulMixin2);
-    _mixin(A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin, A.ReduxProviderPropsMixin);
-    _mixin(A.__$$ReduxProviderProps_UiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin, A.$ReduxProviderPropsMixin);
+    _mixin(A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin, A.ReduxProviderPropsMixin);
+    _mixin(A.__$$ReduxProviderProps_GeneratedUiProps_ReduxProviderPropsMixin_$ReduxProviderPropsMixin, A.$ReduxProviderPropsMixin);
     _mixin(A._ReactDartComponentFactoryProxy2_ReactComponentFactoryProxy_JsBackedMapComponentFactoryMixin, A.JsBackedMapComponentFactoryMixin);
     _mixin(A._AssignDNA_Object_BuiltJsonSerializable, A.BuiltJsonSerializable);
     _mixin(A._AssignDNA_Object_BuiltJsonSerializable_UndoableAction, A.UndoableAction);
@@ -148211,209 +147972,209 @@
     _mixin(A._UndoRedoItem_Object_BuiltJsonSerializable, A.BuiltJsonSerializable);
     _mixin(A._VendorFields_Object_BuiltJsonSerializable, A.BuiltJsonSerializable);
     _mixin(A._VendorFields_Object_BuiltJsonSerializable_UnusedFields, A.UnusedFields);
-    _mixin(A.__$$End3PrimeProps_UiProps_End3PrimeProps, A.End3PrimeProps);
-    _mixin(A.__$$End3PrimeProps_UiProps_End3PrimeProps_$End3PrimeProps, A.$End3PrimeProps);
-    _mixin(A.__$$End5PrimeProps_UiProps_End5PrimeProps, A.End5PrimeProps);
-    _mixin(A.__$$End5PrimeProps_UiProps_End5PrimeProps_$End5PrimeProps, A.$End5PrimeProps);
-    _mixin(A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps, A.AxisArrowsMainProps);
-    _mixin(A.__$$AxisArrowsMainProps_UiProps_AxisArrowsMainProps_$AxisArrowsMainProps, A.$AxisArrowsMainProps);
-    _mixin(A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps, A.AxisArrowsSideProps);
-    _mixin(A.__$$AxisArrowsSideProps_UiProps_AxisArrowsSideProps_$AxisArrowsSideProps, A.$AxisArrowsSideProps);
+    _mixin(A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps, A.End3PrimeProps);
+    _mixin(A.__$$End3PrimeProps_GeneratedUiProps_End3PrimeProps_$End3PrimeProps, A.$End3PrimeProps);
+    _mixin(A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps, A.End5PrimeProps);
+    _mixin(A.__$$End5PrimeProps_GeneratedUiProps_End5PrimeProps_$End5PrimeProps, A.$End5PrimeProps);
+    _mixin(A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps, A.AxisArrowsMainProps);
+    _mixin(A.__$$AxisArrowsMainProps_GeneratedUiProps_AxisArrowsMainProps_$AxisArrowsMainProps, A.$AxisArrowsMainProps);
+    _mixin(A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps, A.AxisArrowsSideProps);
+    _mixin(A.__$$AxisArrowsSideProps_GeneratedUiProps_AxisArrowsSideProps_$AxisArrowsSideProps, A.$AxisArrowsSideProps);
     _mixin(A._DesignContextMenuComponent_UiStatefulComponent2_PureComponent, A.PureComponent);
     _mixin(A._DesignContextSubmenuComponent_UiStatefulComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps, A.DesignContextMenuProps);
-    _mixin(A.__$$DesignContextMenuProps_UiProps_DesignContextMenuProps_$DesignContextMenuProps, A.$DesignContextMenuProps);
-    _mixin(A.__$$DesignContextMenuState_UiState_DesignContextMenuState, A.DesignContextMenuState);
-    _mixin(A.__$$DesignContextMenuState_UiState_DesignContextMenuState_$DesignContextMenuState, A.$DesignContextMenuState);
-    _mixin(A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps, A.DesignContextSubmenuProps);
-    _mixin(A.__$$DesignContextSubmenuProps_UiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps, A.$DesignContextSubmenuProps);
-    _mixin(A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState, A.DesignContextSubmenuState);
-    _mixin(A.__$$DesignContextSubmenuState_UiState_DesignContextSubmenuState_$DesignContextSubmenuState, A.$DesignContextSubmenuState);
+    _mixin(A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps, A.DesignContextMenuProps);
+    _mixin(A.__$$DesignContextMenuProps_GeneratedUiProps_DesignContextMenuProps_$DesignContextMenuProps, A.$DesignContextMenuProps);
+    _mixin(A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState, A.DesignContextMenuState);
+    _mixin(A.__$$DesignContextMenuState_GeneratedUiState_DesignContextMenuState_$DesignContextMenuState, A.$DesignContextMenuState);
+    _mixin(A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps, A.DesignContextSubmenuProps);
+    _mixin(A.__$$DesignContextSubmenuProps_GeneratedUiProps_DesignContextSubmenuProps_$DesignContextSubmenuProps, A.$DesignContextSubmenuProps);
+    _mixin(A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState, A.DesignContextSubmenuState);
+    _mixin(A.__$$DesignContextSubmenuState_GeneratedUiState_DesignContextSubmenuState_$DesignContextSubmenuState, A.$DesignContextSubmenuState);
     _mixin(A._DesignDialogFormComponent_UiStatefulComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps, A.DesignDialogFormProps);
-    _mixin(A.__$$DesignDialogFormProps_UiProps_DesignDialogFormProps_$DesignDialogFormProps, A.$DesignDialogFormProps);
-    _mixin(A.__$$DesignDialogFormState_UiState_DesignDialogFormState, A.DesignDialogFormState);
-    _mixin(A.__$$DesignDialogFormState_UiState_DesignDialogFormState_$DesignDialogFormState, A.$DesignDialogFormState);
-    _mixin(A.__$$DesignFooterProps_UiProps_DesignFooterProps, A.DesignFooterProps);
-    _mixin(A.__$$DesignFooterProps_UiProps_DesignFooterProps_$DesignFooterProps, A.$DesignFooterProps);
-    _mixin(A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps, A.DesignLoadingDialogProps);
-    _mixin(A.__$$DesignLoadingDialogProps_UiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps, A.$DesignLoadingDialogProps);
-    _mixin(A.__$$DesignMainProps_UiProps_DesignMainProps, A.DesignMainProps);
-    _mixin(A.__$$DesignMainProps_UiProps_DesignMainProps_$DesignMainProps, A.$DesignMainProps);
+    _mixin(A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps, A.DesignDialogFormProps);
+    _mixin(A.__$$DesignDialogFormProps_GeneratedUiProps_DesignDialogFormProps_$DesignDialogFormProps, A.$DesignDialogFormProps);
+    _mixin(A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState, A.DesignDialogFormState);
+    _mixin(A.__$$DesignDialogFormState_GeneratedUiState_DesignDialogFormState_$DesignDialogFormState, A.$DesignDialogFormState);
+    _mixin(A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps, A.DesignFooterProps);
+    _mixin(A.__$$DesignFooterProps_GeneratedUiProps_DesignFooterProps_$DesignFooterProps, A.$DesignFooterProps);
+    _mixin(A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps, A.DesignLoadingDialogProps);
+    _mixin(A.__$$DesignLoadingDialogProps_GeneratedUiProps_DesignLoadingDialogProps_$DesignLoadingDialogProps, A.$DesignLoadingDialogProps);
+    _mixin(A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps, A.DesignMainProps);
+    _mixin(A.__$$DesignMainProps_GeneratedUiProps_DesignMainProps_$DesignMainProps, A.$DesignMainProps);
     _mixin(A._DesignMainBasePairLinesComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps, A.DesignMainBasePairLinesProps);
-    _mixin(A.__$$DesignMainBasePairLinesProps_UiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps, A.$DesignMainBasePairLinesProps);
+    _mixin(A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps, A.DesignMainBasePairLinesProps);
+    _mixin(A.__$$DesignMainBasePairLinesProps_GeneratedUiProps_DesignMainBasePairLinesProps_$DesignMainBasePairLinesProps, A.$DesignMainBasePairLinesProps);
     _mixin(A._DesignMainBasePairRectangleComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps, A.DesignMainBasePairRectangleProps);
-    _mixin(A.__$$DesignMainBasePairRectangleProps_UiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps, A.$DesignMainBasePairRectangleProps);
+    _mixin(A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps, A.DesignMainBasePairRectangleProps);
+    _mixin(A.__$$DesignMainBasePairRectangleProps_GeneratedUiProps_DesignMainBasePairRectangleProps_$DesignMainBasePairRectangleProps, A.$DesignMainBasePairRectangleProps);
     _mixin(A._DesignMainDNAMismatchesComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps, A.DesignMainDNAMismatchesProps);
-    _mixin(A.__$$DesignMainDNAMismatchesProps_UiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps, A.$DesignMainDNAMismatchesProps);
+    _mixin(A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps, A.DesignMainDNAMismatchesProps);
+    _mixin(A.__$$DesignMainDNAMismatchesProps_GeneratedUiProps_DesignMainDNAMismatchesProps_$DesignMainDNAMismatchesProps, A.$DesignMainDNAMismatchesProps);
     _mixin(A._DesignMainDNASequenceComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps, A.DesignMainDNASequenceProps);
-    _mixin(A.__$$DesignMainDNASequenceProps_UiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps, A.$DesignMainDNASequenceProps);
+    _mixin(A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps, A.DesignMainDNASequenceProps);
+    _mixin(A.__$$DesignMainDNASequenceProps_GeneratedUiProps_DesignMainDNASequenceProps_$DesignMainDNASequenceProps, A.$DesignMainDNASequenceProps);
     _mixin(A._DesignMainDNASequencesComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps, A.DesignMainDNASequencesProps);
-    _mixin(A.__$$DesignMainDNASequencesProps_UiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps, A.$DesignMainDNASequencesProps);
+    _mixin(A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps, A.DesignMainDNASequencesProps);
+    _mixin(A.__$$DesignMainDNASequencesProps_GeneratedUiProps_DesignMainDNASequencesProps_$DesignMainDNASequencesProps, A.$DesignMainDNASequencesProps);
     _mixin(A._DesignMainDomainMovingComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps, A.DesignMainDomainMovingProps);
-    _mixin(A.__$$DesignMainDomainMovingProps_UiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps, A.$DesignMainDomainMovingProps);
+    _mixin(A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps, A.DesignMainDomainMovingProps);
+    _mixin(A.__$$DesignMainDomainMovingProps_GeneratedUiProps_DesignMainDomainMovingProps_$DesignMainDomainMovingProps, A.$DesignMainDomainMovingProps);
     _mixin(A._DesignMainDomainNameMismatchesComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps, A.DesignMainDomainNameMismatchesProps);
-    _mixin(A.__$$DesignMainDomainNameMismatchesProps_UiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps, A.$DesignMainDomainNameMismatchesProps);
+    _mixin(A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps, A.DesignMainDomainNameMismatchesProps);
+    _mixin(A.__$$DesignMainDomainNameMismatchesProps_GeneratedUiProps_DesignMainDomainNameMismatchesProps_$DesignMainDomainNameMismatchesProps, A.$DesignMainDomainNameMismatchesProps);
     _mixin(A._DesignMainDomainsMovingComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps, A.DesignMainDomainsMovingProps);
-    _mixin(A.__$$DesignMainDomainsMovingProps_UiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps, A.$DesignMainDomainsMovingProps);
+    _mixin(A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps, A.DesignMainDomainsMovingProps);
+    _mixin(A.__$$DesignMainDomainsMovingProps_GeneratedUiProps_DesignMainDomainsMovingProps_$DesignMainDomainsMovingProps, A.$DesignMainDomainsMovingProps);
     _mixin(A._DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi, A.ErrorBoundaryApi);
-    _mixin(A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps, A.ErrorBoundaryProps);
-    _mixin(A.__$$DesignMainErrorBoundaryProps_UiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.$ErrorBoundaryProps);
-    _mixin(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState, A.ErrorBoundaryState);
-    _mixin(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState, A.$ErrorBoundaryState);
-    _mixin(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin, A.DesignMainErrorBoundaryStateMixin);
-    _mixin(A.__$$DesignMainErrorBoundaryState_UiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin, A.$DesignMainErrorBoundaryStateMixin);
+    _mixin(A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps, A.ErrorBoundaryProps);
+    _mixin(A.__$$DesignMainErrorBoundaryProps_GeneratedUiProps_ErrorBoundaryProps_$ErrorBoundaryProps, A.$ErrorBoundaryProps);
+    _mixin(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState, A.ErrorBoundaryState);
+    _mixin(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState, A.$ErrorBoundaryState);
+    _mixin(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin, A.DesignMainErrorBoundaryStateMixin);
+    _mixin(A.__$$DesignMainErrorBoundaryState_GeneratedUiState_ErrorBoundaryState_$ErrorBoundaryState_DesignMainErrorBoundaryStateMixin_$DesignMainErrorBoundaryStateMixin, A.$DesignMainErrorBoundaryStateMixin);
     _mixin(A._DesignMainHelicesComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps, A.DesignMainHelicesProps);
-    _mixin(A.__$$DesignMainHelicesProps_UiProps_DesignMainHelicesProps_$DesignMainHelicesProps, A.$DesignMainHelicesProps);
+    _mixin(A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps, A.DesignMainHelicesProps);
+    _mixin(A.__$$DesignMainHelicesProps_GeneratedUiProps_DesignMainHelicesProps_$DesignMainHelicesProps, A.$DesignMainHelicesProps);
     _mixin(A._DesignMainHelixComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps, A.DesignMainHelixProps);
-    _mixin(A.__$$DesignMainHelixProps_UiProps_DesignMainHelixProps_$DesignMainHelixProps, A.$DesignMainHelixProps);
+    _mixin(A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps, A.DesignMainHelixProps);
+    _mixin(A.__$$DesignMainHelixProps_GeneratedUiProps_DesignMainHelixProps_$DesignMainHelixProps, A.$DesignMainHelixProps);
     _mixin(A._DesignMainLoopoutExtensionLengthComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps, A.DesignMainLoopoutExtensionLengthProps);
-    _mixin(A.__$$DesignMainLoopoutExtensionLengthProps_UiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps, A.$DesignMainLoopoutExtensionLengthProps);
+    _mixin(A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps, A.DesignMainLoopoutExtensionLengthProps);
+    _mixin(A.__$$DesignMainLoopoutExtensionLengthProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthProps_$DesignMainLoopoutExtensionLengthProps, A.$DesignMainLoopoutExtensionLengthProps);
     _mixin(A._DesignMainLoopoutExtensionLengthsComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps, A.DesignMainLoopoutExtensionLengthsProps);
-    _mixin(A.__$$DesignMainLoopoutExtensionLengthsProps_UiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps, A.$DesignMainLoopoutExtensionLengthsProps);
+    _mixin(A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps, A.DesignMainLoopoutExtensionLengthsProps);
+    _mixin(A.__$$DesignMainLoopoutExtensionLengthsProps_GeneratedUiProps_DesignMainLoopoutExtensionLengthsProps_$DesignMainLoopoutExtensionLengthsProps, A.$DesignMainLoopoutExtensionLengthsProps);
     _mixin(A._DesignMainPotentialVerticalCrossoverComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps, A.DesignMainPotentialVerticalCrossoverProps);
-    _mixin(A.__$$DesignMainPotentialVerticalCrossoverProps_UiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps, A.$DesignMainPotentialVerticalCrossoverProps);
-    _mixin(A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps, A.DesignMainPotentialVerticalCrossoversProps);
-    _mixin(A.__$$DesignMainPotentialVerticalCrossoversProps_UiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps, A.$DesignMainPotentialVerticalCrossoversProps);
+    _mixin(A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps, A.DesignMainPotentialVerticalCrossoverProps);
+    _mixin(A.__$$DesignMainPotentialVerticalCrossoverProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoverProps_$DesignMainPotentialVerticalCrossoverProps, A.$DesignMainPotentialVerticalCrossoverProps);
+    _mixin(A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps, A.DesignMainPotentialVerticalCrossoversProps);
+    _mixin(A.__$$DesignMainPotentialVerticalCrossoversProps_GeneratedUiProps_DesignMainPotentialVerticalCrossoversProps_$DesignMainPotentialVerticalCrossoversProps, A.$DesignMainPotentialVerticalCrossoversProps);
     _mixin(A._DesignMainSliceBarComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps, A.DesignMainSliceBarProps);
-    _mixin(A.__$$DesignMainSliceBarProps_UiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps, A.$DesignMainSliceBarProps);
+    _mixin(A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps, A.DesignMainSliceBarProps);
+    _mixin(A.__$$DesignMainSliceBarProps_GeneratedUiProps_DesignMainSliceBarProps_$DesignMainSliceBarProps, A.$DesignMainSliceBarProps);
     _mixin(A._DesignMainStrandComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps, A.DesignMainStrandProps);
-    _mixin(A.__$$DesignMainStrandProps_UiProps_DesignMainStrandProps_$DesignMainStrandProps, A.$DesignMainStrandProps);
+    _mixin(A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps, A.DesignMainStrandProps);
+    _mixin(A.__$$DesignMainStrandProps_GeneratedUiProps_DesignMainStrandProps_$DesignMainStrandProps, A.$DesignMainStrandProps);
     _mixin(A._DesignMainStrandAndDomainTextsComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps, A.DesignMainStrandAndDomainTextsProps);
-    _mixin(A.__$$DesignMainStrandAndDomainTextsProps_UiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps, A.$DesignMainStrandAndDomainTextsProps);
+    _mixin(A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps, A.DesignMainStrandAndDomainTextsProps);
+    _mixin(A.__$$DesignMainStrandAndDomainTextsProps_GeneratedUiProps_DesignMainStrandAndDomainTextsProps_$DesignMainStrandAndDomainTextsProps, A.$DesignMainStrandAndDomainTextsProps);
     _mixin(A._DesignMainStrandCreatingComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps, A.DesignMainStrandCreatingProps);
-    _mixin(A.__$$DesignMainStrandCreatingProps_UiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps, A.$DesignMainStrandCreatingProps);
+    _mixin(A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps, A.DesignMainStrandCreatingProps);
+    _mixin(A.__$$DesignMainStrandCreatingProps_GeneratedUiProps_DesignMainStrandCreatingProps_$DesignMainStrandCreatingProps, A.$DesignMainStrandCreatingProps);
     _mixin(A._DesignMainStrandCrossoverComponent_UiStatefulComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps, A.DesignMainStrandCrossoverProps);
-    _mixin(A.__$$DesignMainStrandCrossoverProps_UiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps, A.$DesignMainStrandCrossoverProps);
-    _mixin(A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState, A.DesignMainStrandCrossoverState);
-    _mixin(A.__$$DesignMainStrandCrossoverState_UiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState, A.$DesignMainStrandCrossoverState);
+    _mixin(A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps, A.DesignMainStrandCrossoverProps);
+    _mixin(A.__$$DesignMainStrandCrossoverProps_GeneratedUiProps_DesignMainStrandCrossoverProps_$DesignMainStrandCrossoverProps, A.$DesignMainStrandCrossoverProps);
+    _mixin(A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState, A.DesignMainStrandCrossoverState);
+    _mixin(A.__$$DesignMainStrandCrossoverState_GeneratedUiState_DesignMainStrandCrossoverState_$DesignMainStrandCrossoverState, A.$DesignMainStrandCrossoverState);
     _mixin(A._DesignMainStrandDeletionComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin, A.DesignMainStrandDeletionPropsMixin);
-    _mixin(A.__$$DesignMainStrandDeletionProps_UiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin, A.$DesignMainStrandDeletionPropsMixin);
+    _mixin(A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin, A.DesignMainStrandDeletionPropsMixin);
+    _mixin(A.__$$DesignMainStrandDeletionProps_GeneratedUiProps_DesignMainStrandDeletionPropsMixin_$DesignMainStrandDeletionPropsMixin, A.$DesignMainStrandDeletionPropsMixin);
     _mixin(A._DesignMainDNAEndComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin, A.DesignMainDNAEndPropsMixin);
-    _mixin(A.__$$DesignMainDNAEndProps_UiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin, A.$DesignMainDNAEndPropsMixin);
-    _mixin(A.__$$EndMovingProps_UiProps_EndMovingProps, A.EndMovingProps);
-    _mixin(A.__$$EndMovingProps_UiProps_EndMovingProps_$EndMovingProps, A.$EndMovingProps);
-    _mixin(A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps, A.ExtensionEndMovingProps);
-    _mixin(A.__$$ExtensionEndMovingProps_UiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps, A.$ExtensionEndMovingProps);
+    _mixin(A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin, A.DesignMainDNAEndPropsMixin);
+    _mixin(A.__$$DesignMainDNAEndProps_GeneratedUiProps_DesignMainDNAEndPropsMixin_$DesignMainDNAEndPropsMixin, A.$DesignMainDNAEndPropsMixin);
+    _mixin(A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps, A.EndMovingProps);
+    _mixin(A.__$$EndMovingProps_GeneratedUiProps_EndMovingProps_$EndMovingProps, A.$EndMovingProps);
+    _mixin(A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps, A.ExtensionEndMovingProps);
+    _mixin(A.__$$ExtensionEndMovingProps_GeneratedUiProps_ExtensionEndMovingProps_$ExtensionEndMovingProps, A.$ExtensionEndMovingProps);
     _mixin(A._DesignMainDomainComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps, A.DesignMainDomainProps);
-    _mixin(A.__$$DesignMainDomainProps_UiProps_DesignMainDomainProps_$DesignMainDomainProps, A.$DesignMainDomainProps);
+    _mixin(A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps, A.DesignMainDomainProps);
+    _mixin(A.__$$DesignMainDomainProps_GeneratedUiProps_DesignMainDomainProps_$DesignMainDomainProps, A.$DesignMainDomainProps);
     _mixin(A._DesignMainStrandDomainTextComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps, A.DesignMainStrandDomainTextProps);
-    _mixin(A.__$$DesignMainStrandDomainTextProps_UiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps, A.$DesignMainStrandDomainTextProps);
+    _mixin(A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps, A.DesignMainStrandDomainTextProps);
+    _mixin(A.__$$DesignMainStrandDomainTextProps_GeneratedUiProps_DesignMainStrandDomainTextProps_$DesignMainStrandDomainTextProps, A.$DesignMainStrandDomainTextProps);
     _mixin(A._DesignMainExtensionComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps, A.DesignMainExtensionProps);
-    _mixin(A.__$$DesignMainExtensionProps_UiProps_DesignMainExtensionProps_$DesignMainExtensionProps, A.$DesignMainExtensionProps);
+    _mixin(A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps, A.DesignMainExtensionProps);
+    _mixin(A.__$$DesignMainExtensionProps_GeneratedUiProps_DesignMainExtensionProps_$DesignMainExtensionProps, A.$DesignMainExtensionProps);
     _mixin(A._DesignMainStrandExtensionTextComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps, A.DesignMainStrandExtensionTextProps);
-    _mixin(A.__$$DesignMainStrandExtensionTextProps_UiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps, A.$DesignMainStrandExtensionTextProps);
+    _mixin(A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps, A.DesignMainStrandExtensionTextProps);
+    _mixin(A.__$$DesignMainStrandExtensionTextProps_GeneratedUiProps_DesignMainStrandExtensionTextProps_$DesignMainStrandExtensionTextProps, A.$DesignMainStrandExtensionTextProps);
     _mixin(A._DesignMainStrandInsertionComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps, A.DesignMainStrandInsertionProps);
-    _mixin(A.__$$DesignMainStrandInsertionProps_UiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps, A.$DesignMainStrandInsertionProps);
+    _mixin(A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps, A.DesignMainStrandInsertionProps);
+    _mixin(A.__$$DesignMainStrandInsertionProps_GeneratedUiProps_DesignMainStrandInsertionProps_$DesignMainStrandInsertionProps, A.$DesignMainStrandInsertionProps);
     _mixin(A._DesignMainLoopoutComponent_UiStatefulComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps, A.DesignMainLoopoutProps);
-    _mixin(A.__$$DesignMainLoopoutProps_UiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps, A.$DesignMainLoopoutProps);
-    _mixin(A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState, A.DesignMainLoopoutState);
-    _mixin(A.__$$DesignMainLoopoutState_UiState_DesignMainLoopoutState_$DesignMainLoopoutState, A.$DesignMainLoopoutState);
+    _mixin(A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps, A.DesignMainLoopoutProps);
+    _mixin(A.__$$DesignMainLoopoutProps_GeneratedUiProps_DesignMainLoopoutProps_$DesignMainLoopoutProps, A.$DesignMainLoopoutProps);
+    _mixin(A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState, A.DesignMainLoopoutState);
+    _mixin(A.__$$DesignMainLoopoutState_GeneratedUiState_DesignMainLoopoutState_$DesignMainLoopoutState, A.$DesignMainLoopoutState);
     _mixin(A._DesignMainStrandLoopoutTextComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps, A.DesignMainStrandLoopoutTextProps);
-    _mixin(A.__$$DesignMainStrandLoopoutTextProps_UiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps, A.$DesignMainStrandLoopoutTextProps);
-    _mixin(A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps, A.DesignMainStrandModificationProps);
-    _mixin(A.__$$DesignMainStrandModificationProps_UiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps, A.$DesignMainStrandModificationProps);
+    _mixin(A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps, A.DesignMainStrandLoopoutTextProps);
+    _mixin(A.__$$DesignMainStrandLoopoutTextProps_GeneratedUiProps_DesignMainStrandLoopoutTextProps_$DesignMainStrandLoopoutTextProps, A.$DesignMainStrandLoopoutTextProps);
+    _mixin(A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps, A.DesignMainStrandModificationProps);
+    _mixin(A.__$$DesignMainStrandModificationProps_GeneratedUiProps_DesignMainStrandModificationProps_$DesignMainStrandModificationProps, A.$DesignMainStrandModificationProps);
     _mixin(A._DesignMainStrandModificationsComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps, A.DesignMainStrandModificationsProps);
-    _mixin(A.__$$DesignMainStrandModificationsProps_UiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps, A.$DesignMainStrandModificationsProps);
+    _mixin(A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps, A.DesignMainStrandModificationsProps);
+    _mixin(A.__$$DesignMainStrandModificationsProps_GeneratedUiProps_DesignMainStrandModificationsProps_$DesignMainStrandModificationsProps, A.$DesignMainStrandModificationsProps);
     _mixin(A._DesignMainStrandMovingComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps, A.DesignMainStrandMovingProps);
-    _mixin(A.__$$DesignMainStrandMovingProps_UiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps, A.$DesignMainStrandMovingProps);
+    _mixin(A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps, A.DesignMainStrandMovingProps);
+    _mixin(A.__$$DesignMainStrandMovingProps_GeneratedUiProps_DesignMainStrandMovingProps_$DesignMainStrandMovingProps, A.$DesignMainStrandMovingProps);
     _mixin(A._DesignMainStrandPathsComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps, A.DesignMainStrandPathsProps);
-    _mixin(A.__$$DesignMainStrandPathsProps_UiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps, A.$DesignMainStrandPathsProps);
+    _mixin(A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps, A.DesignMainStrandPathsProps);
+    _mixin(A.__$$DesignMainStrandPathsProps_GeneratedUiProps_DesignMainStrandPathsProps_$DesignMainStrandPathsProps, A.$DesignMainStrandPathsProps);
     _mixin(A._DesignMainStrandsComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps, A.DesignMainStrandsProps);
-    _mixin(A.__$$DesignMainStrandsProps_UiProps_DesignMainStrandsProps_$DesignMainStrandsProps, A.$DesignMainStrandsProps);
-    _mixin(A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps, A.DesignMainStrandsMovingProps);
-    _mixin(A.__$$DesignMainStrandsMovingProps_UiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps, A.$DesignMainStrandsMovingProps);
+    _mixin(A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps, A.DesignMainStrandsProps);
+    _mixin(A.__$$DesignMainStrandsProps_GeneratedUiProps_DesignMainStrandsProps_$DesignMainStrandsProps, A.$DesignMainStrandsProps);
+    _mixin(A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps, A.DesignMainStrandsMovingProps);
+    _mixin(A.__$$DesignMainStrandsMovingProps_GeneratedUiProps_DesignMainStrandsMovingProps_$DesignMainStrandsMovingProps, A.$DesignMainStrandsMovingProps);
     _mixin(A._DesignMainUnpairedInsertionDeletionsComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps, A.DesignMainUnpairedInsertionDeletionsProps);
-    _mixin(A.__$$DesignMainUnpairedInsertionDeletionsProps_UiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps, A.$DesignMainUnpairedInsertionDeletionsProps);
-    _mixin(A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps, A.DesignMainWarningStarProps);
-    _mixin(A.__$$DesignMainWarningStarProps_UiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps, A.$DesignMainWarningStarProps);
+    _mixin(A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps, A.DesignMainUnpairedInsertionDeletionsProps);
+    _mixin(A.__$$DesignMainUnpairedInsertionDeletionsProps_GeneratedUiProps_DesignMainUnpairedInsertionDeletionsProps_$DesignMainUnpairedInsertionDeletionsProps, A.$DesignMainUnpairedInsertionDeletionsProps);
+    _mixin(A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps, A.DesignMainWarningStarProps);
+    _mixin(A.__$$DesignMainWarningStarProps_GeneratedUiProps_DesignMainWarningStarProps_$DesignMainWarningStarProps, A.$DesignMainWarningStarProps);
     _mixin(A._DesignSideComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignSideProps_UiProps_DesignSideProps, A.DesignSideProps);
-    _mixin(A.__$$DesignSideProps_UiProps_DesignSideProps_$DesignSideProps, A.$DesignSideProps);
+    _mixin(A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps, A.DesignSideProps);
+    _mixin(A.__$$DesignSideProps_GeneratedUiProps_DesignSideProps_$DesignSideProps, A.$DesignSideProps);
     _mixin(A._DesignSideHelixComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps, A.DesignSideHelixProps);
-    _mixin(A.__$$DesignSideHelixProps_UiProps_DesignSideHelixProps_$DesignSideHelixProps, A.$DesignSideHelixProps);
-    _mixin(A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps, A.DesignSidePotentialHelixProps);
-    _mixin(A.__$$DesignSidePotentialHelixProps_UiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps, A.$DesignSidePotentialHelixProps);
+    _mixin(A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps, A.DesignSideHelixProps);
+    _mixin(A.__$$DesignSideHelixProps_GeneratedUiProps_DesignSideHelixProps_$DesignSideHelixProps, A.$DesignSideHelixProps);
+    _mixin(A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps, A.DesignSidePotentialHelixProps);
+    _mixin(A.__$$DesignSidePotentialHelixProps_GeneratedUiProps_DesignSidePotentialHelixProps_$DesignSidePotentialHelixProps, A.$DesignSidePotentialHelixProps);
     _mixin(A._DesignSideRotationComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps, A.DesignSideRotationProps);
-    _mixin(A.__$$DesignSideRotationProps_UiProps_DesignSideRotationProps_$DesignSideRotationProps, A.$DesignSideRotationProps);
-    _mixin(A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps, A.DesignSideRotationArrowProps);
-    _mixin(A.__$$DesignSideRotationArrowProps_UiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps, A.$DesignSideRotationArrowProps);
+    _mixin(A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps, A.DesignSideRotationProps);
+    _mixin(A.__$$DesignSideRotationProps_GeneratedUiProps_DesignSideRotationProps_$DesignSideRotationProps, A.$DesignSideRotationProps);
+    _mixin(A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps, A.DesignSideRotationArrowProps);
+    _mixin(A.__$$DesignSideRotationArrowProps_GeneratedUiProps_DesignSideRotationArrowProps_$DesignSideRotationArrowProps, A.$DesignSideRotationArrowProps);
     _mixinHard(A._EditAndSelectModesComponent_UiComponent2_RedrawCounterMixin, A.RedrawCounterMixin);
-    _mixin(A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps, A.EditAndSelectModesProps);
-    _mixin(A.__$$EditAndSelectModesProps_UiProps_EditAndSelectModesProps_$EditAndSelectModesProps, A.$EditAndSelectModesProps);
+    _mixin(A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps, A.EditAndSelectModesProps);
+    _mixin(A.__$$EditAndSelectModesProps_GeneratedUiProps_EditAndSelectModesProps_$EditAndSelectModesProps, A.$EditAndSelectModesProps);
     _mixinHard(A._EditModeComponent_UiComponent2_RedrawCounterMixin, A.RedrawCounterMixin);
-    _mixin(A.__$$EditModeProps_UiProps_EditModeProps, A.EditModeProps);
-    _mixin(A.__$$EditModeProps_UiProps_EditModeProps_$EditModeProps, A.$EditModeProps);
+    _mixin(A.__$$EditModeProps_GeneratedUiProps_EditModeProps, A.EditModeProps);
+    _mixin(A.__$$EditModeProps_GeneratedUiProps_EditModeProps_$EditModeProps, A.$EditModeProps);
     _mixin(A._HelixGroupMovingComponent_UiComponent2_PureComponent, A.PureComponent);
-    _mixin(A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps, A.HelixGroupMovingProps);
-    _mixin(A.__$$HelixGroupMovingProps_UiProps_HelixGroupMovingProps_$HelixGroupMovingProps, A.$HelixGroupMovingProps);
-    _mixin(A.__$$MenuProps_UiProps_MenuProps, A.MenuProps);
-    _mixin(A.__$$MenuProps_UiProps_MenuProps_$MenuProps, A.$MenuProps);
-    _mixin(A.__$$MenuBooleanProps_UiProps_MenuBooleanProps, A.MenuBooleanProps);
-    _mixin(A.__$$MenuBooleanProps_UiProps_MenuBooleanProps_$MenuBooleanProps, A.$MenuBooleanProps);
-    _mixin(A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps, A.MenuDropdownItemProps);
-    _mixin(A.__$$MenuDropdownItemProps_UiProps_MenuDropdownItemProps_$MenuDropdownItemProps, A.$MenuDropdownItemProps);
-    _mixin(A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps, A.MenuDropdownRightProps);
-    _mixin(A.__$$MenuDropdownRightProps_UiProps_MenuDropdownRightProps_$MenuDropdownRightProps, A.$MenuDropdownRightProps);
-    _mixin(A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState, A.MenuDropdownRightState);
-    _mixin(A.__$$MenuDropdownRightState_UiState_MenuDropdownRightState_$MenuDropdownRightState, A.$MenuDropdownRightState);
-    _mixin(A.__$$MenuFormFileProps_UiProps_MenuFormFileProps, A.MenuFormFileProps);
-    _mixin(A.__$$MenuFormFileProps_UiProps_MenuFormFileProps_$MenuFormFileProps, A.$MenuFormFileProps);
-    _mixin(A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin, A.MenuNumberPropsMixin);
-    _mixin(A.__$$MenuNumberProps_UiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin, A.$MenuNumberPropsMixin);
-    _mixin(A.__$$SideMenuProps_UiProps_SideMenuProps, A.SideMenuProps);
-    _mixin(A.__$$SideMenuProps_UiProps_SideMenuProps_$SideMenuProps, A.$SideMenuProps);
-    _mixin(A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps, A.PotentialCrossoverViewProps);
-    _mixin(A.__$$PotentialCrossoverViewProps_UiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps, A.$PotentialCrossoverViewProps);
-    _mixin(A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps, A.PotentialExtensionsViewProps);
-    _mixin(A.__$$PotentialExtensionsViewProps_UiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps, A.$PotentialExtensionsViewProps);
+    _mixin(A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps, A.HelixGroupMovingProps);
+    _mixin(A.__$$HelixGroupMovingProps_GeneratedUiProps_HelixGroupMovingProps_$HelixGroupMovingProps, A.$HelixGroupMovingProps);
+    _mixin(A.__$$MenuProps_GeneratedUiProps_MenuProps, A.MenuProps);
+    _mixin(A.__$$MenuProps_GeneratedUiProps_MenuProps_$MenuProps, A.$MenuProps);
+    _mixin(A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps, A.MenuBooleanProps);
+    _mixin(A.__$$MenuBooleanProps_GeneratedUiProps_MenuBooleanProps_$MenuBooleanProps, A.$MenuBooleanProps);
+    _mixin(A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps, A.MenuDropdownItemProps);
+    _mixin(A.__$$MenuDropdownItemProps_GeneratedUiProps_MenuDropdownItemProps_$MenuDropdownItemProps, A.$MenuDropdownItemProps);
+    _mixin(A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps, A.MenuDropdownRightProps);
+    _mixin(A.__$$MenuDropdownRightProps_GeneratedUiProps_MenuDropdownRightProps_$MenuDropdownRightProps, A.$MenuDropdownRightProps);
+    _mixin(A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState, A.MenuDropdownRightState);
+    _mixin(A.__$$MenuDropdownRightState_GeneratedUiState_MenuDropdownRightState_$MenuDropdownRightState, A.$MenuDropdownRightState);
+    _mixin(A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps, A.MenuFormFileProps);
+    _mixin(A.__$$MenuFormFileProps_GeneratedUiProps_MenuFormFileProps_$MenuFormFileProps, A.$MenuFormFileProps);
+    _mixin(A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin, A.MenuNumberPropsMixin);
+    _mixin(A.__$$MenuNumberProps_GeneratedUiProps_MenuNumberPropsMixin_$MenuNumberPropsMixin, A.$MenuNumberPropsMixin);
+    _mixin(A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps, A.SideMenuProps);
+    _mixin(A.__$$SideMenuProps_GeneratedUiProps_SideMenuProps_$SideMenuProps, A.$SideMenuProps);
+    _mixin(A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps, A.PotentialCrossoverViewProps);
+    _mixin(A.__$$PotentialCrossoverViewProps_GeneratedUiProps_PotentialCrossoverViewProps_$PotentialCrossoverViewProps, A.$PotentialCrossoverViewProps);
+    _mixin(A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps, A.PotentialExtensionsViewProps);
+    _mixin(A.__$$PotentialExtensionsViewProps_GeneratedUiProps_PotentialExtensionsViewProps_$PotentialExtensionsViewProps, A.$PotentialExtensionsViewProps);
     _mixinHard(A._SelectModeComponent_UiComponent2_RedrawCounterMixin, A.RedrawCounterMixin);
-    _mixin(A.__$$SelectModeProps_UiProps_SelectModePropsMixin, A.SelectModePropsMixin);
-    _mixin(A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin, A.$SelectModePropsMixin);
-    _mixin(A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin, A.ConnectPropsMixin);
-    _mixin(A.__$$SelectModeProps_UiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin, A.$ConnectPropsMixin);
-    _mixin(A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps, A.SelectionBoxViewProps);
-    _mixin(A.__$$SelectionBoxViewProps_UiProps_SelectionBoxViewProps_$SelectionBoxViewProps, A.$SelectionBoxViewProps);
-    _mixin(A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps, A.SelectionRopeViewProps);
-    _mixin(A.__$$SelectionRopeViewProps_UiProps_SelectionRopeViewProps_$SelectionRopeViewProps, A.$SelectionRopeViewProps);
-    _mixin(A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps, A.StrandOrSubstrandColorPickerProps);
-    _mixin(A.__$$StrandOrSubstrandColorPickerProps_UiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps, A.$StrandOrSubstrandColorPickerProps);
-    _mixin(A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState, A.StrandOrSubstrandColorPickerState);
-    _mixin(A.__$$StrandOrSubstrandColorPickerState_UiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState, A.$StrandOrSubstrandColorPickerState);
+    _mixin(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin, A.SelectModePropsMixin);
+    _mixin(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin, A.$SelectModePropsMixin);
+    _mixin(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin, A.ConnectPropsMixin);
+    _mixin(A.__$$SelectModeProps_GeneratedUiProps_SelectModePropsMixin_$SelectModePropsMixin_ConnectPropsMixin_$ConnectPropsMixin, A.$ConnectPropsMixin);
+    _mixin(A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps, A.SelectionBoxViewProps);
+    _mixin(A.__$$SelectionBoxViewProps_GeneratedUiProps_SelectionBoxViewProps_$SelectionBoxViewProps, A.$SelectionBoxViewProps);
+    _mixin(A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps, A.SelectionRopeViewProps);
+    _mixin(A.__$$SelectionRopeViewProps_GeneratedUiProps_SelectionRopeViewProps_$SelectionRopeViewProps, A.$SelectionRopeViewProps);
+    _mixin(A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps, A.StrandOrSubstrandColorPickerProps);
+    _mixin(A.__$$StrandOrSubstrandColorPickerProps_GeneratedUiProps_StrandOrSubstrandColorPickerProps_$StrandOrSubstrandColorPickerProps, A.$StrandOrSubstrandColorPickerProps);
+    _mixin(A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState, A.StrandOrSubstrandColorPickerState);
+    _mixin(A.__$$StrandOrSubstrandColorPickerState_GeneratedUiState_StrandOrSubstrandColorPickerState_$StrandOrSubstrandColorPickerState, A.$StrandOrSubstrandColorPickerState);
     _mixin(A._XmlParserException_XmlException_XmlFormatException, A.XmlFormatException);
     _mixin(A._XmlTagException_XmlException_XmlFormatException, A.XmlFormatException);
     _mixin(A._XmlAttribute_XmlNode_XmlHasName, A.XmlHasName);
@@ -148464,7 +148225,7 @@
       "8;": types => o => o instanceof A._Record_8 && A.pairwiseIsTest(types, o.__js_helper$_values)
     }
   };
-  A._Universe_addRules(init.typeUniverse, JSON.parse('{"PlainJavaScriptObject":"LegacyJavaScriptObject","UnknownJavaScriptObject":"LegacyJavaScriptObject","JavaScriptFunction":"LegacyJavaScriptObject","_ReduxDevToolsExtensionConnection":"LegacyJavaScriptObject","JsReactRedux":"LegacyJavaScriptObject","JsReactReduxStore":"LegacyJavaScriptObject","JsConnectOptions":"LegacyJavaScriptObject","_JsPropertyDescriptor":"LegacyJavaScriptObject","_JsError":"LegacyJavaScriptObject","JsMap":"LegacyJavaScriptObject","_Object":"LegacyJavaScriptObject","_Reflect":"LegacyJavaScriptObject","ReactClass":"LegacyJavaScriptObject","ReactElement":"LegacyJavaScriptObject","ReactComponent":"LegacyJavaScriptObject","ReactErrorInfo":"LegacyJavaScriptObject","React":"LegacyJavaScriptObject","JsRef":"LegacyJavaScriptObject","ReactDomServer":"LegacyJavaScriptObject","PropTypes":"LegacyJavaScriptObject","ReactClassConfig":"LegacyJavaScriptObject","ReactPortal":"LegacyJavaScriptObject","ReactContext":"LegacyJavaScriptObject","InteropProps":"LegacyJavaScriptObject","JsPropertyDescriptor":"LegacyJavaScriptObject","Promise":"LegacyJavaScriptObject","ReactDOM":"LegacyJavaScriptObject","InteropContextValue":"LegacyJavaScriptObject","ReactDartInteropStatics":"LegacyJavaScriptObject","JsComponentConfig":"LegacyJavaScriptObject","JsComponentConfig2":"LegacyJavaScriptObject","SyntheticFormEvent":"LegacyJavaScriptObject","SyntheticMouseEvent":"LegacyJavaScriptObject","SyntheticPointerEvent":"LegacyJavaScriptObject","SyntheticEvent":"LegacyJavaScriptObject","SyntheticClipboardEvent":"LegacyJavaScriptObject","SyntheticKeyboardEvent":"LegacyJavaScriptObject","SyntheticCompositionEvent":"LegacyJavaScriptObject","SyntheticFocusEvent":"LegacyJavaScriptObject","NonNativeDataTransfer":"LegacyJavaScriptObject","SyntheticTouchEvent":"LegacyJavaScriptObject","SyntheticTransitionEvent":"LegacyJavaScriptObject","SyntheticAnimationEvent":"LegacyJavaScriptObject","SyntheticUIEvent":"LegacyJavaScriptObject","SyntheticWheelEvent":"LegacyJavaScriptObject","Pan":"LegacyJavaScriptObject","ReactBootstrap":"LegacyJavaScriptObject","ReactColor":"LegacyJavaScriptObject","JSColor":"LegacyJavaScriptObject","KeyframeEffect":"JavaScriptObject","KeyframeEffectReadOnly":"JavaScriptObject","AnimationEffectReadOnly":"JavaScriptObject","AbortPaymentEvent":"Event","ExtendableEvent":"Event","AnalyserNode":"AudioNode","AudioBufferSourceNode":"AudioScheduledSourceNode","AudioContext":"BaseAudioContext","AnimateElement":"SvgElement","AnimationElement":"SvgElement","ClipPathElement":"GraphicsElement","TSpanElement":"TextPositioningElement","EllipseElement":"GeometryElement","AbsoluteOrientationSensor":"EventTarget","OrientationSensor":"EventTarget","Sensor":"EventTarget","OpenDBRequest":"Request0","_ResourceProgressEvent":"ProgressEvent","BRElement":"HtmlElement","ShadowRoot":"Node","DocumentFragment":"Node","XmlDocument0":"Document","WheelEvent":"MouseEvent","VttCue":"TextTrackCue","CompositionEvent":"UIEvent","DedicatedWorkerGlobalScope":"WorkerGlobalScope","MathMLElement":"Element","HttpRequestUpload":"HttpRequestEventTarget","HtmlFormControlsCollection":"HtmlCollection","CssCharsetRule":"CssRule","CssMatrixComponent":"CssTransformComponent","CssurlImageValue":"CssStyleValue","CssImageValue":"CssStyleValue","CssResourceValue":"CssStyleValue","CDataSection":"CharacterData","Text":"CharacterData","AudioElement":"MediaElement","NativeArrayBuffer":"NativeByteBuffer","JSBool":{"bool":[],"TrustedGetRuntimeType":[]},"JSNull":{"Null":[],"TrustedGetRuntimeType":[]},"JavaScriptObject":{"JSObject":[]},"LegacyJavaScriptObject":{"JSObject":[],"JsConnectOptions":[],"JsMap":[],"JsRef":[],"ReactClass":[],"ReactElement":[],"ReactComponent":[],"ReactContext":[],"ReactErrorInfo":[],"SyntheticFormEvent":[],"SyntheticMouseEvent":[],"SyntheticPointerEvent":[],"JSColor":[]},"JSArray":{"List":["1"],"EfficientLengthIterable":["1"],"JSObject":[],"Iterable":["1"]},"JSArraySafeToStringHook":{"SafeToStringHook":[]},"JSUnmodifiableArray":{"JSArray":["1"],"List":["1"],"EfficientLengthIterable":["1"],"JSObject":[],"Iterable":["1"]},"ArrayIterator":{"Iterator":["1"]},"JSNumber":{"double":[],"num":[],"Comparable":["num"]},"JSInt":{"double":[],"int":[],"num":[],"Comparable":["num"],"TrustedGetRuntimeType":[]},"JSNumNotInt":{"double":[],"num":[],"Comparable":["num"],"TrustedGetRuntimeType":[]},"JSString":{"String":[],"Comparable":["String"],"Pattern":[],"TrustedGetRuntimeType":[]},"_CastIterableBase":{"Iterable":["2"]},"CastIterator":{"Iterator":["2"]},"CastIterable":{"_CastIterableBase":["1","2"],"Iterable":["2"],"Iterable.E":"2"},"_EfficientLengthCastIterable":{"CastIterable":["1","2"],"_CastIterableBase":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2"},"_CastListBase":{"ListBase":["2"],"List":["2"],"_CastIterableBase":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"]},"CastList":{"_CastListBase":["1","2"],"ListBase":["2"],"List":["2"],"_CastIterableBase":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"ListBase.E":"2","Iterable.E":"2"},"CastMap":{"MapBase":["3","4"],"Map":["3","4"],"MapBase.K":"3","MapBase.V":"4"},"LateError":{"Error":[]},"CodeUnits":{"ListBase":["int"],"UnmodifiableListMixin":["int"],"List":["int"],"EfficientLengthIterable":["int"],"Iterable":["int"],"ListBase.E":"int","UnmodifiableListMixin.E":"int"},"EfficientLengthIterable":{"Iterable":["1"]},"ListIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"]},"SubListIterable":{"ListIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1","ListIterable.E":"1"},"ListIterator":{"Iterator":["1"]},"MappedIterable":{"Iterable":["2"],"Iterable.E":"2"},"EfficientLengthMappedIterable":{"MappedIterable":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2"},"MappedIterator":{"Iterator":["2"]},"MappedListIterable":{"ListIterable":["2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2","ListIterable.E":"2"},"WhereIterable":{"Iterable":["1"],"Iterable.E":"1"},"WhereIterator":{"Iterator":["1"]},"ExpandIterable":{"Iterable":["2"],"Iterable.E":"2"},"ExpandIterator":{"Iterator":["2"]},"TakeIterable":{"Iterable":["1"],"Iterable.E":"1"},"EfficientLengthTakeIterable":{"TakeIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"TakeIterator":{"Iterator":["1"]},"TakeWhileIterable":{"Iterable":["1"],"Iterable.E":"1"},"TakeWhileIterator":{"Iterator":["1"]},"SkipIterable":{"Iterable":["1"],"Iterable.E":"1"},"EfficientLengthSkipIterable":{"SkipIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"SkipIterator":{"Iterator":["1"]},"SkipWhileIterable":{"Iterable":["1"],"Iterable.E":"1"},"SkipWhileIterator":{"Iterator":["1"]},"EmptyIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"EmptyIterator":{"Iterator":["1"]},"WhereTypeIterable":{"Iterable":["1"],"Iterable.E":"1"},"WhereTypeIterator":{"Iterator":["1"]},"UnmodifiableListBase":{"ListBase":["1"],"UnmodifiableListMixin":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"ReversedListIterable":{"ListIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1","ListIterable.E":"1"},"Symbol":{"Symbol0":[]},"_Record_2":{"_Record2":[],"_Record":[]},"_Record_3":{"_Record3":[],"_Record":[]},"_Record_4":{"_RecordN":[],"_Record":[]},"_Record_5":{"_RecordN":[],"_Record":[]},"_Record_8":{"_RecordN":[],"_Record":[]},"ConstantMapView":{"UnmodifiableMapView":["1","2"],"_UnmodifiableMapView_MapView__UnmodifiableMapMixin":["1","2"],"MapView":["1","2"],"_UnmodifiableMapMixin":["1","2"],"Map":["1","2"]},"ConstantMap":{"Map":["1","2"]},"ConstantStringMap":{"ConstantMap":["1","2"],"Map":["1","2"]},"_KeysOrValues":{"Iterable":["1"],"Iterable.E":"1"},"_KeysOrValuesOrElementsIterator":{"Iterator":["1"]},"GeneralConstantMap":{"ConstantMap":["1","2"],"Map":["1","2"]},"ConstantSet":{"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"ConstantStringSet":{"ConstantSet":["1"],"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"GeneralConstantSet":{"ConstantSet":["1"],"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"Instantiation":{"Closure":[],"Function":[]},"Instantiation1":{"Closure":[],"Function":[]},"JSInvocationMirror":{"Invocation":[]},"NullError":{"TypeError":[],"NoSuchMethodError":[],"Error":[]},"JsNoSuchMethodError":{"NoSuchMethodError":[],"Error":[]},"UnknownJsTypeError":{"Error":[]},"NullThrownFromJavaScriptException":{"Exception":[]},"_StackTrace":{"StackTrace":[]},"Closure":{"Function":[]},"Closure0Args":{"Closure":[],"Function":[]},"Closure2Args":{"Closure":[],"Function":[]},"TearOffClosure":{"Closure":[],"Function":[]},"StaticClosure":{"Closure":[],"Function":[]},"BoundClosure":{"Closure":[],"Function":[]},"RuntimeError":{"Error":[]},"JsLinkedHashMap":{"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"LinkedHashMapKeysIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"LinkedHashMapKeyIterator":{"Iterator":["1"]},"LinkedHashMapValuesIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"LinkedHashMapValueIterator":{"Iterator":["1"]},"LinkedHashMapEntriesIterable":{"EfficientLengthIterable":["MapEntry<1,2>"],"Iterable":["MapEntry<1,2>"],"Iterable.E":"MapEntry<1,2>"},"LinkedHashMapEntryIterator":{"Iterator":["MapEntry<1,2>"]},"JsIdentityLinkedHashMap":{"JsLinkedHashMap":["1","2"],"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"JsConstantLinkedHashMap":{"JsLinkedHashMap":["1","2"],"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_Record2":{"_Record":[]},"_Record3":{"_Record":[]},"_RecordN":{"_Record":[]},"JSSyntaxRegExp":{"RegExp":[],"Pattern":[]},"_MatchImplementation":{"RegExpMatch":[],"Match":[]},"_AllMatchesIterable":{"Iterable":["RegExpMatch"],"Iterable.E":"RegExpMatch"},"_AllMatchesIterator":{"Iterator":["RegExpMatch"]},"StringMatch":{"Match":[]},"_StringAllMatchesIterable":{"Iterable":["Match"],"Iterable.E":"Match"},"_StringAllMatchesIterator":{"Iterator":["Match"]},"NativeByteBuffer":{"JSObject":[],"ByteBuffer":[],"TrustedGetRuntimeType":[]},"NativeSharedArrayBuffer":{"NativeByteBuffer":[],"SharedArrayBuffer":[],"JSObject":[],"ByteBuffer":[],"TrustedGetRuntimeType":[]},"NativeTypedData":{"JSObject":[],"TypedData":[]},"_UnmodifiableNativeByteBufferView":{"ByteBuffer":[]},"NativeByteData":{"NativeTypedData":[],"ByteData":[],"JSObject":[],"TypedData":[],"TrustedGetRuntimeType":[]},"NativeTypedArray":{"NativeTypedData":[],"JavaScriptIndexingBehavior":["1"],"JSObject":[],"TypedData":[]},"NativeTypedArrayOfDouble":{"ListBase":["double"],"NativeTypedArray":["double"],"List":["double"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["double"],"EfficientLengthIterable":["double"],"JSObject":[],"TypedData":[],"Iterable":["double"],"FixedLengthListMixin":["double"]},"NativeTypedArrayOfInt":{"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"]},"NativeFloat32List":{"NativeTypedArrayOfDouble":[],"Float32List":[],"ListBase":["double"],"NativeTypedArray":["double"],"List":["double"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["double"],"EfficientLengthIterable":["double"],"JSObject":[],"TypedData":[],"Iterable":["double"],"FixedLengthListMixin":["double"],"TrustedGetRuntimeType":[],"ListBase.E":"double","FixedLengthListMixin.E":"double"},"NativeFloat64List":{"NativeTypedArrayOfDouble":[],"Float64List":[],"ListBase":["double"],"NativeTypedArray":["double"],"List":["double"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["double"],"EfficientLengthIterable":["double"],"JSObject":[],"TypedData":[],"Iterable":["double"],"FixedLengthListMixin":["double"],"TrustedGetRuntimeType":[],"ListBase.E":"double","FixedLengthListMixin.E":"double"},"NativeInt16List":{"NativeTypedArrayOfInt":[],"Int16List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeInt32List":{"NativeTypedArrayOfInt":[],"Int32List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeInt8List":{"NativeTypedArrayOfInt":[],"Int8List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint16List":{"NativeTypedArrayOfInt":[],"Uint16List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint32List":{"NativeTypedArrayOfInt":[],"Uint32List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint8ClampedList":{"NativeTypedArrayOfInt":[],"Uint8ClampedList":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint8List":{"NativeTypedArrayOfInt":[],"Uint8List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"_Type":{"Type":[]},"_Error":{"Error":[]},"_TypeError":{"TypeError":[],"Error":[]},"MultiStreamController":{"StreamController":["1"],"Sink":["1"]},"_TimerImpl":{"Timer":[]},"_AsyncAwaitCompleter":{"Completer":["1"]},"_SyncStarIterator":{"Iterator":["1"]},"_SyncStarIterable":{"Iterable":["1"],"Iterable.E":"1"},"AsyncError":{"Error":[]},"_BroadcastStream":{"_ControllerStream":["1"],"_StreamImpl":["1"],"Stream":["1"],"Stream.T":"1"},"_BroadcastSubscription":{"_ControllerSubscription":["1"],"_BufferingStreamSubscription":["1"],"StreamSubscription":["1"],"_EventSink":["1"],"_EventDispatch":["1"],"_BufferingStreamSubscription.T":"1"},"_BroadcastStreamController":{"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_AsyncBroadcastStreamController":{"_BroadcastStreamController":["1"],"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_Completer":{"Completer":["1"]},"_AsyncCompleter":{"_Completer":["1"],"Completer":["1"]},"_SyncCompleter":{"_Completer":["1"],"Completer":["1"]},"_Future":{"Future":["1"]},"StreamView":{"Stream":["1"]},"_StreamController":{"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_AsyncStreamController":{"_AsyncStreamControllerDispatch":["1"],"_StreamController":["1"],"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_ControllerStream":{"_StreamImpl":["1"],"Stream":["1"],"Stream.T":"1"},"_ControllerSubscription":{"_BufferingStreamSubscription":["1"],"StreamSubscription":["1"],"_EventSink":["1"],"_EventDispatch":["1"],"_BufferingStreamSubscription.T":"1"},"_BufferingStreamSubscription":{"StreamSubscription":["1"],"_EventSink":["1"],"_EventDispatch":["1"],"_BufferingStreamSubscription.T":"1"},"_StreamImpl":{"Stream":["1"]},"_DelayedData":{"_DelayedEvent":["1"]},"_DelayedError":{"_DelayedEvent":["@"]},"_DelayedDone":{"_DelayedEvent":["@"]},"_DoneStreamSubscription":{"StreamSubscription":["1"]},"_EmptyStream":{"Stream":["1"],"Stream.T":"1"},"_MultiStream":{"Stream":["1"],"Stream.T":"1"},"_MultiStreamController":{"_AsyncStreamController":["1"],"_AsyncStreamControllerDispatch":["1"],"_StreamController":["1"],"MultiStreamController":["1"],"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_ForwardingStream":{"Stream":["2"]},"_ForwardingStreamSubscription":{"_BufferingStreamSubscription":["2"],"StreamSubscription":["2"],"_EventSink":["2"],"_EventDispatch":["2"],"_BufferingStreamSubscription.T":"2"},"_MapStream":{"_ForwardingStream":["1","2"],"Stream":["2"],"Stream.T":"2"},"_Zone":{"Zone":[]},"_RootZone":{"_Zone":[],"Zone":[]},"_HashMap":{"MapBase":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_IdentityHashMap":{"_HashMap":["1","2"],"MapBase":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_CustomHashMap":{"_HashMap":["1","2"],"MapBase":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_HashMapKeyIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"_HashMapKeyIterator":{"Iterator":["1"]},"_LinkedCustomHashMap":{"JsLinkedHashMap":["1","2"],"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_HashSet":{"_SetBase":["1"],"SetBase":["1"],"HashSet":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"_HashSetIterator":{"Iterator":["1"]},"_LinkedHashSet":{"_SetBase":["1"],"SetBase":["1"],"LinkedHashSet":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"_LinkedHashSetIterator":{"Iterator":["1"]},"UnmodifiableListView":{"ListBase":["1"],"UnmodifiableListMixin":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"ListBase.E":"1","UnmodifiableListMixin.E":"1"},"ListBase":{"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"MapBase":{"Map":["1","2"]},"_MapBaseValueIterable":{"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2"},"_MapBaseValueIterator":{"Iterator":["2"]},"MapView":{"Map":["1","2"]},"UnmodifiableMapView":{"_UnmodifiableMapView_MapView__UnmodifiableMapMixin":["1","2"],"MapView":["1","2"],"_UnmodifiableMapMixin":["1","2"],"Map":["1","2"]},"ListQueue":{"ListIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1","ListIterable.E":"1"},"_ListQueueIterator":{"Iterator":["1"]},"SetBase":{"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"_SetBase":{"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"Encoding":{"Codec":["String","List<int>"]},"_JsonMap":{"MapBase":["String","@"],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"_JsonMapKeyIterable":{"ListIterable":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"],"Iterable.E":"String","ListIterable.E":"String"},"AsciiCodec":{"Encoding":[],"Codec":["String","List<int>"],"Codec.S":"String"},"_UnicodeSubsetEncoder":{"Converter":["String","List<int>"]},"AsciiEncoder":{"Converter":["String","List<int>"]},"_UnicodeSubsetDecoder":{"Converter":["List<int>","String"]},"AsciiDecoder":{"Converter":["List<int>","String"]},"Base64Codec":{"Codec":["List<int>","String"],"Codec.S":"List<int>"},"Base64Encoder":{"Converter":["List<int>","String"]},"Base64Decoder":{"Converter":["String","List<int>"]},"ByteConversionSink":{"Sink":["List<int>"]},"_ByteCallbackSink":{"Sink":["List<int>"]},"HtmlEscape":{"Converter":["String","String"]},"JsonUnsupportedObjectError":{"Error":[]},"JsonCyclicError":{"Error":[]},"JsonCodec":{"Codec":["Object?","String"],"Codec.S":"Object?"},"JsonEncoder":{"Converter":["Object?","String"]},"JsonDecoder":{"Converter":["String","Object?"]},"Latin1Codec":{"Encoding":[],"Codec":["String","List<int>"],"Codec.S":"String"},"Latin1Encoder":{"Converter":["String","List<int>"]},"Latin1Decoder":{"Converter":["List<int>","String"]},"Utf8Codec":{"Encoding":[],"Codec":["String","List<int>"],"Codec.S":"String"},"Utf8Encoder":{"Converter":["String","List<int>"]},"Utf8Decoder":{"Converter":["List<int>","String"]},"BigInt":{"Comparable":["BigInt"]},"DateTime":{"Comparable":["DateTime"]},"double":{"num":[],"Comparable":["num"]},"Duration":{"Comparable":["Duration"]},"int":{"num":[],"Comparable":["num"]},"List":{"EfficientLengthIterable":["1"],"Iterable":["1"]},"num":{"Comparable":["num"]},"RegExp":{"Pattern":[]},"RegExpMatch":{"Match":[]},"Set":{"EfficientLengthIterable":["1"],"Iterable":["1"]},"String":{"Comparable":["String"],"Pattern":[]},"_BigIntImpl":{"BigInt":[],"Comparable":["BigInt"]},"AssertionError":{"Error":[]},"TypeError":{"Error":[]},"ArgumentError":{"Error":[]},"RangeError":{"Error":[]},"IndexError":{"Error":[]},"NoSuchMethodError":{"Error":[]},"UnsupportedError":{"Error":[]},"UnimplementedError":{"Error":[]},"StateError":{"Error":[]},"ConcurrentModificationError":{"Error":[]},"OutOfMemoryError":{"Error":[]},"StackOverflowError":{"Error":[]},"_Exception":{"Exception":[]},"FormatException":{"Exception":[]},"IntegerDivisionByZeroException":{"Exception":[],"Error":[]},"_StringStackTrace":{"StackTrace":[]},"Runes":{"Iterable":["int"],"Iterable.E":"int"},"RuneIterator":{"Iterator":["int"]},"StringBuffer":{"StringSink":[]},"_Uri":{"Uri":[]},"_SimpleUri":{"Uri":[]},"_DataUri":{"Uri":[]},"BeforeUnloadEvent":{"Event":[],"JSObject":[]},"Blob":{"JSObject":[]},"CssRule":{"JSObject":[]},"DivElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Element":{"Node":[],"EventTarget":[],"JSObject":[]},"Event":{"JSObject":[]},"File":{"Blob":[],"JSObject":[]},"FileReader":{"EventTarget":[],"JSObject":[]},"Gamepad":{"JSObject":[]},"HttpRequest":{"EventTarget":[],"JSObject":[]},"KeyboardEvent":{"Event":[],"JSObject":[]},"MimeType":{"JSObject":[]},"MouseEvent":{"Event":[],"JSObject":[]},"Node":{"EventTarget":[],"JSObject":[]},"Plugin":{"JSObject":[]},"PointerEvent":{"MouseEvent":[],"Event":[],"JSObject":[]},"ProgressEvent":{"Event":[],"JSObject":[]},"SourceBuffer":{"EventTarget":[],"JSObject":[]},"SpeechGrammar":{"JSObject":[]},"SpeechRecognitionResult":{"JSObject":[]},"StyleSheet":{"JSObject":[]},"TextTrack":{"EventTarget":[],"JSObject":[]},"TextTrackCue":{"EventTarget":[],"JSObject":[]},"Touch":{"JSObject":[]},"_Html5NodeValidator":{"NodeValidator":[]},"HtmlElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"AccessibleNode":{"EventTarget":[],"JSObject":[]},"AccessibleNodeList":{"JSObject":[]},"AnchorElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ApplicationCacheErrorEvent":{"Event":[],"JSObject":[]},"AreaElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"BaseElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"BluetoothRemoteGattDescriptor":{"JSObject":[]},"BodyElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ButtonElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"CacheStorage":{"JSObject":[]},"CanvasElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[],"CanvasImageSource":[]},"CanvasRenderingContext2D":{"JSObject":[]},"CharacterData":{"Node":[],"EventTarget":[],"JSObject":[]},"CssKeywordValue":{"JSObject":[]},"CssNumericValue":{"JSObject":[]},"CssPerspective":{"JSObject":[]},"CssStyleDeclaration":{"JSObject":[]},"CssStyleRule":{"CssRule":[],"JSObject":[]},"CssStyleSheet":{"StyleSheet":[],"JSObject":[]},"CssStyleValue":{"JSObject":[]},"CssTransformComponent":{"JSObject":[]},"CssTransformValue":{"JSObject":[]},"CssUnitValue":{"CssNumericValue":[],"JSObject":[]},"CssUnparsedValue":{"JSObject":[]},"DataElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"DataTransfer":{"JSObject":[]},"DataTransferItemList":{"JSObject":[]},"DeprecationReport":{"JSObject":[]},"Document":{"Node":[],"EventTarget":[],"JSObject":[]},"DomError":{"JSObject":[]},"DomException":{"JSObject":[]},"DomImplementation":{"JSObject":[]},"DomPoint":{"JSObject":[]},"DomPointReadOnly":{"JSObject":[]},"DomRectList":{"ListBase":["Rectangle<num>"],"ImmutableListMixin":["Rectangle<num>"],"List":["Rectangle<num>"],"JavaScriptIndexingBehavior":["Rectangle<num>"],"EfficientLengthIterable":["Rectangle<num>"],"JSObject":[],"Iterable":["Rectangle<num>"],"ImmutableListMixin.E":"Rectangle<num>","ListBase.E":"Rectangle<num>"},"DomRectReadOnly":{"Rectangle":["num"],"JSObject":[]},"DomStringList":{"ListBase":["String"],"ImmutableListMixin":["String"],"List":["String"],"JavaScriptIndexingBehavior":["String"],"EfficientLengthIterable":["String"],"JSObject":[],"Iterable":["String"],"ImmutableListMixin.E":"String","ListBase.E":"String"},"DomTokenList":{"JSObject":[]},"_FrozenElementList":{"ListBase":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"ListBase.E":"1"},"ErrorEvent":{"Event":[],"JSObject":[]},"EventTarget":{"JSObject":[]},"FileList":{"ListBase":["File"],"ImmutableListMixin":["File"],"List":["File"],"JavaScriptIndexingBehavior":["File"],"EfficientLengthIterable":["File"],"JSObject":[],"Iterable":["File"],"ImmutableListMixin.E":"File","ListBase.E":"File"},"FileWriter":{"EventTarget":[],"JSObject":[]},"FontFace":{"JSObject":[]},"FontFaceSet":{"EventTarget":[],"JSObject":[]},"FormElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"GamepadButton":{"JSObject":[]},"History":{"JSObject":[]},"HtmlCollection":{"ListBase":["Node"],"ImmutableListMixin":["Node"],"List":["Node"],"JavaScriptIndexingBehavior":["Node"],"EfficientLengthIterable":["Node"],"JSObject":[],"Iterable":["Node"],"ImmutableListMixin.E":"Node","ListBase.E":"Node"},"HtmlDocument":{"Document":[],"Node":[],"EventTarget":[],"JSObject":[]},"HttpRequestEventTarget":{"EventTarget":[],"JSObject":[]},"IFrameElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ImageData":{"JSObject":[]},"ImageElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[],"CanvasImageSource":[]},"InputElement":{"FileUploadInputElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"IntersectionObserverEntry":{"JSObject":[]},"InterventionReport":{"JSObject":[]},"LIElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Location":{"JSObject":[]},"MediaElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"MediaError":{"JSObject":[]},"MediaKeyMessageEvent":{"Event":[],"JSObject":[]},"MediaList":{"JSObject":[]},"MessagePort":{"EventTarget":[],"JSObject":[]},"MeterElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"MidiInputMap":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"MidiOutputMap":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"MimeTypeArray":{"ListBase":["MimeType"],"ImmutableListMixin":["MimeType"],"List":["MimeType"],"JavaScriptIndexingBehavior":["MimeType"],"EfficientLengthIterable":["MimeType"],"JSObject":[],"Iterable":["MimeType"],"ImmutableListMixin.E":"MimeType","ListBase.E":"MimeType"},"MutationRecord":{"JSObject":[]},"NavigatorUserMediaError":{"JSObject":[]},"_ChildNodeListLazy":{"ListBase":["Node"],"List":["Node"],"EfficientLengthIterable":["Node"],"Iterable":["Node"],"ListBase.E":"Node"},"NodeList":{"ListBase":["Node"],"ImmutableListMixin":["Node"],"List":["Node"],"JavaScriptIndexingBehavior":["Node"],"EfficientLengthIterable":["Node"],"JSObject":[],"Iterable":["Node"],"ImmutableListMixin.E":"Node","ListBase.E":"Node"},"OptionElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"OutputElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"OverconstrainedError":{"JSObject":[]},"ParamElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"PaymentInstruments":{"JSObject":[]},"PluginArray":{"ListBase":["Plugin"],"ImmutableListMixin":["Plugin"],"List":["Plugin"],"JavaScriptIndexingBehavior":["Plugin"],"EfficientLengthIterable":["Plugin"],"JSObject":[],"Iterable":["Plugin"],"ImmutableListMixin.E":"Plugin","ListBase.E":"Plugin"},"PositionError":{"JSObject":[]},"PreElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"PresentationAvailability":{"EventTarget":[],"JSObject":[]},"PresentationConnectionCloseEvent":{"Event":[],"JSObject":[]},"ProcessingInstruction":{"Node":[],"EventTarget":[],"JSObject":[]},"ProgressElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ReportBody":{"JSObject":[]},"ResizeObserverEntry":{"JSObject":[]},"RtcStatsReport":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"SelectElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"SourceBufferList":{"ListBase":["SourceBuffer"],"ImmutableListMixin":["SourceBuffer"],"List":["SourceBuffer"],"EventTarget":[],"JavaScriptIndexingBehavior":["SourceBuffer"],"EfficientLengthIterable":["SourceBuffer"],"JSObject":[],"Iterable":["SourceBuffer"],"ImmutableListMixin.E":"SourceBuffer","ListBase.E":"SourceBuffer"},"SpeechGrammarList":{"ListBase":["SpeechGrammar"],"ImmutableListMixin":["SpeechGrammar"],"List":["SpeechGrammar"],"JavaScriptIndexingBehavior":["SpeechGrammar"],"EfficientLengthIterable":["SpeechGrammar"],"JSObject":[],"Iterable":["SpeechGrammar"],"ImmutableListMixin.E":"SpeechGrammar","ListBase.E":"SpeechGrammar"},"SpeechRecognitionError":{"Event":[],"JSObject":[]},"Storage":{"MapBase":["String","String"],"JSObject":[],"Map":["String","String"],"MapBase.K":"String","MapBase.V":"String"},"TemplateElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextAreaElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextTrackCueList":{"ListBase":["TextTrackCue"],"ImmutableListMixin":["TextTrackCue"],"List":["TextTrackCue"],"JavaScriptIndexingBehavior":["TextTrackCue"],"EfficientLengthIterable":["TextTrackCue"],"JSObject":[],"Iterable":["TextTrackCue"],"ImmutableListMixin.E":"TextTrackCue","ListBase.E":"TextTrackCue"},"TextTrackList":{"ListBase":["TextTrack"],"ImmutableListMixin":["TextTrack"],"List":["TextTrack"],"EventTarget":[],"JavaScriptIndexingBehavior":["TextTrack"],"EfficientLengthIterable":["TextTrack"],"JSObject":[],"Iterable":["TextTrack"],"ImmutableListMixin.E":"TextTrack","ListBase.E":"TextTrack"},"TimeRanges":{"JSObject":[]},"TouchList":{"ListBase":["Touch"],"ImmutableListMixin":["Touch"],"List":["Touch"],"JavaScriptIndexingBehavior":["Touch"],"EfficientLengthIterable":["Touch"],"JSObject":[],"Iterable":["Touch"],"ImmutableListMixin.E":"Touch","ListBase.E":"Touch"},"TrackDefaultList":{"JSObject":[]},"UIEvent":{"Event":[],"JSObject":[]},"Url":{"JSObject":[]},"VREyeParameters":{"JSObject":[]},"VideoElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[],"CanvasImageSource":[]},"VideoTrackList":{"EventTarget":[],"JSObject":[]},"Window":{"WindowBase":[],"EventTarget":[],"JSObject":[]},"WorkerGlobalScope":{"EventTarget":[],"JSObject":[]},"_Attr":{"Node":[],"EventTarget":[],"JSObject":[]},"_CssRuleList":{"ListBase":["CssRule"],"ImmutableListMixin":["CssRule"],"List":["CssRule"],"JavaScriptIndexingBehavior":["CssRule"],"EfficientLengthIterable":["CssRule"],"JSObject":[],"Iterable":["CssRule"],"ImmutableListMixin.E":"CssRule","ListBase.E":"CssRule"},"_DomRect":{"Rectangle":["num"],"JSObject":[]},"_GamepadList":{"ListBase":["Gamepad?"],"ImmutableListMixin":["Gamepad?"],"List":["Gamepad?"],"JavaScriptIndexingBehavior":["Gamepad?"],"EfficientLengthIterable":["Gamepad?"],"JSObject":[],"Iterable":["Gamepad?"],"ImmutableListMixin.E":"Gamepad?","ListBase.E":"Gamepad?"},"_NamedNodeMap":{"ListBase":["Node"],"ImmutableListMixin":["Node"],"List":["Node"],"JavaScriptIndexingBehavior":["Node"],"EfficientLengthIterable":["Node"],"JSObject":[],"Iterable":["Node"],"ImmutableListMixin.E":"Node","ListBase.E":"Node"},"_SpeechRecognitionResultList":{"ListBase":["SpeechRecognitionResult"],"ImmutableListMixin":["SpeechRecognitionResult"],"List":["SpeechRecognitionResult"],"JavaScriptIndexingBehavior":["SpeechRecognitionResult"],"EfficientLengthIterable":["SpeechRecognitionResult"],"JSObject":[],"Iterable":["SpeechRecognitionResult"],"ImmutableListMixin.E":"SpeechRecognitionResult","ListBase.E":"SpeechRecognitionResult"},"_StyleSheetList":{"ListBase":["StyleSheet"],"ImmutableListMixin":["StyleSheet"],"List":["StyleSheet"],"JavaScriptIndexingBehavior":["StyleSheet"],"EfficientLengthIterable":["StyleSheet"],"JSObject":[],"Iterable":["StyleSheet"],"ImmutableListMixin.E":"StyleSheet","ListBase.E":"StyleSheet"},"_AttributeMap":{"MapBase":["String","String"],"Map":["String","String"]},"_ElementAttributeMap":{"MapBase":["String","String"],"Map":["String","String"],"MapBase.K":"String","MapBase.V":"String"},"_ElementCssClassSet":{"SetBase":["String"],"Set":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"],"SetBase.E":"String"},"_EventStream":{"Stream":["1"],"Stream.T":"1"},"_ElementEventStreamImpl":{"_EventStream":["1"],"Stream":["1"],"Stream.T":"1"},"_EventStreamSubscription":{"StreamSubscription":["1"]},"NodeValidatorBuilder":{"NodeValidator":[]},"_SimpleNodeValidator":{"NodeValidator":[]},"_TemplatingNodeValidator":{"NodeValidator":[]},"FixedSizeListIterator":{"Iterator":["1"]},"_DOMWindowCrossFrame":{"WindowBase":[],"EventTarget":[],"JSObject":[]},"KeyEvent":{"KeyboardEvent":[],"Event":[],"JSObject":[]},"_WrappedEvent":{"Event":[],"JSObject":[]},"_TrustedHtmlTreeSanitizer":{"NodeTreeSanitizer":[]},"_SameOriginUriPolicy":{"UriPolicy":[]},"_ValidatingTreeSanitizer":{"NodeTreeSanitizer":[]},"CssClassSetImpl":{"SetBase":["String"],"Set":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"]},"FilteredElementList":{"ListBase":["Element"],"List":["Element"],"EfficientLengthIterable":["Element"],"Iterable":["Element"],"ListBase.E":"Element"},"Cursor":{"JSObject":[]},"CursorWithValue":{"JSObject":[]},"KeyRange":{"JSObject":[]},"ObjectStore":{"JSObject":[]},"Observation":{"JSObject":[]},"Request0":{"EventTarget":[],"JSObject":[]},"VersionChangeEvent":{"Event":[],"JSObject":[]},"JsArray":{"ListBase":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"ListBase.E":"1"},"_SafeToStringHook":{"SafeToStringHook":[]},"NullRejectionException":{"Exception":[]},"Rectangle":{"_RectangleBase":["1"]},"_JSSecureRandom":{"Random":[]},"GraphicsElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Length":{"JSObject":[]},"Number":{"JSObject":[]},"Point0":{"JSObject":[]},"SvgElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"SvgSvgElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextContentElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Transform":{"JSObject":[]},"AElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Angle":{"JSObject":[]},"CircleElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"DefsElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FEGaussianBlurElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FEMergeElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FEMergeNodeElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FilterElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"GElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"GeometryElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"LengthList":{"ListBase":["Length"],"ImmutableListMixin":["Length"],"List":["Length"],"EfficientLengthIterable":["Length"],"JSObject":[],"Iterable":["Length"],"ImmutableListMixin.E":"Length","ListBase.E":"Length"},"NumberList":{"ListBase":["Number"],"ImmutableListMixin":["Number"],"List":["Number"],"EfficientLengthIterable":["Number"],"JSObject":[],"Iterable":["Number"],"ImmutableListMixin.E":"Number","ListBase.E":"Number"},"PointList":{"JSObject":[]},"PolygonElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"RectElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"StringList":{"ListBase":["String"],"ImmutableListMixin":["String"],"List":["String"],"EfficientLengthIterable":["String"],"JSObject":[],"Iterable":["String"],"ImmutableListMixin.E":"String","ListBase.E":"String"},"AttributeClassSet":{"SetBase":["String"],"Set":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"],"SetBase.E":"String"},"TextElement":{"TextContentElement":[],"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextPathElement":{"TextContentElement":[],"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextPositioningElement":{"TextContentElement":[],"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TransformList":{"ListBase":["Transform"],"ImmutableListMixin":["Transform"],"List":["Transform"],"EfficientLengthIterable":["Transform"],"JSObject":[],"Iterable":["Transform"],"ImmutableListMixin.E":"Transform","ListBase.E":"Transform"},"ByteData":{"TypedData":[]},"Int8List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint8List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint8ClampedList":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Int16List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint16List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Int32List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint32List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Float32List":{"List":["double"],"EfficientLengthIterable":["double"],"TypedData":[],"Iterable":["double"]},"Float64List":{"List":["double"],"EfficientLengthIterable":["double"],"TypedData":[],"Iterable":["double"]},"AudioBuffer":{"JSObject":[]},"AudioNode":{"EventTarget":[],"JSObject":[]},"AudioParam":{"JSObject":[]},"AudioParamMap":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"AudioScheduledSourceNode":{"EventTarget":[],"JSObject":[]},"AudioTrackList":{"EventTarget":[],"JSObject":[]},"BaseAudioContext":{"EventTarget":[],"JSObject":[]},"ConstantSourceNode":{"EventTarget":[],"JSObject":[]},"OfflineAudioContext":{"EventTarget":[],"JSObject":[]},"Archive":{"Iterable":["ArchiveFile"],"Iterable.E":"ArchiveFile"},"ArchiveException":{"FormatException":[],"Exception":[]},"BaseMac":{"Mac":[]},"BaseDigest":{"Digest":[]},"MD4FamilyDigest":{"Digest":[]},"SHA1Digest":{"Digest":[]},"HMac":{"Mac":[]},"InputStream":{"InputStreamBase":[]},"OutputStream":{"OutputStreamBase":[]},"CopyOnWriteList":{"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"CopyOnWriteMap":{"Map":["1","2"]},"CopyOnWriteSet":{"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"BuiltList":{"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltList":{"BuiltList":["1"],"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltListMultimap":{"BuiltListMultimap":["1","2"]},"_BuiltMap":{"BuiltMap":["1","2"]},"BuiltSet":{"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltSet":{"BuiltSet":["1"],"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltSetMultimap":{"BuiltSetMultimap":["1","2"]},"BuiltValueNullFieldError":{"Error":[]},"BuiltValueNestedFieldError":{"Error":[]},"BoolJsonObject":{"JsonObject":[]},"ListJsonObject":{"JsonObject":[]},"MapJsonObject":{"JsonObject":[]},"NumJsonObject":{"JsonObject":[]},"StringJsonObject":{"JsonObject":[]},"DeserializationError":{"Error":[]},"BigIntSerializer":{"PrimitiveSerializer":["BigInt"],"Serializer":["BigInt"]},"BoolSerializer":{"PrimitiveSerializer":["bool"],"Serializer":["bool"]},"BuiltJsonSerializers":{"Serializers":[]},"BuiltListMultimapSerializer":{"StructuredSerializer":["BuiltListMultimap<@,@>"],"Serializer":["BuiltListMultimap<@,@>"]},"BuiltListSerializer":{"StructuredSerializer":["BuiltList<@>"],"Serializer":["BuiltList<@>"]},"BuiltMapSerializer":{"StructuredSerializer":["BuiltMap<@,@>"],"Serializer":["BuiltMap<@,@>"]},"BuiltSetMultimapSerializer":{"StructuredSerializer":["BuiltSetMultimap<@,@>"],"Serializer":["BuiltSetMultimap<@,@>"]},"BuiltSetSerializer":{"StructuredSerializer":["BuiltSet<@>"],"Serializer":["BuiltSet<@>"]},"DateTimeSerializer":{"PrimitiveSerializer":["DateTime"],"Serializer":["DateTime"]},"DoubleSerializer":{"PrimitiveSerializer":["double"],"Serializer":["double"]},"DurationSerializer":{"PrimitiveSerializer":["Duration"],"Serializer":["Duration"]},"Int32Serializer":{"PrimitiveSerializer":["Int32"],"Serializer":["Int32"]},"Int64Serializer":{"PrimitiveSerializer":["Int64"],"Serializer":["Int64"]},"IntSerializer":{"PrimitiveSerializer":["int"],"Serializer":["int"]},"JsonObjectSerializer":{"PrimitiveSerializer":["JsonObject"],"Serializer":["JsonObject"]},"ListSerializer":{"StructuredSerializer":["List<@>"],"Serializer":["List<@>"]},"MapSerializer":{"StructuredSerializer":["Map<@,@>"],"Serializer":["Map<@,@>"]},"NullSerializer":{"PrimitiveSerializer":["Null"],"Serializer":["Null"]},"NumSerializer":{"PrimitiveSerializer":["num"],"Serializer":["num"]},"RegExpSerializer":{"PrimitiveSerializer":["RegExp"],"Serializer":["RegExp"]},"SetSerializer":{"StructuredSerializer":["Set<@>"],"Serializer":["Set<@>"]},"StringSerializer":{"PrimitiveSerializer":["String"],"Serializer":["String"]},"Uint8ListSerializer":{"PrimitiveSerializer":["Uint8List"],"Serializer":["Uint8List"]},"UriSerializer":{"PrimitiveSerializer":["Uri"],"Serializer":["Uri"]},"StandardJsonPlugin":{"SerializerPlugin":[]},"CanonicalizedMap":{"Map":["2","3"]},"DefaultEquality":{"Equality":["1"]},"IterableEquality":{"Equality":["Iterable<1>"]},"ListEquality":{"Equality":["List<1>"]},"_UnorderedEquality":{"Equality":["2"]},"SetEquality":{"_UnorderedEquality":["1","Set<1>"],"Equality":["Set<1>"],"_UnorderedEquality.T":"Set<1>","_UnorderedEquality.E":"1"},"MapEquality":{"Equality":["Map<1,2>"]},"DeepCollectionEquality":{"Equality":["@"]},"_DelegatingIterableBase":{"Iterable":["1"]},"DelegatingList":{"List":["1"],"_DelegatingIterableBase":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"RgbColor":{"Color":[]},"HexColor":{"RgbColor":[],"Color":[]},"Int32":{"Comparable":["Object"]},"Int64":{"Comparable":["Object"]},"RequestAbortedException":{"Exception":[]},"BaseClient":{"Client0":[]},"BrowserClient":{"Client0":[]},"ByteStream":{"StreamView":["List<int>"],"Stream":["List<int>"],"Stream.T":"List<int>","StreamView.T":"List<int>"},"ClientException":{"Exception":[]},"Request":{"BaseRequest":[]},"StreamedResponseV2":{"StreamedResponse":[]},"CaseInsensitiveMap":{"CanonicalizedMap":["String","String","1"],"Map":["String","1"],"CanonicalizedMap.V":"1","CanonicalizedMap.K":"String","CanonicalizedMap.C":"String"},"Level":{"Comparable":["Level"]},"DomProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"SvgProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"ErrorBoundaryProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"ErrorBoundaryState":{"Map":["@","@"]},"ErrorBoundaryComponent":{"Component2":[]},"_$$ErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$ErrorBoundaryComponent":{"Component2":[]},"_$$ErrorBoundaryState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"RecoverableErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"RecoverableErrorBoundaryState":{"Map":["@","@"]},"RecoverableErrorBoundaryComponent":{"Component2":[]},"_$$RecoverableErrorBoundaryProps":{"RecoverableErrorBoundaryProps":[],"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$RecoverableErrorBoundaryComponent":{"Component2":[]},"_$$RecoverableErrorBoundaryState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"UiProps":{"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"]},"UiState":{"MapViewMixin":["@","@"],"Map":["@","@"]},"UngeneratedError":{"Error":[]},"UiProps0":{"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"]},"PropsMeta":{"ConsumedProps":[]},"UiState0":{"MapViewMixin":["@","@"],"Map":["@","@"]},"PropsMetaCollection":{"_AccessorMetaCollection":["PropDescriptor","PropsMeta"],"PropsMeta":[],"ConsumedProps":[],"_AccessorMetaCollection.U":"PropsMeta"},"UiComponent2BridgeImpl":{"Component2Bridge":[]},"UiComponent2":{"Component2":[]},"UiStatefulComponent2":{"Component2":[]},"ReduxProviderProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"_$$ReduxProviderProps":{"ReduxProviderProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"ReactJsReactReduxComponentFactoryProxy":{"ReactJsContextComponentFactoryProxy":[],"ReactComponentFactoryProxy":[]},"ProviderProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"ConsumerProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"PathException":{"Exception":[]},"PosixStyle":{"InternalStyle":[]},"UrlStyle":{"InternalStyle":[]},"WindowsStyle":{"InternalStyle":[]},"ParserException":{"FormatException":[],"Exception":[]},"Failure":{"Result":["0&"],"Context0":[]},"Result":{"Context0":[]},"Success":{"Result":["1"],"Context0":[]},"ReferenceParser":{"ResolvableParser":["1"],"Parser":["1"]},"MatchesIterable":{"Iterable":["1"],"Iterable.E":"1"},"MatchesIterator":{"Iterator":["1"]},"FlattenParser":{"DelegateParser":["~","String"],"Parser":["String"],"DelegateParser.T":"~"},"MapParser":{"DelegateParser":["1","2"],"Parser":["2"],"DelegateParser.T":"1"},"TokenParser":{"DelegateParser":["1","Token<1>"],"Parser":["Token<1>"],"DelegateParser.T":"1"},"SingleCharPredicate":{"CharacterPredicate":[]},"ConstantCharPredicate":{"CharacterPredicate":[]},"LookupCharPredicate":{"CharacterPredicate":[]},"NotCharPredicate":{"CharacterPredicate":[]},"RangeCharPredicate":{"CharacterPredicate":[]},"WhitespaceCharPredicate":{"CharacterPredicate":[]},"ChoiceParser":{"ListParser":["1","1"],"Parser":["1"],"ListParser.R":"1"},"DelegateParser":{"Parser":["2"]},"SequenceParser2":{"Parser":["+(1,2)"]},"SequenceParser3":{"Parser":["+(1,2,3)"]},"SequenceParser4":{"Parser":["+(1,2,3,4)"]},"SequenceParser5":{"Parser":["+(1,2,3,4,5)"]},"SequenceParser8":{"Parser":["+(1,2,3,4,5,6,7,8)"]},"ListParser":{"Parser":["2"]},"OptionalParser":{"DelegateParser":["1","1"],"Parser":["1"],"DelegateParser.T":"1"},"SkipParser":{"DelegateParser":["1","1"],"Parser":["1"],"DelegateParser.T":"1"},"EndOfInputParser":{"Parser":["~"]},"EpsilonParser":{"Parser":["1"]},"NewlineParser":{"Parser":["String"]},"CharacterParser":{"Parser":["String"]},"PredicateParser":{"Parser":["String"]},"SingleCharacterParser":{"Parser":["String"]},"AnySingleCharacterParser":{"Parser":["String"]},"UnicodeCharacterParser":{"Parser":["String"]},"AnyUnicodeCharacterParser":{"Parser":["String"]},"RepeatingCharacterParser":{"Parser":["String"]},"LazyRepeatingParser":{"LimitedRepeatingParser":["1"],"RepeatingParser":["1","List<1>"],"DelegateParser":["1","List<1>"],"Parser":["List<1>"],"DelegateParser.T":"1"},"LimitedRepeatingParser":{"RepeatingParser":["1","List<1>"],"DelegateParser":["1","List<1>"],"Parser":["List<1>"]},"PossessiveRepeatingParser":{"RepeatingParser":["1","List<1>"],"DelegateParser":["1","List<1>"],"Parser":["List<1>"],"DelegateParser.T":"1"},"RepeatingParser":{"DelegateParser":["1","2"],"Parser":["2"]},"_Chrome":{"Browser":[]},"EdgeChrome":{"Browser":[]},"_Firefox":{"Browser":[]},"_Safari":{"Browser":[]},"_WKWebView":{"Browser":[]},"_InternetExplorer":{"Browser":[]},"_HtmlNavigator":{"NavigatorProvider":[]},"Version0":{"VersionRange":[],"Comparable":["VersionRange"]},"Component2BridgeImpl":{"Component2Bridge":[]},"ReactDartComponentFactoryProxy2":{"ReactComponentFactoryProxy":[]},"ReactJsContextComponentFactoryProxy":{"ReactComponentFactoryProxy":[]},"ReactJsComponentFactoryProxy":{"ReactComponentFactoryProxy":[]},"ReactDomComponentFactoryProxy":{"ReactComponentFactoryProxy":[]},"JsBackedMap":{"MapBase":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@"},"_DummyComponent2":{"Component2":[]},"DesignChangingAction":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"UndoableAction":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"SkipUndo":{"Action":[]},"Undo":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Redo":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"UndoRedoClear":{"Action":[]},"BatchAction":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ThrottledActionFast":{"ThrottledAction":[],"FastAction":[],"Action":[]},"ThrottledActionNonFast":{"ThrottledAction":[],"Action":[]},"LocalStorageDesignChoiceSet":{"Action":[]},"ResetLocalStorage":{"Action":[]},"ClearHelixSelectionWhenLoadingNewDesignSet":{"Action":[]},"EditModeToggle":{"Action":[]},"EditModesSet":{"Action":[]},"SelectModeToggle":{"Action":[]},"SelectModesAdd":{"Action":[]},"SelectModesSet":{"Action":[]},"StrandNameSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"StrandLabelSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"SubstrandNameSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"SubstrandLabelSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"SetAppUIStateStorable":{"Action":[]},"ShowDNASet":{"Action":[]},"ShowDomainNamesSet":{"Action":[]},"ShowStrandNamesSet":{"Action":[]},"ShowStrandLabelsSet":{"Action":[]},"ShowDomainLabelsSet":{"Action":[]},"ShowModificationsSet":{"Action":[]},"DomainNameFontSizeSet":{"Action":[]},"DomainLabelFontSizeSet":{"Action":[]},"StrandNameFontSizeSet":{"Action":[]},"StrandLabelFontSizeSet":{"Action":[]},"ModificationFontSizeSet":{"Action":[]},"MajorTickOffsetFontSizeSet":{"Action":[]},"MajorTickWidthFontSizeSet":{"Action":[]},"StrokeWidthSet":{"Action":[]},"CrossoverOpacitySet":{"Action":[]},"CrossoverOpacitySameHelixSet":{"Action":[]},"SetModificationDisplayConnector":{"Action":[]},"ShowMismatchesSet":{"Action":[]},"ShowDomainNameMismatchesSet":{"Action":[]},"ShowUnpairedInsertionDeletionsSet":{"Action":[]},"OxviewShowSet":{"Action":[]},"SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix":{"Action":[]},"DisplayMajorTicksOffsetsSet":{"Action":[]},"SetDisplayMajorTickWidthsAllHelices":{"Action":[]},"SetDisplayMajorTickWidths":{"Action":[]},"SetOnlyDisplaySelectedHelices":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"InvertYSet":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"DynamicHelixUpdateSet":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"WarnOnExitIfUnsavedSet":{"Action":[]},"ConfirmBeforeReplacingDesignSet":{"Action":[]},"LoadingDialogShow":{"Action":[]},"LoadingDialogHide":{"Action":[]},"CopySelectedStandsToClipboardImage":{"Action":[]},"SaveDNAFile":{"Action":[]},"LoadDNAFile":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"PrepareToLoadDNAFile":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"NewDesignSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ExportCadnanoFile":{"Action":[]},"ExportCodenanoFile":{"Action":[]},"ShowMouseoverDataSet":{"Action":[]},"MouseoverDataClear":{"Action":[]},"MouseoverDataUpdate":{"Action":[]},"HelixRollSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixRollSetAtOther":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"RelaxHelixRolls":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ErrorMessageSet":{"Action":[]},"SelectionBoxCreate":{"Action":[]},"SelectionBoxSizeChange":{"FastAction":[],"Action":[]},"SelectionBoxRemove":{"Action":[]},"SelectionRopeCreate":{"Action":[]},"SelectionRopeMouseMove":{"FastAction":[],"Action":[]},"SelectionRopeAddPoint":{"Action":[]},"SelectionRopeRemove":{"Action":[]},"MouseGridPositionSideUpdate":{"Action":[]},"MouseGridPositionSideClear":{"Action":[]},"MousePositionSideUpdate":{"Action":[]},"MousePositionSideClear":{"Action":[]},"GeometrySet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GeometryHelixGroupSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"SelectionBoxIntersectionRuleSet":{"Action":[]},"Select":{"Action":[]},"SelectionsClear":{"Action":[]},"SelectionsAdjustMainView":{"Action":[]},"SelectOrToggleItems":{"Action":[]},"SelectAll":{"Action":[]},"SelectAllSelectable":{"Action":[]},"SelectAllStrandsWithSameAsSelected":{"Action":[]},"DeleteAllSelected":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixRemoveAllSelected":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixSelect":{"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"HelixSelectionsClear":{"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"HelixSelectionsAdjust":{"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"HelixIndividualAction":{"Action":[]},"HelixMajorTickDistanceChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTickDistanceChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMajorTickStartChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTickStartChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMajorTicksChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTicksChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMajorTickPeriodicDistancesChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTickPeriodicDistancesChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixIdxsChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixOffsetChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMinOffsetSetByDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMaxOffsetSetByDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMinOffsetSetByDomainsAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMaxOffsetSetByDomainsAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMaxOffsetSetByDomainsAllSameMax":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixOffsetChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ShowMouseoverRectSet":{"Action":[]},"ShowMouseoverRectToggle":{"Action":[]},"ExportDNA":{"Action":[]},"ExportCanDoDNA":{"Action":[]},"ExportSvg":{"Action":[]},"ExportSvgTextSeparatelySet":{"Action":[]},"ExportSvg5pEndsSet":{"Action":[]},"ExportSvg3pEndsSet":{"Action":[]},"StrandPartAction":{"Action":[]},"ExtensionDisplayLengthAngleSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ExtensionAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ExtensionNumBasesChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ExtensionsNumBasesChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"LoopoutLengthChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"LoopoutsLengthChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ConvertCrossoverToLoopout":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ConvertCrossoversToLoopouts":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Nick":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Ligate":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"JoinStrandsByCrossover":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"MoveLinker":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"JoinStrandsByMultipleCrossovers":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"StrandsReflect":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ReplaceStrands":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"StrandCreateStart":{"Action":[]},"StrandCreateAdjustOffset":{"Action":[]},"StrandCreateStop":{"Action":[]},"StrandCreateCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"PotentialCrossoverCreate":{"Action":[]},"PotentialCrossoverMove":{"FastAction":[],"Action":[]},"PotentialCrossoverRemove":{"Action":[]},"ManualPasteInitiate":{"Action":[]},"AutoPasteInitiate":{"Action":[]},"CopySelectedStrands":{"Action":[]},"StrandsMoveStart":{"Action":[]},"StrandsMoveStartSelectedStrands":{"Action":[]},"StrandsMoveStop":{"Action":[]},"StrandsMoveAdjustAddress":{"Action":[]},"StrandsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DomainsMoveStartSelectedDomains":{"Action":[]},"DomainsMoveStop":{"Action":[]},"DomainsMoveAdjustAddress":{"Action":[]},"DomainsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DNAEndsMoveStart":{"Action":[]},"DNAEndsMoveSetSelectedEnds":{"Action":[]},"DNAEndsMoveAdjustOffset":{"FastAction":[],"Action":[]},"DNAEndsMoveStop":{"Action":[]},"DNAEndsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DNAExtensionsMoveStart":{"Action":[]},"DNAExtensionsMoveSetSelectedExtensionEnds":{"Action":[]},"DNAExtensionsMoveAdjustPosition":{"FastAction":[],"Action":[]},"DNAExtensionsMoveStop":{"Action":[]},"DNAExtensionsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixGroupMoveStart":{"Action":[]},"HelixGroupMoveCreate":{"Action":[]},"HelixGroupMoveAdjustTranslation":{"FastAction":[],"Action":[]},"HelixGroupMoveStop":{"Action":[]},"HelixGroupMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDNA":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDNAComplementFromBoundStrands":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDomainNameComplementFromBoundStrands":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDomainNameComplementFromBoundDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"RemoveDNA":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"InsertionOrDeletionAction":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionAdd":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionLengthChange":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionsLengthChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DeletionAdd":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionRemove":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"DeletionRemove":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ScalePurificationVendorFieldsAssign":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"PlateWellVendorFieldsAssign":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"PlateWellVendorFieldsRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"VendorFieldsRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ModificationAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ModificationRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ModificationConnectorLengthSet":{"Action":[]},"ModificationEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"Modifications5PrimeEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Modifications3PrimeEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ModificationsInternalEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GridChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GroupDisplayedChange":{"Action":[]},"GroupAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GroupRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GroupChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"MoveHelicesToGroup":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DialogShow":{"Action":[]},"DialogHide":{"Action":[]},"ContextMenuShow":{"Action":[]},"ContextMenuHide":{"Action":[]},"StrandOrSubstrandColorPickerShow":{"Action":[]},"StrandOrSubstrandColorPickerHide":{"Action":[]},"SingleStrandAction":{"Action":[]},"ScaffoldSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"StrandOrSubstrandColorSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"StrandPasteKeepColorSet":{"Action":[]},"ExampleDesignsLoad":{"Action":[]},"BasePairTypeSet":{"Action":[]},"HelixPositionSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixGridPositionSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelicesPositionsSetBasedOnCrossovers":{"Action":[]},"InlineInsertionsDeletions":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DefaultCrossoverTypeForSettingHelixRollsSet":{"Action":[]},"AutofitSet":{"Action":[]},"ShowHelixCirclesMainViewSet":{"Action":[]},"ShowHelixComponentsMainViewSet":{"Action":[]},"ShowEditMenuToggle":{"Action":[]},"ShowGridCoordinatesSideViewSet":{"Action":[]},"ShowAxisArrowsSet":{"Action":[]},"ShowLoopoutExtensionLengthSet":{"Action":[]},"LoadDnaSequenceImageUri":{"Action":[]},"SetIsZoomAboveThreshold":{"Action":[]},"SetExportSvgActionDelayedForPngCache":{"Action":[]},"ShowBasePairLinesSet":{"Action":[]},"ExportBasePairLinesIfOtherStrandNotSelectedSet":{"Action":[]},"ShowBasePairLinesWithMismatchesSet":{"Action":[]},"ShowSliceBarSet":{"Action":[]},"SliceBarOffsetSet":{"Action":[]},"DisablePngCachingDnaSequencesSet":{"Action":[]},"RetainStrandColorOnSelectionSet":{"Action":[]},"DisplayReverseDNARightSideUpSet":{"Action":[]},"SliceBarMoveStart":{"Action":[]},"SliceBarMoveStop":{"Action":[]},"Autostaple":{"Action":[]},"Autobreak":{"Action":[]},"ZoomSpeedSet":{"Action":[]},"OxdnaExport":{"Action":[]},"OxviewExport":{"Action":[]},"OxExportOnlySelectedStrandsSet":{"Action":[]},"WarnAboutUnassignedDnaAndOxviewOpenSet":{"Action":[]},"WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet":{"Action":[]},"ConvertExtensionsToBoundDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$UndoSerializer":{"StructuredSerializer":["Undo"],"Serializer":["Undo"]},"_$RedoSerializer":{"StructuredSerializer":["Redo"],"Serializer":["Redo"]},"_$UndoRedoClearSerializer":{"StructuredSerializer":["UndoRedoClear"],"Serializer":["UndoRedoClear"]},"_$BatchActionSerializer":{"StructuredSerializer":["BatchAction"],"Serializer":["BatchAction"]},"_$ThrottledActionFastSerializer":{"StructuredSerializer":["ThrottledActionFast"],"Serializer":["ThrottledActionFast"]},"_$ThrottledActionNonFastSerializer":{"StructuredSerializer":["ThrottledActionNonFast"],"Serializer":["ThrottledActionNonFast"]},"_$LocalStorageDesignChoiceSetSerializer":{"StructuredSerializer":["LocalStorageDesignChoiceSet"],"Serializer":["LocalStorageDesignChoiceSet"]},"_$ResetLocalStorageSerializer":{"StructuredSerializer":["ResetLocalStorage"],"Serializer":["ResetLocalStorage"]},"_$ClearHelixSelectionWhenLoadingNewDesignSetSerializer":{"StructuredSerializer":["ClearHelixSelectionWhenLoadingNewDesignSet"],"Serializer":["ClearHelixSelectionWhenLoadingNewDesignSet"]},"_$EditModeToggleSerializer":{"StructuredSerializer":["EditModeToggle"],"Serializer":["EditModeToggle"]},"_$EditModesSetSerializer":{"StructuredSerializer":["EditModesSet"],"Serializer":["EditModesSet"]},"_$SelectModeToggleSerializer":{"StructuredSerializer":["SelectModeToggle"],"Serializer":["SelectModeToggle"]},"_$SelectModesAddSerializer":{"StructuredSerializer":["SelectModesAdd"],"Serializer":["SelectModesAdd"]},"_$SelectModesSetSerializer":{"StructuredSerializer":["SelectModesSet"],"Serializer":["SelectModesSet"]},"_$StrandNameSetSerializer":{"StructuredSerializer":["StrandNameSet"],"Serializer":["StrandNameSet"]},"_$StrandLabelSetSerializer":{"StructuredSerializer":["StrandLabelSet"],"Serializer":["StrandLabelSet"]},"_$SubstrandNameSetSerializer":{"StructuredSerializer":["SubstrandNameSet"],"Serializer":["SubstrandNameSet"]},"_$SubstrandLabelSetSerializer":{"StructuredSerializer":["SubstrandLabelSet"],"Serializer":["SubstrandLabelSet"]},"_$SetAppUIStateStorableSerializer":{"StructuredSerializer":["SetAppUIStateStorable"],"Serializer":["SetAppUIStateStorable"]},"_$ShowDNASetSerializer":{"StructuredSerializer":["ShowDNASet"],"Serializer":["ShowDNASet"]},"_$ShowDomainNamesSetSerializer":{"StructuredSerializer":["ShowDomainNamesSet"],"Serializer":["ShowDomainNamesSet"]},"_$ShowStrandNamesSetSerializer":{"StructuredSerializer":["ShowStrandNamesSet"],"Serializer":["ShowStrandNamesSet"]},"_$ShowStrandLabelsSetSerializer":{"StructuredSerializer":["ShowStrandLabelsSet"],"Serializer":["ShowStrandLabelsSet"]},"_$ShowDomainLabelsSetSerializer":{"StructuredSerializer":["ShowDomainLabelsSet"],"Serializer":["ShowDomainLabelsSet"]},"_$ShowModificationsSetSerializer":{"StructuredSerializer":["ShowModificationsSet"],"Serializer":["ShowModificationsSet"]},"_$DomainNameFontSizeSetSerializer":{"StructuredSerializer":["DomainNameFontSizeSet"],"Serializer":["DomainNameFontSizeSet"]},"_$DomainLabelFontSizeSetSerializer":{"StructuredSerializer":["DomainLabelFontSizeSet"],"Serializer":["DomainLabelFontSizeSet"]},"_$StrandNameFontSizeSetSerializer":{"StructuredSerializer":["StrandNameFontSizeSet"],"Serializer":["StrandNameFontSizeSet"]},"_$StrandLabelFontSizeSetSerializer":{"StructuredSerializer":["StrandLabelFontSizeSet"],"Serializer":["StrandLabelFontSizeSet"]},"_$ModificationFontSizeSetSerializer":{"StructuredSerializer":["ModificationFontSizeSet"],"Serializer":["ModificationFontSizeSet"]},"_$MajorTickOffsetFontSizeSetSerializer":{"StructuredSerializer":["MajorTickOffsetFontSizeSet"],"Serializer":["MajorTickOffsetFontSizeSet"]},"_$MajorTickWidthFontSizeSetSerializer":{"StructuredSerializer":["MajorTickWidthFontSizeSet"],"Serializer":["MajorTickWidthFontSizeSet"]},"_$StrokeWidthSetSerializer":{"StructuredSerializer":["StrokeWidthSet"],"Serializer":["StrokeWidthSet"]},"_$CrossoverOpacitySetSerializer":{"StructuredSerializer":["CrossoverOpacitySet"],"Serializer":["CrossoverOpacitySet"]},"_$CrossoverOpacitySameHelixSetSerializer":{"StructuredSerializer":["CrossoverOpacitySameHelixSet"],"Serializer":["CrossoverOpacitySameHelixSet"]},"_$SetModificationDisplayConnectorSerializer":{"StructuredSerializer":["SetModificationDisplayConnector"],"Serializer":["SetModificationDisplayConnector"]},"_$ShowMismatchesSetSerializer":{"StructuredSerializer":["ShowMismatchesSet"],"Serializer":["ShowMismatchesSet"]},"_$ShowDomainNameMismatchesSetSerializer":{"StructuredSerializer":["ShowDomainNameMismatchesSet"],"Serializer":["ShowDomainNameMismatchesSet"]},"_$ShowUnpairedInsertionDeletionsSetSerializer":{"StructuredSerializer":["ShowUnpairedInsertionDeletionsSet"],"Serializer":["ShowUnpairedInsertionDeletionsSet"]},"_$OxviewShowSetSerializer":{"StructuredSerializer":["OxviewShowSet"],"Serializer":["OxviewShowSet"]},"_$SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixSerializer":{"StructuredSerializer":["SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix"],"Serializer":["SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix"]},"_$DisplayMajorTicksOffsetsSetSerializer":{"StructuredSerializer":["DisplayMajorTicksOffsetsSet"],"Serializer":["DisplayMajorTicksOffsetsSet"]},"_$SetDisplayMajorTickWidthsAllHelicesSerializer":{"StructuredSerializer":["SetDisplayMajorTickWidthsAllHelices"],"Serializer":["SetDisplayMajorTickWidthsAllHelices"]},"_$SetDisplayMajorTickWidthsSerializer":{"StructuredSerializer":["SetDisplayMajorTickWidths"],"Serializer":["SetDisplayMajorTickWidths"]},"_$SetOnlyDisplaySelectedHelicesSerializer":{"StructuredSerializer":["SetOnlyDisplaySelectedHelices"],"Serializer":["SetOnlyDisplaySelectedHelices"]},"_$InvertYSetSerializer":{"StructuredSerializer":["InvertYSet"],"Serializer":["InvertYSet"]},"_$DynamicHelixUpdateSetSerializer":{"StructuredSerializer":["DynamicHelixUpdateSet"],"Serializer":["DynamicHelixUpdateSet"]},"_$WarnOnExitIfUnsavedSetSerializer":{"StructuredSerializer":["WarnOnExitIfUnsavedSet"],"Serializer":["WarnOnExitIfUnsavedSet"]},"_$ConfirmBeforeReplacingDesignSetSerializer":{"StructuredSerializer":["ConfirmBeforeReplacingDesignSet"],"Serializer":["ConfirmBeforeReplacingDesignSet"]},"_$LoadingDialogShowSerializer":{"StructuredSerializer":["LoadingDialogShow"],"Serializer":["LoadingDialogShow"]},"_$LoadingDialogHideSerializer":{"StructuredSerializer":["LoadingDialogHide"],"Serializer":["LoadingDialogHide"]},"_$CopySelectedStandsToClipboardImageSerializer":{"StructuredSerializer":["CopySelectedStandsToClipboardImage"],"Serializer":["CopySelectedStandsToClipboardImage"]},"_$SaveDNAFileSerializer":{"StructuredSerializer":["SaveDNAFile"],"Serializer":["SaveDNAFile"]},"_$LoadDNAFileSerializer":{"StructuredSerializer":["LoadDNAFile"],"Serializer":["LoadDNAFile"]},"_$PrepareToLoadDNAFileSerializer":{"StructuredSerializer":["PrepareToLoadDNAFile"],"Serializer":["PrepareToLoadDNAFile"]},"_$NewDesignSetSerializer":{"StructuredSerializer":["NewDesignSet"],"Serializer":["NewDesignSet"]},"_$ExportCadnanoFileSerializer":{"StructuredSerializer":["ExportCadnanoFile"],"Serializer":["ExportCadnanoFile"]},"_$ExportCodenanoFileSerializer":{"StructuredSerializer":["ExportCodenanoFile"],"Serializer":["ExportCodenanoFile"]},"_$ShowMouseoverDataSetSerializer":{"StructuredSerializer":["ShowMouseoverDataSet"],"Serializer":["ShowMouseoverDataSet"]},"_$MouseoverDataClearSerializer":{"StructuredSerializer":["MouseoverDataClear"],"Serializer":["MouseoverDataClear"]},"_$MouseoverDataUpdateSerializer":{"StructuredSerializer":["MouseoverDataUpdate"],"Serializer":["MouseoverDataUpdate"]},"_$HelixRollSetSerializer":{"StructuredSerializer":["HelixRollSet"],"Serializer":["HelixRollSet"]},"_$HelixRollSetAtOtherSerializer":{"StructuredSerializer":["HelixRollSetAtOther"],"Serializer":["HelixRollSetAtOther"]},"_$RelaxHelixRollsSerializer":{"StructuredSerializer":["RelaxHelixRolls"],"Serializer":["RelaxHelixRolls"]},"_$ErrorMessageSetSerializer":{"StructuredSerializer":["ErrorMessageSet"],"Serializer":["ErrorMessageSet"]},"_$SelectionBoxCreateSerializer":{"StructuredSerializer":["SelectionBoxCreate"],"Serializer":["SelectionBoxCreate"]},"_$SelectionBoxSizeChangeSerializer":{"StructuredSerializer":["SelectionBoxSizeChange"],"Serializer":["SelectionBoxSizeChange"]},"_$SelectionBoxRemoveSerializer":{"StructuredSerializer":["SelectionBoxRemove"],"Serializer":["SelectionBoxRemove"]},"_$SelectionRopeCreateSerializer":{"StructuredSerializer":["SelectionRopeCreate"],"Serializer":["SelectionRopeCreate"]},"_$SelectionRopeMouseMoveSerializer":{"StructuredSerializer":["SelectionRopeMouseMove"],"Serializer":["SelectionRopeMouseMove"]},"_$SelectionRopeAddPointSerializer":{"StructuredSerializer":["SelectionRopeAddPoint"],"Serializer":["SelectionRopeAddPoint"]},"_$SelectionRopeRemoveSerializer":{"StructuredSerializer":["SelectionRopeRemove"],"Serializer":["SelectionRopeRemove"]},"_$MouseGridPositionSideUpdateSerializer":{"StructuredSerializer":["MouseGridPositionSideUpdate"],"Serializer":["MouseGridPositionSideUpdate"]},"_$MouseGridPositionSideClearSerializer":{"StructuredSerializer":["MouseGridPositionSideClear"],"Serializer":["MouseGridPositionSideClear"]},"_$MousePositionSideUpdateSerializer":{"StructuredSerializer":["MousePositionSideUpdate"],"Serializer":["MousePositionSideUpdate"]},"_$MousePositionSideClearSerializer":{"StructuredSerializer":["MousePositionSideClear"],"Serializer":["MousePositionSideClear"]},"_$GeometrySetSerializer":{"StructuredSerializer":["GeometrySet"],"Serializer":["GeometrySet"]},"_$GeometryHelixGroupSetSerializer":{"StructuredSerializer":["GeometryHelixGroupSet"],"Serializer":["GeometryHelixGroupSet"]},"_$SelectionBoxIntersectionRuleSetSerializer":{"StructuredSerializer":["SelectionBoxIntersectionRuleSet"],"Serializer":["SelectionBoxIntersectionRuleSet"]},"_$SelectSerializer":{"StructuredSerializer":["Select"],"Serializer":["Select"]},"_$SelectionsClearSerializer":{"StructuredSerializer":["SelectionsClear"],"Serializer":["SelectionsClear"]},"_$SelectionsAdjustMainViewSerializer":{"StructuredSerializer":["SelectionsAdjustMainView"],"Serializer":["SelectionsAdjustMainView"]},"_$SelectOrToggleItemsSerializer":{"StructuredSerializer":["SelectOrToggleItems"],"Serializer":["SelectOrToggleItems"]},"_$SelectAllSerializer":{"StructuredSerializer":["SelectAll"],"Serializer":["SelectAll"]},"_$SelectAllSelectableSerializer":{"StructuredSerializer":["SelectAllSelectable"],"Serializer":["SelectAllSelectable"]},"_$SelectAllStrandsWithSameAsSelectedSerializer":{"StructuredSerializer":["SelectAllStrandsWithSameAsSelected"],"Serializer":["SelectAllStrandsWithSameAsSelected"]},"_$DeleteAllSelectedSerializer":{"StructuredSerializer":["DeleteAllSelected"],"Serializer":["DeleteAllSelected"]},"_$HelixAddSerializer":{"StructuredSerializer":["HelixAdd"],"Serializer":["HelixAdd"]},"_$HelixRemoveSerializer":{"StructuredSerializer":["HelixRemove"],"Serializer":["HelixRemove"]},"_$HelixRemoveAllSelectedSerializer":{"StructuredSerializer":["HelixRemoveAllSelected"],"Serializer":["HelixRemoveAllSelected"]},"_$HelixSelectSerializer":{"StructuredSerializer":["HelixSelect"],"Serializer":["HelixSelect"]},"_$HelixSelectionsClearSerializer":{"StructuredSerializer":["HelixSelectionsClear"],"Serializer":["HelixSelectionsClear"]},"_$HelixSelectionsAdjustSerializer":{"StructuredSerializer":["HelixSelectionsAdjust"],"Serializer":["HelixSelectionsAdjust"]},"_$HelixMajorTickDistanceChangeSerializer":{"StructuredSerializer":["HelixMajorTickDistanceChange"],"Serializer":["HelixMajorTickDistanceChange"]},"_$HelixMajorTickDistanceChangeAllSerializer":{"StructuredSerializer":["HelixMajorTickDistanceChangeAll"],"Serializer":["HelixMajorTickDistanceChangeAll"]},"_$HelixMajorTickStartChangeSerializer":{"StructuredSerializer":["HelixMajorTickStartChange"],"Serializer":["HelixMajorTickStartChange"]},"_$HelixMajorTickStartChangeAllSerializer":{"StructuredSerializer":["HelixMajorTickStartChangeAll"],"Serializer":["HelixMajorTickStartChangeAll"]},"_$HelixMajorTicksChangeSerializer":{"StructuredSerializer":["HelixMajorTicksChange"],"Serializer":["HelixMajorTicksChange"]},"_$HelixMajorTicksChangeAllSerializer":{"StructuredSerializer":["HelixMajorTicksChangeAll"],"Serializer":["HelixMajorTicksChangeAll"]},"_$HelixMajorTickPeriodicDistancesChangeSerializer":{"StructuredSerializer":["HelixMajorTickPeriodicDistancesChange"],"Serializer":["HelixMajorTickPeriodicDistancesChange"]},"_$HelixMajorTickPeriodicDistancesChangeAllSerializer":{"StructuredSerializer":["HelixMajorTickPeriodicDistancesChangeAll"],"Serializer":["HelixMajorTickPeriodicDistancesChangeAll"]},"_$HelixIdxsChangeSerializer":{"StructuredSerializer":["HelixIdxsChange"],"Serializer":["HelixIdxsChange"]},"_$HelixOffsetChangeSerializer":{"StructuredSerializer":["HelixOffsetChange"],"Serializer":["HelixOffsetChange"]},"_$HelixMinOffsetSetByDomainsSerializer":{"StructuredSerializer":["HelixMinOffsetSetByDomains"],"Serializer":["HelixMinOffsetSetByDomains"]},"_$HelixMaxOffsetSetByDomainsSerializer":{"StructuredSerializer":["HelixMaxOffsetSetByDomains"],"Serializer":["HelixMaxOffsetSetByDomains"]},"_$HelixMinOffsetSetByDomainsAllSerializer":{"StructuredSerializer":["HelixMinOffsetSetByDomainsAll"],"Serializer":["HelixMinOffsetSetByDomainsAll"]},"_$HelixMaxOffsetSetByDomainsAllSerializer":{"StructuredSerializer":["HelixMaxOffsetSetByDomainsAll"],"Serializer":["HelixMaxOffsetSetByDomainsAll"]},"_$HelixMaxOffsetSetByDomainsAllSameMaxSerializer":{"StructuredSerializer":["HelixMaxOffsetSetByDomainsAllSameMax"],"Serializer":["HelixMaxOffsetSetByDomainsAllSameMax"]},"_$HelixOffsetChangeAllSerializer":{"StructuredSerializer":["HelixOffsetChangeAll"],"Serializer":["HelixOffsetChangeAll"]},"_$ShowMouseoverRectSetSerializer":{"StructuredSerializer":["ShowMouseoverRectSet"],"Serializer":["ShowMouseoverRectSet"]},"_$ShowMouseoverRectToggleSerializer":{"StructuredSerializer":["ShowMouseoverRectToggle"],"Serializer":["ShowMouseoverRectToggle"]},"_$ExportDNASerializer":{"StructuredSerializer":["ExportDNA"],"Serializer":["ExportDNA"]},"_$ExportSvgSerializer":{"StructuredSerializer":["ExportSvg"],"Serializer":["ExportSvg"]},"_$ExportSvgTextSeparatelySetSerializer":{"StructuredSerializer":["ExportSvgTextSeparatelySet"],"Serializer":["ExportSvgTextSeparatelySet"]},"_$ExportSvg5pEndsSetSerializer":{"StructuredSerializer":["ExportSvg5pEndsSet"],"Serializer":["ExportSvg5pEndsSet"]},"_$ExportSvg3pEndsSetSerializer":{"StructuredSerializer":["ExportSvg3pEndsSet"],"Serializer":["ExportSvg3pEndsSet"]},"_$ExtensionDisplayLengthAngleSetSerializer":{"StructuredSerializer":["ExtensionDisplayLengthAngleSet"],"Serializer":["ExtensionDisplayLengthAngleSet"]},"_$ExtensionAddSerializer":{"StructuredSerializer":["ExtensionAdd"],"Serializer":["ExtensionAdd"]},"_$ExtensionNumBasesChangeSerializer":{"StructuredSerializer":["ExtensionNumBasesChange"],"Serializer":["ExtensionNumBasesChange"]},"_$ExtensionsNumBasesChangeSerializer":{"StructuredSerializer":["ExtensionsNumBasesChange"],"Serializer":["ExtensionsNumBasesChange"]},"_$LoopoutLengthChangeSerializer":{"StructuredSerializer":["LoopoutLengthChange"],"Serializer":["LoopoutLengthChange"]},"_$LoopoutsLengthChangeSerializer":{"StructuredSerializer":["LoopoutsLengthChange"],"Serializer":["LoopoutsLengthChange"]},"_$ConvertCrossoverToLoopoutSerializer":{"StructuredSerializer":["ConvertCrossoverToLoopout"],"Serializer":["ConvertCrossoverToLoopout"]},"_$ConvertCrossoversToLoopoutsSerializer":{"StructuredSerializer":["ConvertCrossoversToLoopouts"],"Serializer":["ConvertCrossoversToLoopouts"]},"_$NickSerializer":{"StructuredSerializer":["Nick"],"Serializer":["Nick"]},"_$LigateSerializer":{"StructuredSerializer":["Ligate"],"Serializer":["Ligate"]},"_$JoinStrandsByCrossoverSerializer":{"StructuredSerializer":["JoinStrandsByCrossover"],"Serializer":["JoinStrandsByCrossover"]},"_$MoveLinkerSerializer":{"StructuredSerializer":["MoveLinker"],"Serializer":["MoveLinker"]},"_$JoinStrandsByMultipleCrossoversSerializer":{"StructuredSerializer":["JoinStrandsByMultipleCrossovers"],"Serializer":["JoinStrandsByMultipleCrossovers"]},"_$StrandsReflectSerializer":{"StructuredSerializer":["StrandsReflect"],"Serializer":["StrandsReflect"]},"_$ReplaceStrandsSerializer":{"StructuredSerializer":["ReplaceStrands"],"Serializer":["ReplaceStrands"]},"_$StrandCreateStartSerializer":{"StructuredSerializer":["StrandCreateStart"],"Serializer":["StrandCreateStart"]},"_$StrandCreateAdjustOffsetSerializer":{"StructuredSerializer":["StrandCreateAdjustOffset"],"Serializer":["StrandCreateAdjustOffset"]},"_$StrandCreateStopSerializer":{"StructuredSerializer":["StrandCreateStop"],"Serializer":["StrandCreateStop"]},"_$StrandCreateCommitSerializer":{"StructuredSerializer":["StrandCreateCommit"],"Serializer":["StrandCreateCommit"]},"_$PotentialCrossoverCreateSerializer":{"StructuredSerializer":["PotentialCrossoverCreate"],"Serializer":["PotentialCrossoverCreate"]},"_$PotentialCrossoverMoveSerializer":{"StructuredSerializer":["PotentialCrossoverMove"],"Serializer":["PotentialCrossoverMove"]},"_$PotentialCrossoverRemoveSerializer":{"StructuredSerializer":["PotentialCrossoverRemove"],"Serializer":["PotentialCrossoverRemove"]},"_$ManualPasteInitiateSerializer":{"StructuredSerializer":["ManualPasteInitiate"],"Serializer":["ManualPasteInitiate"]},"_$AutoPasteInitiateSerializer":{"StructuredSerializer":["AutoPasteInitiate"],"Serializer":["AutoPasteInitiate"]},"_$CopySelectedStrandsSerializer":{"StructuredSerializer":["CopySelectedStrands"],"Serializer":["CopySelectedStrands"]},"_$StrandsMoveStartSerializer":{"StructuredSerializer":["StrandsMoveStart"],"Serializer":["StrandsMoveStart"]},"_$StrandsMoveStartSelectedStrandsSerializer":{"StructuredSerializer":["StrandsMoveStartSelectedStrands"],"Serializer":["StrandsMoveStartSelectedStrands"]},"_$StrandsMoveStopSerializer":{"StructuredSerializer":["StrandsMoveStop"],"Serializer":["StrandsMoveStop"]},"_$StrandsMoveAdjustAddressSerializer":{"StructuredSerializer":["StrandsMoveAdjustAddress"],"Serializer":["StrandsMoveAdjustAddress"]},"_$StrandsMoveCommitSerializer":{"StructuredSerializer":["StrandsMoveCommit"],"Serializer":["StrandsMoveCommit"]},"_$DomainsMoveStartSelectedDomainsSerializer":{"StructuredSerializer":["DomainsMoveStartSelectedDomains"],"Serializer":["DomainsMoveStartSelectedDomains"]},"_$DomainsMoveStopSerializer":{"StructuredSerializer":["DomainsMoveStop"],"Serializer":["DomainsMoveStop"]},"_$DomainsMoveAdjustAddressSerializer":{"StructuredSerializer":["DomainsMoveAdjustAddress"],"Serializer":["DomainsMoveAdjustAddress"]},"_$DomainsMoveCommitSerializer":{"StructuredSerializer":["DomainsMoveCommit"],"Serializer":["DomainsMoveCommit"]},"_$DNAEndsMoveStartSerializer":{"StructuredSerializer":["DNAEndsMoveStart"],"Serializer":["DNAEndsMoveStart"]},"_$DNAEndsMoveSetSelectedEndsSerializer":{"StructuredSerializer":["DNAEndsMoveSetSelectedEnds"],"Serializer":["DNAEndsMoveSetSelectedEnds"]},"_$DNAEndsMoveAdjustOffsetSerializer":{"StructuredSerializer":["DNAEndsMoveAdjustOffset"],"Serializer":["DNAEndsMoveAdjustOffset"]},"_$DNAEndsMoveStopSerializer":{"StructuredSerializer":["DNAEndsMoveStop"],"Serializer":["DNAEndsMoveStop"]},"_$DNAEndsMoveCommitSerializer":{"StructuredSerializer":["DNAEndsMoveCommit"],"Serializer":["DNAEndsMoveCommit"]},"_$DNAExtensionsMoveStartSerializer":{"StructuredSerializer":["DNAExtensionsMoveStart"],"Serializer":["DNAExtensionsMoveStart"]},"_$DNAExtensionsMoveSetSelectedExtensionEndsSerializer":{"StructuredSerializer":["DNAExtensionsMoveSetSelectedExtensionEnds"],"Serializer":["DNAExtensionsMoveSetSelectedExtensionEnds"]},"_$DNAExtensionsMoveAdjustPositionSerializer":{"StructuredSerializer":["DNAExtensionsMoveAdjustPosition"],"Serializer":["DNAExtensionsMoveAdjustPosition"]},"_$DNAExtensionsMoveStopSerializer":{"StructuredSerializer":["DNAExtensionsMoveStop"],"Serializer":["DNAExtensionsMoveStop"]},"_$DNAExtensionsMoveCommitSerializer":{"StructuredSerializer":["DNAExtensionsMoveCommit"],"Serializer":["DNAExtensionsMoveCommit"]},"_$HelixGroupMoveStartSerializer":{"StructuredSerializer":["HelixGroupMoveStart"],"Serializer":["HelixGroupMoveStart"]},"_$HelixGroupMoveCreateSerializer":{"StructuredSerializer":["HelixGroupMoveCreate"],"Serializer":["HelixGroupMoveCreate"]},"_$HelixGroupMoveAdjustTranslationSerializer":{"StructuredSerializer":["HelixGroupMoveAdjustTranslation"],"Serializer":["HelixGroupMoveAdjustTranslation"]},"_$HelixGroupMoveStopSerializer":{"StructuredSerializer":["HelixGroupMoveStop"],"Serializer":["HelixGroupMoveStop"]},"_$HelixGroupMoveCommitSerializer":{"StructuredSerializer":["HelixGroupMoveCommit"],"Serializer":["HelixGroupMoveCommit"]},"_$AssignDNASerializer":{"StructuredSerializer":["AssignDNA"],"Serializer":["AssignDNA"]},"_$AssignDNAComplementFromBoundStrandsSerializer":{"StructuredSerializer":["AssignDNAComplementFromBoundStrands"],"Serializer":["AssignDNAComplementFromBoundStrands"]},"_$AssignDomainNameComplementFromBoundStrandsSerializer":{"StructuredSerializer":["AssignDomainNameComplementFromBoundStrands"],"Serializer":["AssignDomainNameComplementFromBoundStrands"]},"_$AssignDomainNameComplementFromBoundDomainsSerializer":{"StructuredSerializer":["AssignDomainNameComplementFromBoundDomains"],"Serializer":["AssignDomainNameComplementFromBoundDomains"]},"_$RemoveDNASerializer":{"StructuredSerializer":["RemoveDNA"],"Serializer":["RemoveDNA"]},"_$InsertionAddSerializer":{"StructuredSerializer":["InsertionAdd"],"Serializer":["InsertionAdd"]},"_$InsertionLengthChangeSerializer":{"StructuredSerializer":["InsertionLengthChange"],"Serializer":["InsertionLengthChange"]},"_$InsertionsLengthChangeSerializer":{"StructuredSerializer":["InsertionsLengthChange"],"Serializer":["InsertionsLengthChange"]},"_$DeletionAddSerializer":{"StructuredSerializer":["DeletionAdd"],"Serializer":["DeletionAdd"]},"_$InsertionRemoveSerializer":{"StructuredSerializer":["InsertionRemove"],"Serializer":["InsertionRemove"]},"_$DeletionRemoveSerializer":{"StructuredSerializer":["DeletionRemove"],"Serializer":["DeletionRemove"]},"_$ScalePurificationVendorFieldsAssignSerializer":{"StructuredSerializer":["ScalePurificationVendorFieldsAssign"],"Serializer":["ScalePurificationVendorFieldsAssign"]},"_$PlateWellVendorFieldsAssignSerializer":{"StructuredSerializer":["PlateWellVendorFieldsAssign"],"Serializer":["PlateWellVendorFieldsAssign"]},"_$PlateWellVendorFieldsRemoveSerializer":{"StructuredSerializer":["PlateWellVendorFieldsRemove"],"Serializer":["PlateWellVendorFieldsRemove"]},"_$VendorFieldsRemoveSerializer":{"StructuredSerializer":["VendorFieldsRemove"],"Serializer":["VendorFieldsRemove"]},"_$ModificationAddSerializer":{"StructuredSerializer":["ModificationAdd"],"Serializer":["ModificationAdd"]},"_$ModificationRemoveSerializer":{"StructuredSerializer":["ModificationRemove"],"Serializer":["ModificationRemove"]},"_$ModificationConnectorLengthSetSerializer":{"StructuredSerializer":["ModificationConnectorLengthSet"],"Serializer":["ModificationConnectorLengthSet"]},"_$ModificationEditSerializer":{"StructuredSerializer":["ModificationEdit"],"Serializer":["ModificationEdit"]},"_$Modifications5PrimeEditSerializer":{"StructuredSerializer":["Modifications5PrimeEdit"],"Serializer":["Modifications5PrimeEdit"]},"_$Modifications3PrimeEditSerializer":{"StructuredSerializer":["Modifications3PrimeEdit"],"Serializer":["Modifications3PrimeEdit"]},"_$ModificationsInternalEditSerializer":{"StructuredSerializer":["ModificationsInternalEdit"],"Serializer":["ModificationsInternalEdit"]},"_$GridChangeSerializer":{"StructuredSerializer":["GridChange"],"Serializer":["GridChange"]},"_$GroupDisplayedChangeSerializer":{"StructuredSerializer":["GroupDisplayedChange"],"Serializer":["GroupDisplayedChange"]},"_$GroupAddSerializer":{"StructuredSerializer":["GroupAdd"],"Serializer":["GroupAdd"]},"_$GroupRemoveSerializer":{"StructuredSerializer":["GroupRemove"],"Serializer":["GroupRemove"]},"_$GroupChangeSerializer":{"StructuredSerializer":["GroupChange"],"Serializer":["GroupChange"]},"_$MoveHelicesToGroupSerializer":{"StructuredSerializer":["MoveHelicesToGroup"],"Serializer":["MoveHelicesToGroup"]},"_$DialogShowSerializer":{"StructuredSerializer":["DialogShow"],"Serializer":["DialogShow"]},"_$DialogHideSerializer":{"StructuredSerializer":["DialogHide"],"Serializer":["DialogHide"]},"_$ContextMenuShowSerializer":{"StructuredSerializer":["ContextMenuShow"],"Serializer":["ContextMenuShow"]},"_$ContextMenuHideSerializer":{"StructuredSerializer":["ContextMenuHide"],"Serializer":["ContextMenuHide"]},"_$StrandOrSubstrandColorPickerShowSerializer":{"StructuredSerializer":["StrandOrSubstrandColorPickerShow"],"Serializer":["StrandOrSubstrandColorPickerShow"]},"_$StrandOrSubstrandColorPickerHideSerializer":{"StructuredSerializer":["StrandOrSubstrandColorPickerHide"],"Serializer":["StrandOrSubstrandColorPickerHide"]},"_$ScaffoldSetSerializer":{"StructuredSerializer":["ScaffoldSet"],"Serializer":["ScaffoldSet"]},"_$StrandOrSubstrandColorSetSerializer":{"StructuredSerializer":["StrandOrSubstrandColorSet"],"Serializer":["StrandOrSubstrandColorSet"]},"_$StrandPasteKeepColorSetSerializer":{"StructuredSerializer":["StrandPasteKeepColorSet"],"Serializer":["StrandPasteKeepColorSet"]},"_$ExampleDesignsLoadSerializer":{"StructuredSerializer":["ExampleDesignsLoad"],"Serializer":["ExampleDesignsLoad"]},"_$BasePairTypeSetSerializer":{"StructuredSerializer":["BasePairTypeSet"],"Serializer":["BasePairTypeSet"]},"_$HelixPositionSetSerializer":{"StructuredSerializer":["HelixPositionSet"],"Serializer":["HelixPositionSet"]},"_$HelixGridPositionSetSerializer":{"StructuredSerializer":["HelixGridPositionSet"],"Serializer":["HelixGridPositionSet"]},"_$HelicesPositionsSetBasedOnCrossoversSerializer":{"StructuredSerializer":["HelicesPositionsSetBasedOnCrossovers"],"Serializer":["HelicesPositionsSetBasedOnCrossovers"]},"_$InlineInsertionsDeletionsSerializer":{"StructuredSerializer":["InlineInsertionsDeletions"],"Serializer":["InlineInsertionsDeletions"]},"_$DefaultCrossoverTypeForSettingHelixRollsSetSerializer":{"StructuredSerializer":["DefaultCrossoverTypeForSettingHelixRollsSet"],"Serializer":["DefaultCrossoverTypeForSettingHelixRollsSet"]},"_$AutofitSetSerializer":{"StructuredSerializer":["AutofitSet"],"Serializer":["AutofitSet"]},"_$ShowHelixCirclesMainViewSetSerializer":{"StructuredSerializer":["ShowHelixCirclesMainViewSet"],"Serializer":["ShowHelixCirclesMainViewSet"]},"_$ShowHelixComponentsMainViewSetSerializer":{"StructuredSerializer":["ShowHelixComponentsMainViewSet"],"Serializer":["ShowHelixComponentsMainViewSet"]},"_$ShowEditMenuToggleSerializer":{"StructuredSerializer":["ShowEditMenuToggle"],"Serializer":["ShowEditMenuToggle"]},"_$ShowGridCoordinatesSideViewSetSerializer":{"StructuredSerializer":["ShowGridCoordinatesSideViewSet"],"Serializer":["ShowGridCoordinatesSideViewSet"]},"_$ShowAxisArrowsSetSerializer":{"StructuredSerializer":["ShowAxisArrowsSet"],"Serializer":["ShowAxisArrowsSet"]},"_$ShowLoopoutExtensionLengthSetSerializer":{"StructuredSerializer":["ShowLoopoutExtensionLengthSet"],"Serializer":["ShowLoopoutExtensionLengthSet"]},"_$LoadDnaSequenceImageUriSerializer":{"StructuredSerializer":["LoadDnaSequenceImageUri"],"Serializer":["LoadDnaSequenceImageUri"]},"_$SetIsZoomAboveThresholdSerializer":{"StructuredSerializer":["SetIsZoomAboveThreshold"],"Serializer":["SetIsZoomAboveThreshold"]},"_$SetExportSvgActionDelayedForPngCacheSerializer":{"StructuredSerializer":["SetExportSvgActionDelayedForPngCache"],"Serializer":["SetExportSvgActionDelayedForPngCache"]},"_$ShowBasePairLinesSetSerializer":{"StructuredSerializer":["ShowBasePairLinesSet"],"Serializer":["ShowBasePairLinesSet"]},"_$ExportBasePairLinesIfOtherStrandNotSelectedSetSerializer":{"StructuredSerializer":["ExportBasePairLinesIfOtherStrandNotSelectedSet"],"Serializer":["ExportBasePairLinesIfOtherStrandNotSelectedSet"]},"_$ShowBasePairLinesWithMismatchesSetSerializer":{"StructuredSerializer":["ShowBasePairLinesWithMismatchesSet"],"Serializer":["ShowBasePairLinesWithMismatchesSet"]},"_$ShowSliceBarSetSerializer":{"StructuredSerializer":["ShowSliceBarSet"],"Serializer":["ShowSliceBarSet"]},"_$SliceBarOffsetSetSerializer":{"StructuredSerializer":["SliceBarOffsetSet"],"Serializer":["SliceBarOffsetSet"]},"_$DisablePngCachingDnaSequencesSetSerializer":{"StructuredSerializer":["DisablePngCachingDnaSequencesSet"],"Serializer":["DisablePngCachingDnaSequencesSet"]},"_$RetainStrandColorOnSelectionSetSerializer":{"StructuredSerializer":["RetainStrandColorOnSelectionSet"],"Serializer":["RetainStrandColorOnSelectionSet"]},"_$DisplayReverseDNARightSideUpSetSerializer":{"StructuredSerializer":["DisplayReverseDNARightSideUpSet"],"Serializer":["DisplayReverseDNARightSideUpSet"]},"_$SliceBarMoveStartSerializer":{"StructuredSerializer":["SliceBarMoveStart"],"Serializer":["SliceBarMoveStart"]},"_$SliceBarMoveStopSerializer":{"StructuredSerializer":["SliceBarMoveStop"],"Serializer":["SliceBarMoveStop"]},"_$AutostapleSerializer":{"StructuredSerializer":["Autostaple"],"Serializer":["Autostaple"]},"_$AutobreakSerializer":{"StructuredSerializer":["Autobreak"],"Serializer":["Autobreak"]},"_$ZoomSpeedSetSerializer":{"StructuredSerializer":["ZoomSpeedSet"],"Serializer":["ZoomSpeedSet"]},"_$OxdnaExportSerializer":{"StructuredSerializer":["OxdnaExport"],"Serializer":["OxdnaExport"]},"_$OxviewExportSerializer":{"StructuredSerializer":["OxviewExport"],"Serializer":["OxviewExport"]},"_$OxExportOnlySelectedStrandsSetSerializer":{"StructuredSerializer":["OxExportOnlySelectedStrandsSet"],"Serializer":["OxExportOnlySelectedStrandsSet"]},"_$ConvertExtensionsToBoundDomainsSerializer":{"StructuredSerializer":["ConvertExtensionsToBoundDomains"],"Serializer":["ConvertExtensionsToBoundDomains"]},"_$SkipUndo":{"SkipUndo":[],"Action":[]},"_$Undo":{"Undo":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Redo":{"Redo":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$UndoRedoClear":{"UndoRedoClear":[],"Action":[]},"_$BatchAction":{"BatchAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ThrottledActionFast":{"ThrottledActionFast":[],"ThrottledAction":[],"FastAction":[],"Action":[]},"_$ThrottledActionNonFast":{"ThrottledActionNonFast":[],"ThrottledAction":[],"Action":[]},"_$LocalStorageDesignChoiceSet":{"LocalStorageDesignChoiceSet":[],"Action":[]},"_$ResetLocalStorage":{"ResetLocalStorage":[],"Action":[]},"_$ClearHelixSelectionWhenLoadingNewDesignSet":{"ClearHelixSelectionWhenLoadingNewDesignSet":[],"Action":[]},"_$EditModeToggle":{"EditModeToggle":[],"Action":[]},"_$EditModesSet":{"EditModesSet":[],"Action":[]},"_$SelectModeToggle":{"SelectModeToggle":[],"Action":[]},"_$SelectModesAdd":{"SelectModesAdd":[],"Action":[]},"_$SelectModesSet":{"SelectModesSet":[],"Action":[]},"_$StrandNameSet":{"StrandNameSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$StrandLabelSet":{"StrandLabelSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$SubstrandNameSet":{"SubstrandNameSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$SubstrandLabelSet":{"SubstrandLabelSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$SetAppUIStateStorable":{"SetAppUIStateStorable":[],"Action":[]},"_$ShowDNASet":{"ShowDNASet":[],"Action":[]},"_$ShowDomainNamesSet":{"ShowDomainNamesSet":[],"Action":[]},"_$ShowStrandNamesSet":{"ShowStrandNamesSet":[],"Action":[]},"_$ShowStrandLabelsSet":{"ShowStrandLabelsSet":[],"Action":[]},"_$ShowDomainLabelsSet":{"ShowDomainLabelsSet":[],"Action":[]},"_$ShowModificationsSet":{"ShowModificationsSet":[],"Action":[]},"_$DomainNameFontSizeSet":{"DomainNameFontSizeSet":[],"Action":[]},"_$DomainLabelFontSizeSet":{"DomainLabelFontSizeSet":[],"Action":[]},"_$StrandNameFontSizeSet":{"StrandNameFontSizeSet":[],"Action":[]},"_$StrandLabelFontSizeSet":{"StrandLabelFontSizeSet":[],"Action":[]},"_$ModificationFontSizeSet":{"ModificationFontSizeSet":[],"Action":[]},"_$MajorTickOffsetFontSizeSet":{"MajorTickOffsetFontSizeSet":[],"Action":[]},"_$MajorTickWidthFontSizeSet":{"MajorTickWidthFontSizeSet":[],"Action":[]},"_$StrokeWidthSet":{"StrokeWidthSet":[],"Action":[]},"_$CrossoverOpacitySet":{"CrossoverOpacitySet":[],"Action":[]},"_$CrossoverOpacitySameHelixSet":{"CrossoverOpacitySameHelixSet":[],"Action":[]},"_$SetModificationDisplayConnector":{"SetModificationDisplayConnector":[],"Action":[]},"_$ShowMismatchesSet":{"ShowMismatchesSet":[],"Action":[]},"_$ShowDomainNameMismatchesSet":{"ShowDomainNameMismatchesSet":[],"Action":[]},"_$ShowUnpairedInsertionDeletionsSet":{"ShowUnpairedInsertionDeletionsSet":[],"Action":[]},"_$OxviewShowSet":{"OxviewShowSet":[],"Action":[]},"_$SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix":{"SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix":[],"Action":[]},"_$DisplayMajorTicksOffsetsSet":{"DisplayMajorTicksOffsetsSet":[],"Action":[]},"_$SetDisplayMajorTickWidthsAllHelices":{"SetDisplayMajorTickWidthsAllHelices":[],"Action":[]},"_$SetDisplayMajorTickWidths":{"SetDisplayMajorTickWidths":[],"Action":[]},"_$SetOnlyDisplaySelectedHelices":{"SetOnlyDisplaySelectedHelices":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$InvertYSet":{"InvertYSet":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DynamicHelixUpdateSet":{"DynamicHelixUpdateSet":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$WarnOnExitIfUnsavedSet":{"WarnOnExitIfUnsavedSet":[],"Action":[]},"_$ConfirmBeforeReplacingDesignSet":{"ConfirmBeforeReplacingDesignSet":[],"Action":[]},"_$LoadingDialogShow":{"LoadingDialogShow":[],"Action":[]},"_$LoadingDialogHide":{"LoadingDialogHide":[],"Action":[]},"_$CopySelectedStandsToClipboardImage":{"CopySelectedStandsToClipboardImage":[],"Action":[]},"_$SaveDNAFile":{"SaveDNAFile":[],"Action":[]},"_$LoadDNAFile":{"LoadDNAFile":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$PrepareToLoadDNAFile":{"PrepareToLoadDNAFile":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$NewDesignSet":{"NewDesignSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ExportCadnanoFile":{"ExportCadnanoFile":[],"Action":[]},"_$ExportCodenanoFile":{"ExportCodenanoFile":[],"Action":[]},"_$ShowMouseoverDataSet":{"ShowMouseoverDataSet":[],"Action":[]},"_$MouseoverDataClear":{"MouseoverDataClear":[],"Action":[]},"_$MouseoverDataUpdate":{"MouseoverDataUpdate":[],"Action":[]},"_$HelixRollSet":{"HelixRollSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixRollSetAtOther":{"HelixRollSetAtOther":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$RelaxHelixRolls":{"RelaxHelixRolls":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ErrorMessageSet":{"ErrorMessageSet":[],"Action":[]},"_$SelectionBoxCreate":{"SelectionBoxCreate":[],"Action":[]},"_$SelectionBoxSizeChange":{"SelectionBoxSizeChange":[],"FastAction":[],"Action":[]},"_$SelectionBoxRemove":{"SelectionBoxRemove":[],"Action":[]},"_$SelectionRopeCreate":{"SelectionRopeCreate":[],"Action":[]},"_$SelectionRopeMouseMove":{"SelectionRopeMouseMove":[],"FastAction":[],"Action":[]},"_$SelectionRopeAddPoint":{"SelectionRopeAddPoint":[],"Action":[]},"_$SelectionRopeRemove":{"SelectionRopeRemove":[],"Action":[]},"_$MouseGridPositionSideUpdate":{"MouseGridPositionSideUpdate":[],"Action":[]},"_$MouseGridPositionSideClear":{"MouseGridPositionSideClear":[],"Action":[]},"_$MousePositionSideUpdate":{"MousePositionSideUpdate":[],"Action":[]},"_$MousePositionSideClear":{"MousePositionSideClear":[],"Action":[]},"_$GeometrySet":{"GeometrySet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GeometryHelixGroupSet":{"GeometryHelixGroupSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$SelectionBoxIntersectionRuleSet":{"SelectionBoxIntersectionRuleSet":[],"Action":[]},"_$Select":{"Select":[],"Action":[]},"_$SelectionsClear":{"SelectionsClear":[],"Action":[]},"_$SelectionsAdjustMainView":{"SelectionsAdjustMainView":[],"Action":[]},"_$SelectOrToggleItems":{"SelectOrToggleItems":[],"Action":[]},"_$SelectAll":{"SelectAll":[],"Action":[]},"_$SelectAllSelectable":{"SelectAllSelectable":[],"Action":[]},"_$SelectAllStrandsWithSameAsSelected":{"SelectAllStrandsWithSameAsSelected":[],"Action":[]},"_$DeleteAllSelected":{"DeleteAllSelected":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixAdd":{"HelixAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixRemove":{"HelixRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixRemoveAllSelected":{"HelixRemoveAllSelected":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixSelect":{"HelixSelect":[],"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixSelectionsClear":{"HelixSelectionsClear":[],"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixSelectionsAdjust":{"HelixSelectionsAdjust":[],"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTickDistanceChange":{"HelixMajorTickDistanceChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTickDistanceChangeAll":{"HelixMajorTickDistanceChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTickStartChange":{"HelixMajorTickStartChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTickStartChangeAll":{"HelixMajorTickStartChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTicksChange":{"HelixMajorTicksChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTicksChangeAll":{"HelixMajorTicksChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTickPeriodicDistancesChange":{"HelixMajorTickPeriodicDistancesChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTickPeriodicDistancesChangeAll":{"HelixMajorTickPeriodicDistancesChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixIdxsChange":{"HelixIdxsChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixOffsetChange":{"HelixOffsetChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMinOffsetSetByDomains":{"HelixMinOffsetSetByDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMaxOffsetSetByDomains":{"HelixMaxOffsetSetByDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMinOffsetSetByDomainsAll":{"HelixMinOffsetSetByDomainsAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMaxOffsetSetByDomainsAll":{"HelixMaxOffsetSetByDomainsAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMaxOffsetSetByDomainsAllSameMax":{"HelixMaxOffsetSetByDomainsAllSameMax":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixOffsetChangeAll":{"HelixOffsetChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ShowMouseoverRectSet":{"ShowMouseoverRectSet":[],"Action":[]},"_$ShowMouseoverRectToggle":{"ShowMouseoverRectToggle":[],"Action":[]},"_$ExportDNA":{"ExportDNA":[],"Action":[]},"_$ExportCanDoDNA":{"ExportCanDoDNA":[],"Action":[]},"_$ExportSvg":{"ExportSvg":[],"Action":[]},"_$ExportSvgTextSeparatelySet":{"ExportSvgTextSeparatelySet":[],"Action":[]},"_$ExportSvg5pEndsSet":{"ExportSvg5pEndsSet":[],"Action":[]},"_$ExportSvg3pEndsSet":{"ExportSvg3pEndsSet":[],"Action":[]},"_$ExtensionDisplayLengthAngleSet":{"ExtensionDisplayLengthAngleSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ExtensionAdd":{"ExtensionAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ExtensionNumBasesChange":{"ExtensionNumBasesChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ExtensionsNumBasesChange":{"ExtensionsNumBasesChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$LoopoutLengthChange":{"LoopoutLengthChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$LoopoutsLengthChange":{"LoopoutsLengthChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ConvertCrossoverToLoopout":{"ConvertCrossoverToLoopout":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ConvertCrossoversToLoopouts":{"ConvertCrossoversToLoopouts":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Nick":{"Nick":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Ligate":{"Ligate":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$JoinStrandsByCrossover":{"JoinStrandsByCrossover":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$MoveLinker":{"MoveLinker":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$JoinStrandsByMultipleCrossovers":{"JoinStrandsByMultipleCrossovers":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$StrandsReflect":{"StrandsReflect":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ReplaceStrands":{"ReplaceStrands":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$StrandCreateStart":{"StrandCreateStart":[],"Action":[]},"_$StrandCreateAdjustOffset":{"StrandCreateAdjustOffset":[],"Action":[]},"_$StrandCreateStop":{"StrandCreateStop":[],"Action":[]},"_$StrandCreateCommit":{"StrandCreateCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$PotentialCrossoverCreate":{"PotentialCrossoverCreate":[],"Action":[]},"_$PotentialCrossoverMove":{"PotentialCrossoverMove":[],"FastAction":[],"Action":[]},"_$PotentialCrossoverRemove":{"PotentialCrossoverRemove":[],"Action":[]},"_$ManualPasteInitiate":{"ManualPasteInitiate":[],"Action":[]},"_$AutoPasteInitiate":{"AutoPasteInitiate":[],"Action":[]},"_$CopySelectedStrands":{"CopySelectedStrands":[],"Action":[]},"_$StrandsMoveStart":{"StrandsMoveStart":[],"Action":[]},"_$StrandsMoveStartSelectedStrands":{"StrandsMoveStartSelectedStrands":[],"Action":[]},"_$StrandsMoveStop":{"StrandsMoveStop":[],"Action":[]},"_$StrandsMoveAdjustAddress":{"StrandsMoveAdjustAddress":[],"Action":[]},"_$StrandsMoveCommit":{"StrandsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DomainsMoveStartSelectedDomains":{"DomainsMoveStartSelectedDomains":[],"Action":[]},"_$DomainsMoveStop":{"DomainsMoveStop":[],"Action":[]},"_$DomainsMoveAdjustAddress":{"DomainsMoveAdjustAddress":[],"Action":[]},"_$DomainsMoveCommit":{"DomainsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DNAEndsMoveStart":{"DNAEndsMoveStart":[],"Action":[]},"_$DNAEndsMoveSetSelectedEnds":{"DNAEndsMoveSetSelectedEnds":[],"Action":[]},"_$DNAEndsMoveAdjustOffset":{"DNAEndsMoveAdjustOffset":[],"FastAction":[],"Action":[]},"_$DNAEndsMoveStop":{"DNAEndsMoveStop":[],"Action":[]},"_$DNAEndsMoveCommit":{"DNAEndsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DNAExtensionsMoveStart":{"DNAExtensionsMoveStart":[],"Action":[]},"_$DNAExtensionsMoveSetSelectedExtensionEnds":{"DNAExtensionsMoveSetSelectedExtensionEnds":[],"Action":[]},"_$DNAExtensionsMoveAdjustPosition":{"DNAExtensionsMoveAdjustPosition":[],"FastAction":[],"Action":[]},"_$DNAExtensionsMoveStop":{"DNAExtensionsMoveStop":[],"Action":[]},"_$DNAExtensionsMoveCommit":{"DNAExtensionsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixGroupMoveStart":{"HelixGroupMoveStart":[],"Action":[]},"_$HelixGroupMoveCreate":{"HelixGroupMoveCreate":[],"Action":[]},"_$HelixGroupMoveAdjustTranslation":{"HelixGroupMoveAdjustTranslation":[],"FastAction":[],"Action":[]},"_$HelixGroupMoveStop":{"HelixGroupMoveStop":[],"Action":[]},"_$HelixGroupMoveCommit":{"HelixGroupMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDNA":{"AssignDNA":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDNAComplementFromBoundStrands":{"AssignDNAComplementFromBoundStrands":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDomainNameComplementFromBoundStrands":{"AssignDomainNameComplementFromBoundStrands":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDomainNameComplementFromBoundDomains":{"AssignDomainNameComplementFromBoundDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$RemoveDNA":{"RemoveDNA":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$InsertionAdd":{"InsertionAdd":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$InsertionLengthChange":{"InsertionLengthChange":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$InsertionsLengthChange":{"InsertionsLengthChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DeletionAdd":{"DeletionAdd":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$InsertionRemove":{"InsertionRemove":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$DeletionRemove":{"DeletionRemove":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ScalePurificationVendorFieldsAssign":{"ScalePurificationVendorFieldsAssign":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$PlateWellVendorFieldsAssign":{"PlateWellVendorFieldsAssign":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$PlateWellVendorFieldsRemove":{"PlateWellVendorFieldsRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$VendorFieldsRemove":{"VendorFieldsRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ModificationAdd":{"ModificationAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ModificationRemove":{"ModificationRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ModificationConnectorLengthSet":{"ModificationConnectorLengthSet":[],"Action":[]},"_$ModificationEdit":{"ModificationEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$Modifications5PrimeEdit":{"Modifications5PrimeEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Modifications3PrimeEdit":{"Modifications3PrimeEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ModificationsInternalEdit":{"ModificationsInternalEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GridChange":{"GridChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GroupDisplayedChange":{"GroupDisplayedChange":[],"Action":[]},"_$GroupAdd":{"GroupAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GroupRemove":{"GroupRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GroupChange":{"GroupChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$MoveHelicesToGroup":{"MoveHelicesToGroup":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DialogShow":{"DialogShow":[],"Action":[]},"_$DialogHide":{"DialogHide":[],"Action":[]},"_$ContextMenuShow":{"ContextMenuShow":[],"Action":[]},"_$ContextMenuHide":{"ContextMenuHide":[],"Action":[]},"_$StrandOrSubstrandColorPickerShow":{"StrandOrSubstrandColorPickerShow":[],"Action":[]},"_$StrandOrSubstrandColorPickerHide":{"StrandOrSubstrandColorPickerHide":[],"Action":[]},"_$ScaffoldSet":{"ScaffoldSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$StrandOrSubstrandColorSet":{"StrandOrSubstrandColorSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$StrandPasteKeepColorSet":{"StrandPasteKeepColorSet":[],"Action":[]},"_$ExampleDesignsLoad":{"ExampleDesignsLoad":[],"Action":[]},"_$BasePairTypeSet":{"BasePairTypeSet":[],"Action":[]},"_$HelixPositionSet":{"HelixPositionSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixGridPositionSet":{"HelixGridPositionSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelicesPositionsSetBasedOnCrossovers":{"HelicesPositionsSetBasedOnCrossovers":[],"Action":[]},"_$InlineInsertionsDeletions":{"InlineInsertionsDeletions":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DefaultCrossoverTypeForSettingHelixRollsSet":{"DefaultCrossoverTypeForSettingHelixRollsSet":[],"Action":[]},"_$AutofitSet":{"AutofitSet":[],"Action":[]},"_$ShowHelixCirclesMainViewSet":{"ShowHelixCirclesMainViewSet":[],"Action":[]},"_$ShowHelixComponentsMainViewSet":{"ShowHelixComponentsMainViewSet":[],"Action":[]},"_$ShowEditMenuToggle":{"ShowEditMenuToggle":[],"Action":[]},"_$ShowGridCoordinatesSideViewSet":{"ShowGridCoordinatesSideViewSet":[],"Action":[]},"_$ShowAxisArrowsSet":{"ShowAxisArrowsSet":[],"Action":[]},"_$ShowLoopoutExtensionLengthSet":{"ShowLoopoutExtensionLengthSet":[],"Action":[]},"_$LoadDnaSequenceImageUri":{"LoadDnaSequenceImageUri":[],"Action":[]},"_$SetIsZoomAboveThreshold":{"SetIsZoomAboveThreshold":[],"Action":[]},"_$SetExportSvgActionDelayedForPngCache":{"SetExportSvgActionDelayedForPngCache":[],"Action":[]},"_$ShowBasePairLinesSet":{"ShowBasePairLinesSet":[],"Action":[]},"_$ExportBasePairLinesIfOtherStrandNotSelectedSet":{"ExportBasePairLinesIfOtherStrandNotSelectedSet":[],"Action":[]},"_$ShowBasePairLinesWithMismatchesSet":{"ShowBasePairLinesWithMismatchesSet":[],"Action":[]},"_$ShowSliceBarSet":{"ShowSliceBarSet":[],"Action":[]},"_$SliceBarOffsetSet":{"SliceBarOffsetSet":[],"Action":[]},"_$DisablePngCachingDnaSequencesSet":{"DisablePngCachingDnaSequencesSet":[],"Action":[]},"_$RetainStrandColorOnSelectionSet":{"RetainStrandColorOnSelectionSet":[],"Action":[]},"_$DisplayReverseDNARightSideUpSet":{"DisplayReverseDNARightSideUpSet":[],"Action":[]},"_$SliceBarMoveStart":{"SliceBarMoveStart":[],"Action":[]},"_$SliceBarMoveStop":{"SliceBarMoveStop":[],"Action":[]},"_$Autostaple":{"Autostaple":[],"Action":[]},"_$Autobreak":{"Autobreak":[],"Action":[]},"_$ZoomSpeedSet":{"ZoomSpeedSet":[],"Action":[]},"_$OxdnaExport":{"OxdnaExport":[],"Action":[]},"_$OxviewExport":{"OxviewExport":[],"Action":[]},"_$OxExportOnlySelectedStrandsSet":{"OxExportOnlySelectedStrandsSet":[],"Action":[]},"_$WarnAboutUnassignedDnaAndOxviewOpenSet":{"WarnAboutUnassignedDnaAndOxviewOpenSet":[],"Action":[]},"_$WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet":{"WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet":[],"Action":[]},"_$ConvertExtensionsToBoundDomains":{"ConvertExtensionsToBoundDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DNAFileTypeSerializer":{"PrimitiveSerializer":["DNAFileType"],"Serializer":["DNAFileType"]},"_$DNASequencePredefinedSerializer":{"PrimitiveSerializer":["DNASequencePredefined"],"Serializer":["DNASequencePredefined"]},"PointSerializer":{"PrimitiveSerializer":["Point<1>"],"Serializer":["Point<1>"]},"ColorSerializer":{"PrimitiveSerializer":["Color"],"Serializer":["Color"]},"_$AddressSerializer":{"StructuredSerializer":["Address"],"Serializer":["Address"]},"_$AddressDifferenceSerializer":{"StructuredSerializer":["AddressDifference"],"Serializer":["AddressDifference"]},"_$Address":{"Address":[]},"_$AddressDifference":{"AddressDifference":[]},"_$AppState":{"AppState":[]},"_$AppUIStateSerializer":{"StructuredSerializer":["AppUIState"],"Serializer":["AppUIState"]},"_$AppUIState":{"AppUIState":[]},"_$AppUIStateStorablesSerializer":{"StructuredSerializer":["AppUIStateStorables"],"Serializer":["AppUIStateStorables"]},"_$AppUIStateStorables":{"AppUIStateStorables":[]},"_$BasePairDisplayTypeSerializer":{"PrimitiveSerializer":["BasePairDisplayType"],"Serializer":["BasePairDisplayType"]},"_$ContextMenuSerializer":{"StructuredSerializer":["ContextMenu"],"Serializer":["ContextMenu"]},"_$ContextMenuItemSerializer":{"StructuredSerializer":["ContextMenuItem"],"Serializer":["ContextMenuItem"]},"_$ContextMenu":{"ContextMenu":[]},"_$ContextMenuItem":{"ContextMenuItem":[]},"_$CopyInfoSerializer":{"StructuredSerializer":["CopyInfo"],"Serializer":["CopyInfo"]},"_$CopyInfo":{"CopyInfo":[]},"Crossover":{"SelectableMixin":[],"Selectable":[],"Linker":[]},"_$CrossoverSerializer":{"StructuredSerializer":["Crossover"],"Serializer":["Crossover"]},"_$Crossover":{"Crossover":[],"SelectableMixin":[],"Selectable":[],"Linker":[]},"IllegalDesignError":{"Exception":[]},"IllegalCadnanoDesignError":{"IllegalDesignError":[],"Exception":[]},"StrandError":{"IllegalDesignError":[],"Exception":[]},"_$Design":{"Design":[]},"_$DesignSideRotationParamsSerializer":{"StructuredSerializer":["DesignSideRotationParams"],"Serializer":["DesignSideRotationParams"]},"_$DesignSideRotationDataSerializer":{"StructuredSerializer":["DesignSideRotationData"],"Serializer":["DesignSideRotationData"]},"_$DesignSideRotationParams":{"DesignSideRotationParams":[]},"_$DesignSideRotationData":{"DesignSideRotationData":[]},"DialogInteger":{"DialogItem":[]},"DialogFloat":{"DialogItem":[]},"DialogText":{"DialogItem":[]},"DialogTextArea":{"DialogItem":[]},"DialogCheckbox":{"DialogItem":[]},"DialogRadio":{"DialogItem":[]},"DialogLink":{"DialogItem":[]},"DialogLabel":{"DialogItem":[]},"_$DialogTypeSerializer":{"PrimitiveSerializer":["DialogType"],"Serializer":["DialogType"]},"_$DialogSerializer":{"StructuredSerializer":["Dialog"],"Serializer":["Dialog"]},"_$DialogIntegerSerializer":{"StructuredSerializer":["DialogInteger"],"Serializer":["DialogInteger"]},"_$DialogFloatSerializer":{"StructuredSerializer":["DialogFloat"],"Serializer":["DialogFloat"]},"_$DialogTextSerializer":{"StructuredSerializer":["DialogText"],"Serializer":["DialogText"]},"_$DialogTextAreaSerializer":{"StructuredSerializer":["DialogTextArea"],"Serializer":["DialogTextArea"]},"_$DialogCheckboxSerializer":{"StructuredSerializer":["DialogCheckbox"],"Serializer":["DialogCheckbox"]},"_$DialogRadioSerializer":{"StructuredSerializer":["DialogRadio"],"Serializer":["DialogRadio"]},"_$DialogLinkSerializer":{"StructuredSerializer":["DialogLink"],"Serializer":["DialogLink"]},"_$Dialog":{"Dialog":[]},"_$DialogInteger":{"DialogInteger":[],"DialogItem":[]},"_$DialogFloat":{"DialogFloat":[],"DialogItem":[]},"_$DialogText":{"DialogText":[],"DialogItem":[]},"_$DialogTextArea":{"DialogTextArea":[],"DialogItem":[]},"_$DialogCheckbox":{"DialogCheckbox":[],"DialogItem":[]},"_$DialogRadio":{"DialogRadio":[],"DialogItem":[]},"_$DialogLink":{"DialogLink":[],"DialogItem":[]},"_$DialogLabel":{"DialogLabel":[],"DialogItem":[]},"_$DNAAssignOptionsSerializer":{"StructuredSerializer":["DNAAssignOptions"],"Serializer":["DNAAssignOptions"]},"_$DNAAssignOptions":{"DNAAssignOptions":[]},"DNAEnd":{"SelectableMixin":[],"Selectable":[]},"_$DNAEndSerializer":{"StructuredSerializer":["DNAEnd"],"Serializer":["DNAEnd"]},"_$DNAEnd":{"DNAEnd":[],"SelectableMixin":[],"Selectable":[]},"_$DNAEndsMoveSerializer":{"StructuredSerializer":["DNAEndsMove"],"Serializer":["DNAEndsMove"]},"_$DNAEndMoveSerializer":{"StructuredSerializer":["DNAEndMove"],"Serializer":["DNAEndMove"]},"_$DNAEndsMove":{"DNAEndsMove":[]},"_$DNAEndMove":{"DNAEndMove":[]},"_$DNAExtensionsMoveSerializer":{"StructuredSerializer":["DNAExtensionsMove"],"Serializer":["DNAExtensionsMove"]},"_$DNAExtensionMoveSerializer":{"StructuredSerializer":["DNAExtensionMove"],"Serializer":["DNAExtensionMove"]},"_$DNAExtensionsMove":{"DNAExtensionsMove":[]},"_$DNAExtensionMove":{"DNAExtensionMove":[]},"Domain":{"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$InsertionSerializer":{"StructuredSerializer":["Insertion"],"Serializer":["Insertion"]},"_$DomainSerializer":{"StructuredSerializer":["Domain"],"Serializer":["Domain"]},"_$Insertion":{"Insertion":[]},"_$Domain":{"Domain":[],"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$DomainNameMismatchSerializer":{"StructuredSerializer":["DomainNameMismatch"],"Serializer":["DomainNameMismatch"]},"_$DomainNameMismatch":{"DomainNameMismatch":[]},"_$DomainsMoveSerializer":{"StructuredSerializer":["DomainsMove"],"Serializer":["DomainsMove"]},"_$DomainsMove":{"DomainsMove":[]},"_$EditModeChoiceSerializer":{"PrimitiveSerializer":["EditModeChoice"],"Serializer":["EditModeChoice"]},"_$ExampleDesignsSerializer":{"StructuredSerializer":["ExampleDesigns"],"Serializer":["ExampleDesigns"]},"_$ExampleDesigns":{"ExampleDesigns":[]},"ExportDNAException":{"Exception":[]},"_$ExportDNAFormatSerializer":{"PrimitiveSerializer":["ExportDNAFormat"],"Serializer":["ExportDNAFormat"]},"_$StrandOrderSerializer":{"PrimitiveSerializer":["StrandOrder"],"Serializer":["StrandOrder"]},"Extension":{"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$ExtensionSerializer":{"StructuredSerializer":["Extension"],"Serializer":["Extension"]},"_$Extension":{"Extension":[],"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$GeometrySerializer":{"StructuredSerializer":["Geometry"],"Serializer":["Geometry"]},"_$Geometry":{"Geometry":[]},"_$GridSerializer":{"PrimitiveSerializer":["Grid"],"Serializer":["Grid"]},"_$GridPositionSerializer":{"StructuredSerializer":["GridPosition"],"Serializer":["GridPosition"]},"_$GridPosition":{"GridPosition":[]},"_$HelixGroupSerializer":{"StructuredSerializer":["HelixGroup"],"Serializer":["HelixGroup"]},"_$HelixGroup":{"HelixGroup":[]},"_$HelixSerializer":{"StructuredSerializer":["Helix"],"Serializer":["Helix"]},"_$Helix":{"Helix":[]},"_$HelixGroupMoveSerializer":{"StructuredSerializer":["HelixGroupMove"],"Serializer":["HelixGroupMove"]},"_$HelixGroupMove":{"HelixGroupMove":[]},"_$LocalStorageDesignOptionSerializer":{"PrimitiveSerializer":["LocalStorageDesignOption"],"Serializer":["LocalStorageDesignOption"]},"_$LocalStorageDesignChoiceSerializer":{"StructuredSerializer":["LocalStorageDesignChoice"],"Serializer":["LocalStorageDesignChoice"]},"_$LocalStorageDesignChoice":{"LocalStorageDesignChoice":[]},"Loopout":{"SelectableMixin":[],"Substrand":[],"Selectable":[],"Linker":[]},"_$LoopoutSerializer":{"StructuredSerializer":["Loopout"],"Serializer":["Loopout"]},"_$Loopout":{"Loopout":[],"SelectableMixin":[],"Substrand":[],"Selectable":[],"Linker":[]},"Modification5Prime":{"Modification":[]},"Modification3Prime":{"Modification":[]},"ModificationInternal":{"Modification":[]},"_$Modification5PrimeSerializer":{"StructuredSerializer":["Modification5Prime"],"Serializer":["Modification5Prime"]},"_$Modification3PrimeSerializer":{"StructuredSerializer":["Modification3Prime"],"Serializer":["Modification3Prime"]},"_$ModificationInternalSerializer":{"StructuredSerializer":["ModificationInternal"],"Serializer":["ModificationInternal"]},"_$Modification5Prime":{"Modification5Prime":[],"Modification":[]},"_$Modification3Prime":{"Modification3Prime":[],"Modification":[]},"_$ModificationInternal":{"ModificationInternal":[],"Modification":[]},"_$ModificationTypeSerializer":{"PrimitiveSerializer":["ModificationType"],"Serializer":["ModificationType"]},"_$MouseoverParamsSerializer":{"StructuredSerializer":["MouseoverParams"],"Serializer":["MouseoverParams"]},"_$MouseoverDataSerializer":{"StructuredSerializer":["MouseoverData"],"Serializer":["MouseoverData"]},"_$MouseoverParams":{"MouseoverParams":[]},"_$MouseoverData":{"MouseoverData":[]},"_$Position3DSerializer":{"StructuredSerializer":["Position3D"],"Serializer":["Position3D"]},"_$Position3D":{"Position3D":[]},"_$PotentialCrossoverSerializer":{"StructuredSerializer":["PotentialCrossover"],"Serializer":["PotentialCrossover"]},"_$PotentialCrossover":{"PotentialCrossover":[]},"_$PotentialVerticalCrossoverSerializer":{"StructuredSerializer":["PotentialVerticalCrossover"],"Serializer":["PotentialVerticalCrossover"]},"_$PotentialVerticalCrossover":{"PotentialVerticalCrossover":[]},"_$SelectModeChoiceSerializer":{"PrimitiveSerializer":["SelectModeChoice"],"Serializer":["SelectModeChoice"]},"_$SelectModeStateSerializer":{"StructuredSerializer":["SelectModeState"],"Serializer":["SelectModeState"]},"_$SelectModeState":{"SelectModeState":[]},"SelectableDeletion":{"SelectableMixin":[],"Selectable":[]},"SelectableInsertion":{"SelectableMixin":[],"Selectable":[]},"SelectableModification":{"Selectable":[]},"SelectableModification5Prime":{"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"SelectableModification3Prime":{"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"SelectableModificationInternal":{"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"SelectableMixin":{"Selectable":[]},"_$SelectablesStoreSerializer":{"StructuredSerializer":["SelectablesStore"],"Serializer":["SelectablesStore"]},"_$SelectableDeletionSerializer":{"StructuredSerializer":["SelectableDeletion"],"Serializer":["SelectableDeletion"]},"_$SelectableInsertionSerializer":{"StructuredSerializer":["SelectableInsertion"],"Serializer":["SelectableInsertion"]},"_$SelectableModification5PrimeSerializer":{"StructuredSerializer":["SelectableModification5Prime"],"Serializer":["SelectableModification5Prime"]},"_$SelectableModification3PrimeSerializer":{"StructuredSerializer":["SelectableModification3Prime"],"Serializer":["SelectableModification3Prime"]},"_$SelectableModificationInternalSerializer":{"StructuredSerializer":["SelectableModificationInternal"],"Serializer":["SelectableModificationInternal"]},"_$SelectableTraitSerializer":{"PrimitiveSerializer":["SelectableTrait"],"Serializer":["SelectableTrait"]},"_$SelectablesStore":{"SelectablesStore":[]},"_$SelectableDeletion":{"SelectableDeletion":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableInsertion":{"SelectableInsertion":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableModification5Prime":{"SelectableModification5Prime":[],"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableModification3Prime":{"SelectableModification3Prime":[],"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableModificationInternal":{"SelectableModificationInternal":[],"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"_$SelectionBoxSerializer":{"StructuredSerializer":["SelectionBox"],"Serializer":["SelectionBox"]},"_$SelectionBox":{"SelectionBox":[]},"_$SelectionRopeSerializer":{"StructuredSerializer":["SelectionRope"],"Serializer":["SelectionRope"]},"_$LineSerializer":{"StructuredSerializer":["Line"],"Serializer":["Line"]},"_$SelectionRope":{"SelectionRope":[]},"_$Line":{"Line":[]},"Strand":{"SelectableMixin":[],"Selectable":[]},"_$StrandSerializer":{"StructuredSerializer":["Strand"],"Serializer":["Strand"]},"_$Strand":{"Strand":[],"SelectableMixin":[],"Selectable":[]},"_$StrandCreationSerializer":{"StructuredSerializer":["StrandCreation"],"Serializer":["StrandCreation"]},"_$StrandCreation":{"StrandCreation":[]},"_$StrandsMoveSerializer":{"StructuredSerializer":["StrandsMove"],"Serializer":["StrandsMove"]},"_$StrandsMove":{"StrandsMove":[]},"_$UndoRedoItemSerializer":{"StructuredSerializer":["UndoRedoItem"],"Serializer":["UndoRedoItem"]},"_$UndoRedo":{"UndoRedo":[]},"_$UndoRedoItem":{"UndoRedoItem":[]},"_$VendorFieldsSerializer":{"StructuredSerializer":["VendorFields"],"Serializer":["VendorFields"]},"_$VendorFields":{"VendorFields":[]},"FixedList":{"Iterable":["1"],"Iterable.E":"1"},"_FixedListIterator":{"Iterator":["1"]},"End3PrimeProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"End3PrimeComponent":{"Component2":[]},"_$$End3PrimeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$End3PrimeComponent":{"Component2":[]},"End5PrimeProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"End5PrimeComponent":{"Component2":[]},"_$$End5PrimeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$End5PrimeComponent":{"Component2":[]},"AxisArrowsMainProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainArrowsComponent":{"Component2":[]},"_$$AxisArrowsMainProps":{"AxisArrowsMainProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainArrowsComponent":{"Component2":[]},"AxisArrowsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"AxisArrowsSideProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"AxisArrowsComponent":{"Component2":[]},"_$$AxisArrowsSideProps":{"AxisArrowsSideProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$AxisArrowsComponent":{"Component2":[]},"DesignContextMenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignContextMenuState":{"Map":["@","@"]},"DesignContextMenuComponent":{"Component2":[]},"DesignContextSubmenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignContextSubmenuState":{"Map":["@","@"]},"DesignContextSubmenuComponent":{"Component2":[]},"_$$DesignContextMenuProps":{"DesignContextMenuProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignContextMenuComponent":{"Component2":[]},"_$$DesignContextSubmenuProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignContextSubmenuComponent":{"Component2":[]},"_$$DesignContextMenuState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$$DesignContextSubmenuState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignDialogFormProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignDialogFormState":{"Map":["@","@"]},"DesignDialogFormComponent":{"Component2":[]},"_$$DesignDialogFormProps":{"DesignDialogFormProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignDialogFormComponent":{"Component2":[]},"_$$DesignDialogFormState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignFooterProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignFooterComponent":{"Component2":[]},"_$$DesignFooterProps":{"DesignFooterProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignFooterComponent":{"Component2":[]},"DesignLoadingDialogProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignLoadingDialogComponent":{"Component2":[]},"_$$DesignLoadingDialogProps":{"DesignLoadingDialogProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignLoadingDialogComponent":{"Component2":[]},"DesignMainProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainComponent":{"Component2":[]},"_$$DesignMainProps":{"DesignMainProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainComponent":{"Component2":[]},"DesignMainBasePairLinesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainBasePairLinesComponent":{"Component2":[]},"_$$DesignMainBasePairLinesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainBasePairLinesComponent":{"Component2":[]},"DesignMainBasePairRectangleProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainBasePairRectangleComponent":{"Component2":[]},"_$$DesignMainBasePairRectangleProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainBasePairRectangleComponent":{"Component2":[]},"DesignMainDNAMismatchesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDNAMismatchesComponent":{"Component2":[]},"_$$DesignMainDNAMismatchesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNAMismatchesComponent":{"Component2":[]},"DesignMainDNASequenceProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainDNASequenceComponent":{"Component2":[]},"_$$DesignMainDNASequenceProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNASequenceComponent":{"Component2":[]},"DesignMainDNASequencesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDNASequencesComponent":{"Component2":[]},"_$$DesignMainDNASequencesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNASequencesComponent":{"Component2":[]},"DesignMainDomainMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainDomainMovingComponent":{"Component2":[]},"_$$DesignMainDomainMovingProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainMovingComponent":{"Component2":[]},"DesignMainDomainNameMismatchesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDomainNameMismatchesComponent":{"Component2":[]},"_$$DesignMainDomainNameMismatchesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainNameMismatchesComponent":{"Component2":[]},"DesignMainDomainsMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDomainsMovingComponent":{"Component2":[]},"_$$DesignMainDomainsMovingProps":{"DesignMainDomainsMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainsMovingComponent":{"Component2":[]},"DesignMainErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"DesignMainErrorBoundaryState":{"Map":["@","@"]},"DesignMainErrorBoundaryComponent":{"Component2":[]},"_$$DesignMainErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainErrorBoundaryComponent":{"Component2":[]},"_$$DesignMainErrorBoundaryState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignMainHelicesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainHelicesComponent":{"Component2":[]},"_$$DesignMainHelicesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainHelicesComponent":{"Component2":[]},"DesignMainHelixProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainHelixComponent":{"Component2":[]},"_$$DesignMainHelixProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainHelixComponent":{"Component2":[]},"DesignMainLoopoutExtensionLengthProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainLoopoutExtensionLengthComponent":{"Component2":[]},"_$$DesignMainLoopoutExtensionLengthProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainLoopoutExtensionLengthComponent":{"Component2":[]},"DesignMainLoopoutExtensionLengthsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainLoopoutExtensionLengthsComponent":{"Component2":[]},"_$$DesignMainLoopoutExtensionLengthsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainLoopoutExtensionLengthsComponent":{"Component2":[]},"DesignMainPotentialVerticalCrossoverProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainPotentialVerticalCrossoverComponent":{"Component2":[]},"_$$DesignMainPotentialVerticalCrossoverProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainPotentialVerticalCrossoverComponent":{"Component2":[]},"DesignMainPotentialVerticalCrossoversProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainPotentialVerticalCrossoversComponent":{"Component2":[]},"_$$DesignMainPotentialVerticalCrossoversProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainPotentialVerticalCrossoversComponent":{"Component2":[]},"DesignMainSliceBarProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainSliceBarComponent":{"Component2":[]},"_$$DesignMainSliceBarProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainSliceBarComponent":{"Component2":[]},"DesignMainStrandProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandComponent":{"Component2":[]},"_$$DesignMainStrandProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandComponent":{"Component2":[]},"DesignMainStrandAndDomainTextsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandAndDomainTextsComponent":{"Component2":[]},"_$$DesignMainStrandAndDomainTextsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandAndDomainTextsComponent":{"Component2":[]},"DesignMainStrandCreatingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandCreatingComponent":{"Component2":[]},"_$$DesignMainStrandCreatingProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandCreatingComponent":{"Component2":[]},"DesignMainStrandCrossoverProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandCrossoverState":{"Map":["@","@"]},"DesignMainStrandCrossoverComponent":{"Component2":[]},"_$$DesignMainStrandCrossoverProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandCrossoverComponent":{"Component2":[]},"_$$DesignMainStrandCrossoverState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignMainStrandDeletionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"DesignMainStrandDeletionComponent":{"Component2":[]},"_$$DesignMainStrandDeletionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandDeletionComponent":{"Component2":[]},"DesignMainDNAEndProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"DesignMainDNAEndComponent":{"Component2":[]},"_$$DesignMainDNAEndProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNAEndComponent":{"Component2":[]},"EndMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"EndMovingComponent":{"Component2":[]},"_$$EndMovingProps":{"EndMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$EndMovingComponent":{"Component2":[]},"ExtensionEndMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"ExtensionEndMovingComponent":{"Component2":[]},"_$$ExtensionEndMovingProps":{"ExtensionEndMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$ExtensionEndMovingComponent":{"Component2":[]},"DesignMainDomainProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDomainComponent":{"Component2":[]},"_$$DesignMainDomainProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainComponent":{"Component2":[]},"DesignMainStrandDomainTextProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandDomainTextComponent":{"Component2":[]},"_$$DesignMainStrandDomainTextProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandDomainTextComponent":{"Component2":[]},"DesignMainExtensionProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainExtensionComponent":{"Component2":[]},"_$$DesignMainExtensionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainExtensionComponent":{"Component2":[]},"DesignMainStrandExtensionTextProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandExtensionTextComponent":{"Component2":[]},"_$$DesignMainStrandExtensionTextProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandExtensionTextComponent":{"Component2":[]},"DesignMainStrandInsertionProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandInsertionComponent":{"Component2":[]},"_$$DesignMainStrandInsertionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandInsertionComponent":{"Component2":[]},"DesignMainLoopoutProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainLoopoutState":{"Map":["@","@"]},"DesignMainLoopoutComponent":{"Component2":[]},"_$$DesignMainLoopoutProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainLoopoutComponent":{"Component2":[]},"_$$DesignMainLoopoutState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignMainStrandLoopoutTextProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandLoopoutTextComponent":{"Component2":[]},"_$$DesignMainStrandLoopoutTextProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandLoopoutTextComponent":{"Component2":[]},"DesignMainStrandModificationProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandModificationComponent":{"Component2":[]},"_$$DesignMainStrandModificationProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandModificationComponent":{"Component2":[]},"DesignMainStrandModificationsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandModificationsComponent":{"Component2":[]},"_$$DesignMainStrandModificationsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandModificationsComponent":{"Component2":[]},"DesignMainStrandMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandMovingComponent":{"Component2":[]},"_$$DesignMainStrandMovingProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandMovingComponent":{"Component2":[]},"DesignMainStrandPathsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandPathsComponent":{"Component2":[]},"_$$DesignMainStrandPathsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandPathsComponent":{"Component2":[]},"DesignMainStrandsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandsComponent":{"Component2":[]},"_$$DesignMainStrandsProps":{"DesignMainStrandsProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandsComponent":{"Component2":[]},"DesignMainStrandsMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandsMovingComponent":{"Component2":[]},"_$$DesignMainStrandsMovingProps":{"DesignMainStrandsMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandsMovingComponent":{"Component2":[]},"DesignMainUnpairedInsertionDeletionsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainUnpairedInsertionDeletionsComponent":{"Component2":[]},"_$$DesignMainUnpairedInsertionDeletionsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainUnpairedInsertionDeletionsComponent":{"Component2":[]},"DesignMainWarningStarProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainWarningStarComponent":{"Component2":[]},"_$$DesignMainWarningStarProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainWarningStarComponent":{"Component2":[]},"DesignSideProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideComponent":{"Component2":[]},"_$$DesignSideProps":{"DesignSideProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideComponent":{"Component2":[]},"DesignSideHelixProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideHelixComponent":{"Component2":[]},"_$$DesignSideHelixProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideHelixComponent":{"Component2":[]},"DesignSidePotentialHelixProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSidePotentialHelixComponent":{"Component2":[]},"_$$DesignSidePotentialHelixProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSidePotentialHelixComponent":{"Component2":[]},"DesignSideRotationProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideRotationComponent":{"Component2":[]},"_$$DesignSideRotationProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideRotationComponent":{"Component2":[]},"DesignSideRotationArrowProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideRotationArrowComponent":{"Component2":[]},"_$$DesignSideRotationArrowProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideRotationArrowComponent":{"Component2":[]},"EditAndSelectModesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"EditAndSelectModesComponent":{"Component2":[]},"_$$EditAndSelectModesProps":{"EditAndSelectModesProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$EditAndSelectModesComponent":{"Component2":[]},"EditModeProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"EditModeComponent":{"Component2":[]},"_$$EditModeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$EditModeComponent":{"Component2":[]},"HelixGroupMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"HelixGroupMovingComponent":{"Component2":[]},"_$$HelixGroupMovingProps":{"HelixGroupMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$HelixGroupMovingComponent":{"Component2":[]},"MenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuComponent":{"Component2":[]},"_$$MenuProps":{"MenuProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuComponent":{"Component2":[]},"MenuBooleanProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuBooleanComponent":{"Component2":[]},"_$$MenuBooleanProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuBooleanComponent":{"Component2":[]},"MenuDropdownItemProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuDropdownItemComponent":{"Component2":[]},"_$$MenuDropdownItemProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuDropdownItemComponent":{"Component2":[]},"MenuDropdownRightProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuDropdownRightState":{"Map":["@","@"]},"MenuDropdownRightComponent":{"Component2":[]},"_$$MenuDropdownRightProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuDropdownRightComponent":{"Component2":[]},"_$$MenuDropdownRightState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"MenuFormFileProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuFormFileComponent":{"Component2":[]},"_$$MenuFormFileProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuFormFileComponent":{"Component2":[]},"MenuNumberProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"MenuNumberComponent":{"Component2":[]},"_$$MenuNumberProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuNumberComponent":{"Component2":[]},"SideMenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SideMenuComponent":{"Component2":[]},"_$$SideMenuProps":{"SideMenuProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SideMenuComponent":{"Component2":[]},"PotentialCrossoverViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"PotentialCrossoverViewComponent":{"Component2":[]},"_$$PotentialCrossoverViewProps":{"PotentialCrossoverViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$PotentialCrossoverViewComponent":{"Component2":[]},"PotentialExtensionsViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"PotentialExtensionsViewComponent":{"Component2":[]},"_$$PotentialExtensionsViewProps":{"PotentialExtensionsViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$PotentialExtensionsViewComponent":{"Component2":[]},"SelectModePropsMixin":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SelectModeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"SelectModeComponent":{"Component2":[]},"_$$SelectModeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SelectModeComponent":{"Component2":[]},"SelectionBoxViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SelectionBoxViewComponent":{"Component2":[]},"_$$SelectionBoxViewProps":{"SelectionBoxViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SelectionBoxViewComponent":{"Component2":[]},"SelectionRopeViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SelectionRopeViewComponent":{"Component2":[]},"_$$SelectionRopeViewProps":{"SelectionRopeViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SelectionRopeViewComponent":{"Component2":[]},"StrandOrSubstrandColorPickerProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"StrandOrSubstrandColorPickerState":{"Map":["@","@"]},"StrandOrSubstrandColorPickerComponent":{"Component2":[]},"_$$StrandOrSubstrandColorPickerProps":{"StrandOrSubstrandColorPickerProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$StrandOrSubstrandColorPickerComponent":{"Component2":[]},"_$$StrandOrSubstrandColorPickerState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"FileLocation":{"SourceLocation":[],"Comparable":["SourceLocation"]},"_FileSpan":{"SourceSpanWithContext":[],"SourceSpan":[],"Comparable":["SourceSpan"]},"SourceLocation":{"Comparable":["SourceLocation"]},"SourceLocationMixin":{"SourceLocation":[],"Comparable":["SourceLocation"]},"SourceSpan":{"Comparable":["SourceSpan"]},"SourceSpanBase":{"SourceSpan":[],"Comparable":["SourceSpan"]},"SourceSpanException":{"Exception":[]},"SourceSpanFormatException":{"FormatException":[],"Exception":[]},"SourceSpanMixin":{"SourceSpan":[],"Comparable":["SourceSpan"]},"SourceSpanWithContext":{"SourceSpan":[],"Comparable":["SourceSpan"]},"StringScannerException":{"FormatException":[],"Exception":[]},"ManagedDisposer":{"_Disposable":[]},"_ObservableTimer":{"Timer":[]},"Disposable":{"_Disposable":[]},"XmlDefaultEntityMapping":{"XmlEntityMapping":[]},"XmlException":{"Exception":[]},"XmlParentException":{"Exception":[]},"XmlParserException":{"FormatException":[],"Exception":[]},"XmlTagException":{"FormatException":[],"Exception":[]},"XmlNodeTypeException":{"Exception":[]},"XmlDescendantsIterable":{"Iterable":["XmlNode"],"Iterable.E":"XmlNode"},"XmlDescendantsIterator":{"Iterator":["XmlNode"]},"XmlAttribute":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasName":[],"XmlHasParent.T":"XmlNode"},"XmlCDATA":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlComment":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlData":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[]},"XmlDeclaration":{"XmlHasAttributes":[],"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlDoctype":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlDocument":{"XmlNode":[],"XmlHasChildren":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasChildren.T":"XmlNode"},"XmlElement":{"XmlHasAttributes":[],"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasChildren":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasName":[],"XmlHasChildren.T":"XmlNode","XmlHasParent.T":"XmlNode"},"XmlNode":{"XmlHasVisitor":[],"XmlParentBase":[]},"XmlProcessing":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlText":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlCharacterDataParser":{"Parser":["String"]},"XmlName":{"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[]},"XmlNodeList":{"DelegatingList":["1"],"List":["1"],"_DelegatingIterableBase":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"XmlPrefixName":{"XmlName":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlSimpleName":{"XmlName":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlPrettyWriter":{"XmlVisitor":[]},"XmlWriter":{"XmlVisitor":[]},"XmlEventEncoder":{"Converter":["List<XmlEvent>","String"]},"_XmlEventEncoderSink":{"XmlEventVisitor":[],"Sink":["List<XmlEvent>"]},"_XmlNodeDecoderSink":{"XmlEventVisitor":[],"Sink":["List<XmlEvent>"]},"XmlCDATAEvent":{"XmlEvent":[]},"XmlCommentEvent":{"XmlEvent":[]},"XmlDeclarationEvent":{"XmlEvent":[]},"XmlDoctypeEvent":{"XmlEvent":[]},"XmlEndElementEvent":{"XmlEvent":[]},"XmlProcessingEvent":{"XmlEvent":[]},"XmlStartElementEvent":{"XmlEvent":[]},"XmlTextEvent":{"XmlEvent":[]},"XmlRawTextEvent":{"XmlTextEvent":[],"XmlEvent":[]},"XmlEventIterable":{"Iterable":["XmlEvent"],"Iterable.E":"XmlEvent"},"XmlEventIterator":{"Iterator":["XmlEvent"]},"ConversionSink":{"Sink":["1"]},"ResolvableParser":{"Parser":["1"]},"VersionRange":{"Comparable":["VersionRange"]}}'));
+  A._Universe_addRules(init.typeUniverse, JSON.parse('{"PlainJavaScriptObject":"LegacyJavaScriptObject","UnknownJavaScriptObject":"LegacyJavaScriptObject","JavaScriptFunction":"LegacyJavaScriptObject","_ReduxDevToolsExtensionConnection":"LegacyJavaScriptObject","JsReactRedux":"LegacyJavaScriptObject","JsReactReduxStore":"LegacyJavaScriptObject","JsConnectOptions":"LegacyJavaScriptObject","_JsPropertyDescriptor":"LegacyJavaScriptObject","_JsError":"LegacyJavaScriptObject","JsMap":"LegacyJavaScriptObject","_Object":"LegacyJavaScriptObject","_Reflect":"LegacyJavaScriptObject","ReactClass":"LegacyJavaScriptObject","ReactElement":"LegacyJavaScriptObject","ReactComponent":"LegacyJavaScriptObject","ReactErrorInfo":"LegacyJavaScriptObject","React":"LegacyJavaScriptObject","JsRef":"LegacyJavaScriptObject","ReactDomServer":"LegacyJavaScriptObject","PropTypes":"LegacyJavaScriptObject","ReactClassConfig":"LegacyJavaScriptObject","ReactPortal":"LegacyJavaScriptObject","ReactContext":"LegacyJavaScriptObject","InteropProps":"LegacyJavaScriptObject","JsPropertyDescriptor":"LegacyJavaScriptObject","Promise":"LegacyJavaScriptObject","ReactDOM":"LegacyJavaScriptObject","InteropContextValue":"LegacyJavaScriptObject","ReactDartInteropStatics":"LegacyJavaScriptObject","JsComponentConfig":"LegacyJavaScriptObject","JsComponentConfig2":"LegacyJavaScriptObject","SyntheticFormEvent":"LegacyJavaScriptObject","SyntheticMouseEvent":"LegacyJavaScriptObject","SyntheticPointerEvent":"LegacyJavaScriptObject","SyntheticEvent":"LegacyJavaScriptObject","SyntheticClipboardEvent":"LegacyJavaScriptObject","SyntheticKeyboardEvent":"LegacyJavaScriptObject","SyntheticCompositionEvent":"LegacyJavaScriptObject","SyntheticFocusEvent":"LegacyJavaScriptObject","NonNativeDataTransfer":"LegacyJavaScriptObject","SyntheticTouchEvent":"LegacyJavaScriptObject","SyntheticTransitionEvent":"LegacyJavaScriptObject","SyntheticAnimationEvent":"LegacyJavaScriptObject","SyntheticUIEvent":"LegacyJavaScriptObject","SyntheticWheelEvent":"LegacyJavaScriptObject","Pan":"LegacyJavaScriptObject","ReactBootstrap":"LegacyJavaScriptObject","ReactColor":"LegacyJavaScriptObject","JSColor":"LegacyJavaScriptObject","KeyframeEffect":"JavaScriptObject","KeyframeEffectReadOnly":"JavaScriptObject","AnimationEffectReadOnly":"JavaScriptObject","AbortPaymentEvent":"Event","ExtendableEvent":"Event","AnalyserNode":"AudioNode","AudioBufferSourceNode":"AudioScheduledSourceNode","AudioContext":"BaseAudioContext","AnimateElement":"SvgElement","AnimationElement":"SvgElement","ClipPathElement":"GraphicsElement","TSpanElement":"TextPositioningElement","EllipseElement":"GeometryElement","AbsoluteOrientationSensor":"EventTarget","OrientationSensor":"EventTarget","Sensor":"EventTarget","OpenDBRequest":"Request0","_ResourceProgressEvent":"ProgressEvent","BRElement":"HtmlElement","ShadowRoot":"Node","DocumentFragment":"Node","XmlDocument0":"Document","WheelEvent":"MouseEvent","VttCue":"TextTrackCue","CompositionEvent":"UIEvent","DedicatedWorkerGlobalScope":"WorkerGlobalScope","MathMLElement":"Element","HttpRequestUpload":"HttpRequestEventTarget","HtmlFormControlsCollection":"HtmlCollection","CssCharsetRule":"CssRule","CssMatrixComponent":"CssTransformComponent","CssurlImageValue":"CssStyleValue","CssImageValue":"CssStyleValue","CssResourceValue":"CssStyleValue","CDataSection":"CharacterData","Text":"CharacterData","AudioElement":"MediaElement","NativeArrayBuffer":"NativeByteBuffer","JSBool":{"bool":[],"TrustedGetRuntimeType":[]},"JSNull":{"Null":[],"TrustedGetRuntimeType":[]},"JavaScriptObject":{"JSObject":[]},"LegacyJavaScriptObject":{"JSObject":[],"JsConnectOptions":[],"JsMap":[],"JsRef":[],"ReactClass":[],"ReactElement":[],"ReactComponent":[],"ReactContext":[],"ReactErrorInfo":[],"SyntheticFormEvent":[],"SyntheticMouseEvent":[],"SyntheticPointerEvent":[],"JSColor":[]},"JSArray":{"List":["1"],"EfficientLengthIterable":["1"],"JSObject":[],"Iterable":["1"]},"JSArraySafeToStringHook":{"SafeToStringHook":[]},"JSUnmodifiableArray":{"JSArray":["1"],"List":["1"],"EfficientLengthIterable":["1"],"JSObject":[],"Iterable":["1"]},"ArrayIterator":{"Iterator":["1"]},"JSNumber":{"double":[],"num":[],"Comparable":["num"]},"JSInt":{"double":[],"int":[],"num":[],"Comparable":["num"],"TrustedGetRuntimeType":[]},"JSNumNotInt":{"double":[],"num":[],"Comparable":["num"],"TrustedGetRuntimeType":[]},"JSString":{"String":[],"Comparable":["String"],"Pattern":[],"TrustedGetRuntimeType":[]},"_CastIterableBase":{"Iterable":["2"]},"CastIterator":{"Iterator":["2"]},"CastIterable":{"_CastIterableBase":["1","2"],"Iterable":["2"],"Iterable.E":"2"},"_EfficientLengthCastIterable":{"CastIterable":["1","2"],"_CastIterableBase":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2"},"_CastListBase":{"ListBase":["2"],"List":["2"],"_CastIterableBase":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"]},"CastList":{"_CastListBase":["1","2"],"ListBase":["2"],"List":["2"],"_CastIterableBase":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"ListBase.E":"2","Iterable.E":"2"},"CastMap":{"MapBase":["3","4"],"Map":["3","4"],"MapBase.K":"3","MapBase.V":"4"},"LateError":{"Error":[]},"CodeUnits":{"ListBase":["int"],"UnmodifiableListMixin":["int"],"List":["int"],"EfficientLengthIterable":["int"],"Iterable":["int"],"ListBase.E":"int","UnmodifiableListMixin.E":"int"},"EfficientLengthIterable":{"Iterable":["1"]},"ListIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"]},"SubListIterable":{"ListIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1","ListIterable.E":"1"},"ListIterator":{"Iterator":["1"]},"MappedIterable":{"Iterable":["2"],"Iterable.E":"2"},"EfficientLengthMappedIterable":{"MappedIterable":["1","2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2"},"MappedIterator":{"Iterator":["2"]},"MappedListIterable":{"ListIterable":["2"],"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2","ListIterable.E":"2"},"WhereIterable":{"Iterable":["1"],"Iterable.E":"1"},"WhereIterator":{"Iterator":["1"]},"ExpandIterable":{"Iterable":["2"],"Iterable.E":"2"},"ExpandIterator":{"Iterator":["2"]},"TakeIterable":{"Iterable":["1"],"Iterable.E":"1"},"EfficientLengthTakeIterable":{"TakeIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"TakeIterator":{"Iterator":["1"]},"TakeWhileIterable":{"Iterable":["1"],"Iterable.E":"1"},"TakeWhileIterator":{"Iterator":["1"]},"SkipIterable":{"Iterable":["1"],"Iterable.E":"1"},"EfficientLengthSkipIterable":{"SkipIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"SkipIterator":{"Iterator":["1"]},"SkipWhileIterable":{"Iterable":["1"],"Iterable.E":"1"},"SkipWhileIterator":{"Iterator":["1"]},"EmptyIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"EmptyIterator":{"Iterator":["1"]},"WhereTypeIterable":{"Iterable":["1"],"Iterable.E":"1"},"WhereTypeIterator":{"Iterator":["1"]},"UnmodifiableListBase":{"ListBase":["1"],"UnmodifiableListMixin":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"ReversedListIterable":{"ListIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1","ListIterable.E":"1"},"Symbol":{"Symbol0":[]},"_Record_2":{"_Record2":[],"_Record":[]},"_Record_3":{"_Record3":[],"_Record":[]},"_Record_4":{"_RecordN":[],"_Record":[]},"_Record_5":{"_RecordN":[],"_Record":[]},"_Record_8":{"_RecordN":[],"_Record":[]},"ConstantMapView":{"UnmodifiableMapView":["1","2"],"_UnmodifiableMapView_MapView__UnmodifiableMapMixin":["1","2"],"MapView":["1","2"],"_UnmodifiableMapMixin":["1","2"],"Map":["1","2"]},"ConstantMap":{"Map":["1","2"]},"ConstantStringMap":{"ConstantMap":["1","2"],"Map":["1","2"]},"_KeysOrValues":{"Iterable":["1"],"Iterable.E":"1"},"_KeysOrValuesOrElementsIterator":{"Iterator":["1"]},"GeneralConstantMap":{"ConstantMap":["1","2"],"Map":["1","2"]},"ConstantSet":{"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"ConstantStringSet":{"ConstantSet":["1"],"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"GeneralConstantSet":{"ConstantSet":["1"],"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"Instantiation":{"Closure":[],"Function":[]},"Instantiation1":{"Closure":[],"Function":[]},"JSInvocationMirror":{"Invocation":[]},"NullError":{"TypeError":[],"NoSuchMethodError":[],"Error":[]},"JsNoSuchMethodError":{"NoSuchMethodError":[],"Error":[]},"UnknownJsTypeError":{"Error":[]},"NullThrownFromJavaScriptException":{"Exception":[]},"_StackTrace":{"StackTrace":[]},"Closure":{"Function":[]},"Closure0Args":{"Closure":[],"Function":[]},"Closure2Args":{"Closure":[],"Function":[]},"TearOffClosure":{"Closure":[],"Function":[]},"StaticClosure":{"Closure":[],"Function":[]},"BoundClosure":{"Closure":[],"Function":[]},"RuntimeError":{"Error":[]},"JsLinkedHashMap":{"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"LinkedHashMapKeysIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"LinkedHashMapKeyIterator":{"Iterator":["1"]},"LinkedHashMapValuesIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"LinkedHashMapValueIterator":{"Iterator":["1"]},"LinkedHashMapEntriesIterable":{"EfficientLengthIterable":["MapEntry<1,2>"],"Iterable":["MapEntry<1,2>"],"Iterable.E":"MapEntry<1,2>"},"LinkedHashMapEntryIterator":{"Iterator":["MapEntry<1,2>"]},"JsIdentityLinkedHashMap":{"JsLinkedHashMap":["1","2"],"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"JsConstantLinkedHashMap":{"JsLinkedHashMap":["1","2"],"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_Record2":{"_Record":[]},"_Record3":{"_Record":[]},"_RecordN":{"_Record":[]},"JSSyntaxRegExp":{"RegExp":[],"Pattern":[]},"_MatchImplementation":{"RegExpMatch":[],"Match":[]},"_AllMatchesIterable":{"Iterable":["RegExpMatch"],"Iterable.E":"RegExpMatch"},"_AllMatchesIterator":{"Iterator":["RegExpMatch"]},"StringMatch":{"Match":[]},"_StringAllMatchesIterable":{"Iterable":["Match"],"Iterable.E":"Match"},"_StringAllMatchesIterator":{"Iterator":["Match"]},"NativeByteBuffer":{"JSObject":[],"ByteBuffer":[],"TrustedGetRuntimeType":[]},"NativeSharedArrayBuffer":{"NativeByteBuffer":[],"SharedArrayBuffer":[],"JSObject":[],"ByteBuffer":[],"TrustedGetRuntimeType":[]},"NativeTypedData":{"JSObject":[],"TypedData":[]},"_UnmodifiableNativeByteBufferView":{"ByteBuffer":[]},"NativeByteData":{"NativeTypedData":[],"ByteData":[],"JSObject":[],"TypedData":[],"TrustedGetRuntimeType":[]},"NativeTypedArray":{"NativeTypedData":[],"JavaScriptIndexingBehavior":["1"],"JSObject":[],"TypedData":[]},"NativeTypedArrayOfDouble":{"ListBase":["double"],"NativeTypedArray":["double"],"List":["double"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["double"],"EfficientLengthIterable":["double"],"JSObject":[],"TypedData":[],"Iterable":["double"],"FixedLengthListMixin":["double"]},"NativeTypedArrayOfInt":{"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"]},"NativeFloat32List":{"NativeTypedArrayOfDouble":[],"Float32List":[],"ListBase":["double"],"NativeTypedArray":["double"],"List":["double"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["double"],"EfficientLengthIterable":["double"],"JSObject":[],"TypedData":[],"Iterable":["double"],"FixedLengthListMixin":["double"],"TrustedGetRuntimeType":[],"ListBase.E":"double","FixedLengthListMixin.E":"double"},"NativeFloat64List":{"NativeTypedArrayOfDouble":[],"Float64List":[],"ListBase":["double"],"NativeTypedArray":["double"],"List":["double"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["double"],"EfficientLengthIterable":["double"],"JSObject":[],"TypedData":[],"Iterable":["double"],"FixedLengthListMixin":["double"],"TrustedGetRuntimeType":[],"ListBase.E":"double","FixedLengthListMixin.E":"double"},"NativeInt16List":{"NativeTypedArrayOfInt":[],"Int16List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeInt32List":{"NativeTypedArrayOfInt":[],"Int32List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeInt8List":{"NativeTypedArrayOfInt":[],"Int8List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint16List":{"NativeTypedArrayOfInt":[],"Uint16List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint32List":{"NativeTypedArrayOfInt":[],"Uint32List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint8ClampedList":{"NativeTypedArrayOfInt":[],"Uint8ClampedList":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"NativeUint8List":{"NativeTypedArrayOfInt":[],"Uint8List":[],"ListBase":["int"],"NativeTypedArray":["int"],"List":["int"],"NativeTypedData":[],"JavaScriptIndexingBehavior":["int"],"EfficientLengthIterable":["int"],"JSObject":[],"TypedData":[],"Iterable":["int"],"FixedLengthListMixin":["int"],"TrustedGetRuntimeType":[],"ListBase.E":"int","FixedLengthListMixin.E":"int"},"_Type":{"Type":[]},"_Error":{"Error":[]},"_TypeError":{"TypeError":[],"Error":[]},"MultiStreamController":{"StreamController":["1"],"Sink":["1"]},"_TimerImpl":{"Timer":[]},"_AsyncAwaitCompleter":{"Completer":["1"]},"_SyncStarIterator":{"Iterator":["1"]},"_SyncStarIterable":{"Iterable":["1"],"Iterable.E":"1"},"AsyncError":{"Error":[]},"_BroadcastStream":{"_ControllerStream":["1"],"_StreamImpl":["1"],"Stream":["1"],"Stream.T":"1"},"_BroadcastSubscription":{"_ControllerSubscription":["1"],"_BufferingStreamSubscription":["1"],"StreamSubscription":["1"],"_EventSink":["1"],"_EventDispatch":["1"],"_BufferingStreamSubscription.T":"1"},"_BroadcastStreamController":{"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_AsyncBroadcastStreamController":{"_BroadcastStreamController":["1"],"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_Completer":{"Completer":["1"]},"_AsyncCompleter":{"_Completer":["1"],"Completer":["1"]},"_SyncCompleter":{"_Completer":["1"],"Completer":["1"]},"_Future":{"Future":["1"]},"StreamView":{"Stream":["1"]},"_StreamController":{"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_AsyncStreamController":{"_AsyncStreamControllerDispatch":["1"],"_StreamController":["1"],"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_ControllerStream":{"_StreamImpl":["1"],"Stream":["1"],"Stream.T":"1"},"_ControllerSubscription":{"_BufferingStreamSubscription":["1"],"StreamSubscription":["1"],"_EventSink":["1"],"_EventDispatch":["1"],"_BufferingStreamSubscription.T":"1"},"_BufferingStreamSubscription":{"StreamSubscription":["1"],"_EventSink":["1"],"_EventDispatch":["1"],"_BufferingStreamSubscription.T":"1"},"_StreamImpl":{"Stream":["1"]},"_DelayedData":{"_DelayedEvent":["1"]},"_DelayedError":{"_DelayedEvent":["@"]},"_DelayedDone":{"_DelayedEvent":["@"]},"_DoneStreamSubscription":{"StreamSubscription":["1"]},"_EmptyStream":{"Stream":["1"],"Stream.T":"1"},"_MultiStream":{"Stream":["1"],"Stream.T":"1"},"_MultiStreamController":{"_AsyncStreamController":["1"],"_AsyncStreamControllerDispatch":["1"],"_StreamController":["1"],"MultiStreamController":["1"],"StreamController":["1"],"Sink":["1"],"_StreamControllerLifecycle":["1"],"_EventSink":["1"],"_EventDispatch":["1"]},"_ForwardingStream":{"Stream":["2"]},"_ForwardingStreamSubscription":{"_BufferingStreamSubscription":["2"],"StreamSubscription":["2"],"_EventSink":["2"],"_EventDispatch":["2"],"_BufferingStreamSubscription.T":"2"},"_MapStream":{"_ForwardingStream":["1","2"],"Stream":["2"],"Stream.T":"2"},"_Zone":{"Zone":[]},"_RootZone":{"_Zone":[],"Zone":[]},"_HashMap":{"MapBase":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_IdentityHashMap":{"_HashMap":["1","2"],"MapBase":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_CustomHashMap":{"_HashMap":["1","2"],"MapBase":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_HashMapKeyIterable":{"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1"},"_HashMapKeyIterator":{"Iterator":["1"]},"_LinkedCustomHashMap":{"JsLinkedHashMap":["1","2"],"MapBase":["1","2"],"LinkedHashMap":["1","2"],"Map":["1","2"],"MapBase.K":"1","MapBase.V":"2"},"_HashSet":{"_SetBase":["1"],"SetBase":["1"],"HashSet":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"_HashSetIterator":{"Iterator":["1"]},"_LinkedHashSet":{"_SetBase":["1"],"SetBase":["1"],"LinkedHashSet":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"SetBase.E":"1"},"_LinkedHashSetIterator":{"Iterator":["1"]},"UnmodifiableListView":{"ListBase":["1"],"UnmodifiableListMixin":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"ListBase.E":"1","UnmodifiableListMixin.E":"1"},"ListBase":{"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"MapBase":{"Map":["1","2"]},"_MapBaseValueIterable":{"EfficientLengthIterable":["2"],"Iterable":["2"],"Iterable.E":"2"},"_MapBaseValueIterator":{"Iterator":["2"]},"MapView":{"Map":["1","2"]},"UnmodifiableMapView":{"_UnmodifiableMapView_MapView__UnmodifiableMapMixin":["1","2"],"MapView":["1","2"],"_UnmodifiableMapMixin":["1","2"],"Map":["1","2"]},"ListQueue":{"ListIterable":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"Iterable.E":"1","ListIterable.E":"1"},"_ListQueueIterator":{"Iterator":["1"]},"SetBase":{"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"_SetBase":{"SetBase":["1"],"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"Encoding":{"Codec":["String","List<int>"]},"_JsonMap":{"MapBase":["String","@"],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"_JsonMapKeyIterable":{"ListIterable":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"],"Iterable.E":"String","ListIterable.E":"String"},"AsciiCodec":{"Encoding":[],"Codec":["String","List<int>"],"Codec.S":"String"},"_UnicodeSubsetEncoder":{"Converter":["String","List<int>"]},"AsciiEncoder":{"Converter":["String","List<int>"]},"_UnicodeSubsetDecoder":{"Converter":["List<int>","String"]},"AsciiDecoder":{"Converter":["List<int>","String"]},"Base64Codec":{"Codec":["List<int>","String"],"Codec.S":"List<int>"},"Base64Encoder":{"Converter":["List<int>","String"]},"Base64Decoder":{"Converter":["String","List<int>"]},"ByteConversionSink":{"Sink":["List<int>"]},"_ByteCallbackSink":{"Sink":["List<int>"]},"HtmlEscape":{"Converter":["String","String"]},"JsonUnsupportedObjectError":{"Error":[]},"JsonCyclicError":{"Error":[]},"JsonCodec":{"Codec":["Object?","String"],"Codec.S":"Object?"},"JsonEncoder":{"Converter":["Object?","String"]},"JsonDecoder":{"Converter":["String","Object?"]},"Latin1Codec":{"Encoding":[],"Codec":["String","List<int>"],"Codec.S":"String"},"Latin1Encoder":{"Converter":["String","List<int>"]},"Latin1Decoder":{"Converter":["List<int>","String"]},"Utf8Codec":{"Encoding":[],"Codec":["String","List<int>"],"Codec.S":"String"},"Utf8Encoder":{"Converter":["String","List<int>"]},"Utf8Decoder":{"Converter":["List<int>","String"]},"BigInt":{"Comparable":["BigInt"]},"DateTime":{"Comparable":["DateTime"]},"double":{"num":[],"Comparable":["num"]},"Duration":{"Comparable":["Duration"]},"int":{"num":[],"Comparable":["num"]},"List":{"EfficientLengthIterable":["1"],"Iterable":["1"]},"num":{"Comparable":["num"]},"RegExp":{"Pattern":[]},"RegExpMatch":{"Match":[]},"Set":{"EfficientLengthIterable":["1"],"Iterable":["1"]},"String":{"Comparable":["String"],"Pattern":[]},"_BigIntImpl":{"BigInt":[],"Comparable":["BigInt"]},"AssertionError":{"Error":[]},"TypeError":{"Error":[]},"ArgumentError":{"Error":[]},"RangeError":{"Error":[]},"IndexError":{"Error":[]},"NoSuchMethodError":{"Error":[]},"UnsupportedError":{"Error":[]},"UnimplementedError":{"Error":[]},"StateError":{"Error":[]},"ConcurrentModificationError":{"Error":[]},"OutOfMemoryError":{"Error":[]},"StackOverflowError":{"Error":[]},"_Exception":{"Exception":[]},"FormatException":{"Exception":[]},"IntegerDivisionByZeroException":{"Exception":[],"Error":[]},"_StringStackTrace":{"StackTrace":[]},"Runes":{"Iterable":["int"],"Iterable.E":"int"},"RuneIterator":{"Iterator":["int"]},"StringBuffer":{"StringSink":[]},"_Uri":{"Uri":[]},"_SimpleUri":{"Uri":[]},"_DataUri":{"Uri":[]},"BeforeUnloadEvent":{"Event":[],"JSObject":[]},"Blob":{"JSObject":[]},"CssRule":{"JSObject":[]},"DivElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Element":{"Node":[],"EventTarget":[],"JSObject":[]},"Event":{"JSObject":[]},"File":{"Blob":[],"JSObject":[]},"FileReader":{"EventTarget":[],"JSObject":[]},"Gamepad":{"JSObject":[]},"HttpRequest":{"EventTarget":[],"JSObject":[]},"KeyboardEvent":{"Event":[],"JSObject":[]},"MimeType":{"JSObject":[]},"MouseEvent":{"Event":[],"JSObject":[]},"Node":{"EventTarget":[],"JSObject":[]},"Plugin":{"JSObject":[]},"PointerEvent":{"MouseEvent":[],"Event":[],"JSObject":[]},"ProgressEvent":{"Event":[],"JSObject":[]},"SourceBuffer":{"EventTarget":[],"JSObject":[]},"SpeechGrammar":{"JSObject":[]},"SpeechRecognitionResult":{"JSObject":[]},"StyleSheet":{"JSObject":[]},"TextTrack":{"EventTarget":[],"JSObject":[]},"TextTrackCue":{"EventTarget":[],"JSObject":[]},"Touch":{"JSObject":[]},"_Html5NodeValidator":{"NodeValidator":[]},"HtmlElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"AccessibleNode":{"EventTarget":[],"JSObject":[]},"AccessibleNodeList":{"JSObject":[]},"AnchorElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ApplicationCacheErrorEvent":{"Event":[],"JSObject":[]},"AreaElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"BaseElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"BluetoothRemoteGattDescriptor":{"JSObject":[]},"BodyElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ButtonElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"CacheStorage":{"JSObject":[]},"CanvasElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[],"CanvasImageSource":[]},"CanvasRenderingContext2D":{"JSObject":[]},"CharacterData":{"Node":[],"EventTarget":[],"JSObject":[]},"CssKeywordValue":{"JSObject":[]},"CssNumericValue":{"JSObject":[]},"CssPerspective":{"JSObject":[]},"CssStyleDeclaration":{"JSObject":[]},"CssStyleRule":{"CssRule":[],"JSObject":[]},"CssStyleSheet":{"StyleSheet":[],"JSObject":[]},"CssStyleValue":{"JSObject":[]},"CssTransformComponent":{"JSObject":[]},"CssTransformValue":{"JSObject":[]},"CssUnitValue":{"CssNumericValue":[],"JSObject":[]},"CssUnparsedValue":{"JSObject":[]},"DataElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"DataTransfer":{"JSObject":[]},"DataTransferItemList":{"JSObject":[]},"DeprecationReport":{"JSObject":[]},"Document":{"Node":[],"EventTarget":[],"JSObject":[]},"DomError":{"JSObject":[]},"DomException":{"JSObject":[]},"DomImplementation":{"JSObject":[]},"DomPoint":{"JSObject":[]},"DomPointReadOnly":{"JSObject":[]},"DomRectList":{"ListBase":["Rectangle<num>"],"ImmutableListMixin":["Rectangle<num>"],"List":["Rectangle<num>"],"JavaScriptIndexingBehavior":["Rectangle<num>"],"EfficientLengthIterable":["Rectangle<num>"],"JSObject":[],"Iterable":["Rectangle<num>"],"ImmutableListMixin.E":"Rectangle<num>","ListBase.E":"Rectangle<num>"},"DomRectReadOnly":{"Rectangle":["num"],"JSObject":[]},"DomStringList":{"ListBase":["String"],"ImmutableListMixin":["String"],"List":["String"],"JavaScriptIndexingBehavior":["String"],"EfficientLengthIterable":["String"],"JSObject":[],"Iterable":["String"],"ImmutableListMixin.E":"String","ListBase.E":"String"},"DomTokenList":{"JSObject":[]},"_FrozenElementList":{"ListBase":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"ListBase.E":"1"},"ErrorEvent":{"Event":[],"JSObject":[]},"EventTarget":{"JSObject":[]},"FileList":{"ListBase":["File"],"ImmutableListMixin":["File"],"List":["File"],"JavaScriptIndexingBehavior":["File"],"EfficientLengthIterable":["File"],"JSObject":[],"Iterable":["File"],"ImmutableListMixin.E":"File","ListBase.E":"File"},"FileWriter":{"EventTarget":[],"JSObject":[]},"FontFace":{"JSObject":[]},"FontFaceSet":{"EventTarget":[],"JSObject":[]},"FormElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"GamepadButton":{"JSObject":[]},"History":{"JSObject":[]},"HtmlCollection":{"ListBase":["Node"],"ImmutableListMixin":["Node"],"List":["Node"],"JavaScriptIndexingBehavior":["Node"],"EfficientLengthIterable":["Node"],"JSObject":[],"Iterable":["Node"],"ImmutableListMixin.E":"Node","ListBase.E":"Node"},"HtmlDocument":{"Document":[],"Node":[],"EventTarget":[],"JSObject":[]},"HttpRequestEventTarget":{"EventTarget":[],"JSObject":[]},"IFrameElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ImageData":{"JSObject":[]},"ImageElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[],"CanvasImageSource":[]},"InputElement":{"FileUploadInputElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"IntersectionObserverEntry":{"JSObject":[]},"InterventionReport":{"JSObject":[]},"LIElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Location":{"JSObject":[]},"MediaElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"MediaError":{"JSObject":[]},"MediaKeyMessageEvent":{"Event":[],"JSObject":[]},"MediaList":{"JSObject":[]},"MessagePort":{"EventTarget":[],"JSObject":[]},"MeterElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"MidiInputMap":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"MidiOutputMap":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"MimeTypeArray":{"ListBase":["MimeType"],"ImmutableListMixin":["MimeType"],"List":["MimeType"],"JavaScriptIndexingBehavior":["MimeType"],"EfficientLengthIterable":["MimeType"],"JSObject":[],"Iterable":["MimeType"],"ImmutableListMixin.E":"MimeType","ListBase.E":"MimeType"},"MutationRecord":{"JSObject":[]},"NavigatorUserMediaError":{"JSObject":[]},"_ChildNodeListLazy":{"ListBase":["Node"],"List":["Node"],"EfficientLengthIterable":["Node"],"Iterable":["Node"],"ListBase.E":"Node"},"NodeList":{"ListBase":["Node"],"ImmutableListMixin":["Node"],"List":["Node"],"JavaScriptIndexingBehavior":["Node"],"EfficientLengthIterable":["Node"],"JSObject":[],"Iterable":["Node"],"ImmutableListMixin.E":"Node","ListBase.E":"Node"},"OptionElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"OutputElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"OverconstrainedError":{"JSObject":[]},"ParamElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"PaymentInstruments":{"JSObject":[]},"PluginArray":{"ListBase":["Plugin"],"ImmutableListMixin":["Plugin"],"List":["Plugin"],"JavaScriptIndexingBehavior":["Plugin"],"EfficientLengthIterable":["Plugin"],"JSObject":[],"Iterable":["Plugin"],"ImmutableListMixin.E":"Plugin","ListBase.E":"Plugin"},"PositionError":{"JSObject":[]},"PreElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"PresentationAvailability":{"EventTarget":[],"JSObject":[]},"PresentationConnectionCloseEvent":{"Event":[],"JSObject":[]},"ProcessingInstruction":{"Node":[],"EventTarget":[],"JSObject":[]},"ProgressElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"ReportBody":{"JSObject":[]},"ResizeObserverEntry":{"JSObject":[]},"RtcStatsReport":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"SelectElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"SourceBufferList":{"ListBase":["SourceBuffer"],"ImmutableListMixin":["SourceBuffer"],"List":["SourceBuffer"],"EventTarget":[],"JavaScriptIndexingBehavior":["SourceBuffer"],"EfficientLengthIterable":["SourceBuffer"],"JSObject":[],"Iterable":["SourceBuffer"],"ImmutableListMixin.E":"SourceBuffer","ListBase.E":"SourceBuffer"},"SpeechGrammarList":{"ListBase":["SpeechGrammar"],"ImmutableListMixin":["SpeechGrammar"],"List":["SpeechGrammar"],"JavaScriptIndexingBehavior":["SpeechGrammar"],"EfficientLengthIterable":["SpeechGrammar"],"JSObject":[],"Iterable":["SpeechGrammar"],"ImmutableListMixin.E":"SpeechGrammar","ListBase.E":"SpeechGrammar"},"SpeechRecognitionError":{"Event":[],"JSObject":[]},"Storage":{"MapBase":["String","String"],"JSObject":[],"Map":["String","String"],"MapBase.K":"String","MapBase.V":"String"},"TemplateElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextAreaElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextTrackCueList":{"ListBase":["TextTrackCue"],"ImmutableListMixin":["TextTrackCue"],"List":["TextTrackCue"],"JavaScriptIndexingBehavior":["TextTrackCue"],"EfficientLengthIterable":["TextTrackCue"],"JSObject":[],"Iterable":["TextTrackCue"],"ImmutableListMixin.E":"TextTrackCue","ListBase.E":"TextTrackCue"},"TextTrackList":{"ListBase":["TextTrack"],"ImmutableListMixin":["TextTrack"],"List":["TextTrack"],"EventTarget":[],"JavaScriptIndexingBehavior":["TextTrack"],"EfficientLengthIterable":["TextTrack"],"JSObject":[],"Iterable":["TextTrack"],"ImmutableListMixin.E":"TextTrack","ListBase.E":"TextTrack"},"TimeRanges":{"JSObject":[]},"TouchList":{"ListBase":["Touch"],"ImmutableListMixin":["Touch"],"List":["Touch"],"JavaScriptIndexingBehavior":["Touch"],"EfficientLengthIterable":["Touch"],"JSObject":[],"Iterable":["Touch"],"ImmutableListMixin.E":"Touch","ListBase.E":"Touch"},"TrackDefaultList":{"JSObject":[]},"UIEvent":{"Event":[],"JSObject":[]},"Url":{"JSObject":[]},"VREyeParameters":{"JSObject":[]},"VideoElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[],"CanvasImageSource":[]},"VideoTrackList":{"EventTarget":[],"JSObject":[]},"Window":{"WindowBase":[],"EventTarget":[],"JSObject":[]},"WorkerGlobalScope":{"EventTarget":[],"JSObject":[]},"_Attr":{"Node":[],"EventTarget":[],"JSObject":[]},"_CssRuleList":{"ListBase":["CssRule"],"ImmutableListMixin":["CssRule"],"List":["CssRule"],"JavaScriptIndexingBehavior":["CssRule"],"EfficientLengthIterable":["CssRule"],"JSObject":[],"Iterable":["CssRule"],"ImmutableListMixin.E":"CssRule","ListBase.E":"CssRule"},"_DomRect":{"Rectangle":["num"],"JSObject":[]},"_GamepadList":{"ListBase":["Gamepad?"],"ImmutableListMixin":["Gamepad?"],"List":["Gamepad?"],"JavaScriptIndexingBehavior":["Gamepad?"],"EfficientLengthIterable":["Gamepad?"],"JSObject":[],"Iterable":["Gamepad?"],"ImmutableListMixin.E":"Gamepad?","ListBase.E":"Gamepad?"},"_NamedNodeMap":{"ListBase":["Node"],"ImmutableListMixin":["Node"],"List":["Node"],"JavaScriptIndexingBehavior":["Node"],"EfficientLengthIterable":["Node"],"JSObject":[],"Iterable":["Node"],"ImmutableListMixin.E":"Node","ListBase.E":"Node"},"_SpeechRecognitionResultList":{"ListBase":["SpeechRecognitionResult"],"ImmutableListMixin":["SpeechRecognitionResult"],"List":["SpeechRecognitionResult"],"JavaScriptIndexingBehavior":["SpeechRecognitionResult"],"EfficientLengthIterable":["SpeechRecognitionResult"],"JSObject":[],"Iterable":["SpeechRecognitionResult"],"ImmutableListMixin.E":"SpeechRecognitionResult","ListBase.E":"SpeechRecognitionResult"},"_StyleSheetList":{"ListBase":["StyleSheet"],"ImmutableListMixin":["StyleSheet"],"List":["StyleSheet"],"JavaScriptIndexingBehavior":["StyleSheet"],"EfficientLengthIterable":["StyleSheet"],"JSObject":[],"Iterable":["StyleSheet"],"ImmutableListMixin.E":"StyleSheet","ListBase.E":"StyleSheet"},"_AttributeMap":{"MapBase":["String","String"],"Map":["String","String"]},"_ElementAttributeMap":{"MapBase":["String","String"],"Map":["String","String"],"MapBase.K":"String","MapBase.V":"String"},"_ElementCssClassSet":{"SetBase":["String"],"Set":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"],"SetBase.E":"String"},"_EventStream":{"Stream":["1"],"Stream.T":"1"},"_ElementEventStreamImpl":{"_EventStream":["1"],"Stream":["1"],"Stream.T":"1"},"_EventStreamSubscription":{"StreamSubscription":["1"]},"NodeValidatorBuilder":{"NodeValidator":[]},"_SimpleNodeValidator":{"NodeValidator":[]},"_TemplatingNodeValidator":{"NodeValidator":[]},"FixedSizeListIterator":{"Iterator":["1"]},"_DOMWindowCrossFrame":{"WindowBase":[],"EventTarget":[],"JSObject":[]},"KeyEvent":{"KeyboardEvent":[],"Event":[],"JSObject":[]},"_WrappedEvent":{"Event":[],"JSObject":[]},"_TrustedHtmlTreeSanitizer":{"NodeTreeSanitizer":[]},"_SameOriginUriPolicy":{"UriPolicy":[]},"_ValidatingTreeSanitizer":{"NodeTreeSanitizer":[]},"CssClassSetImpl":{"SetBase":["String"],"Set":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"]},"FilteredElementList":{"ListBase":["Element"],"List":["Element"],"EfficientLengthIterable":["Element"],"Iterable":["Element"],"ListBase.E":"Element"},"Cursor":{"JSObject":[]},"CursorWithValue":{"JSObject":[]},"KeyRange":{"JSObject":[]},"ObjectStore":{"JSObject":[]},"Observation":{"JSObject":[]},"Request0":{"EventTarget":[],"JSObject":[]},"VersionChangeEvent":{"Event":[],"JSObject":[]},"JsArray":{"ListBase":["1"],"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"],"ListBase.E":"1"},"_SafeToStringHook":{"SafeToStringHook":[]},"NullRejectionException":{"Exception":[]},"Rectangle":{"_RectangleBase":["1"]},"_JSSecureRandom":{"Random":[]},"GraphicsElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Length":{"JSObject":[]},"Number":{"JSObject":[]},"Point0":{"JSObject":[]},"SvgElement":{"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"SvgSvgElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextContentElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Transform":{"JSObject":[]},"AElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"Angle":{"JSObject":[]},"CircleElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"DefsElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FEGaussianBlurElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FEMergeElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FEMergeNodeElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"FilterElement":{"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"GElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"GeometryElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"LengthList":{"ListBase":["Length"],"ImmutableListMixin":["Length"],"List":["Length"],"EfficientLengthIterable":["Length"],"JSObject":[],"Iterable":["Length"],"ImmutableListMixin.E":"Length","ListBase.E":"Length"},"NumberList":{"ListBase":["Number"],"ImmutableListMixin":["Number"],"List":["Number"],"EfficientLengthIterable":["Number"],"JSObject":[],"Iterable":["Number"],"ImmutableListMixin.E":"Number","ListBase.E":"Number"},"PointList":{"JSObject":[]},"PolygonElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"RectElement":{"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"StringList":{"ListBase":["String"],"ImmutableListMixin":["String"],"List":["String"],"EfficientLengthIterable":["String"],"JSObject":[],"Iterable":["String"],"ImmutableListMixin.E":"String","ListBase.E":"String"},"AttributeClassSet":{"SetBase":["String"],"Set":["String"],"EfficientLengthIterable":["String"],"Iterable":["String"],"SetBase.E":"String"},"TextElement":{"TextContentElement":[],"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextPathElement":{"TextContentElement":[],"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TextPositioningElement":{"TextContentElement":[],"GraphicsElement":[],"SvgElement":[],"Element":[],"Node":[],"EventTarget":[],"JSObject":[]},"TransformList":{"ListBase":["Transform"],"ImmutableListMixin":["Transform"],"List":["Transform"],"EfficientLengthIterable":["Transform"],"JSObject":[],"Iterable":["Transform"],"ImmutableListMixin.E":"Transform","ListBase.E":"Transform"},"ByteData":{"TypedData":[]},"Int8List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint8List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint8ClampedList":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Int16List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint16List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Int32List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Uint32List":{"List":["int"],"EfficientLengthIterable":["int"],"TypedData":[],"Iterable":["int"]},"Float32List":{"List":["double"],"EfficientLengthIterable":["double"],"TypedData":[],"Iterable":["double"]},"Float64List":{"List":["double"],"EfficientLengthIterable":["double"],"TypedData":[],"Iterable":["double"]},"AudioBuffer":{"JSObject":[]},"AudioNode":{"EventTarget":[],"JSObject":[]},"AudioParam":{"JSObject":[]},"AudioParamMap":{"MapBase":["String","@"],"JSObject":[],"Map":["String","@"],"MapBase.K":"String","MapBase.V":"@"},"AudioScheduledSourceNode":{"EventTarget":[],"JSObject":[]},"AudioTrackList":{"EventTarget":[],"JSObject":[]},"BaseAudioContext":{"EventTarget":[],"JSObject":[]},"ConstantSourceNode":{"EventTarget":[],"JSObject":[]},"OfflineAudioContext":{"EventTarget":[],"JSObject":[]},"Archive":{"Iterable":["ArchiveFile"],"Iterable.E":"ArchiveFile"},"ArchiveException":{"FormatException":[],"Exception":[]},"BaseMac":{"Mac":[]},"BaseDigest":{"Digest":[]},"MD4FamilyDigest":{"Digest":[]},"SHA1Digest":{"Digest":[]},"HMac":{"Mac":[]},"InputStream":{"InputStreamBase":[]},"OutputStream":{"OutputStreamBase":[]},"CopyOnWriteList":{"List":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"CopyOnWriteMap":{"Map":["1","2"]},"CopyOnWriteSet":{"Set":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"BuiltList":{"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltList":{"BuiltList":["1"],"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltListMultimap":{"BuiltListMultimap":["1","2"]},"_BuiltMap":{"BuiltMap":["1","2"]},"BuiltSet":{"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltSet":{"BuiltSet":["1"],"BuiltIterable":["1"],"Iterable":["1"]},"_BuiltSetMultimap":{"BuiltSetMultimap":["1","2"]},"BuiltValueNullFieldError":{"Error":[]},"BuiltValueNestedFieldError":{"Error":[]},"BoolJsonObject":{"JsonObject":[]},"ListJsonObject":{"JsonObject":[]},"MapJsonObject":{"JsonObject":[]},"NumJsonObject":{"JsonObject":[]},"StringJsonObject":{"JsonObject":[]},"DeserializationError":{"Error":[]},"BigIntSerializer":{"PrimitiveSerializer":["BigInt"],"Serializer":["BigInt"]},"BoolSerializer":{"PrimitiveSerializer":["bool"],"Serializer":["bool"]},"BuiltJsonSerializers":{"Serializers":[]},"BuiltListMultimapSerializer":{"StructuredSerializer":["BuiltListMultimap<@,@>"],"Serializer":["BuiltListMultimap<@,@>"]},"BuiltListSerializer":{"StructuredSerializer":["BuiltList<@>"],"Serializer":["BuiltList<@>"]},"BuiltMapSerializer":{"StructuredSerializer":["BuiltMap<@,@>"],"Serializer":["BuiltMap<@,@>"]},"BuiltSetMultimapSerializer":{"StructuredSerializer":["BuiltSetMultimap<@,@>"],"Serializer":["BuiltSetMultimap<@,@>"]},"BuiltSetSerializer":{"StructuredSerializer":["BuiltSet<@>"],"Serializer":["BuiltSet<@>"]},"DateTimeSerializer":{"PrimitiveSerializer":["DateTime"],"Serializer":["DateTime"]},"DoubleSerializer":{"PrimitiveSerializer":["double"],"Serializer":["double"]},"DurationSerializer":{"PrimitiveSerializer":["Duration"],"Serializer":["Duration"]},"Int32Serializer":{"PrimitiveSerializer":["Int32"],"Serializer":["Int32"]},"Int64Serializer":{"PrimitiveSerializer":["Int64"],"Serializer":["Int64"]},"IntSerializer":{"PrimitiveSerializer":["int"],"Serializer":["int"]},"JsonObjectSerializer":{"PrimitiveSerializer":["JsonObject"],"Serializer":["JsonObject"]},"ListSerializer":{"StructuredSerializer":["List<@>"],"Serializer":["List<@>"]},"MapSerializer":{"StructuredSerializer":["Map<@,@>"],"Serializer":["Map<@,@>"]},"NullSerializer":{"PrimitiveSerializer":["Null"],"Serializer":["Null"]},"NumSerializer":{"PrimitiveSerializer":["num"],"Serializer":["num"]},"RegExpSerializer":{"PrimitiveSerializer":["RegExp"],"Serializer":["RegExp"]},"SetSerializer":{"StructuredSerializer":["Set<@>"],"Serializer":["Set<@>"]},"StringSerializer":{"PrimitiveSerializer":["String"],"Serializer":["String"]},"Uint8ListSerializer":{"PrimitiveSerializer":["Uint8List"],"Serializer":["Uint8List"]},"UriSerializer":{"PrimitiveSerializer":["Uri"],"Serializer":["Uri"]},"StandardJsonPlugin":{"SerializerPlugin":[]},"CanonicalizedMap":{"Map":["2","3"]},"DefaultEquality":{"Equality":["1"]},"IterableEquality":{"Equality":["Iterable<1>"]},"ListEquality":{"Equality":["List<1>"]},"_UnorderedEquality":{"Equality":["2"]},"SetEquality":{"_UnorderedEquality":["1","Set<1>"],"Equality":["Set<1>"],"_UnorderedEquality.T":"Set<1>","_UnorderedEquality.E":"1"},"MapEquality":{"Equality":["Map<1,2>"]},"DeepCollectionEquality":{"Equality":["@"]},"_DelegatingIterableBase":{"Iterable":["1"]},"DelegatingList":{"List":["1"],"_DelegatingIterableBase":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"RgbColor":{"Color":[]},"HexColor":{"RgbColor":[],"Color":[]},"Int32":{"Comparable":["Object"]},"Int64":{"Comparable":["Object"]},"RequestAbortedException":{"Exception":[]},"BaseClient":{"Client0":[]},"BrowserClient":{"Client0":[]},"ByteStream":{"StreamView":["List<int>"],"Stream":["List<int>"],"Stream.T":"List<int>","StreamView.T":"List<int>"},"ClientException":{"Exception":[]},"Request":{"BaseRequest":[]},"StreamedResponseV2":{"StreamedResponse":[]},"CaseInsensitiveMap":{"CanonicalizedMap":["String","String","1"],"Map":["String","1"],"CanonicalizedMap.V":"1","CanonicalizedMap.K":"String","CanonicalizedMap.C":"String"},"Level":{"Comparable":["Level"]},"DomProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"SvgProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"ErrorBoundaryProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"ErrorBoundaryState":{"Map":["@","@"]},"ErrorBoundaryComponent":{"Component2":[]},"_$$ErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$ErrorBoundaryComponent":{"Component2":[]},"_$$ErrorBoundaryState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"RecoverableErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"RecoverableErrorBoundaryState":{"Map":["@","@"]},"RecoverableErrorBoundaryComponent":{"Component2":[]},"_$$RecoverableErrorBoundaryProps":{"RecoverableErrorBoundaryProps":[],"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$RecoverableErrorBoundaryComponent":{"Component2":[]},"_$$RecoverableErrorBoundaryState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"UiProps":{"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"]},"UiState":{"MapViewMixin":["@","@"],"Map":["@","@"]},"GeneratedUiProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"]},"GeneratedUiState":{"MapViewMixin":["@","@"],"Map":["@","@"]},"UngeneratedError":{"Error":[]},"UiProps0":{"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"]},"PropsMeta":{"ConsumedProps":[]},"UiState0":{"MapViewMixin":["@","@"],"Map":["@","@"]},"PropsMetaCollection":{"_AccessorMetaCollection":["PropDescriptor","PropsMeta"],"PropsMeta":[],"ConsumedProps":[],"_AccessorMetaCollection.U":"PropsMeta"},"UiComponent2BridgeImpl":{"Component2Bridge":[]},"UiComponent2":{"Component2":[]},"UiStatefulComponent2":{"Component2":[]},"ReduxProviderProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"_$$ReduxProviderProps":{"ReduxProviderProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"ReactJsReactReduxComponentFactoryProxy":{"ReactJsContextComponentFactoryProxy":[],"ReactComponentFactoryProxy":[]},"ProviderProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"ConsumerProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"PathException":{"Exception":[]},"PosixStyle":{"InternalStyle":[]},"UrlStyle":{"InternalStyle":[]},"WindowsStyle":{"InternalStyle":[]},"ParserException":{"FormatException":[],"Exception":[]},"Failure":{"Result":["0&"],"Context0":[]},"Result":{"Context0":[]},"Success":{"Result":["1"],"Context0":[]},"ReferenceParser":{"ResolvableParser":["1"],"Parser":["1"]},"MatchesIterable":{"Iterable":["1"],"Iterable.E":"1"},"MatchesIterator":{"Iterator":["1"]},"FlattenParser":{"DelegateParser":["~","String"],"Parser":["String"],"DelegateParser.T":"~"},"MapParser":{"DelegateParser":["1","2"],"Parser":["2"],"DelegateParser.T":"1"},"TokenParser":{"DelegateParser":["1","Token<1>"],"Parser":["Token<1>"],"DelegateParser.T":"1"},"SingleCharPredicate":{"CharacterPredicate":[]},"ConstantCharPredicate":{"CharacterPredicate":[]},"LookupCharPredicate":{"CharacterPredicate":[]},"NotCharPredicate":{"CharacterPredicate":[]},"RangeCharPredicate":{"CharacterPredicate":[]},"WhitespaceCharPredicate":{"CharacterPredicate":[]},"ChoiceParser":{"ListParser":["1","1"],"Parser":["1"],"ListParser.R":"1"},"DelegateParser":{"Parser":["2"]},"SequenceParser2":{"Parser":["+(1,2)"]},"SequenceParser3":{"Parser":["+(1,2,3)"]},"SequenceParser4":{"Parser":["+(1,2,3,4)"]},"SequenceParser5":{"Parser":["+(1,2,3,4,5)"]},"SequenceParser8":{"Parser":["+(1,2,3,4,5,6,7,8)"]},"ListParser":{"Parser":["2"]},"OptionalParser":{"DelegateParser":["1","1"],"Parser":["1"],"DelegateParser.T":"1"},"SkipParser":{"DelegateParser":["1","1"],"Parser":["1"],"DelegateParser.T":"1"},"EndOfInputParser":{"Parser":["~"]},"EpsilonParser":{"Parser":["1"]},"NewlineParser":{"Parser":["String"]},"CharacterParser":{"Parser":["String"]},"PredicateParser":{"Parser":["String"]},"SingleCharacterParser":{"Parser":["String"]},"AnySingleCharacterParser":{"Parser":["String"]},"UnicodeCharacterParser":{"Parser":["String"]},"AnyUnicodeCharacterParser":{"Parser":["String"]},"RepeatingCharacterParser":{"Parser":["String"]},"LazyRepeatingParser":{"LimitedRepeatingParser":["1"],"RepeatingParser":["1","List<1>"],"DelegateParser":["1","List<1>"],"Parser":["List<1>"],"DelegateParser.T":"1"},"LimitedRepeatingParser":{"RepeatingParser":["1","List<1>"],"DelegateParser":["1","List<1>"],"Parser":["List<1>"]},"PossessiveRepeatingParser":{"RepeatingParser":["1","List<1>"],"DelegateParser":["1","List<1>"],"Parser":["List<1>"],"DelegateParser.T":"1"},"RepeatingParser":{"DelegateParser":["1","2"],"Parser":["2"]},"_Chrome":{"Browser":[]},"EdgeChrome":{"Browser":[]},"_Firefox":{"Browser":[]},"_Safari":{"Browser":[]},"_WKWebView":{"Browser":[]},"_InternetExplorer":{"Browser":[]},"_HtmlNavigator":{"NavigatorProvider":[]},"Version0":{"VersionRange":[],"Comparable":["VersionRange"]},"Component2BridgeImpl":{"Component2Bridge":[]},"ReactDartComponentFactoryProxy2":{"ReactComponentFactoryProxy":[]},"ReactJsContextComponentFactoryProxy":{"ReactComponentFactoryProxy":[]},"ReactJsComponentFactoryProxy":{"ReactComponentFactoryProxy":[]},"ReactDomComponentFactoryProxy":{"ReactComponentFactoryProxy":[]},"JsBackedMap":{"MapBase":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@"},"_DummyComponent2":{"Component2":[]},"DesignChangingAction":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"UndoableAction":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"SkipUndo":{"Action":[]},"Undo":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Redo":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"UndoRedoClear":{"Action":[]},"BatchAction":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ThrottledActionFast":{"ThrottledAction":[],"FastAction":[],"Action":[]},"ThrottledActionNonFast":{"ThrottledAction":[],"Action":[]},"LocalStorageDesignChoiceSet":{"Action":[]},"ResetLocalStorage":{"Action":[]},"ClearHelixSelectionWhenLoadingNewDesignSet":{"Action":[]},"EditModeToggle":{"Action":[]},"EditModesSet":{"Action":[]},"SelectModeToggle":{"Action":[]},"SelectModesAdd":{"Action":[]},"SelectModesSet":{"Action":[]},"StrandNameSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"StrandLabelSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"SubstrandNameSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"SubstrandLabelSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"SetAppUIStateStorable":{"Action":[]},"ShowDNASet":{"Action":[]},"ShowDomainNamesSet":{"Action":[]},"ShowStrandNamesSet":{"Action":[]},"ShowStrandLabelsSet":{"Action":[]},"ShowDomainLabelsSet":{"Action":[]},"ShowModificationsSet":{"Action":[]},"DomainNameFontSizeSet":{"Action":[]},"DomainLabelFontSizeSet":{"Action":[]},"StrandNameFontSizeSet":{"Action":[]},"StrandLabelFontSizeSet":{"Action":[]},"ModificationFontSizeSet":{"Action":[]},"MajorTickOffsetFontSizeSet":{"Action":[]},"MajorTickWidthFontSizeSet":{"Action":[]},"StrokeWidthSet":{"Action":[]},"CrossoverOpacitySet":{"Action":[]},"CrossoverOpacitySameHelixSet":{"Action":[]},"SetModificationDisplayConnector":{"Action":[]},"ShowMismatchesSet":{"Action":[]},"ShowDomainNameMismatchesSet":{"Action":[]},"ShowUnpairedInsertionDeletionsSet":{"Action":[]},"OxviewShowSet":{"Action":[]},"SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix":{"Action":[]},"DisplayMajorTicksOffsetsSet":{"Action":[]},"SetDisplayMajorTickWidthsAllHelices":{"Action":[]},"SetDisplayMajorTickWidths":{"Action":[]},"SetOnlyDisplaySelectedHelices":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"InvertYSet":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"DynamicHelixUpdateSet":{"SvgPngCacheInvalidatingAction":[],"Action":[]},"WarnOnExitIfUnsavedSet":{"Action":[]},"ConfirmBeforeReplacingDesignSet":{"Action":[]},"LoadingDialogShow":{"Action":[]},"LoadingDialogHide":{"Action":[]},"CopySelectedStandsToClipboardImage":{"Action":[]},"SaveDNAFile":{"Action":[]},"LoadDNAFile":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"PrepareToLoadDNAFile":{"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"NewDesignSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ExportCadnanoFile":{"Action":[]},"ExportCodenanoFile":{"Action":[]},"ShowMouseoverDataSet":{"Action":[]},"MouseoverDataClear":{"Action":[]},"MouseoverDataUpdate":{"Action":[]},"HelixRollSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixRollSetAtOther":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"RelaxHelixRolls":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ErrorMessageSet":{"Action":[]},"SelectionBoxCreate":{"Action":[]},"SelectionBoxSizeChange":{"FastAction":[],"Action":[]},"SelectionBoxRemove":{"Action":[]},"SelectionRopeCreate":{"Action":[]},"SelectionRopeMouseMove":{"FastAction":[],"Action":[]},"SelectionRopeAddPoint":{"Action":[]},"SelectionRopeRemove":{"Action":[]},"MouseGridPositionSideUpdate":{"Action":[]},"MouseGridPositionSideClear":{"Action":[]},"MousePositionSideUpdate":{"Action":[]},"MousePositionSideClear":{"Action":[]},"GeometrySet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GeometryHelixGroupSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"SelectionBoxIntersectionRuleSet":{"Action":[]},"Select":{"Action":[]},"SelectionsClear":{"Action":[]},"SelectionsAdjustMainView":{"Action":[]},"SelectOrToggleItems":{"Action":[]},"SelectAll":{"Action":[]},"SelectAllSelectable":{"Action":[]},"SelectAllStrandsWithSameAsSelected":{"Action":[]},"DeleteAllSelected":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixRemoveAllSelected":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixSelect":{"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"HelixSelectionsClear":{"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"HelixSelectionsAdjust":{"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"HelixIndividualAction":{"Action":[]},"HelixMajorTickDistanceChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTickDistanceChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMajorTickStartChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTickStartChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMajorTicksChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTicksChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMajorTickPeriodicDistancesChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMajorTickPeriodicDistancesChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixIdxsChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixOffsetChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMinOffsetSetByDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMaxOffsetSetByDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixMinOffsetSetByDomainsAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMaxOffsetSetByDomainsAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixMaxOffsetSetByDomainsAllSameMax":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixOffsetChangeAll":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ShowMouseoverRectSet":{"Action":[]},"ShowMouseoverRectToggle":{"Action":[]},"ExportDNA":{"Action":[]},"ExportCanDoDNA":{"Action":[]},"ExportSvg":{"Action":[]},"ExportSvgTextSeparatelySet":{"Action":[]},"ExportSvg5pEndsSet":{"Action":[]},"ExportSvg3pEndsSet":{"Action":[]},"StrandPartAction":{"Action":[]},"ExtensionDisplayLengthAngleSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ExtensionAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ExtensionNumBasesChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ExtensionsNumBasesChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"LoopoutLengthChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"LoopoutsLengthChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ConvertCrossoverToLoopout":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ConvertCrossoversToLoopouts":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Nick":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Ligate":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"JoinStrandsByCrossover":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"MoveLinker":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"JoinStrandsByMultipleCrossovers":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"StrandsReflect":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ReplaceStrands":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"StrandCreateStart":{"Action":[]},"StrandCreateAdjustOffset":{"Action":[]},"StrandCreateStop":{"Action":[]},"StrandCreateCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"PotentialCrossoverCreate":{"Action":[]},"PotentialCrossoverMove":{"FastAction":[],"Action":[]},"PotentialCrossoverRemove":{"Action":[]},"ManualPasteInitiate":{"Action":[]},"AutoPasteInitiate":{"Action":[]},"CopySelectedStrands":{"Action":[]},"StrandsMoveStart":{"Action":[]},"StrandsMoveStartSelectedStrands":{"Action":[]},"StrandsMoveStop":{"Action":[]},"StrandsMoveAdjustAddress":{"Action":[]},"StrandsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DomainsMoveStartSelectedDomains":{"Action":[]},"DomainsMoveStop":{"Action":[]},"DomainsMoveAdjustAddress":{"Action":[]},"DomainsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DNAEndsMoveStart":{"Action":[]},"DNAEndsMoveSetSelectedEnds":{"Action":[]},"DNAEndsMoveAdjustOffset":{"FastAction":[],"Action":[]},"DNAEndsMoveStop":{"Action":[]},"DNAEndsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DNAExtensionsMoveStart":{"Action":[]},"DNAExtensionsMoveSetSelectedExtensionEnds":{"Action":[]},"DNAExtensionsMoveAdjustPosition":{"FastAction":[],"Action":[]},"DNAExtensionsMoveStop":{"Action":[]},"DNAExtensionsMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"HelixGroupMoveStart":{"Action":[]},"HelixGroupMoveCreate":{"Action":[]},"HelixGroupMoveAdjustTranslation":{"FastAction":[],"Action":[]},"HelixGroupMoveStop":{"Action":[]},"HelixGroupMoveCommit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDNA":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDNAComplementFromBoundStrands":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDomainNameComplementFromBoundStrands":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"AssignDomainNameComplementFromBoundDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"RemoveDNA":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"InsertionOrDeletionAction":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionAdd":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionLengthChange":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionsLengthChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DeletionAdd":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"InsertionRemove":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"DeletionRemove":{"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"ScalePurificationVendorFieldsAssign":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"PlateWellVendorFieldsAssign":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"PlateWellVendorFieldsRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"VendorFieldsRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ModificationAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ModificationRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"ModificationConnectorLengthSet":{"Action":[]},"ModificationEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"Modifications5PrimeEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"Modifications3PrimeEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"ModificationsInternalEdit":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GridChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GroupDisplayedChange":{"Action":[]},"GroupAdd":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GroupRemove":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"GroupChange":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"MoveHelicesToGroup":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DialogShow":{"Action":[]},"DialogHide":{"Action":[]},"ContextMenuShow":{"Action":[]},"ContextMenuHide":{"Action":[]},"StrandOrSubstrandColorPickerShow":{"Action":[]},"StrandOrSubstrandColorPickerHide":{"Action":[]},"SingleStrandAction":{"Action":[]},"ScaffoldSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"StrandOrSubstrandColorSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"StrandPasteKeepColorSet":{"Action":[]},"ExampleDesignsLoad":{"Action":[]},"BasePairTypeSet":{"Action":[]},"HelixPositionSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelixGridPositionSet":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"HelicesPositionsSetBasedOnCrossovers":{"Action":[]},"InlineInsertionsDeletions":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"DefaultCrossoverTypeForSettingHelixRollsSet":{"Action":[]},"AutofitSet":{"Action":[]},"ShowHelixCirclesMainViewSet":{"Action":[]},"ShowHelixComponentsMainViewSet":{"Action":[]},"ShowEditMenuToggle":{"Action":[]},"ShowGridCoordinatesSideViewSet":{"Action":[]},"ShowAxisArrowsSet":{"Action":[]},"ShowLoopoutExtensionLengthSet":{"Action":[]},"LoadDnaSequenceImageUri":{"Action":[]},"SetIsZoomAboveThreshold":{"Action":[]},"SetExportSvgActionDelayedForPngCache":{"Action":[]},"ShowBasePairLinesSet":{"Action":[]},"ExportBasePairLinesIfOtherStrandNotSelectedSet":{"Action":[]},"ShowBasePairLinesWithMismatchesSet":{"Action":[]},"ShowSliceBarSet":{"Action":[]},"SliceBarOffsetSet":{"Action":[]},"DisablePngCachingDnaSequencesSet":{"Action":[]},"RetainStrandColorOnSelectionSet":{"Action":[]},"DisplayReverseDNARightSideUpSet":{"Action":[]},"SliceBarMoveStart":{"Action":[]},"SliceBarMoveStop":{"Action":[]},"Autostaple":{"Action":[]},"Autobreak":{"Action":[]},"ZoomSpeedSet":{"Action":[]},"OxdnaExport":{"Action":[]},"OxviewExport":{"Action":[]},"OxExportOnlySelectedStrandsSet":{"Action":[]},"WarnAboutUnassignedDnaAndOxviewOpenSet":{"Action":[]},"WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet":{"Action":[]},"ConvertExtensionsToBoundDomains":{"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$UndoSerializer":{"StructuredSerializer":["Undo"],"Serializer":["Undo"]},"_$RedoSerializer":{"StructuredSerializer":["Redo"],"Serializer":["Redo"]},"_$UndoRedoClearSerializer":{"StructuredSerializer":["UndoRedoClear"],"Serializer":["UndoRedoClear"]},"_$BatchActionSerializer":{"StructuredSerializer":["BatchAction"],"Serializer":["BatchAction"]},"_$ThrottledActionFastSerializer":{"StructuredSerializer":["ThrottledActionFast"],"Serializer":["ThrottledActionFast"]},"_$ThrottledActionNonFastSerializer":{"StructuredSerializer":["ThrottledActionNonFast"],"Serializer":["ThrottledActionNonFast"]},"_$LocalStorageDesignChoiceSetSerializer":{"StructuredSerializer":["LocalStorageDesignChoiceSet"],"Serializer":["LocalStorageDesignChoiceSet"]},"_$ResetLocalStorageSerializer":{"StructuredSerializer":["ResetLocalStorage"],"Serializer":["ResetLocalStorage"]},"_$ClearHelixSelectionWhenLoadingNewDesignSetSerializer":{"StructuredSerializer":["ClearHelixSelectionWhenLoadingNewDesignSet"],"Serializer":["ClearHelixSelectionWhenLoadingNewDesignSet"]},"_$EditModeToggleSerializer":{"StructuredSerializer":["EditModeToggle"],"Serializer":["EditModeToggle"]},"_$EditModesSetSerializer":{"StructuredSerializer":["EditModesSet"],"Serializer":["EditModesSet"]},"_$SelectModeToggleSerializer":{"StructuredSerializer":["SelectModeToggle"],"Serializer":["SelectModeToggle"]},"_$SelectModesAddSerializer":{"StructuredSerializer":["SelectModesAdd"],"Serializer":["SelectModesAdd"]},"_$SelectModesSetSerializer":{"StructuredSerializer":["SelectModesSet"],"Serializer":["SelectModesSet"]},"_$StrandNameSetSerializer":{"StructuredSerializer":["StrandNameSet"],"Serializer":["StrandNameSet"]},"_$StrandLabelSetSerializer":{"StructuredSerializer":["StrandLabelSet"],"Serializer":["StrandLabelSet"]},"_$SubstrandNameSetSerializer":{"StructuredSerializer":["SubstrandNameSet"],"Serializer":["SubstrandNameSet"]},"_$SubstrandLabelSetSerializer":{"StructuredSerializer":["SubstrandLabelSet"],"Serializer":["SubstrandLabelSet"]},"_$SetAppUIStateStorableSerializer":{"StructuredSerializer":["SetAppUIStateStorable"],"Serializer":["SetAppUIStateStorable"]},"_$ShowDNASetSerializer":{"StructuredSerializer":["ShowDNASet"],"Serializer":["ShowDNASet"]},"_$ShowDomainNamesSetSerializer":{"StructuredSerializer":["ShowDomainNamesSet"],"Serializer":["ShowDomainNamesSet"]},"_$ShowStrandNamesSetSerializer":{"StructuredSerializer":["ShowStrandNamesSet"],"Serializer":["ShowStrandNamesSet"]},"_$ShowStrandLabelsSetSerializer":{"StructuredSerializer":["ShowStrandLabelsSet"],"Serializer":["ShowStrandLabelsSet"]},"_$ShowDomainLabelsSetSerializer":{"StructuredSerializer":["ShowDomainLabelsSet"],"Serializer":["ShowDomainLabelsSet"]},"_$ShowModificationsSetSerializer":{"StructuredSerializer":["ShowModificationsSet"],"Serializer":["ShowModificationsSet"]},"_$DomainNameFontSizeSetSerializer":{"StructuredSerializer":["DomainNameFontSizeSet"],"Serializer":["DomainNameFontSizeSet"]},"_$DomainLabelFontSizeSetSerializer":{"StructuredSerializer":["DomainLabelFontSizeSet"],"Serializer":["DomainLabelFontSizeSet"]},"_$StrandNameFontSizeSetSerializer":{"StructuredSerializer":["StrandNameFontSizeSet"],"Serializer":["StrandNameFontSizeSet"]},"_$StrandLabelFontSizeSetSerializer":{"StructuredSerializer":["StrandLabelFontSizeSet"],"Serializer":["StrandLabelFontSizeSet"]},"_$ModificationFontSizeSetSerializer":{"StructuredSerializer":["ModificationFontSizeSet"],"Serializer":["ModificationFontSizeSet"]},"_$MajorTickOffsetFontSizeSetSerializer":{"StructuredSerializer":["MajorTickOffsetFontSizeSet"],"Serializer":["MajorTickOffsetFontSizeSet"]},"_$MajorTickWidthFontSizeSetSerializer":{"StructuredSerializer":["MajorTickWidthFontSizeSet"],"Serializer":["MajorTickWidthFontSizeSet"]},"_$StrokeWidthSetSerializer":{"StructuredSerializer":["StrokeWidthSet"],"Serializer":["StrokeWidthSet"]},"_$CrossoverOpacitySetSerializer":{"StructuredSerializer":["CrossoverOpacitySet"],"Serializer":["CrossoverOpacitySet"]},"_$CrossoverOpacitySameHelixSetSerializer":{"StructuredSerializer":["CrossoverOpacitySameHelixSet"],"Serializer":["CrossoverOpacitySameHelixSet"]},"_$SetModificationDisplayConnectorSerializer":{"StructuredSerializer":["SetModificationDisplayConnector"],"Serializer":["SetModificationDisplayConnector"]},"_$ShowMismatchesSetSerializer":{"StructuredSerializer":["ShowMismatchesSet"],"Serializer":["ShowMismatchesSet"]},"_$ShowDomainNameMismatchesSetSerializer":{"StructuredSerializer":["ShowDomainNameMismatchesSet"],"Serializer":["ShowDomainNameMismatchesSet"]},"_$ShowUnpairedInsertionDeletionsSetSerializer":{"StructuredSerializer":["ShowUnpairedInsertionDeletionsSet"],"Serializer":["ShowUnpairedInsertionDeletionsSet"]},"_$OxviewShowSetSerializer":{"StructuredSerializer":["OxviewShowSet"],"Serializer":["OxviewShowSet"]},"_$SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelixSerializer":{"StructuredSerializer":["SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix"],"Serializer":["SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix"]},"_$DisplayMajorTicksOffsetsSetSerializer":{"StructuredSerializer":["DisplayMajorTicksOffsetsSet"],"Serializer":["DisplayMajorTicksOffsetsSet"]},"_$SetDisplayMajorTickWidthsAllHelicesSerializer":{"StructuredSerializer":["SetDisplayMajorTickWidthsAllHelices"],"Serializer":["SetDisplayMajorTickWidthsAllHelices"]},"_$SetDisplayMajorTickWidthsSerializer":{"StructuredSerializer":["SetDisplayMajorTickWidths"],"Serializer":["SetDisplayMajorTickWidths"]},"_$SetOnlyDisplaySelectedHelicesSerializer":{"StructuredSerializer":["SetOnlyDisplaySelectedHelices"],"Serializer":["SetOnlyDisplaySelectedHelices"]},"_$InvertYSetSerializer":{"StructuredSerializer":["InvertYSet"],"Serializer":["InvertYSet"]},"_$DynamicHelixUpdateSetSerializer":{"StructuredSerializer":["DynamicHelixUpdateSet"],"Serializer":["DynamicHelixUpdateSet"]},"_$WarnOnExitIfUnsavedSetSerializer":{"StructuredSerializer":["WarnOnExitIfUnsavedSet"],"Serializer":["WarnOnExitIfUnsavedSet"]},"_$ConfirmBeforeReplacingDesignSetSerializer":{"StructuredSerializer":["ConfirmBeforeReplacingDesignSet"],"Serializer":["ConfirmBeforeReplacingDesignSet"]},"_$LoadingDialogShowSerializer":{"StructuredSerializer":["LoadingDialogShow"],"Serializer":["LoadingDialogShow"]},"_$LoadingDialogHideSerializer":{"StructuredSerializer":["LoadingDialogHide"],"Serializer":["LoadingDialogHide"]},"_$CopySelectedStandsToClipboardImageSerializer":{"StructuredSerializer":["CopySelectedStandsToClipboardImage"],"Serializer":["CopySelectedStandsToClipboardImage"]},"_$SaveDNAFileSerializer":{"StructuredSerializer":["SaveDNAFile"],"Serializer":["SaveDNAFile"]},"_$LoadDNAFileSerializer":{"StructuredSerializer":["LoadDNAFile"],"Serializer":["LoadDNAFile"]},"_$PrepareToLoadDNAFileSerializer":{"StructuredSerializer":["PrepareToLoadDNAFile"],"Serializer":["PrepareToLoadDNAFile"]},"_$NewDesignSetSerializer":{"StructuredSerializer":["NewDesignSet"],"Serializer":["NewDesignSet"]},"_$ExportCadnanoFileSerializer":{"StructuredSerializer":["ExportCadnanoFile"],"Serializer":["ExportCadnanoFile"]},"_$ExportCodenanoFileSerializer":{"StructuredSerializer":["ExportCodenanoFile"],"Serializer":["ExportCodenanoFile"]},"_$ShowMouseoverDataSetSerializer":{"StructuredSerializer":["ShowMouseoverDataSet"],"Serializer":["ShowMouseoverDataSet"]},"_$MouseoverDataClearSerializer":{"StructuredSerializer":["MouseoverDataClear"],"Serializer":["MouseoverDataClear"]},"_$MouseoverDataUpdateSerializer":{"StructuredSerializer":["MouseoverDataUpdate"],"Serializer":["MouseoverDataUpdate"]},"_$HelixRollSetSerializer":{"StructuredSerializer":["HelixRollSet"],"Serializer":["HelixRollSet"]},"_$HelixRollSetAtOtherSerializer":{"StructuredSerializer":["HelixRollSetAtOther"],"Serializer":["HelixRollSetAtOther"]},"_$RelaxHelixRollsSerializer":{"StructuredSerializer":["RelaxHelixRolls"],"Serializer":["RelaxHelixRolls"]},"_$ErrorMessageSetSerializer":{"StructuredSerializer":["ErrorMessageSet"],"Serializer":["ErrorMessageSet"]},"_$SelectionBoxCreateSerializer":{"StructuredSerializer":["SelectionBoxCreate"],"Serializer":["SelectionBoxCreate"]},"_$SelectionBoxSizeChangeSerializer":{"StructuredSerializer":["SelectionBoxSizeChange"],"Serializer":["SelectionBoxSizeChange"]},"_$SelectionBoxRemoveSerializer":{"StructuredSerializer":["SelectionBoxRemove"],"Serializer":["SelectionBoxRemove"]},"_$SelectionRopeCreateSerializer":{"StructuredSerializer":["SelectionRopeCreate"],"Serializer":["SelectionRopeCreate"]},"_$SelectionRopeMouseMoveSerializer":{"StructuredSerializer":["SelectionRopeMouseMove"],"Serializer":["SelectionRopeMouseMove"]},"_$SelectionRopeAddPointSerializer":{"StructuredSerializer":["SelectionRopeAddPoint"],"Serializer":["SelectionRopeAddPoint"]},"_$SelectionRopeRemoveSerializer":{"StructuredSerializer":["SelectionRopeRemove"],"Serializer":["SelectionRopeRemove"]},"_$MouseGridPositionSideUpdateSerializer":{"StructuredSerializer":["MouseGridPositionSideUpdate"],"Serializer":["MouseGridPositionSideUpdate"]},"_$MouseGridPositionSideClearSerializer":{"StructuredSerializer":["MouseGridPositionSideClear"],"Serializer":["MouseGridPositionSideClear"]},"_$MousePositionSideUpdateSerializer":{"StructuredSerializer":["MousePositionSideUpdate"],"Serializer":["MousePositionSideUpdate"]},"_$MousePositionSideClearSerializer":{"StructuredSerializer":["MousePositionSideClear"],"Serializer":["MousePositionSideClear"]},"_$GeometrySetSerializer":{"StructuredSerializer":["GeometrySet"],"Serializer":["GeometrySet"]},"_$GeometryHelixGroupSetSerializer":{"StructuredSerializer":["GeometryHelixGroupSet"],"Serializer":["GeometryHelixGroupSet"]},"_$SelectionBoxIntersectionRuleSetSerializer":{"StructuredSerializer":["SelectionBoxIntersectionRuleSet"],"Serializer":["SelectionBoxIntersectionRuleSet"]},"_$SelectSerializer":{"StructuredSerializer":["Select"],"Serializer":["Select"]},"_$SelectionsClearSerializer":{"StructuredSerializer":["SelectionsClear"],"Serializer":["SelectionsClear"]},"_$SelectionsAdjustMainViewSerializer":{"StructuredSerializer":["SelectionsAdjustMainView"],"Serializer":["SelectionsAdjustMainView"]},"_$SelectOrToggleItemsSerializer":{"StructuredSerializer":["SelectOrToggleItems"],"Serializer":["SelectOrToggleItems"]},"_$SelectAllSerializer":{"StructuredSerializer":["SelectAll"],"Serializer":["SelectAll"]},"_$SelectAllSelectableSerializer":{"StructuredSerializer":["SelectAllSelectable"],"Serializer":["SelectAllSelectable"]},"_$SelectAllStrandsWithSameAsSelectedSerializer":{"StructuredSerializer":["SelectAllStrandsWithSameAsSelected"],"Serializer":["SelectAllStrandsWithSameAsSelected"]},"_$DeleteAllSelectedSerializer":{"StructuredSerializer":["DeleteAllSelected"],"Serializer":["DeleteAllSelected"]},"_$HelixAddSerializer":{"StructuredSerializer":["HelixAdd"],"Serializer":["HelixAdd"]},"_$HelixRemoveSerializer":{"StructuredSerializer":["HelixRemove"],"Serializer":["HelixRemove"]},"_$HelixRemoveAllSelectedSerializer":{"StructuredSerializer":["HelixRemoveAllSelected"],"Serializer":["HelixRemoveAllSelected"]},"_$HelixSelectSerializer":{"StructuredSerializer":["HelixSelect"],"Serializer":["HelixSelect"]},"_$HelixSelectionsClearSerializer":{"StructuredSerializer":["HelixSelectionsClear"],"Serializer":["HelixSelectionsClear"]},"_$HelixSelectionsAdjustSerializer":{"StructuredSerializer":["HelixSelectionsAdjust"],"Serializer":["HelixSelectionsAdjust"]},"_$HelixMajorTickDistanceChangeSerializer":{"StructuredSerializer":["HelixMajorTickDistanceChange"],"Serializer":["HelixMajorTickDistanceChange"]},"_$HelixMajorTickDistanceChangeAllSerializer":{"StructuredSerializer":["HelixMajorTickDistanceChangeAll"],"Serializer":["HelixMajorTickDistanceChangeAll"]},"_$HelixMajorTickStartChangeSerializer":{"StructuredSerializer":["HelixMajorTickStartChange"],"Serializer":["HelixMajorTickStartChange"]},"_$HelixMajorTickStartChangeAllSerializer":{"StructuredSerializer":["HelixMajorTickStartChangeAll"],"Serializer":["HelixMajorTickStartChangeAll"]},"_$HelixMajorTicksChangeSerializer":{"StructuredSerializer":["HelixMajorTicksChange"],"Serializer":["HelixMajorTicksChange"]},"_$HelixMajorTicksChangeAllSerializer":{"StructuredSerializer":["HelixMajorTicksChangeAll"],"Serializer":["HelixMajorTicksChangeAll"]},"_$HelixMajorTickPeriodicDistancesChangeSerializer":{"StructuredSerializer":["HelixMajorTickPeriodicDistancesChange"],"Serializer":["HelixMajorTickPeriodicDistancesChange"]},"_$HelixMajorTickPeriodicDistancesChangeAllSerializer":{"StructuredSerializer":["HelixMajorTickPeriodicDistancesChangeAll"],"Serializer":["HelixMajorTickPeriodicDistancesChangeAll"]},"_$HelixIdxsChangeSerializer":{"StructuredSerializer":["HelixIdxsChange"],"Serializer":["HelixIdxsChange"]},"_$HelixOffsetChangeSerializer":{"StructuredSerializer":["HelixOffsetChange"],"Serializer":["HelixOffsetChange"]},"_$HelixMinOffsetSetByDomainsSerializer":{"StructuredSerializer":["HelixMinOffsetSetByDomains"],"Serializer":["HelixMinOffsetSetByDomains"]},"_$HelixMaxOffsetSetByDomainsSerializer":{"StructuredSerializer":["HelixMaxOffsetSetByDomains"],"Serializer":["HelixMaxOffsetSetByDomains"]},"_$HelixMinOffsetSetByDomainsAllSerializer":{"StructuredSerializer":["HelixMinOffsetSetByDomainsAll"],"Serializer":["HelixMinOffsetSetByDomainsAll"]},"_$HelixMaxOffsetSetByDomainsAllSerializer":{"StructuredSerializer":["HelixMaxOffsetSetByDomainsAll"],"Serializer":["HelixMaxOffsetSetByDomainsAll"]},"_$HelixMaxOffsetSetByDomainsAllSameMaxSerializer":{"StructuredSerializer":["HelixMaxOffsetSetByDomainsAllSameMax"],"Serializer":["HelixMaxOffsetSetByDomainsAllSameMax"]},"_$HelixOffsetChangeAllSerializer":{"StructuredSerializer":["HelixOffsetChangeAll"],"Serializer":["HelixOffsetChangeAll"]},"_$ShowMouseoverRectSetSerializer":{"StructuredSerializer":["ShowMouseoverRectSet"],"Serializer":["ShowMouseoverRectSet"]},"_$ShowMouseoverRectToggleSerializer":{"StructuredSerializer":["ShowMouseoverRectToggle"],"Serializer":["ShowMouseoverRectToggle"]},"_$ExportDNASerializer":{"StructuredSerializer":["ExportDNA"],"Serializer":["ExportDNA"]},"_$ExportSvgSerializer":{"StructuredSerializer":["ExportSvg"],"Serializer":["ExportSvg"]},"_$ExportSvgTextSeparatelySetSerializer":{"StructuredSerializer":["ExportSvgTextSeparatelySet"],"Serializer":["ExportSvgTextSeparatelySet"]},"_$ExportSvg5pEndsSetSerializer":{"StructuredSerializer":["ExportSvg5pEndsSet"],"Serializer":["ExportSvg5pEndsSet"]},"_$ExportSvg3pEndsSetSerializer":{"StructuredSerializer":["ExportSvg3pEndsSet"],"Serializer":["ExportSvg3pEndsSet"]},"_$ExtensionDisplayLengthAngleSetSerializer":{"StructuredSerializer":["ExtensionDisplayLengthAngleSet"],"Serializer":["ExtensionDisplayLengthAngleSet"]},"_$ExtensionAddSerializer":{"StructuredSerializer":["ExtensionAdd"],"Serializer":["ExtensionAdd"]},"_$ExtensionNumBasesChangeSerializer":{"StructuredSerializer":["ExtensionNumBasesChange"],"Serializer":["ExtensionNumBasesChange"]},"_$ExtensionsNumBasesChangeSerializer":{"StructuredSerializer":["ExtensionsNumBasesChange"],"Serializer":["ExtensionsNumBasesChange"]},"_$LoopoutLengthChangeSerializer":{"StructuredSerializer":["LoopoutLengthChange"],"Serializer":["LoopoutLengthChange"]},"_$LoopoutsLengthChangeSerializer":{"StructuredSerializer":["LoopoutsLengthChange"],"Serializer":["LoopoutsLengthChange"]},"_$ConvertCrossoverToLoopoutSerializer":{"StructuredSerializer":["ConvertCrossoverToLoopout"],"Serializer":["ConvertCrossoverToLoopout"]},"_$ConvertCrossoversToLoopoutsSerializer":{"StructuredSerializer":["ConvertCrossoversToLoopouts"],"Serializer":["ConvertCrossoversToLoopouts"]},"_$NickSerializer":{"StructuredSerializer":["Nick"],"Serializer":["Nick"]},"_$LigateSerializer":{"StructuredSerializer":["Ligate"],"Serializer":["Ligate"]},"_$JoinStrandsByCrossoverSerializer":{"StructuredSerializer":["JoinStrandsByCrossover"],"Serializer":["JoinStrandsByCrossover"]},"_$MoveLinkerSerializer":{"StructuredSerializer":["MoveLinker"],"Serializer":["MoveLinker"]},"_$JoinStrandsByMultipleCrossoversSerializer":{"StructuredSerializer":["JoinStrandsByMultipleCrossovers"],"Serializer":["JoinStrandsByMultipleCrossovers"]},"_$StrandsReflectSerializer":{"StructuredSerializer":["StrandsReflect"],"Serializer":["StrandsReflect"]},"_$ReplaceStrandsSerializer":{"StructuredSerializer":["ReplaceStrands"],"Serializer":["ReplaceStrands"]},"_$StrandCreateStartSerializer":{"StructuredSerializer":["StrandCreateStart"],"Serializer":["StrandCreateStart"]},"_$StrandCreateAdjustOffsetSerializer":{"StructuredSerializer":["StrandCreateAdjustOffset"],"Serializer":["StrandCreateAdjustOffset"]},"_$StrandCreateStopSerializer":{"StructuredSerializer":["StrandCreateStop"],"Serializer":["StrandCreateStop"]},"_$StrandCreateCommitSerializer":{"StructuredSerializer":["StrandCreateCommit"],"Serializer":["StrandCreateCommit"]},"_$PotentialCrossoverCreateSerializer":{"StructuredSerializer":["PotentialCrossoverCreate"],"Serializer":["PotentialCrossoverCreate"]},"_$PotentialCrossoverMoveSerializer":{"StructuredSerializer":["PotentialCrossoverMove"],"Serializer":["PotentialCrossoverMove"]},"_$PotentialCrossoverRemoveSerializer":{"StructuredSerializer":["PotentialCrossoverRemove"],"Serializer":["PotentialCrossoverRemove"]},"_$ManualPasteInitiateSerializer":{"StructuredSerializer":["ManualPasteInitiate"],"Serializer":["ManualPasteInitiate"]},"_$AutoPasteInitiateSerializer":{"StructuredSerializer":["AutoPasteInitiate"],"Serializer":["AutoPasteInitiate"]},"_$CopySelectedStrandsSerializer":{"StructuredSerializer":["CopySelectedStrands"],"Serializer":["CopySelectedStrands"]},"_$StrandsMoveStartSerializer":{"StructuredSerializer":["StrandsMoveStart"],"Serializer":["StrandsMoveStart"]},"_$StrandsMoveStartSelectedStrandsSerializer":{"StructuredSerializer":["StrandsMoveStartSelectedStrands"],"Serializer":["StrandsMoveStartSelectedStrands"]},"_$StrandsMoveStopSerializer":{"StructuredSerializer":["StrandsMoveStop"],"Serializer":["StrandsMoveStop"]},"_$StrandsMoveAdjustAddressSerializer":{"StructuredSerializer":["StrandsMoveAdjustAddress"],"Serializer":["StrandsMoveAdjustAddress"]},"_$StrandsMoveCommitSerializer":{"StructuredSerializer":["StrandsMoveCommit"],"Serializer":["StrandsMoveCommit"]},"_$DomainsMoveStartSelectedDomainsSerializer":{"StructuredSerializer":["DomainsMoveStartSelectedDomains"],"Serializer":["DomainsMoveStartSelectedDomains"]},"_$DomainsMoveStopSerializer":{"StructuredSerializer":["DomainsMoveStop"],"Serializer":["DomainsMoveStop"]},"_$DomainsMoveAdjustAddressSerializer":{"StructuredSerializer":["DomainsMoveAdjustAddress"],"Serializer":["DomainsMoveAdjustAddress"]},"_$DomainsMoveCommitSerializer":{"StructuredSerializer":["DomainsMoveCommit"],"Serializer":["DomainsMoveCommit"]},"_$DNAEndsMoveStartSerializer":{"StructuredSerializer":["DNAEndsMoveStart"],"Serializer":["DNAEndsMoveStart"]},"_$DNAEndsMoveSetSelectedEndsSerializer":{"StructuredSerializer":["DNAEndsMoveSetSelectedEnds"],"Serializer":["DNAEndsMoveSetSelectedEnds"]},"_$DNAEndsMoveAdjustOffsetSerializer":{"StructuredSerializer":["DNAEndsMoveAdjustOffset"],"Serializer":["DNAEndsMoveAdjustOffset"]},"_$DNAEndsMoveStopSerializer":{"StructuredSerializer":["DNAEndsMoveStop"],"Serializer":["DNAEndsMoveStop"]},"_$DNAEndsMoveCommitSerializer":{"StructuredSerializer":["DNAEndsMoveCommit"],"Serializer":["DNAEndsMoveCommit"]},"_$DNAExtensionsMoveStartSerializer":{"StructuredSerializer":["DNAExtensionsMoveStart"],"Serializer":["DNAExtensionsMoveStart"]},"_$DNAExtensionsMoveSetSelectedExtensionEndsSerializer":{"StructuredSerializer":["DNAExtensionsMoveSetSelectedExtensionEnds"],"Serializer":["DNAExtensionsMoveSetSelectedExtensionEnds"]},"_$DNAExtensionsMoveAdjustPositionSerializer":{"StructuredSerializer":["DNAExtensionsMoveAdjustPosition"],"Serializer":["DNAExtensionsMoveAdjustPosition"]},"_$DNAExtensionsMoveStopSerializer":{"StructuredSerializer":["DNAExtensionsMoveStop"],"Serializer":["DNAExtensionsMoveStop"]},"_$DNAExtensionsMoveCommitSerializer":{"StructuredSerializer":["DNAExtensionsMoveCommit"],"Serializer":["DNAExtensionsMoveCommit"]},"_$HelixGroupMoveStartSerializer":{"StructuredSerializer":["HelixGroupMoveStart"],"Serializer":["HelixGroupMoveStart"]},"_$HelixGroupMoveCreateSerializer":{"StructuredSerializer":["HelixGroupMoveCreate"],"Serializer":["HelixGroupMoveCreate"]},"_$HelixGroupMoveAdjustTranslationSerializer":{"StructuredSerializer":["HelixGroupMoveAdjustTranslation"],"Serializer":["HelixGroupMoveAdjustTranslation"]},"_$HelixGroupMoveStopSerializer":{"StructuredSerializer":["HelixGroupMoveStop"],"Serializer":["HelixGroupMoveStop"]},"_$HelixGroupMoveCommitSerializer":{"StructuredSerializer":["HelixGroupMoveCommit"],"Serializer":["HelixGroupMoveCommit"]},"_$AssignDNASerializer":{"StructuredSerializer":["AssignDNA"],"Serializer":["AssignDNA"]},"_$AssignDNAComplementFromBoundStrandsSerializer":{"StructuredSerializer":["AssignDNAComplementFromBoundStrands"],"Serializer":["AssignDNAComplementFromBoundStrands"]},"_$AssignDomainNameComplementFromBoundStrandsSerializer":{"StructuredSerializer":["AssignDomainNameComplementFromBoundStrands"],"Serializer":["AssignDomainNameComplementFromBoundStrands"]},"_$AssignDomainNameComplementFromBoundDomainsSerializer":{"StructuredSerializer":["AssignDomainNameComplementFromBoundDomains"],"Serializer":["AssignDomainNameComplementFromBoundDomains"]},"_$RemoveDNASerializer":{"StructuredSerializer":["RemoveDNA"],"Serializer":["RemoveDNA"]},"_$InsertionAddSerializer":{"StructuredSerializer":["InsertionAdd"],"Serializer":["InsertionAdd"]},"_$InsertionLengthChangeSerializer":{"StructuredSerializer":["InsertionLengthChange"],"Serializer":["InsertionLengthChange"]},"_$InsertionsLengthChangeSerializer":{"StructuredSerializer":["InsertionsLengthChange"],"Serializer":["InsertionsLengthChange"]},"_$DeletionAddSerializer":{"StructuredSerializer":["DeletionAdd"],"Serializer":["DeletionAdd"]},"_$InsertionRemoveSerializer":{"StructuredSerializer":["InsertionRemove"],"Serializer":["InsertionRemove"]},"_$DeletionRemoveSerializer":{"StructuredSerializer":["DeletionRemove"],"Serializer":["DeletionRemove"]},"_$ScalePurificationVendorFieldsAssignSerializer":{"StructuredSerializer":["ScalePurificationVendorFieldsAssign"],"Serializer":["ScalePurificationVendorFieldsAssign"]},"_$PlateWellVendorFieldsAssignSerializer":{"StructuredSerializer":["PlateWellVendorFieldsAssign"],"Serializer":["PlateWellVendorFieldsAssign"]},"_$PlateWellVendorFieldsRemoveSerializer":{"StructuredSerializer":["PlateWellVendorFieldsRemove"],"Serializer":["PlateWellVendorFieldsRemove"]},"_$VendorFieldsRemoveSerializer":{"StructuredSerializer":["VendorFieldsRemove"],"Serializer":["VendorFieldsRemove"]},"_$ModificationAddSerializer":{"StructuredSerializer":["ModificationAdd"],"Serializer":["ModificationAdd"]},"_$ModificationRemoveSerializer":{"StructuredSerializer":["ModificationRemove"],"Serializer":["ModificationRemove"]},"_$ModificationConnectorLengthSetSerializer":{"StructuredSerializer":["ModificationConnectorLengthSet"],"Serializer":["ModificationConnectorLengthSet"]},"_$ModificationEditSerializer":{"StructuredSerializer":["ModificationEdit"],"Serializer":["ModificationEdit"]},"_$Modifications5PrimeEditSerializer":{"StructuredSerializer":["Modifications5PrimeEdit"],"Serializer":["Modifications5PrimeEdit"]},"_$Modifications3PrimeEditSerializer":{"StructuredSerializer":["Modifications3PrimeEdit"],"Serializer":["Modifications3PrimeEdit"]},"_$ModificationsInternalEditSerializer":{"StructuredSerializer":["ModificationsInternalEdit"],"Serializer":["ModificationsInternalEdit"]},"_$GridChangeSerializer":{"StructuredSerializer":["GridChange"],"Serializer":["GridChange"]},"_$GroupDisplayedChangeSerializer":{"StructuredSerializer":["GroupDisplayedChange"],"Serializer":["GroupDisplayedChange"]},"_$GroupAddSerializer":{"StructuredSerializer":["GroupAdd"],"Serializer":["GroupAdd"]},"_$GroupRemoveSerializer":{"StructuredSerializer":["GroupRemove"],"Serializer":["GroupRemove"]},"_$GroupChangeSerializer":{"StructuredSerializer":["GroupChange"],"Serializer":["GroupChange"]},"_$MoveHelicesToGroupSerializer":{"StructuredSerializer":["MoveHelicesToGroup"],"Serializer":["MoveHelicesToGroup"]},"_$DialogShowSerializer":{"StructuredSerializer":["DialogShow"],"Serializer":["DialogShow"]},"_$DialogHideSerializer":{"StructuredSerializer":["DialogHide"],"Serializer":["DialogHide"]},"_$ContextMenuShowSerializer":{"StructuredSerializer":["ContextMenuShow"],"Serializer":["ContextMenuShow"]},"_$ContextMenuHideSerializer":{"StructuredSerializer":["ContextMenuHide"],"Serializer":["ContextMenuHide"]},"_$StrandOrSubstrandColorPickerShowSerializer":{"StructuredSerializer":["StrandOrSubstrandColorPickerShow"],"Serializer":["StrandOrSubstrandColorPickerShow"]},"_$StrandOrSubstrandColorPickerHideSerializer":{"StructuredSerializer":["StrandOrSubstrandColorPickerHide"],"Serializer":["StrandOrSubstrandColorPickerHide"]},"_$ScaffoldSetSerializer":{"StructuredSerializer":["ScaffoldSet"],"Serializer":["ScaffoldSet"]},"_$StrandOrSubstrandColorSetSerializer":{"StructuredSerializer":["StrandOrSubstrandColorSet"],"Serializer":["StrandOrSubstrandColorSet"]},"_$StrandPasteKeepColorSetSerializer":{"StructuredSerializer":["StrandPasteKeepColorSet"],"Serializer":["StrandPasteKeepColorSet"]},"_$ExampleDesignsLoadSerializer":{"StructuredSerializer":["ExampleDesignsLoad"],"Serializer":["ExampleDesignsLoad"]},"_$BasePairTypeSetSerializer":{"StructuredSerializer":["BasePairTypeSet"],"Serializer":["BasePairTypeSet"]},"_$HelixPositionSetSerializer":{"StructuredSerializer":["HelixPositionSet"],"Serializer":["HelixPositionSet"]},"_$HelixGridPositionSetSerializer":{"StructuredSerializer":["HelixGridPositionSet"],"Serializer":["HelixGridPositionSet"]},"_$HelicesPositionsSetBasedOnCrossoversSerializer":{"StructuredSerializer":["HelicesPositionsSetBasedOnCrossovers"],"Serializer":["HelicesPositionsSetBasedOnCrossovers"]},"_$InlineInsertionsDeletionsSerializer":{"StructuredSerializer":["InlineInsertionsDeletions"],"Serializer":["InlineInsertionsDeletions"]},"_$DefaultCrossoverTypeForSettingHelixRollsSetSerializer":{"StructuredSerializer":["DefaultCrossoverTypeForSettingHelixRollsSet"],"Serializer":["DefaultCrossoverTypeForSettingHelixRollsSet"]},"_$AutofitSetSerializer":{"StructuredSerializer":["AutofitSet"],"Serializer":["AutofitSet"]},"_$ShowHelixCirclesMainViewSetSerializer":{"StructuredSerializer":["ShowHelixCirclesMainViewSet"],"Serializer":["ShowHelixCirclesMainViewSet"]},"_$ShowHelixComponentsMainViewSetSerializer":{"StructuredSerializer":["ShowHelixComponentsMainViewSet"],"Serializer":["ShowHelixComponentsMainViewSet"]},"_$ShowEditMenuToggleSerializer":{"StructuredSerializer":["ShowEditMenuToggle"],"Serializer":["ShowEditMenuToggle"]},"_$ShowGridCoordinatesSideViewSetSerializer":{"StructuredSerializer":["ShowGridCoordinatesSideViewSet"],"Serializer":["ShowGridCoordinatesSideViewSet"]},"_$ShowAxisArrowsSetSerializer":{"StructuredSerializer":["ShowAxisArrowsSet"],"Serializer":["ShowAxisArrowsSet"]},"_$ShowLoopoutExtensionLengthSetSerializer":{"StructuredSerializer":["ShowLoopoutExtensionLengthSet"],"Serializer":["ShowLoopoutExtensionLengthSet"]},"_$LoadDnaSequenceImageUriSerializer":{"StructuredSerializer":["LoadDnaSequenceImageUri"],"Serializer":["LoadDnaSequenceImageUri"]},"_$SetIsZoomAboveThresholdSerializer":{"StructuredSerializer":["SetIsZoomAboveThreshold"],"Serializer":["SetIsZoomAboveThreshold"]},"_$SetExportSvgActionDelayedForPngCacheSerializer":{"StructuredSerializer":["SetExportSvgActionDelayedForPngCache"],"Serializer":["SetExportSvgActionDelayedForPngCache"]},"_$ShowBasePairLinesSetSerializer":{"StructuredSerializer":["ShowBasePairLinesSet"],"Serializer":["ShowBasePairLinesSet"]},"_$ExportBasePairLinesIfOtherStrandNotSelectedSetSerializer":{"StructuredSerializer":["ExportBasePairLinesIfOtherStrandNotSelectedSet"],"Serializer":["ExportBasePairLinesIfOtherStrandNotSelectedSet"]},"_$ShowBasePairLinesWithMismatchesSetSerializer":{"StructuredSerializer":["ShowBasePairLinesWithMismatchesSet"],"Serializer":["ShowBasePairLinesWithMismatchesSet"]},"_$ShowSliceBarSetSerializer":{"StructuredSerializer":["ShowSliceBarSet"],"Serializer":["ShowSliceBarSet"]},"_$SliceBarOffsetSetSerializer":{"StructuredSerializer":["SliceBarOffsetSet"],"Serializer":["SliceBarOffsetSet"]},"_$DisablePngCachingDnaSequencesSetSerializer":{"StructuredSerializer":["DisablePngCachingDnaSequencesSet"],"Serializer":["DisablePngCachingDnaSequencesSet"]},"_$RetainStrandColorOnSelectionSetSerializer":{"StructuredSerializer":["RetainStrandColorOnSelectionSet"],"Serializer":["RetainStrandColorOnSelectionSet"]},"_$DisplayReverseDNARightSideUpSetSerializer":{"StructuredSerializer":["DisplayReverseDNARightSideUpSet"],"Serializer":["DisplayReverseDNARightSideUpSet"]},"_$SliceBarMoveStartSerializer":{"StructuredSerializer":["SliceBarMoveStart"],"Serializer":["SliceBarMoveStart"]},"_$SliceBarMoveStopSerializer":{"StructuredSerializer":["SliceBarMoveStop"],"Serializer":["SliceBarMoveStop"]},"_$AutostapleSerializer":{"StructuredSerializer":["Autostaple"],"Serializer":["Autostaple"]},"_$AutobreakSerializer":{"StructuredSerializer":["Autobreak"],"Serializer":["Autobreak"]},"_$ZoomSpeedSetSerializer":{"StructuredSerializer":["ZoomSpeedSet"],"Serializer":["ZoomSpeedSet"]},"_$OxdnaExportSerializer":{"StructuredSerializer":["OxdnaExport"],"Serializer":["OxdnaExport"]},"_$OxviewExportSerializer":{"StructuredSerializer":["OxviewExport"],"Serializer":["OxviewExport"]},"_$OxExportOnlySelectedStrandsSetSerializer":{"StructuredSerializer":["OxExportOnlySelectedStrandsSet"],"Serializer":["OxExportOnlySelectedStrandsSet"]},"_$ConvertExtensionsToBoundDomainsSerializer":{"StructuredSerializer":["ConvertExtensionsToBoundDomains"],"Serializer":["ConvertExtensionsToBoundDomains"]},"_$SkipUndo":{"SkipUndo":[],"Action":[]},"_$Undo":{"Undo":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Redo":{"Redo":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$UndoRedoClear":{"UndoRedoClear":[],"Action":[]},"_$BatchAction":{"BatchAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ThrottledActionFast":{"ThrottledActionFast":[],"ThrottledAction":[],"FastAction":[],"Action":[]},"_$ThrottledActionNonFast":{"ThrottledActionNonFast":[],"ThrottledAction":[],"Action":[]},"_$LocalStorageDesignChoiceSet":{"LocalStorageDesignChoiceSet":[],"Action":[]},"_$ResetLocalStorage":{"ResetLocalStorage":[],"Action":[]},"_$ClearHelixSelectionWhenLoadingNewDesignSet":{"ClearHelixSelectionWhenLoadingNewDesignSet":[],"Action":[]},"_$EditModeToggle":{"EditModeToggle":[],"Action":[]},"_$EditModesSet":{"EditModesSet":[],"Action":[]},"_$SelectModeToggle":{"SelectModeToggle":[],"Action":[]},"_$SelectModesAdd":{"SelectModesAdd":[],"Action":[]},"_$SelectModesSet":{"SelectModesSet":[],"Action":[]},"_$StrandNameSet":{"StrandNameSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$StrandLabelSet":{"StrandLabelSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$SubstrandNameSet":{"SubstrandNameSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$SubstrandLabelSet":{"SubstrandLabelSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$SetAppUIStateStorable":{"SetAppUIStateStorable":[],"Action":[]},"_$ShowDNASet":{"ShowDNASet":[],"Action":[]},"_$ShowDomainNamesSet":{"ShowDomainNamesSet":[],"Action":[]},"_$ShowStrandNamesSet":{"ShowStrandNamesSet":[],"Action":[]},"_$ShowStrandLabelsSet":{"ShowStrandLabelsSet":[],"Action":[]},"_$ShowDomainLabelsSet":{"ShowDomainLabelsSet":[],"Action":[]},"_$ShowModificationsSet":{"ShowModificationsSet":[],"Action":[]},"_$DomainNameFontSizeSet":{"DomainNameFontSizeSet":[],"Action":[]},"_$DomainLabelFontSizeSet":{"DomainLabelFontSizeSet":[],"Action":[]},"_$StrandNameFontSizeSet":{"StrandNameFontSizeSet":[],"Action":[]},"_$StrandLabelFontSizeSet":{"StrandLabelFontSizeSet":[],"Action":[]},"_$ModificationFontSizeSet":{"ModificationFontSizeSet":[],"Action":[]},"_$MajorTickOffsetFontSizeSet":{"MajorTickOffsetFontSizeSet":[],"Action":[]},"_$MajorTickWidthFontSizeSet":{"MajorTickWidthFontSizeSet":[],"Action":[]},"_$StrokeWidthSet":{"StrokeWidthSet":[],"Action":[]},"_$CrossoverOpacitySet":{"CrossoverOpacitySet":[],"Action":[]},"_$CrossoverOpacitySameHelixSet":{"CrossoverOpacitySameHelixSet":[],"Action":[]},"_$SetModificationDisplayConnector":{"SetModificationDisplayConnector":[],"Action":[]},"_$ShowMismatchesSet":{"ShowMismatchesSet":[],"Action":[]},"_$ShowDomainNameMismatchesSet":{"ShowDomainNameMismatchesSet":[],"Action":[]},"_$ShowUnpairedInsertionDeletionsSet":{"ShowUnpairedInsertionDeletionsSet":[],"Action":[]},"_$OxviewShowSet":{"OxviewShowSet":[],"Action":[]},"_$SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix":{"SetDisplayBaseOffsetsOfMajorTicksOnlyFirstHelix":[],"Action":[]},"_$DisplayMajorTicksOffsetsSet":{"DisplayMajorTicksOffsetsSet":[],"Action":[]},"_$SetDisplayMajorTickWidthsAllHelices":{"SetDisplayMajorTickWidthsAllHelices":[],"Action":[]},"_$SetDisplayMajorTickWidths":{"SetDisplayMajorTickWidths":[],"Action":[]},"_$SetOnlyDisplaySelectedHelices":{"SetOnlyDisplaySelectedHelices":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$InvertYSet":{"InvertYSet":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DynamicHelixUpdateSet":{"DynamicHelixUpdateSet":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$WarnOnExitIfUnsavedSet":{"WarnOnExitIfUnsavedSet":[],"Action":[]},"_$ConfirmBeforeReplacingDesignSet":{"ConfirmBeforeReplacingDesignSet":[],"Action":[]},"_$LoadingDialogShow":{"LoadingDialogShow":[],"Action":[]},"_$LoadingDialogHide":{"LoadingDialogHide":[],"Action":[]},"_$CopySelectedStandsToClipboardImage":{"CopySelectedStandsToClipboardImage":[],"Action":[]},"_$SaveDNAFile":{"SaveDNAFile":[],"Action":[]},"_$LoadDNAFile":{"LoadDNAFile":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$PrepareToLoadDNAFile":{"PrepareToLoadDNAFile":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$NewDesignSet":{"NewDesignSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ExportCadnanoFile":{"ExportCadnanoFile":[],"Action":[]},"_$ExportCodenanoFile":{"ExportCodenanoFile":[],"Action":[]},"_$ShowMouseoverDataSet":{"ShowMouseoverDataSet":[],"Action":[]},"_$MouseoverDataClear":{"MouseoverDataClear":[],"Action":[]},"_$MouseoverDataUpdate":{"MouseoverDataUpdate":[],"Action":[]},"_$HelixRollSet":{"HelixRollSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixRollSetAtOther":{"HelixRollSetAtOther":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$RelaxHelixRolls":{"RelaxHelixRolls":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ErrorMessageSet":{"ErrorMessageSet":[],"Action":[]},"_$SelectionBoxCreate":{"SelectionBoxCreate":[],"Action":[]},"_$SelectionBoxSizeChange":{"SelectionBoxSizeChange":[],"FastAction":[],"Action":[]},"_$SelectionBoxRemove":{"SelectionBoxRemove":[],"Action":[]},"_$SelectionRopeCreate":{"SelectionRopeCreate":[],"Action":[]},"_$SelectionRopeMouseMove":{"SelectionRopeMouseMove":[],"FastAction":[],"Action":[]},"_$SelectionRopeAddPoint":{"SelectionRopeAddPoint":[],"Action":[]},"_$SelectionRopeRemove":{"SelectionRopeRemove":[],"Action":[]},"_$MouseGridPositionSideUpdate":{"MouseGridPositionSideUpdate":[],"Action":[]},"_$MouseGridPositionSideClear":{"MouseGridPositionSideClear":[],"Action":[]},"_$MousePositionSideUpdate":{"MousePositionSideUpdate":[],"Action":[]},"_$MousePositionSideClear":{"MousePositionSideClear":[],"Action":[]},"_$GeometrySet":{"GeometrySet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GeometryHelixGroupSet":{"GeometryHelixGroupSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$SelectionBoxIntersectionRuleSet":{"SelectionBoxIntersectionRuleSet":[],"Action":[]},"_$Select":{"Select":[],"Action":[]},"_$SelectionsClear":{"SelectionsClear":[],"Action":[]},"_$SelectionsAdjustMainView":{"SelectionsAdjustMainView":[],"Action":[]},"_$SelectOrToggleItems":{"SelectOrToggleItems":[],"Action":[]},"_$SelectAll":{"SelectAll":[],"Action":[]},"_$SelectAllSelectable":{"SelectAllSelectable":[],"Action":[]},"_$SelectAllStrandsWithSameAsSelected":{"SelectAllStrandsWithSameAsSelected":[],"Action":[]},"_$DeleteAllSelected":{"DeleteAllSelected":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixAdd":{"HelixAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixRemove":{"HelixRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixRemoveAllSelected":{"HelixRemoveAllSelected":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixSelect":{"HelixSelect":[],"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixSelectionsClear":{"HelixSelectionsClear":[],"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixSelectionsAdjust":{"HelixSelectionsAdjust":[],"HelixSelectSvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTickDistanceChange":{"HelixMajorTickDistanceChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTickDistanceChangeAll":{"HelixMajorTickDistanceChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTickStartChange":{"HelixMajorTickStartChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTickStartChangeAll":{"HelixMajorTickStartChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTicksChange":{"HelixMajorTicksChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTicksChangeAll":{"HelixMajorTicksChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMajorTickPeriodicDistancesChange":{"HelixMajorTickPeriodicDistancesChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMajorTickPeriodicDistancesChangeAll":{"HelixMajorTickPeriodicDistancesChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixIdxsChange":{"HelixIdxsChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixOffsetChange":{"HelixOffsetChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMinOffsetSetByDomains":{"HelixMinOffsetSetByDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMaxOffsetSetByDomains":{"HelixMaxOffsetSetByDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixMinOffsetSetByDomainsAll":{"HelixMinOffsetSetByDomainsAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMaxOffsetSetByDomainsAll":{"HelixMaxOffsetSetByDomainsAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixMaxOffsetSetByDomainsAllSameMax":{"HelixMaxOffsetSetByDomainsAllSameMax":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixOffsetChangeAll":{"HelixOffsetChangeAll":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ShowMouseoverRectSet":{"ShowMouseoverRectSet":[],"Action":[]},"_$ShowMouseoverRectToggle":{"ShowMouseoverRectToggle":[],"Action":[]},"_$ExportDNA":{"ExportDNA":[],"Action":[]},"_$ExportCanDoDNA":{"ExportCanDoDNA":[],"Action":[]},"_$ExportSvg":{"ExportSvg":[],"Action":[]},"_$ExportSvgTextSeparatelySet":{"ExportSvgTextSeparatelySet":[],"Action":[]},"_$ExportSvg5pEndsSet":{"ExportSvg5pEndsSet":[],"Action":[]},"_$ExportSvg3pEndsSet":{"ExportSvg3pEndsSet":[],"Action":[]},"_$ExtensionDisplayLengthAngleSet":{"ExtensionDisplayLengthAngleSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ExtensionAdd":{"ExtensionAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ExtensionNumBasesChange":{"ExtensionNumBasesChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ExtensionsNumBasesChange":{"ExtensionsNumBasesChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$LoopoutLengthChange":{"LoopoutLengthChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$LoopoutsLengthChange":{"LoopoutsLengthChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ConvertCrossoverToLoopout":{"ConvertCrossoverToLoopout":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ConvertCrossoversToLoopouts":{"ConvertCrossoversToLoopouts":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Nick":{"Nick":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Ligate":{"Ligate":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$JoinStrandsByCrossover":{"JoinStrandsByCrossover":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$MoveLinker":{"MoveLinker":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$JoinStrandsByMultipleCrossovers":{"JoinStrandsByMultipleCrossovers":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$StrandsReflect":{"StrandsReflect":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ReplaceStrands":{"ReplaceStrands":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$StrandCreateStart":{"StrandCreateStart":[],"Action":[]},"_$StrandCreateAdjustOffset":{"StrandCreateAdjustOffset":[],"Action":[]},"_$StrandCreateStop":{"StrandCreateStop":[],"Action":[]},"_$StrandCreateCommit":{"StrandCreateCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$PotentialCrossoverCreate":{"PotentialCrossoverCreate":[],"Action":[]},"_$PotentialCrossoverMove":{"PotentialCrossoverMove":[],"FastAction":[],"Action":[]},"_$PotentialCrossoverRemove":{"PotentialCrossoverRemove":[],"Action":[]},"_$ManualPasteInitiate":{"ManualPasteInitiate":[],"Action":[]},"_$AutoPasteInitiate":{"AutoPasteInitiate":[],"Action":[]},"_$CopySelectedStrands":{"CopySelectedStrands":[],"Action":[]},"_$StrandsMoveStart":{"StrandsMoveStart":[],"Action":[]},"_$StrandsMoveStartSelectedStrands":{"StrandsMoveStartSelectedStrands":[],"Action":[]},"_$StrandsMoveStop":{"StrandsMoveStop":[],"Action":[]},"_$StrandsMoveAdjustAddress":{"StrandsMoveAdjustAddress":[],"Action":[]},"_$StrandsMoveCommit":{"StrandsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DomainsMoveStartSelectedDomains":{"DomainsMoveStartSelectedDomains":[],"Action":[]},"_$DomainsMoveStop":{"DomainsMoveStop":[],"Action":[]},"_$DomainsMoveAdjustAddress":{"DomainsMoveAdjustAddress":[],"Action":[]},"_$DomainsMoveCommit":{"DomainsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DNAEndsMoveStart":{"DNAEndsMoveStart":[],"Action":[]},"_$DNAEndsMoveSetSelectedEnds":{"DNAEndsMoveSetSelectedEnds":[],"Action":[]},"_$DNAEndsMoveAdjustOffset":{"DNAEndsMoveAdjustOffset":[],"FastAction":[],"Action":[]},"_$DNAEndsMoveStop":{"DNAEndsMoveStop":[],"Action":[]},"_$DNAEndsMoveCommit":{"DNAEndsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DNAExtensionsMoveStart":{"DNAExtensionsMoveStart":[],"Action":[]},"_$DNAExtensionsMoveSetSelectedExtensionEnds":{"DNAExtensionsMoveSetSelectedExtensionEnds":[],"Action":[]},"_$DNAExtensionsMoveAdjustPosition":{"DNAExtensionsMoveAdjustPosition":[],"FastAction":[],"Action":[]},"_$DNAExtensionsMoveStop":{"DNAExtensionsMoveStop":[],"Action":[]},"_$DNAExtensionsMoveCommit":{"DNAExtensionsMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$HelixGroupMoveStart":{"HelixGroupMoveStart":[],"Action":[]},"_$HelixGroupMoveCreate":{"HelixGroupMoveCreate":[],"Action":[]},"_$HelixGroupMoveAdjustTranslation":{"HelixGroupMoveAdjustTranslation":[],"FastAction":[],"Action":[]},"_$HelixGroupMoveStop":{"HelixGroupMoveStop":[],"Action":[]},"_$HelixGroupMoveCommit":{"HelixGroupMoveCommit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDNA":{"AssignDNA":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDNAComplementFromBoundStrands":{"AssignDNAComplementFromBoundStrands":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDomainNameComplementFromBoundStrands":{"AssignDomainNameComplementFromBoundStrands":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$AssignDomainNameComplementFromBoundDomains":{"AssignDomainNameComplementFromBoundDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$RemoveDNA":{"RemoveDNA":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$InsertionAdd":{"InsertionAdd":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$InsertionLengthChange":{"InsertionLengthChange":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$InsertionsLengthChange":{"InsertionsLengthChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DeletionAdd":{"DeletionAdd":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$InsertionRemove":{"InsertionRemove":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$DeletionRemove":{"DeletionRemove":[],"InsertionOrDeletionAction":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"StrandPartAction":[],"Action":[]},"_$ScalePurificationVendorFieldsAssign":{"ScalePurificationVendorFieldsAssign":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$PlateWellVendorFieldsAssign":{"PlateWellVendorFieldsAssign":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$PlateWellVendorFieldsRemove":{"PlateWellVendorFieldsRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$VendorFieldsRemove":{"VendorFieldsRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ModificationAdd":{"ModificationAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ModificationRemove":{"ModificationRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$ModificationConnectorLengthSet":{"ModificationConnectorLengthSet":[],"Action":[]},"_$ModificationEdit":{"ModificationEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$Modifications5PrimeEdit":{"Modifications5PrimeEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$Modifications3PrimeEdit":{"Modifications3PrimeEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$ModificationsInternalEdit":{"ModificationsInternalEdit":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GridChange":{"GridChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GroupDisplayedChange":{"GroupDisplayedChange":[],"Action":[]},"_$GroupAdd":{"GroupAdd":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GroupRemove":{"GroupRemove":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$GroupChange":{"GroupChange":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$MoveHelicesToGroup":{"MoveHelicesToGroup":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DialogShow":{"DialogShow":[],"Action":[]},"_$DialogHide":{"DialogHide":[],"Action":[]},"_$ContextMenuShow":{"ContextMenuShow":[],"Action":[]},"_$ContextMenuHide":{"ContextMenuHide":[],"Action":[]},"_$StrandOrSubstrandColorPickerShow":{"StrandOrSubstrandColorPickerShow":[],"Action":[]},"_$StrandOrSubstrandColorPickerHide":{"StrandOrSubstrandColorPickerHide":[],"Action":[]},"_$ScaffoldSet":{"ScaffoldSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$StrandOrSubstrandColorSet":{"StrandOrSubstrandColorSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"SingleStrandAction":[],"Action":[]},"_$StrandPasteKeepColorSet":{"StrandPasteKeepColorSet":[],"Action":[]},"_$ExampleDesignsLoad":{"ExampleDesignsLoad":[],"Action":[]},"_$BasePairTypeSet":{"BasePairTypeSet":[],"Action":[]},"_$HelixPositionSet":{"HelixPositionSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelixGridPositionSet":{"HelixGridPositionSet":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"HelixIndividualAction":[],"Action":[]},"_$HelicesPositionsSetBasedOnCrossovers":{"HelicesPositionsSetBasedOnCrossovers":[],"Action":[]},"_$InlineInsertionsDeletions":{"InlineInsertionsDeletions":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DefaultCrossoverTypeForSettingHelixRollsSet":{"DefaultCrossoverTypeForSettingHelixRollsSet":[],"Action":[]},"_$AutofitSet":{"AutofitSet":[],"Action":[]},"_$ShowHelixCirclesMainViewSet":{"ShowHelixCirclesMainViewSet":[],"Action":[]},"_$ShowHelixComponentsMainViewSet":{"ShowHelixComponentsMainViewSet":[],"Action":[]},"_$ShowEditMenuToggle":{"ShowEditMenuToggle":[],"Action":[]},"_$ShowGridCoordinatesSideViewSet":{"ShowGridCoordinatesSideViewSet":[],"Action":[]},"_$ShowAxisArrowsSet":{"ShowAxisArrowsSet":[],"Action":[]},"_$ShowLoopoutExtensionLengthSet":{"ShowLoopoutExtensionLengthSet":[],"Action":[]},"_$LoadDnaSequenceImageUri":{"LoadDnaSequenceImageUri":[],"Action":[]},"_$SetIsZoomAboveThreshold":{"SetIsZoomAboveThreshold":[],"Action":[]},"_$SetExportSvgActionDelayedForPngCache":{"SetExportSvgActionDelayedForPngCache":[],"Action":[]},"_$ShowBasePairLinesSet":{"ShowBasePairLinesSet":[],"Action":[]},"_$ExportBasePairLinesIfOtherStrandNotSelectedSet":{"ExportBasePairLinesIfOtherStrandNotSelectedSet":[],"Action":[]},"_$ShowBasePairLinesWithMismatchesSet":{"ShowBasePairLinesWithMismatchesSet":[],"Action":[]},"_$ShowSliceBarSet":{"ShowSliceBarSet":[],"Action":[]},"_$SliceBarOffsetSet":{"SliceBarOffsetSet":[],"Action":[]},"_$DisablePngCachingDnaSequencesSet":{"DisablePngCachingDnaSequencesSet":[],"Action":[]},"_$RetainStrandColorOnSelectionSet":{"RetainStrandColorOnSelectionSet":[],"Action":[]},"_$DisplayReverseDNARightSideUpSet":{"DisplayReverseDNARightSideUpSet":[],"Action":[]},"_$SliceBarMoveStart":{"SliceBarMoveStart":[],"Action":[]},"_$SliceBarMoveStop":{"SliceBarMoveStop":[],"Action":[]},"_$Autostaple":{"Autostaple":[],"Action":[]},"_$Autobreak":{"Autobreak":[],"Action":[]},"_$ZoomSpeedSet":{"ZoomSpeedSet":[],"Action":[]},"_$OxdnaExport":{"OxdnaExport":[],"Action":[]},"_$OxviewExport":{"OxviewExport":[],"Action":[]},"_$OxExportOnlySelectedStrandsSet":{"OxExportOnlySelectedStrandsSet":[],"Action":[]},"_$WarnAboutUnassignedDnaAndOxviewOpenSet":{"WarnAboutUnassignedDnaAndOxviewOpenSet":[],"Action":[]},"_$WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet":{"WarnAboutUnassignedDnaOnOxViewOrOxDNAExportSet":[],"Action":[]},"_$ConvertExtensionsToBoundDomains":{"ConvertExtensionsToBoundDomains":[],"UndoableAction":[],"DesignChangingAction":[],"SvgPngCacheInvalidatingAction":[],"Action":[]},"_$DNAFileTypeSerializer":{"PrimitiveSerializer":["DNAFileType"],"Serializer":["DNAFileType"]},"_$DNASequencePredefinedSerializer":{"PrimitiveSerializer":["DNASequencePredefined"],"Serializer":["DNASequencePredefined"]},"PointSerializer":{"PrimitiveSerializer":["Point<1>"],"Serializer":["Point<1>"]},"ColorSerializer":{"PrimitiveSerializer":["Color"],"Serializer":["Color"]},"_$AddressSerializer":{"StructuredSerializer":["Address"],"Serializer":["Address"]},"_$AddressDifferenceSerializer":{"StructuredSerializer":["AddressDifference"],"Serializer":["AddressDifference"]},"_$Address":{"Address":[]},"_$AddressDifference":{"AddressDifference":[]},"_$AppState":{"AppState":[]},"_$AppUIStateSerializer":{"StructuredSerializer":["AppUIState"],"Serializer":["AppUIState"]},"_$AppUIState":{"AppUIState":[]},"_$AppUIStateStorablesSerializer":{"StructuredSerializer":["AppUIStateStorables"],"Serializer":["AppUIStateStorables"]},"_$AppUIStateStorables":{"AppUIStateStorables":[]},"_$BasePairDisplayTypeSerializer":{"PrimitiveSerializer":["BasePairDisplayType"],"Serializer":["BasePairDisplayType"]},"_$ContextMenuSerializer":{"StructuredSerializer":["ContextMenu"],"Serializer":["ContextMenu"]},"_$ContextMenuItemSerializer":{"StructuredSerializer":["ContextMenuItem"],"Serializer":["ContextMenuItem"]},"_$ContextMenu":{"ContextMenu":[]},"_$ContextMenuItem":{"ContextMenuItem":[]},"_$CopyInfoSerializer":{"StructuredSerializer":["CopyInfo"],"Serializer":["CopyInfo"]},"_$CopyInfo":{"CopyInfo":[]},"Crossover":{"SelectableMixin":[],"Selectable":[],"Linker":[]},"_$CrossoverSerializer":{"StructuredSerializer":["Crossover"],"Serializer":["Crossover"]},"_$Crossover":{"Crossover":[],"SelectableMixin":[],"Selectable":[],"Linker":[]},"IllegalDesignError":{"Exception":[]},"IllegalCadnanoDesignError":{"IllegalDesignError":[],"Exception":[]},"StrandError":{"IllegalDesignError":[],"Exception":[]},"_$Design":{"Design":[]},"_$DesignSideRotationParamsSerializer":{"StructuredSerializer":["DesignSideRotationParams"],"Serializer":["DesignSideRotationParams"]},"_$DesignSideRotationDataSerializer":{"StructuredSerializer":["DesignSideRotationData"],"Serializer":["DesignSideRotationData"]},"_$DesignSideRotationParams":{"DesignSideRotationParams":[]},"_$DesignSideRotationData":{"DesignSideRotationData":[]},"DialogInteger":{"DialogItem":[]},"DialogFloat":{"DialogItem":[]},"DialogText":{"DialogItem":[]},"DialogTextArea":{"DialogItem":[]},"DialogCheckbox":{"DialogItem":[]},"DialogRadio":{"DialogItem":[]},"DialogLink":{"DialogItem":[]},"DialogLabel":{"DialogItem":[]},"_$DialogTypeSerializer":{"PrimitiveSerializer":["DialogType"],"Serializer":["DialogType"]},"_$DialogSerializer":{"StructuredSerializer":["Dialog"],"Serializer":["Dialog"]},"_$DialogIntegerSerializer":{"StructuredSerializer":["DialogInteger"],"Serializer":["DialogInteger"]},"_$DialogFloatSerializer":{"StructuredSerializer":["DialogFloat"],"Serializer":["DialogFloat"]},"_$DialogTextSerializer":{"StructuredSerializer":["DialogText"],"Serializer":["DialogText"]},"_$DialogTextAreaSerializer":{"StructuredSerializer":["DialogTextArea"],"Serializer":["DialogTextArea"]},"_$DialogCheckboxSerializer":{"StructuredSerializer":["DialogCheckbox"],"Serializer":["DialogCheckbox"]},"_$DialogRadioSerializer":{"StructuredSerializer":["DialogRadio"],"Serializer":["DialogRadio"]},"_$DialogLinkSerializer":{"StructuredSerializer":["DialogLink"],"Serializer":["DialogLink"]},"_$Dialog":{"Dialog":[]},"_$DialogInteger":{"DialogInteger":[],"DialogItem":[]},"_$DialogFloat":{"DialogFloat":[],"DialogItem":[]},"_$DialogText":{"DialogText":[],"DialogItem":[]},"_$DialogTextArea":{"DialogTextArea":[],"DialogItem":[]},"_$DialogCheckbox":{"DialogCheckbox":[],"DialogItem":[]},"_$DialogRadio":{"DialogRadio":[],"DialogItem":[]},"_$DialogLink":{"DialogLink":[],"DialogItem":[]},"_$DialogLabel":{"DialogLabel":[],"DialogItem":[]},"_$DNAAssignOptionsSerializer":{"StructuredSerializer":["DNAAssignOptions"],"Serializer":["DNAAssignOptions"]},"_$DNAAssignOptions":{"DNAAssignOptions":[]},"DNAEnd":{"SelectableMixin":[],"Selectable":[]},"_$DNAEndSerializer":{"StructuredSerializer":["DNAEnd"],"Serializer":["DNAEnd"]},"_$DNAEnd":{"DNAEnd":[],"SelectableMixin":[],"Selectable":[]},"_$DNAEndsMoveSerializer":{"StructuredSerializer":["DNAEndsMove"],"Serializer":["DNAEndsMove"]},"_$DNAEndMoveSerializer":{"StructuredSerializer":["DNAEndMove"],"Serializer":["DNAEndMove"]},"_$DNAEndsMove":{"DNAEndsMove":[]},"_$DNAEndMove":{"DNAEndMove":[]},"_$DNAExtensionsMoveSerializer":{"StructuredSerializer":["DNAExtensionsMove"],"Serializer":["DNAExtensionsMove"]},"_$DNAExtensionMoveSerializer":{"StructuredSerializer":["DNAExtensionMove"],"Serializer":["DNAExtensionMove"]},"_$DNAExtensionsMove":{"DNAExtensionsMove":[]},"_$DNAExtensionMove":{"DNAExtensionMove":[]},"Domain":{"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$InsertionSerializer":{"StructuredSerializer":["Insertion"],"Serializer":["Insertion"]},"_$DomainSerializer":{"StructuredSerializer":["Domain"],"Serializer":["Domain"]},"_$Insertion":{"Insertion":[]},"_$Domain":{"Domain":[],"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$DomainNameMismatchSerializer":{"StructuredSerializer":["DomainNameMismatch"],"Serializer":["DomainNameMismatch"]},"_$DomainNameMismatch":{"DomainNameMismatch":[]},"_$DomainsMoveSerializer":{"StructuredSerializer":["DomainsMove"],"Serializer":["DomainsMove"]},"_$DomainsMove":{"DomainsMove":[]},"_$EditModeChoiceSerializer":{"PrimitiveSerializer":["EditModeChoice"],"Serializer":["EditModeChoice"]},"_$ExampleDesignsSerializer":{"StructuredSerializer":["ExampleDesigns"],"Serializer":["ExampleDesigns"]},"_$ExampleDesigns":{"ExampleDesigns":[]},"ExportDNAException":{"Exception":[]},"_$ExportDNAFormatSerializer":{"PrimitiveSerializer":["ExportDNAFormat"],"Serializer":["ExportDNAFormat"]},"_$StrandOrderSerializer":{"PrimitiveSerializer":["StrandOrder"],"Serializer":["StrandOrder"]},"Extension":{"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$ExtensionSerializer":{"StructuredSerializer":["Extension"],"Serializer":["Extension"]},"_$Extension":{"Extension":[],"SelectableMixin":[],"Substrand":[],"Selectable":[]},"_$GeometrySerializer":{"StructuredSerializer":["Geometry"],"Serializer":["Geometry"]},"_$Geometry":{"Geometry":[]},"_$GridSerializer":{"PrimitiveSerializer":["Grid"],"Serializer":["Grid"]},"_$GridPositionSerializer":{"StructuredSerializer":["GridPosition"],"Serializer":["GridPosition"]},"_$GridPosition":{"GridPosition":[]},"_$HelixGroupSerializer":{"StructuredSerializer":["HelixGroup"],"Serializer":["HelixGroup"]},"_$HelixGroup":{"HelixGroup":[]},"_$HelixSerializer":{"StructuredSerializer":["Helix"],"Serializer":["Helix"]},"_$Helix":{"Helix":[]},"_$HelixGroupMoveSerializer":{"StructuredSerializer":["HelixGroupMove"],"Serializer":["HelixGroupMove"]},"_$HelixGroupMove":{"HelixGroupMove":[]},"_$LocalStorageDesignOptionSerializer":{"PrimitiveSerializer":["LocalStorageDesignOption"],"Serializer":["LocalStorageDesignOption"]},"_$LocalStorageDesignChoiceSerializer":{"StructuredSerializer":["LocalStorageDesignChoice"],"Serializer":["LocalStorageDesignChoice"]},"_$LocalStorageDesignChoice":{"LocalStorageDesignChoice":[]},"Loopout":{"SelectableMixin":[],"Substrand":[],"Selectable":[],"Linker":[]},"_$LoopoutSerializer":{"StructuredSerializer":["Loopout"],"Serializer":["Loopout"]},"_$Loopout":{"Loopout":[],"SelectableMixin":[],"Substrand":[],"Selectable":[],"Linker":[]},"Modification5Prime":{"Modification":[]},"Modification3Prime":{"Modification":[]},"ModificationInternal":{"Modification":[]},"_$Modification5PrimeSerializer":{"StructuredSerializer":["Modification5Prime"],"Serializer":["Modification5Prime"]},"_$Modification3PrimeSerializer":{"StructuredSerializer":["Modification3Prime"],"Serializer":["Modification3Prime"]},"_$ModificationInternalSerializer":{"StructuredSerializer":["ModificationInternal"],"Serializer":["ModificationInternal"]},"_$Modification5Prime":{"Modification5Prime":[],"Modification":[]},"_$Modification3Prime":{"Modification3Prime":[],"Modification":[]},"_$ModificationInternal":{"ModificationInternal":[],"Modification":[]},"_$ModificationTypeSerializer":{"PrimitiveSerializer":["ModificationType"],"Serializer":["ModificationType"]},"_$MouseoverParamsSerializer":{"StructuredSerializer":["MouseoverParams"],"Serializer":["MouseoverParams"]},"_$MouseoverDataSerializer":{"StructuredSerializer":["MouseoverData"],"Serializer":["MouseoverData"]},"_$MouseoverParams":{"MouseoverParams":[]},"_$MouseoverData":{"MouseoverData":[]},"_$Position3DSerializer":{"StructuredSerializer":["Position3D"],"Serializer":["Position3D"]},"_$Position3D":{"Position3D":[]},"_$PotentialCrossoverSerializer":{"StructuredSerializer":["PotentialCrossover"],"Serializer":["PotentialCrossover"]},"_$PotentialCrossover":{"PotentialCrossover":[]},"_$PotentialVerticalCrossoverSerializer":{"StructuredSerializer":["PotentialVerticalCrossover"],"Serializer":["PotentialVerticalCrossover"]},"_$PotentialVerticalCrossover":{"PotentialVerticalCrossover":[]},"_$SelectModeChoiceSerializer":{"PrimitiveSerializer":["SelectModeChoice"],"Serializer":["SelectModeChoice"]},"_$SelectModeStateSerializer":{"StructuredSerializer":["SelectModeState"],"Serializer":["SelectModeState"]},"_$SelectModeState":{"SelectModeState":[]},"SelectableDeletion":{"SelectableMixin":[],"Selectable":[]},"SelectableInsertion":{"SelectableMixin":[],"Selectable":[]},"SelectableModification":{"Selectable":[]},"SelectableModification5Prime":{"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"SelectableModification3Prime":{"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"SelectableModificationInternal":{"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"SelectableMixin":{"Selectable":[]},"_$SelectablesStoreSerializer":{"StructuredSerializer":["SelectablesStore"],"Serializer":["SelectablesStore"]},"_$SelectableDeletionSerializer":{"StructuredSerializer":["SelectableDeletion"],"Serializer":["SelectableDeletion"]},"_$SelectableInsertionSerializer":{"StructuredSerializer":["SelectableInsertion"],"Serializer":["SelectableInsertion"]},"_$SelectableModification5PrimeSerializer":{"StructuredSerializer":["SelectableModification5Prime"],"Serializer":["SelectableModification5Prime"]},"_$SelectableModification3PrimeSerializer":{"StructuredSerializer":["SelectableModification3Prime"],"Serializer":["SelectableModification3Prime"]},"_$SelectableModificationInternalSerializer":{"StructuredSerializer":["SelectableModificationInternal"],"Serializer":["SelectableModificationInternal"]},"_$SelectableTraitSerializer":{"PrimitiveSerializer":["SelectableTrait"],"Serializer":["SelectableTrait"]},"_$SelectablesStore":{"SelectablesStore":[]},"_$SelectableDeletion":{"SelectableDeletion":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableInsertion":{"SelectableInsertion":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableModification5Prime":{"SelectableModification5Prime":[],"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableModification3Prime":{"SelectableModification3Prime":[],"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"_$SelectableModificationInternal":{"SelectableModificationInternal":[],"SelectableModification":[],"SelectableMixin":[],"Selectable":[]},"_$SelectionBoxSerializer":{"StructuredSerializer":["SelectionBox"],"Serializer":["SelectionBox"]},"_$SelectionBox":{"SelectionBox":[]},"_$SelectionRopeSerializer":{"StructuredSerializer":["SelectionRope"],"Serializer":["SelectionRope"]},"_$LineSerializer":{"StructuredSerializer":["Line"],"Serializer":["Line"]},"_$SelectionRope":{"SelectionRope":[]},"_$Line":{"Line":[]},"Strand":{"SelectableMixin":[],"Selectable":[]},"_$StrandSerializer":{"StructuredSerializer":["Strand"],"Serializer":["Strand"]},"_$Strand":{"Strand":[],"SelectableMixin":[],"Selectable":[]},"_$StrandCreationSerializer":{"StructuredSerializer":["StrandCreation"],"Serializer":["StrandCreation"]},"_$StrandCreation":{"StrandCreation":[]},"_$StrandsMoveSerializer":{"StructuredSerializer":["StrandsMove"],"Serializer":["StrandsMove"]},"_$StrandsMove":{"StrandsMove":[]},"_$UndoRedoItemSerializer":{"StructuredSerializer":["UndoRedoItem"],"Serializer":["UndoRedoItem"]},"_$UndoRedo":{"UndoRedo":[]},"_$UndoRedoItem":{"UndoRedoItem":[]},"_$VendorFieldsSerializer":{"StructuredSerializer":["VendorFields"],"Serializer":["VendorFields"]},"_$VendorFields":{"VendorFields":[]},"FixedList":{"Iterable":["1"],"Iterable.E":"1"},"_FixedListIterator":{"Iterator":["1"]},"End3PrimeProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"End3PrimeComponent":{"Component2":[]},"_$$End3PrimeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$End3PrimeComponent":{"Component2":[]},"End5PrimeProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"End5PrimeComponent":{"Component2":[]},"_$$End5PrimeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$End5PrimeComponent":{"Component2":[]},"AxisArrowsMainProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainArrowsComponent":{"Component2":[]},"_$$AxisArrowsMainProps":{"AxisArrowsMainProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainArrowsComponent":{"Component2":[]},"AxisArrowsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"AxisArrowsSideProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"AxisArrowsComponent":{"Component2":[]},"_$$AxisArrowsSideProps":{"AxisArrowsSideProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$AxisArrowsComponent":{"Component2":[]},"DesignContextMenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignContextMenuState":{"Map":["@","@"]},"DesignContextMenuComponent":{"Component2":[]},"DesignContextSubmenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignContextSubmenuState":{"Map":["@","@"]},"DesignContextSubmenuComponent":{"Component2":[]},"_$$DesignContextMenuProps":{"DesignContextMenuProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignContextMenuComponent":{"Component2":[]},"_$$DesignContextSubmenuProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignContextSubmenuComponent":{"Component2":[]},"_$$DesignContextMenuState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$$DesignContextSubmenuState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignDialogFormProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignDialogFormState":{"Map":["@","@"]},"DesignDialogFormComponent":{"Component2":[]},"_$$DesignDialogFormProps":{"DesignDialogFormProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignDialogFormComponent":{"Component2":[]},"_$$DesignDialogFormState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignFooterProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignFooterComponent":{"Component2":[]},"_$$DesignFooterProps":{"DesignFooterProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignFooterComponent":{"Component2":[]},"DesignLoadingDialogProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignLoadingDialogComponent":{"Component2":[]},"_$$DesignLoadingDialogProps":{"DesignLoadingDialogProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignLoadingDialogComponent":{"Component2":[]},"DesignMainProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainComponent":{"Component2":[]},"_$$DesignMainProps":{"DesignMainProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainComponent":{"Component2":[]},"DesignMainBasePairLinesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainBasePairLinesComponent":{"Component2":[]},"_$$DesignMainBasePairLinesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainBasePairLinesComponent":{"Component2":[]},"DesignMainBasePairRectangleProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainBasePairRectangleComponent":{"Component2":[]},"_$$DesignMainBasePairRectangleProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainBasePairRectangleComponent":{"Component2":[]},"DesignMainDNAMismatchesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDNAMismatchesComponent":{"Component2":[]},"_$$DesignMainDNAMismatchesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNAMismatchesComponent":{"Component2":[]},"DesignMainDNASequenceProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainDNASequenceComponent":{"Component2":[]},"_$$DesignMainDNASequenceProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNASequenceComponent":{"Component2":[]},"DesignMainDNASequencesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDNASequencesComponent":{"Component2":[]},"_$$DesignMainDNASequencesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNASequencesComponent":{"Component2":[]},"DesignMainDomainMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainDomainMovingComponent":{"Component2":[]},"_$$DesignMainDomainMovingProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainMovingComponent":{"Component2":[]},"DesignMainDomainNameMismatchesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDomainNameMismatchesComponent":{"Component2":[]},"_$$DesignMainDomainNameMismatchesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainNameMismatchesComponent":{"Component2":[]},"DesignMainDomainsMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDomainsMovingComponent":{"Component2":[]},"_$$DesignMainDomainsMovingProps":{"DesignMainDomainsMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainsMovingComponent":{"Component2":[]},"DesignMainErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"DesignMainErrorBoundaryState":{"Map":["@","@"]},"DesignMainErrorBoundaryComponent":{"Component2":[]},"_$$DesignMainErrorBoundaryProps":{"ErrorBoundaryProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainErrorBoundaryComponent":{"Component2":[]},"_$$DesignMainErrorBoundaryState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignMainHelicesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainHelicesComponent":{"Component2":[]},"_$$DesignMainHelicesProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainHelicesComponent":{"Component2":[]},"DesignMainHelixProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainHelixComponent":{"Component2":[]},"_$$DesignMainHelixProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainHelixComponent":{"Component2":[]},"DesignMainLoopoutExtensionLengthProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainLoopoutExtensionLengthComponent":{"Component2":[]},"_$$DesignMainLoopoutExtensionLengthProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainLoopoutExtensionLengthComponent":{"Component2":[]},"DesignMainLoopoutExtensionLengthsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainLoopoutExtensionLengthsComponent":{"Component2":[]},"_$$DesignMainLoopoutExtensionLengthsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainLoopoutExtensionLengthsComponent":{"Component2":[]},"DesignMainPotentialVerticalCrossoverProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainPotentialVerticalCrossoverComponent":{"Component2":[]},"_$$DesignMainPotentialVerticalCrossoverProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainPotentialVerticalCrossoverComponent":{"Component2":[]},"DesignMainPotentialVerticalCrossoversProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainPotentialVerticalCrossoversComponent":{"Component2":[]},"_$$DesignMainPotentialVerticalCrossoversProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainPotentialVerticalCrossoversComponent":{"Component2":[]},"DesignMainSliceBarProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainSliceBarComponent":{"Component2":[]},"_$$DesignMainSliceBarProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainSliceBarComponent":{"Component2":[]},"DesignMainStrandProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandComponent":{"Component2":[]},"_$$DesignMainStrandProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandComponent":{"Component2":[]},"DesignMainStrandAndDomainTextsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandAndDomainTextsComponent":{"Component2":[]},"_$$DesignMainStrandAndDomainTextsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandAndDomainTextsComponent":{"Component2":[]},"DesignMainStrandCreatingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandCreatingComponent":{"Component2":[]},"_$$DesignMainStrandCreatingProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandCreatingComponent":{"Component2":[]},"DesignMainStrandCrossoverProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandCrossoverState":{"Map":["@","@"]},"DesignMainStrandCrossoverComponent":{"Component2":[]},"_$$DesignMainStrandCrossoverProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandCrossoverComponent":{"Component2":[]},"_$$DesignMainStrandCrossoverState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignMainStrandDeletionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"DesignMainStrandDeletionComponent":{"Component2":[]},"_$$DesignMainStrandDeletionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandDeletionComponent":{"Component2":[]},"DesignMainDNAEndProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"DesignMainDNAEndComponent":{"Component2":[]},"_$$DesignMainDNAEndProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDNAEndComponent":{"Component2":[]},"EndMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"EndMovingComponent":{"Component2":[]},"_$$EndMovingProps":{"EndMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$EndMovingComponent":{"Component2":[]},"ExtensionEndMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"ExtensionEndMovingComponent":{"Component2":[]},"_$$ExtensionEndMovingProps":{"ExtensionEndMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$ExtensionEndMovingComponent":{"Component2":[]},"DesignMainDomainProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainDomainComponent":{"Component2":[]},"_$$DesignMainDomainProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainDomainComponent":{"Component2":[]},"DesignMainStrandDomainTextProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandDomainTextComponent":{"Component2":[]},"_$$DesignMainStrandDomainTextProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandDomainTextComponent":{"Component2":[]},"DesignMainExtensionProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainExtensionComponent":{"Component2":[]},"_$$DesignMainExtensionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainExtensionComponent":{"Component2":[]},"DesignMainStrandExtensionTextProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandExtensionTextComponent":{"Component2":[]},"_$$DesignMainStrandExtensionTextProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandExtensionTextComponent":{"Component2":[]},"DesignMainStrandInsertionProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandInsertionComponent":{"Component2":[]},"_$$DesignMainStrandInsertionProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandInsertionComponent":{"Component2":[]},"DesignMainLoopoutProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainLoopoutState":{"Map":["@","@"]},"DesignMainLoopoutComponent":{"Component2":[]},"_$$DesignMainLoopoutProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainLoopoutComponent":{"Component2":[]},"_$$DesignMainLoopoutState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"DesignMainStrandLoopoutTextProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandLoopoutTextComponent":{"Component2":[]},"_$$DesignMainStrandLoopoutTextProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandLoopoutTextComponent":{"Component2":[]},"DesignMainStrandModificationProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandModificationComponent":{"Component2":[]},"_$$DesignMainStrandModificationProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandModificationComponent":{"Component2":[]},"DesignMainStrandModificationsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandModificationsComponent":{"Component2":[]},"_$$DesignMainStrandModificationsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandModificationsComponent":{"Component2":[]},"DesignMainStrandMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandMovingComponent":{"Component2":[]},"_$$DesignMainStrandMovingProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandMovingComponent":{"Component2":[]},"DesignMainStrandPathsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[]},"DesignMainStrandPathsComponent":{"Component2":[]},"_$$DesignMainStrandPathsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"TransformByHelixGroupPropsMixin":[],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandPathsComponent":{"Component2":[]},"DesignMainStrandsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandsComponent":{"Component2":[]},"_$$DesignMainStrandsProps":{"DesignMainStrandsProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandsComponent":{"Component2":[]},"DesignMainStrandsMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainStrandsMovingComponent":{"Component2":[]},"_$$DesignMainStrandsMovingProps":{"DesignMainStrandsMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainStrandsMovingComponent":{"Component2":[]},"DesignMainUnpairedInsertionDeletionsProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainUnpairedInsertionDeletionsComponent":{"Component2":[]},"_$$DesignMainUnpairedInsertionDeletionsProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainUnpairedInsertionDeletionsComponent":{"Component2":[]},"DesignMainWarningStarProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignMainWarningStarComponent":{"Component2":[]},"_$$DesignMainWarningStarProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignMainWarningStarComponent":{"Component2":[]},"DesignSideProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideComponent":{"Component2":[]},"_$$DesignSideProps":{"DesignSideProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideComponent":{"Component2":[]},"DesignSideHelixProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideHelixComponent":{"Component2":[]},"_$$DesignSideHelixProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideHelixComponent":{"Component2":[]},"DesignSidePotentialHelixProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSidePotentialHelixComponent":{"Component2":[]},"_$$DesignSidePotentialHelixProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSidePotentialHelixComponent":{"Component2":[]},"DesignSideRotationProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideRotationComponent":{"Component2":[]},"_$$DesignSideRotationProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideRotationComponent":{"Component2":[]},"DesignSideRotationArrowProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"DesignSideRotationArrowComponent":{"Component2":[]},"_$$DesignSideRotationArrowProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$DesignSideRotationArrowComponent":{"Component2":[]},"EditAndSelectModesProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"EditAndSelectModesComponent":{"Component2":[]},"_$$EditAndSelectModesProps":{"EditAndSelectModesProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$EditAndSelectModesComponent":{"Component2":[]},"EditModeProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"EditModeComponent":{"Component2":[]},"_$$EditModeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$EditModeComponent":{"Component2":[]},"HelixGroupMovingProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"HelixGroupMovingComponent":{"Component2":[]},"_$$HelixGroupMovingProps":{"HelixGroupMovingProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$HelixGroupMovingComponent":{"Component2":[]},"MenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuComponent":{"Component2":[]},"_$$MenuProps":{"MenuProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuComponent":{"Component2":[]},"MenuBooleanProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuBooleanComponent":{"Component2":[]},"_$$MenuBooleanProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuBooleanComponent":{"Component2":[]},"MenuDropdownItemProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuDropdownItemComponent":{"Component2":[]},"_$$MenuDropdownItemProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuDropdownItemComponent":{"Component2":[]},"MenuDropdownRightProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuDropdownRightState":{"Map":["@","@"]},"MenuDropdownRightComponent":{"Component2":[]},"_$$MenuDropdownRightProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuDropdownRightComponent":{"Component2":[]},"_$$MenuDropdownRightState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"MenuFormFileProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"MenuFormFileComponent":{"Component2":[]},"_$$MenuFormFileProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuFormFileComponent":{"Component2":[]},"MenuNumberProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"MenuNumberComponent":{"Component2":[]},"_$$MenuNumberProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$MenuNumberComponent":{"Component2":[]},"SideMenuProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SideMenuComponent":{"Component2":[]},"_$$SideMenuProps":{"SideMenuProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SideMenuComponent":{"Component2":[]},"PotentialCrossoverViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"PotentialCrossoverViewComponent":{"Component2":[]},"_$$PotentialCrossoverViewProps":{"PotentialCrossoverViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$PotentialCrossoverViewComponent":{"Component2":[]},"PotentialExtensionsViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"PotentialExtensionsViewComponent":{"Component2":[]},"_$$PotentialExtensionsViewProps":{"PotentialExtensionsViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$PotentialExtensionsViewComponent":{"Component2":[]},"SelectModePropsMixin":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SelectModeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"Map":["@","@"]},"SelectModeComponent":{"Component2":[]},"_$$SelectModeProps":{"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SelectModeComponent":{"Component2":[]},"SelectionBoxViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SelectionBoxViewComponent":{"Component2":[]},"_$$SelectionBoxViewProps":{"SelectionBoxViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SelectionBoxViewComponent":{"Component2":[]},"SelectionRopeViewProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"SelectionRopeViewComponent":{"Component2":[]},"_$$SelectionRopeViewProps":{"SelectionRopeViewProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$SelectionRopeViewComponent":{"Component2":[]},"StrandOrSubstrandColorPickerProps":{"UiProps":[],"UiProps0":[],"Map":["@","@"]},"StrandOrSubstrandColorPickerState":{"Map":["@","@"]},"StrandOrSubstrandColorPickerComponent":{"Component2":[]},"_$$StrandOrSubstrandColorPickerProps":{"StrandOrSubstrandColorPickerProps":[],"UiProps":[],"UiProps0":[],"MapBase":["@","@"],"MapViewMixin":["@","@"],"Map":["@","@"],"MapBase.K":"@","MapBase.V":"@","MapViewMixin.K":"@","MapViewMixin.V":"@"},"_$StrandOrSubstrandColorPickerComponent":{"Component2":[]},"_$$StrandOrSubstrandColorPickerState":{"MapViewMixin":["@","@"],"Map":["@","@"],"MapViewMixin.K":"@","MapViewMixin.V":"@"},"FileLocation":{"SourceLocation":[],"Comparable":["SourceLocation"]},"_FileSpan":{"SourceSpanWithContext":[],"SourceSpan":[],"Comparable":["SourceSpan"]},"SourceLocation":{"Comparable":["SourceLocation"]},"SourceLocationMixin":{"SourceLocation":[],"Comparable":["SourceLocation"]},"SourceSpan":{"Comparable":["SourceSpan"]},"SourceSpanBase":{"SourceSpan":[],"Comparable":["SourceSpan"]},"SourceSpanException":{"Exception":[]},"SourceSpanFormatException":{"FormatException":[],"Exception":[]},"SourceSpanMixin":{"SourceSpan":[],"Comparable":["SourceSpan"]},"SourceSpanWithContext":{"SourceSpan":[],"Comparable":["SourceSpan"]},"StringScannerException":{"FormatException":[],"Exception":[]},"ManagedDisposer":{"_Disposable":[]},"_ObservableTimer":{"Timer":[]},"Disposable":{"_Disposable":[]},"XmlDefaultEntityMapping":{"XmlEntityMapping":[]},"XmlException":{"Exception":[]},"XmlParentException":{"Exception":[]},"XmlParserException":{"FormatException":[],"Exception":[]},"XmlTagException":{"FormatException":[],"Exception":[]},"XmlNodeTypeException":{"Exception":[]},"XmlDescendantsIterable":{"Iterable":["XmlNode"],"Iterable.E":"XmlNode"},"XmlDescendantsIterator":{"Iterator":["XmlNode"]},"XmlAttribute":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasName":[],"XmlHasParent.T":"XmlNode"},"XmlCDATA":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlComment":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlData":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[]},"XmlDeclaration":{"XmlHasAttributes":[],"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlDoctype":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlDocument":{"XmlNode":[],"XmlHasChildren":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasChildren.T":"XmlNode"},"XmlElement":{"XmlHasAttributes":[],"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasChildren":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasName":[],"XmlHasChildren.T":"XmlNode","XmlHasParent.T":"XmlNode"},"XmlNode":{"XmlHasVisitor":[],"XmlParentBase":[]},"XmlProcessing":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlText":{"XmlNode":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlCharacterDataParser":{"Parser":["String"]},"XmlName":{"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[]},"XmlNodeList":{"DelegatingList":["1"],"List":["1"],"_DelegatingIterableBase":["1"],"EfficientLengthIterable":["1"],"Iterable":["1"]},"XmlPrefixName":{"XmlName":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlSimpleName":{"XmlName":[],"XmlHasParent":["XmlNode"],"XmlHasVisitor":[],"XmlParentBase":[],"XmlHasParent.T":"XmlNode"},"XmlPrettyWriter":{"XmlVisitor":[]},"XmlWriter":{"XmlVisitor":[]},"XmlEventEncoder":{"Converter":["List<XmlEvent>","String"]},"_XmlEventEncoderSink":{"XmlEventVisitor":[],"Sink":["List<XmlEvent>"]},"_XmlNodeDecoderSink":{"XmlEventVisitor":[],"Sink":["List<XmlEvent>"]},"XmlCDATAEvent":{"XmlEvent":[]},"XmlCommentEvent":{"XmlEvent":[]},"XmlDeclarationEvent":{"XmlEvent":[]},"XmlDoctypeEvent":{"XmlEvent":[]},"XmlEndElementEvent":{"XmlEvent":[]},"XmlProcessingEvent":{"XmlEvent":[]},"XmlStartElementEvent":{"XmlEvent":[]},"XmlTextEvent":{"XmlEvent":[]},"XmlRawTextEvent":{"XmlTextEvent":[],"XmlEvent":[]},"XmlEventIterable":{"Iterable":["XmlEvent"],"Iterable.E":"XmlEvent"},"XmlEventIterator":{"Iterator":["XmlEvent"]},"ConversionSink":{"Sink":["1"]},"ResolvableParser":{"Parser":["1"]},"VersionRange":{"Comparable":["VersionRange"]}}'));
   A._Universe_addErasedTypes(init.typeUniverse, JSON.parse('{"UnmodifiableListBase":1,"__CastListBase__CastIterableBase_ListMixin":2,"NativeTypedArray":1,"_DelayedEvent":1,"Comparable":1,"_JsArray_JsObject_ListMixin":1,"ErrorBoundaryApi":2,"RecoverableErrorBoundaryComponent":2,"_RecoverableErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi":2,"UiComponent2":1,"UiStatefulComponent2":2,"UiStatefulMixin2":2,"_UiStatefulComponent2_UiComponent2_UiStatefulMixin2":2,"ProviderProps":1,"ConsumerProps":1,"DesignMainErrorBoundaryComponent":2,"_DesignMainErrorBoundaryComponent_UiStatefulComponent2_ErrorBoundaryApi":2,"RedrawCounterMixin":1}'));
   var string$ = {
     x00_____: "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\u03f6\x00\u0404\u03f4 \u03f4\u03f6\u01f6\u01f6\u03f6\u03fc\u01f4\u03ff\u03ff\u0584\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u05d4\u01f4\x00\u01f4\x00\u0504\u05c4\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u0400\x00\u0400\u0200\u03f7\u0200\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u0200\u0200\u0200\u03f7\x00",
