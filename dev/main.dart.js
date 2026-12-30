@@ -16407,7 +16407,7 @@
         t7 = t6.__helix_to_crossover_addresses_disallow_intrahelix_disallow_intergroup;
         t6 = (t7 == null ? t6.__helix_to_crossover_addresses_disallow_intrahelix_disallow_intergroup = A.Design.prototype.get$helix_to_crossover_addresses_disallow_intrahelix_disallow_intergroup.call(t6) : t7)._map$_map.$index(0, t4);
         t6.toString;
-        helix_relaxed = t5.relax_roll$3(helices, t6, geometry);
+        helix_relaxed = t5.relax_roll$3(state.get$design(), t6, geometry);
         t3._as(t4);
         t1._as(helix_relaxed);
         new_helices_map._maybeCopyBeforeWrite$0();
@@ -25252,7 +25252,7 @@
     Design__initializeBuilder(b) {
       var t1, t2,
         _s13_ = "default_group";
-      b.get$_design0$_$this()._version = "0.22.1";
+      b.get$_design0$_$this()._version = "0.23.0";
       t1 = new A.GeometryBuilder();
       t1._geometry$_$v = $.$get$default_geometry();
       b.get$_design0$_$this()._geometry = t1;
@@ -25625,7 +25625,7 @@
         _s23_ = "modifications_in_design";
       A.Design__check_mutually_exclusive_fields(json_map);
       t1 = type$.String;
-      version1 = A.get_version(A.optional_field(json_map, "version", "0.22.1", B.List_empty0, null, null, t1, type$.dynamic));
+      version1 = A.get_version(A.optional_field(json_map, "version", "0.23.0", B.List_empty0, null, null, t1, type$.dynamic));
       version2 = A.get_version("0.13.0");
       t2 = version1.major;
       t3 = version2.major;
@@ -103394,7 +103394,7 @@
         _s18_ = "helices_view_order",
         t1 = type$.String,
         t2 = type$.dynamic,
-        json_map = A.LinkedHashMap_LinkedHashMap$_literal(["version", "0.22.1"], t1, t2),
+        json_map = A.LinkedHashMap_LinkedHashMap$_literal(["version", "0.23.0"], t1, t2),
         t3 = _this.unused_fields;
       json_map.addAll$1(0, new A.CopyOnWriteMap(t3._mapFactory, t3._map$_map, t3.$ti._eval$1("CopyOnWriteMap<1,2>")));
       if (_this.has_default_groups$0())
@@ -111928,37 +111928,33 @@
       }
       return A._BuiltList$of(ticks, type$.int);
     },
-    backbone_angle_at_offset$3(offset, $forward, geometry) {
-      var angle = this.roll + offset * (360 / geometry.bases_per_turn);
-      return B.JSNumber_methods.$mod(!$forward ? angle + geometry.minor_groove_angle : angle, 360);
+    relax_roll$3(design, crossover_addresses, geometry) {
+      return this.rebuild$1(new A.Helix_relax_roll_closure(this, this.compute_relaxed_roll_delta$3(design, type$.BuiltList_Address._as(crossover_addresses), geometry)));
     },
-    relax_roll$3(helices, crossover_addresses, geometry) {
-      return this.rebuild$1(new A.Helix_relax_roll_closure(this, this.compute_relaxed_roll_delta$3(type$.BuiltMap_int_Helix._as(helices), type$.BuiltList_Address._as(crossover_addresses), geometry)));
-    },
-    compute_relaxed_roll_delta$3(helices, crossover_addresses, geometry) {
-      var angles, t1, t2, t3, p1, t4, t5, t6, t7, p10, p2, t8, angle, _this = this;
-      type$.BuiltMap_int_Helix._as(helices);
+    compute_relaxed_roll_delta$3(design, crossover_addresses, geometry) {
+      var angles, t1, t2, t3, t4, t5, p1, t6, t7, t8, t9, t10, p10, p2, t11, angle, crossover_angle, _this = this;
       type$.BuiltList_Address._as(crossover_addresses);
       angles = A._setArrayType([], type$.JSArray_Record_2_double_and_double);
-      for (t1 = crossover_addresses._list, t2 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t2._eval$1("ArrayIterator<1>")), t3 = helices._map$_map, p1 = _this.position_, t2 = t2._precomputed1, t4 = _this.grid_position, t5 = _this.grid; t1.moveNext$0();) {
-        t6 = t1.__interceptors$_current;
-        if (t6 == null)
-          t6 = t2._as(t6);
-        t7 = t3.$index(0, t6.helix_idx);
-        t7.toString;
+      for (t1 = crossover_addresses._list, t2 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t2._eval$1("ArrayIterator<1>")), t3 = _this.idx, t4 = _this.roll, t5 = design.helices._map$_map, p1 = _this.position_, t2 = t2._precomputed1, t6 = _this.grid_position, t7 = _this.grid, t8 = geometry.minor_groove_angle; t1.moveNext$0();) {
+        t9 = t1.__interceptors$_current;
+        if (t9 == null)
+          t9 = t2._as(t9);
+        t10 = t5.$index(0, t9.helix_idx);
+        t10.toString;
         if (p1 == null) {
-          t4.toString;
-          p10 = A.grid_position_to_position3d(t4, t5, geometry);
+          t6.toString;
+          p10 = A.grid_position_to_position3d(t6, t7, geometry);
         } else
           p10 = p1;
-        p2 = t7.position_;
+        p2 = t10.position_;
         if (p2 == null) {
-          t8 = t7.grid_position;
-          t8.toString;
-          p2 = A.grid_position_to_position3d(t8, t7.grid, geometry);
+          t11 = t10.grid_position;
+          t11.toString;
+          p2 = A.grid_position_to_position3d(t11, t10.grid, geometry);
         }
         angle = B.JSNumber_methods.$mod(-(Math.atan2(-(p2.y - p10.y), p2.x - p10.x) * 180 / 3.141592653589793) + 90, 360);
-        B.JSArray_methods.add$1(angles, new A._Record_2(_this.backbone_angle_at_offset$3(t6.offset, t6.forward, geometry), angle));
+        crossover_angle = design.helix_rotation_forward$3(t3, t9.offset, t4);
+        B.JSArray_methods.add$1(angles, new A._Record_2(!t9.forward ? B.JSNumber_methods.$mod(crossover_angle + t8, 360) : crossover_angle, angle));
       }
       return A.minimum_strain_angle(angles);
     }
@@ -135868,25 +135864,16 @@
         position_str = "" + pos.h + ", " + pos.v;
         grid_position_str = A.stringReplaceAllUnchecked(position_str, " ", "");
       }
-      if (_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$slice_bar_offset() != null) {
-        t1 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix();
-        t2 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$slice_bar_offset();
-        t2.toString;
-        forward_angle = t1.backbone_angle_at_offset$3(t2, true, _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0));
-      } else
-        forward_angle = _null;
-      if (_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$slice_bar_offset() != null) {
-        t1 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix();
-        t2 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$slice_bar_offset();
-        t2.toString;
-        reverse_angle = t1.backbone_angle_at_offset$3(t2, false, _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0));
-      } else
-        reverse_angle = _null;
-      t1 = B.JSNumber_methods.toStringAsFixed$1(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().roll, 1);
-      t2 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$slice_bar_offset();
-      t3 = forward_angle == null ? _null : B.JSNumber_methods.toStringAsFixed$1(forward_angle, 1);
+      t1 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$rotation_data();
+      forward_angle = t1 == null ? _null : t1.roll_forward;
+      t1 = forward_angle == null;
+      reverse_angle = !t1 ? B.JSNumber_methods.$mod(forward_angle + _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0).minor_groove_angle, 360) : _null;
+      t2 = B.JSNumber_methods.toStringAsFixed$1(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().roll, 1);
+      t3 = J.$index$asx(_this.___$DesignSideHelixComponent__cachedTypedProps_A.props, "DesignSideHelixProps.slice_bar_offset");
+      t3 = A._asIntQ(t3 == null ? _null : t3);
+      t1 = t1 ? _null : B.JSNumber_methods.toStringAsFixed$1(forward_angle, 1);
       t4 = reverse_angle == null ? _null : B.JSNumber_methods.toStringAsFixed$1(reverse_angle, 1);
-      tooltip = "position:  " + position_str + "\nroll:      " + t1 + "\nbackbone angles at current slice bar offset = " + A.S(t2) + ":\n  forward: " + A.S(t3) + "\n  reverse: " + A.S(t4);
+      tooltip = "position:  " + position_str + "\nroll:      " + t2 + "\nbackbone angles at current slice bar offset = " + A.S(t3) + ":\n  forward: " + A.S(t1) + "\n  reverse: " + A.S(t4);
       t4 = A.SvgProps$($.$get$circle(), _null);
       t4.set$className(0, classname_circle);
       t4.set$r(0, A.S(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0).get$helix_radius_svg()));
@@ -135894,46 +135881,46 @@
       t4.set$id(0, "side-view-helix-circle-" + _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx);
       t4.set$key(0, "circle");
       t4 = t4.call$1(A.SvgProps$($.$get$title(), _null).call$1(tooltip));
-      t3 = A.SvgProps$($.$get$text(), _null);
-      t3.set$_raw$DomProps$style(type$.nullable_Map_String_dynamic._as(A.LinkedHashMap_LinkedHashMap$_empty(type$.String, type$.dynamic)));
-      t3.set$className(0, "side-view-helix-text");
-      t3.set$id(0, "side-view-helix-text-" + _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx);
-      t3.set$onClick(0, new A.DesignSideHelixComponent_render_closure0(_this));
-      t3.set$key(0, "text-idx");
-      t3 = A._setArrayType([t4, t3.call$2(B.JSInt_methods.toString$0(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx), A.SvgProps$($.$get$title(), _null).call$1(tooltip))], type$.JSArray_ReactElement);
-      t1 = J.$index$asx(_this.___$DesignSideHelixComponent__cachedTypedProps_A.props, string$.DesignSHs);
-      if (A._asBool(t1 == null ? _null : t1)) {
-        t1 = A.SvgProps$($.$get$text(), _null);
-        t1.set$fontSize(0, 10);
-        t1.set$dominantBaseline("text-before-edge");
-        t1.set$textAnchor("middle");
-        t1.set$y(0, _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0).get$helix_radius_svg() / 2);
-        t1.set$key(0, "text-grid-position");
-        t3.push(t1.call$1(grid_position_str));
+      t1 = A.SvgProps$($.$get$text(), _null);
+      t1.set$_raw$DomProps$style(type$.nullable_Map_String_dynamic._as(A.LinkedHashMap_LinkedHashMap$_empty(type$.String, type$.dynamic)));
+      t1.set$className(0, "side-view-helix-text");
+      t1.set$id(0, "side-view-helix-text-" + _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx);
+      t1.set$onClick(0, new A.DesignSideHelixComponent_render_closure0(_this));
+      t1.set$key(0, "text-idx");
+      t1 = A._setArrayType([t4, t1.call$2(B.JSInt_methods.toString$0(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx), A.SvgProps$($.$get$title(), _null).call$1(tooltip))], type$.JSArray_ReactElement);
+      t2 = J.$index$asx(_this.___$DesignSideHelixComponent__cachedTypedProps_A.props, string$.DesignSHs);
+      if (A._asBool(t2 == null ? _null : t2)) {
+        t2 = A.SvgProps$($.$get$text(), _null);
+        t2.set$fontSize(0, 10);
+        t2.set$dominantBaseline("text-before-edge");
+        t2.set$textAnchor("middle");
+        t2.set$y(0, _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0).get$helix_radius_svg() / 2);
+        t2.set$key(0, "text-grid-position");
+        t1.push(t2.call$1(grid_position_str));
       }
-      t1 = A.SvgProps$($.$get$title(), _null);
-      t1.set$key(0, "text-grid-position-tooltip");
-      t3.push(t1.call$1(tooltip));
+      t2 = A.SvgProps$($.$get$title(), _null);
+      t2.set$key(0, "text-grid-position-tooltip");
+      t1.push(t2.call$1(tooltip));
       if (_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$rotation_data() != null) {
-        t1 = A.design_side_rotation___$DesignSideRotation$closure().call$0();
-        t2 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0).get$helix_radius_svg();
-        t4 = t1.props;
+        t2 = A.design_side_rotation___$DesignSideRotation$closure().call$0();
+        t3 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0).get$helix_radius_svg();
+        t4 = t2.props;
         t5 = J.getInterceptor$ax(t4);
-        t5.$indexSet(t4, "DesignSideRotationProps.radius", t2);
-        t2 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$rotation_data();
-        t2.toString;
-        t5.$indexSet(t4, "DesignSideRotationProps.data", t2);
+        t5.$indexSet(t4, "DesignSideRotationProps.radius", t3);
+        t3 = _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$rotation_data();
+        t3.toString;
+        t5.$indexSet(t4, "DesignSideRotationProps.data", t3);
         t5.$indexSet(t4, "DesignSideRotationProps.invert_y", _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$invert_y());
-        t4 = J.getInterceptor$x(t1);
-        t4.set$className(t1, "side-view-helix-rotation");
-        t4.set$key(t1, "rotation");
-        B.JSArray_methods.add$1(t3, t1.call$0());
+        t4 = J.getInterceptor$x(t2);
+        t4.set$className(t2, "side-view-helix-rotation");
+        t4.set$key(t2, "rotation");
+        B.JSArray_methods.add$1(t1, t2.call$0());
       }
       center = A.position3d_to_side_view_svg(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().position3d$1(_this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0)), _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$invert_y(), _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$geometry(0));
-      t1 = A.SvgProps$($.$get$g(), _null);
-      t1.set$transform(0, "translate(" + A.S(center.x) + " " + A.S(center.y) + ")");
-      t1.set$id(0, "helix-side-view-" + _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx);
-      return t1.call$1(t3);
+      t2 = A.SvgProps$($.$get$g(), _null);
+      t2.set$transform(0, "translate(" + A.S(center.x) + " " + A.S(center.y) + ")");
+      t2.set$id(0, "helix-side-view-" + _this.___$DesignSideHelixComponent__cachedTypedProps_A.get$helix().idx);
+      return t2.call$1(t1);
     },
     componentDidMount$0() {
       var elt,
@@ -136054,10 +136041,6 @@
       if (t1 == null)
         t1 = null;
       return type$.Helix._as(t1);
-    },
-    get$slice_bar_offset() {
-      var t1 = J.$index$asx(this.props, "DesignSideHelixProps.slice_bar_offset");
-      return A._asIntQ(t1 == null ? null : t1);
     },
     get$invert_y() {
       var t1 = J.$index$asx(this.props, "DesignSideHelixProps.invert_y");
@@ -139344,7 +139327,7 @@
       type$.SyntheticMouseEvent._as(__wc0_formal);
       t1 = window;
       t1.toString;
-      return B.Window_methods.alert$1(t1, "scadnano version 0.22.1\n\nscadnano is a program for designing synthetic DNA structures such as DNA origami. \n\nscadnano is a standalone project developed and maintained by the UC Davis Molecular Computing group. Though similar in design, scadnano is distinct from cadnano (https://cadnano.org), which is developed and maintained by the Douglas lab (https://bionano.ucsf.edu/) at UCSF.");
+      return B.Window_methods.alert$1(t1, "scadnano version 0.23.0\n\nscadnano is a program for designing synthetic DNA structures such as DNA origami. \n\nscadnano is a standalone project developed and maintained by the UC Davis Molecular Computing group. Though similar in design, scadnano is distinct from cadnano (https://cadnano.org), which is developed and maintained by the Douglas lab (https://bionano.ucsf.edu/) at UCSF.");
     },
     $signature: 525
   };
