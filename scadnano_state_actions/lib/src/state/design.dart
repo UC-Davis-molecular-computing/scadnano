@@ -2792,7 +2792,7 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
       if (crossover_addresses.isNotEmpty) {
         var group = this.groups[helix.group]!;
         var helix_geometry = group.geometry ?? this.geometry;
-        helix = helix.relax_roll(this.helices, crossover_addresses, helix_geometry);
+        helix = helix.relax_roll(this, crossover_addresses, helix_geometry);
         helices_relaxed[helix_idx] = helix;
       }
     }
