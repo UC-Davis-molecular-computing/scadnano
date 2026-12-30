@@ -25252,7 +25252,7 @@
     Design__initializeBuilder(b) {
       var t1, t2,
         _s13_ = "default_group";
-      b.get$_design0$_$this()._version = "0.22.0";
+      b.get$_design0$_$this()._version = "0.22.1";
       t1 = new A.GeometryBuilder();
       t1._geometry$_$v = $.$get$default_geometry();
       b.get$_design0$_$this()._geometry = t1;
@@ -25625,7 +25625,7 @@
         _s23_ = "modifications_in_design";
       A.Design__check_mutually_exclusive_fields(json_map);
       t1 = type$.String;
-      version1 = A.get_version(A.optional_field(json_map, "version", "0.22.0", B.List_empty0, null, null, t1, type$.dynamic));
+      version1 = A.get_version(A.optional_field(json_map, "version", "0.22.1", B.List_empty0, null, null, t1, type$.dynamic));
       version2 = A.get_version("0.13.0");
       t2 = version1.major;
       t3 = version2.major;
@@ -29503,7 +29503,7 @@
       } else
         label = _null;
       unused_fields = A.unused_fields_map(json_map, $.$get$strand_keys());
-      vendor_fields_dict = A.optional_field_with_null_default(json_map, "vendor_fields", B.List_idt, t7, t17);
+      vendor_fields_dict = A.optional_field_with_null_default(json_map, "vendor_fields", B.List_vendor_idt, t7, t17);
       t2 = vendor_fields_dict == null;
       vendor_fields = t2 ? _null : A.VendorFields_from_json(vendor_fields_dict);
       if ($name == null && !t2 && J.containsKey$1$x(vendor_fields_dict, _s4_))
@@ -103394,7 +103394,7 @@
         _s18_ = "helices_view_order",
         t1 = type$.String,
         t2 = type$.dynamic,
-        json_map = A.LinkedHashMap_LinkedHashMap$_literal(["version", "0.22.0"], t1, t2),
+        json_map = A.LinkedHashMap_LinkedHashMap$_literal(["version", "0.22.1"], t1, t2),
         t3 = _this.unused_fields;
       json_map.addAll$1(0, new A.CopyOnWriteMap(t3._mapFactory, t3._map$_map, t3.$ti._eval$1("CopyOnWriteMap<1,2>")));
       if (_this.has_default_groups$0())
@@ -139344,7 +139344,7 @@
       type$.SyntheticMouseEvent._as(__wc0_formal);
       t1 = window;
       t1.toString;
-      return B.Window_methods.alert$1(t1, "scadnano version 0.22.0\n\nscadnano is a program for designing synthetic DNA structures such as DNA origami. \n\nscadnano is a standalone project developed and maintained by the UC Davis Molecular Computing group. Though similar in design, scadnano is distinct from cadnano (https://cadnano.org), which is developed and maintained by the Douglas lab (https://bionano.ucsf.edu/) at UCSF.");
+      return B.Window_methods.alert$1(t1, "scadnano version 0.22.1\n\nscadnano is a program for designing synthetic DNA structures such as DNA origami. \n\nscadnano is a standalone project developed and maintained by the UC Davis Molecular Computing group. Though similar in design, scadnano is distinct from cadnano (https://cadnano.org), which is developed and maintained by the Douglas lab (https://bionano.ucsf.edu/) at UCSF.");
     },
     $signature: 525
   };
@@ -151408,7 +151408,6 @@
     B.Type_ZoomSpeedSet_vZO = A.typeLiteral("ZoomSpeedSet");
     B.Type__$ZoomSpeedSet_slO = A.typeLiteral("_$ZoomSpeedSet");
     B.List_iUA = makeConstList([B.Type_ZoomSpeedSet_vZO, B.Type__$ZoomSpeedSet_slO], type$.JSArray_Type);
-    B.List_idt = makeConstList(["idt"], type$.JSArray_String);
     B.List_idt_text = makeConstList(["idt_text"], type$.JSArray_String);
     B.Type_HelixOffsetChangeAll_QTZ = A.typeLiteral("HelixOffsetChangeAll");
     B.Type__$HelixOffsetChangeAll_cnO = A.typeLiteral("_$HelixOffsetChangeAll");
@@ -151607,6 +151606,7 @@
     B.Type_Undo_XtM = A.typeLiteral("Undo");
     B.Type__$Undo_AEo = A.typeLiteral("_$Undo");
     B.List_vYC = makeConstList([B.Type_Undo_XtM, B.Type__$Undo_AEo], type$.JSArray_Type);
+    B.List_vendor_idt = makeConstList(["vendor", "idt"], type$.JSArray_String);
     B.Type_DialogTextArea_wdx = A.typeLiteral("DialogTextArea");
     B.Type__$DialogTextArea_G6J = A.typeLiteral("_$DialogTextArea");
     B.List_vfv = makeConstList([B.Type_DialogTextArea_wdx, B.Type__$DialogTextArea_G6J], type$.JSArray_Type);
@@ -153817,7 +153817,7 @@
     _lazyFinal($, "design_keys", "$get$design_keys", () => B.JSArray_methods.$add(A._setArrayType(["version", "grid", "helices", "helices_view_order", "potential_helices", "strands", "modifications_in_design", "modifications_5p_in_design", "modifications_3p_in_design", "modifications_int_in_design", "groups"], type$.JSArray_String), B.List_parameters));
     _lazyFinal($, "geometry_keys", "$get$geometry_keys", () => B.JSArray_methods.$add(B.JSArray_methods.$add(A._setArrayType(["rise_per_base_pair", "helix_radius", "bases_per_turn", "minor_groove_angle", "inter_helix_gap"], type$.JSArray_String), B.List_groove_angle), B.List_z_step));
     _lazyFinal($, "helix_keys", "$get$helix_keys", () => B.JSArray_methods.$add(A._setArrayType(["idx", "max_offset", "min_offset", "roll", "pitch", "yaw", "grid_position", "svg_position", "position", "major_ticks", "major_tick_distance", "major_tick_start", "major_tick_periodic_distances", "group"], type$.JSArray_String), B.List_origin));
-    _lazyFinal($, "strand_keys", "$get$strand_keys", () => B.JSArray_methods.$add(B.JSArray_methods.$add(B.JSArray_methods.$add(A._setArrayType(["color", "sequence", "vendor_fields", "is_scaffold", "domains", "5prime_modification", "3prime_modification", "internal_modifications", "label", "name"], type$.JSArray_String), B.List_dna_sequence), B.List_idt), B.List_substrands));
+    _lazyFinal($, "strand_keys", "$get$strand_keys", () => B.JSArray_methods.$add(B.JSArray_methods.$add(B.JSArray_methods.$add(A._setArrayType(["color", "sequence", "vendor_fields", "is_scaffold", "domains", "5prime_modification", "3prime_modification", "internal_modifications", "label", "name"], type$.JSArray_String), B.List_dna_sequence), B.List_vendor_idt), B.List_substrands));
     _lazyFinal($, "modification_keys", "$get$modification_keys", () => B.JSArray_methods.$add(A._setArrayType(["location", "display_text", "vendor_code", "allowed_bases", "connector_length"], type$.JSArray_String), B.List_idt_text));
     _lazyFinal($, "domain_keys", "$get$domain_keys", () => B.JSArray_methods.$add(A._setArrayType(["helix", "forward", "start", "end", "deletions", "insertions", "label", "name", "color"], type$.JSArray_String), B.List_right));
     _lazy($, "_$dNAFileTypeSerializer", "$get$_$dNAFileTypeSerializer", () => new A._$DNAFileTypeSerializer());
