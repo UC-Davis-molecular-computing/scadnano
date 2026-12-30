@@ -374,31 +374,55 @@ BuiltList<Strand> strands_dna_ends_move_commit_reducer(
   }
 
   List<InsertionDeletionRecord> records = [];
+  Map<int, Strand> moved_strands = {};
 
   for (var strand in strands_affected) {
-    int strand_idx = strands.indexOf(strand);
-    var ret = single_strand_dna_ends_commit_stop_reducer(strand, move, state.design);
-    strand = ret.$1;
-    records.addAll(ret.$2);
-    strand = strand.initialize();
-    strands_builder[strand_idx] = strand;
+    var (moved_strand, strand_records) = single_strand_dna_ends_commit_stop_reducer(strand, move, state.design);
+    moved_strands[strands.indexOf(strand)] = moved_strand;
+    records.addAll(strand_records);
   }
 
+  // Remove insertions and deletions from domains bound to those with moved ends. This is done before moving any
+  // ends, since afterwards the DNA and modifications might no longer be at the same offsets.
   for (var record in records) {
     int offset = record.offset;
     int strand_idx = record.strand_idx;
     int ss_idx = record.substrand_idx;
+    Domain? moved_domain = moved_strands[strand_idx]?.substrands[ss_idx] as Domain?;
+    if (moved_domain != null &&
+        !moved_domain.deletions.contains(offset) &&
+        !moved_domain.insertions.any((i) => i.offset == offset)) {
+      continue; // this domain's own end moves past offset, so it is removed below
+    }
     Strand strand = strands_builder[strand_idx];
-    StrandBuilder strand_builder = strand.toBuilder();
-    Domain substrand = strand.domains[ss_idx];
+    Domain substrand = strand.substrands[ss_idx] as Domain;
     DomainBuilder substrand_builder = substrand.toBuilder();
     if (substrand.deletions.contains(offset)) {
       substrand_builder.deletions.remove(offset);
     } else {
       substrand_builder.insertions.removeWhere((i) => i.offset == offset);
     }
-    strand_builder.substrands[ss_idx] = substrand_builder.build();
-    strands_builder[strand_idx] = strand_builder.build().initialize();
+    strand = replace_domain_keeping_bases(strand, ss_idx, substrand_builder.build());
+    strands_builder[strand_idx] = strand.initialize();
+  }
+
+  for (int strand_idx in moved_strands.keys) {
+    Strand strand = strands_builder[strand_idx];
+    for (int i = 0; i < strand.substrands.length; i++) {
+      Substrand substrand = strand.substrands[i];
+      if (substrand is Domain) {
+        Domain moved_domain = moved_strands[strand_idx]!.substrands[i] as Domain;
+        Domain new_domain = substrand.rebuild(
+          (b) => b
+            ..start = moved_domain.start
+            ..end = moved_domain.end
+            ..deletions.removeWhere((d) => !moved_domain.deletions.contains(d))
+            ..insertions.removeWhere((ins) => !moved_domain.insertions.contains(ins)),
+        );
+        strand = strand.rebuild((b) => b..substrands[i] = new_domain);
+      }
+    }
+    strands_builder[strand_idx] = strand.initialize();
   }
 
   return strands_builder.build();
@@ -466,11 +490,10 @@ class InsertionDeletionRecord {
   Design design,
 ) {
   List<InsertionDeletionRecord> records = [];
-  List<Substrand> substrands = strand.substrands.toList();
+  Strand new_strand = strand;
 
-  for (int i = 0; i < substrands.length; i++) {
-    Substrand substrand = substrands[i];
-    Substrand new_substrand = substrand;
+  for (int i = 0; i < strand.substrands.length; i++) {
+    Substrand substrand = strand.substrands[i];
     if (substrand is Domain) {
       Domain bound_ss = substrand;
       for (var dnaend in [substrand.dnaend_start, substrand.dnaend_end]) {
@@ -478,8 +501,17 @@ class InsertionDeletionRecord {
         if (move != null) {
           int new_offset = all_move.current_capped_offset_of(dnaend)!;
 
-          List<int> remaining_deletions = get_remaining_deletions(substrand, new_offset, dnaend);
-          List<Insertion> remaining_insertions = get_remaining_insertions(substrand, new_offset, dnaend);
+          // if both ends move, the first end may already have removed some of these from bound_ss
+          List<int> remaining_deletions = get_remaining_deletions(
+            substrand,
+            new_offset,
+            dnaend,
+          ).where((d) => bound_ss.deletions.contains(d)).toList();
+          List<Insertion> remaining_insertions = get_remaining_insertions(
+            substrand,
+            new_offset,
+            dnaend,
+          ).where((i) => bound_ss.insertions.contains(i)).toList();
 
           //XXX: make sure to record deletions and insertions before bound_ss changes
           List<int> deletions_removed = bound_ss.deletions.where((d) => !remaining_deletions.contains(d)).toList();
@@ -488,7 +520,8 @@ class InsertionDeletionRecord {
               .map((i) => i.offset)
               .toList();
           for (var offset in deletions_removed + insertion_offsets_removed) {
-            var other_dom = util.find_paired_domain(design, bound_ss, offset);
+            // not bound_ss, which is not in design if the other end already moved
+            var other_dom = util.find_paired_domain(design, substrand, offset);
             if (other_dom != null) {
               Strand other_strand = design.substrand_to_strand[other_dom]!;
               int other_ss_idx = other_strand.substrands.indexOf(other_dom);
@@ -509,12 +542,10 @@ class InsertionDeletionRecord {
           );
         }
       }
-      new_substrand = bound_ss;
+      new_strand = new_strand.rebuild((b) => b..substrands[i] = bound_ss);
     }
-    substrands[i] = new_substrand;
   }
-  strand = strand.rebuild((b) => b..substrands.replace(substrands));
-  return (strand, records);
+  return (new_strand, records);
 }
 
 List<int> get_remaining_deletions(Domain substrand, int new_offset, DNAEnd dnaend) =>

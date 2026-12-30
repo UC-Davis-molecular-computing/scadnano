@@ -13,6 +13,7 @@ import 'package:scadnano_state_actions/src/state/strand.dart';
 import 'package:scadnano_state_actions/src/state/substrand.dart';
 
 import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
+import 'insertion_deletion_reducer.dart';
 
 BuiltList<Strand> delete_all_reducer(BuiltList<Strand> strands, AppState state, actions.DeleteAllSelected action) {
   BuiltSet<Selectable> items = state.ui_state.selectables_store.selected_items;
@@ -396,10 +397,10 @@ BuiltList<Strand> remove_deletions_and_insertions(
   var new_strands = strands.toList();
   for (int i = 0; i < strands.length; i++) {
     Strand strand = strands[i];
-    var substrands = strand.substrands.toList();
-    for (int j = 0; j < substrands.length; j++) {
-      if (substrands[j] is Domain) {
-        var domain = substrands[j] as Domain;
+    Strand new_strand = strand;
+    for (int j = 0; j < strand.substrands.length; j++) {
+      if (strand.substrands[j] is Domain) {
+        var domain = strand.substrands[j] as Domain;
         var deletions = strand_to_deletions[strand]![domain]!;
         var insertions = strand_to_insertions[strand]![domain]!;
         var deletions_offsets_to_remove = {for (var deletion in deletions) deletion.offset};
@@ -414,13 +415,11 @@ BuiltList<Strand> remove_deletions_and_insertions(
               ..deletions.replace(deletions_existing)
               ..insertions.replace(insertions_existing),
           );
-          substrands[j] = domain;
+          new_strand = replace_domain_keeping_bases(new_strand, j, domain);
         }
       }
     }
-    strand = strand.rebuild((b) => b..substrands.replace(substrands));
-    strand = strand.initialize();
-    new_strands[i] = strand;
+    new_strands[i] = new_strand.initialize();
   }
 
   return new_strands.build();
