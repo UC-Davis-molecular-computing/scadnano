@@ -333,6 +333,62 @@ main() {
       expect(output_design.helices.length, 4);
     });
 
+    // https://github.com/UC-Davis-molecular-computing/scadnano-python-package/issues/308
+    for (var (helix, start, move) in [(1, 0, 8), (0, 8, -8)]) {
+      for (int other_helix in [helix, helix + 2]) {
+        test('paranemic_crossover_from_helix_${helix}_to_${other_helix}', () {
+          var design = Design(
+            helices: [
+              for (int i = 0; i < 4; i++)
+                Helix(idx: i, max_offset: 64, grid_position: GridPosition(0, i), grid: Grid.square),
+            ],
+            grid: Grid.square,
+          );
+          design = design.draw_strand(helix, start + 16).move(move).cross(other_helix, start + 32).move(move).commit();
+          var output_design = Design.from_cadnano_v2_json_str(to_cadnano_v2_json(design));
+          expect(output_design.strands.length, 1);
+          expect(output_design.strands[0].substrands, design.strands[0].substrands);
+        });
+      }
+    }
+
+    test('crossover_to_same_helix_does_not_require_parity_of_grid_position', () {
+      var design = Design(
+        helices: [Helix(idx: 0, max_offset: 32, grid_position: GridPosition(0, 1), grid: Grid.square)],
+        grid: Grid.square,
+      );
+      design = design.draw_strand(0, 0).move(8).cross(0, 12).move(8).as_scaffold().commit();
+      var output_design = Design.from_cadnano_v2_json_str(to_cadnano_v2_json(design));
+      expect(output_design.strands.length, 1);
+      expect(output_design.strands[0].substrands, design.strands[0].substrands);
+    });
+
+    for (var (h, v, legal) in [(0, 1, false), (0, 2, true), (1, 1, true), (1, 2, false)]) {
+      for (bool circular in [false, true]) {
+        test('paranemic_crossover_parity_of_grid_position_${h}_${v}_circular_${circular}', () {
+          var design = Design(
+            helices: [
+              Helix(idx: 0, max_offset: 32, grid_position: GridPosition(0, 0), grid: Grid.square),
+              Helix(idx: 2, max_offset: 32, grid_position: GridPosition(h, v), grid: Grid.square),
+            ],
+            grid: Grid.square,
+          );
+          var maker = design.draw_strand(2, 8).move(-8).cross(0, 16).move(-8);
+          design = (circular ? maker.as_circular() : maker).commit();
+          if (!legal) {
+            expect(() => to_cadnano_v2_json(design), throwsA(isA<IllegalCadnanoDesignError>()));
+            return;
+          }
+          var output_design = Design.from_cadnano_v2_json_str(to_cadnano_v2_json(design));
+          expect(output_design.strands.length, 1);
+          expect(output_design.strands[0].circular, circular);
+          // the domains can be in a different order if circular
+          offsets(Design d) => d.strands[0].domains.map((d) => (d.helix, d.forward, d.start, d.end));
+          expect(offsets(output_design), unorderedEquals(offsets(design)));
+        });
+      }
+    }
+
     // We do not handle Loopouts and design where the parity of the helix
     // does not correspond to the direction.
     test('test_parity_issue', () {

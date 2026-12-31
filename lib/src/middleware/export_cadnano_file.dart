@@ -15,6 +15,7 @@ import 'package:scadnano_state_actions/src/state/substrand.dart';
 import 'package:scadnano_state_actions/src/state/design.dart';
 import 'package:scadnano_state_actions/src/state/extension.dart';
 import 'package:scadnano_state_actions/src/state/grid.dart';
+import 'package:scadnano_state_actions/src/state/grid_position.dart';
 
 import 'package:scadnano_state_actions/src/json_serializable.dart';
 import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
@@ -143,6 +144,10 @@ Map<String, dynamic> to_cadnano_v2_serializable(Design design, [String name = ""
     }
   }
 
+  for (Strand strand in design.strands) {
+    _check_paranemic_crossovers(design, strand);
+  }
+
   // Filling the helices with blank.
   Map<int, int> helices_ids_reverse = _cadnano_v2_fill_blank(design, dct, num_bases, design_grid);
   // Putting the scaffold in place.
@@ -151,6 +156,29 @@ Map<String, dynamic> to_cadnano_v2_serializable(Design design, [String name = ""
   }
 
   return dct;
+}
+
+/// cadnano takes the direction of the strands on a helix from its row and column: the scaffold goes forward if
+/// row + column is even. So a crossover between domains in the same direction is only possible between helices
+/// whose rows + columns are both even or both odd.
+void _check_paranemic_crossovers(Design design, Strand strand) {
+  var domains = strand.domains;
+  for (int i = 0; i < domains.length; i++) {
+    if (i == domains.length - 1 && !strand.circular) break;
+    Domain domain = domains[i], next_domain = domains[(i + 1) % domains.length];
+    if (domain.forward != next_domain.forward || domain.helix == next_domain.helix) continue;
+    for (int helix_idx in [domain.helix, next_domain.helix]) {
+      GridPosition grid_position = design.helices[helix_idx]!.grid_position!;
+      if ((grid_position.h + grid_position.v) % 2 != helix_idx % 2) {
+        throw new IllegalCadnanoDesignError('''\
+Cannot export the crossover between helices ${domain.helix} and ${next_domain.helix} to cadnano v2.
+The domains before and after it have the same direction (a paranemic crossover).
+For this, cadnano requires the index of each of the two helices to be even if the sum h + v of 
+its grid position is even, and odd if h + v is odd, but helix ${helix_idx} has grid position 
+h = ${grid_position.h}, v = ${grid_position.v}.''');
+      }
+    }
+  }
 }
 
 int _get_multiple_of_x_sup_closest_to_y(int x, int y) {
@@ -231,12 +259,12 @@ void _cadnano_v2_place_strand(Strand strand, Map<String, dynamic> dct, Map<int, 
   // if the strand is circular, we need to close the loop
   if (strand.circular) {
     Domain first_domain = strand.first_domain;
-    Map<String, dynamic> first_helix = dct['vstrands'][first_domain.helix];
+    Map<String, dynamic> first_helix = dct['vstrands'][helices_ids_reverse[first_domain.helix]!];
     int first_start = first_domain.start, first_end = first_domain.end;
     bool first_forward = first_domain.forward;
 
     Domain last_domain = strand.last_domain;
-    Map<String, dynamic> last_helix = dct['vstrands'][last_domain.helix];
+    Map<String, dynamic> last_helix = dct['vstrands'][helices_ids_reverse[last_domain.helix]!];
     int last_start = last_domain.start, last_end = last_domain.end;
     bool last_forward = last_domain.forward;
 
@@ -369,24 +397,12 @@ void _cadnano_v2_place_crossover(
       helix_to,
       start_to,
     ]);
-    helix_to_dct[strand_type][end_to - 1].setRange(0, 2, [helix_from, start_from]);
-    if (helix_from_dct['row'] % 2 != helix_to_dct['row'] % 2) {
-      throw new IllegalCadnanoDesignError('''\
-Paranemic crossovers are only allowed between helices that have the same parity of 
-row number, here helix num ${helix_from_dct['num']} and helix num ${helix_to_dct['num']} 
-have different parity of row number: respectively ${helix_from_dct['row']} and ${helix_to_dct['row']}''');
-    }
+    helix_to_dct[strand_type][start_to].setRange(0, 2, [helix_from, end_from - 1]);
   } else if (!forward_from && !forward_to) {
     helix_from_dct[strand_type][start_from].setRange(2, helix_from_dct[strand_type][start_from].length, [
       helix_to,
       end_to - 1,
     ]);
     helix_to_dct[strand_type][end_to - 1].setRange(0, 2, [helix_from, start_from]);
-    if (helix_from_dct['row'] % 2 != helix_to_dct['row'] % 2) {
-      throw new IllegalCadnanoDesignError('''\
-Paranemic crossovers are only allowed between helices that have the same parity of 
-row number, here helix num ${helix_from_dct['num']} and helix num ${helix_to_dct['num']} 
-have different parity of row number: respectively ${helix_from_dct['row']} and ${helix_to_dct['row']}''');
-    }
   }
 }

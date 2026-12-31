@@ -39,14 +39,21 @@ BuiltList<Strand> remove_dna_reducer(BuiltList<Strand> strands, actions.RemoveDN
   return strands_builder.toBuiltList();
 }
 
+/// Assigns to each strand in [action.strands] the complement of the strands bound to it.
+///
+/// If two of these strands are bound to each other, the bases of the one that comes first in the design are
+/// kept, and only the other one becomes its complement (or vice versa where the first has a wildcard).
+/// Otherwise each would get the complement of the other's old bases, which would only swap the mismatches.
 BuiltList<Strand> assign_dna_reducer_complement_from_bound_strands(
   BuiltList<Strand> strands,
   AppState state,
   actions.AssignDNAComplementFromBoundStrands action,
 ) {
   List<Strand> all_strands = strands.toList();
+  Map<Strand, int> strand_to_idx = {for (int i = 0; i < strands.length; i++) strands[i]: i};
+  Set<Strand> selected_strands = action.strands.toSet();
   for (var strand_to_assign in action.strands) {
-    int strand_to_assign_idx = strands.indexOf(strand_to_assign);
+    int strand_to_assign_idx = strand_to_idx[strand_to_assign]!;
     bool strand_changed = false;
     for (var strand_with_dna in state.design.strands_overlapping[strand_to_assign]!) {
       if (strand_with_dna.dna_sequence != null) {
@@ -54,6 +61,12 @@ BuiltList<Strand> assign_dna_reducer_complement_from_bound_strands(
         String new_dna = bound_to_itself
             ? compute_dna_complement_from_itself(state.design, strand_to_assign)
             : compute_dna_complement_from(state.design, strand_to_assign, strand_with_dna, false);
+        String? old_dna = strand_to_assign.dna_sequence;
+        bool keep_bases =
+            selected_strands.contains(strand_with_dna) && strand_to_assign_idx < strand_to_idx[strand_with_dna]!;
+        if (keep_bases && old_dna != null) {
+          new_dna = util.merge_wildcards_favor_first(old_dna, new_dna, constants.DNA_BASE_WILDCARD);
+        }
         strand_to_assign = strand_to_assign.set_dna_sequence(new_dna);
         strand_changed = true;
       }
