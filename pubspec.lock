@@ -109,10 +109,10 @@ packages:
     dependency: "direct dev"
     description:
       name: build_test
-      sha256: "8f503824b72d049b21daaebe27de9b51aaf1937b74ab369a11290e53eff20538"
+      sha256: "845c6e3dfaede15615e946ced3b288e708a1067e0da41f5a5e4e7cfd15a32655"
       url: "https://pub.dev"
     source: hosted
-    version: "3.5.16"
+    version: "3.5.21+1"
   build_web_compilers:
     dependency: "direct dev"
     description:
