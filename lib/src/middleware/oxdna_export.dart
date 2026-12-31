@@ -526,6 +526,7 @@ OxdnaSystem convert_design_to_oxdna_system(Design design, [List<Strand>? strands
       if (seq == null) {
         seq = 'T' * domain.dna_length();
       }
+      seq = seq.replaceAll(constants.DNA_BASE_WILDCARD, 'T');
 
       // handle normal domains
       if (domain is Domain) {
@@ -643,7 +644,8 @@ OxdnaSystem convert_design_to_oxdna_system(Design design, [List<Strand>? strands
         for (int loopout_idx = 0; loopout_idx < strand_length; loopout_idx++) {
           OxdnaVector pos = prev_nuc.center + forward * ((loopout_idx + 1) / (strand_length + 1));
           var old_nuc = dstrand.nucleotides[loopout_idx];
-          var new_nuc = OxdnaNucleotide(pos, normal.normalize(), forward.normalize(), old_nuc.base);
+          // note oxDNA n vector points 3' to 5', opposite of forward here
+          var new_nuc = OxdnaNucleotide(pos, normal.normalize(), -forward.normalize(), old_nuc.base);
           dstrand.nucleotides[loopout_idx] = new_nuc;
         }
       }
@@ -703,12 +705,14 @@ List<OxdnaNucleotide> _compute_extension_nucleotides({
   if (seq == null) {
     seq = 'T' * ext.dna_length();
   }
+  seq = seq.replaceAll(constants.DNA_BASE_WILDCARD, 'T');
   assert(seq.length == ext.dna_length());
   if (is_5p) {
     seq = seq.split('').reversed.join('');
   }
 
-  var new_forw = norm;
+  // oxDNA n vector points 3' to 5', i.e., toward the domain for a 3' extension and away from it for a 5' extension
+  var new_forw = is_5p ? norm : -norm;
   var new_norm = forw;
   List<OxdnaNucleotide> nucs = [];
   for (int i = 0; i < seq.length; i++) {

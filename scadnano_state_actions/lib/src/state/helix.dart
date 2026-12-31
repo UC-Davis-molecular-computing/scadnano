@@ -313,7 +313,8 @@ abstract class Helix with BuiltJsonSerializable, UnusedFields implements Built<H
 
     if (json_map.containsKey(constants.grid_position_key)) {
       List<dynamic> gp_list = json_map[constants.grid_position_key]!;
-      if (!(gp_list.length == 2)) {
+      // some files from versions 0.8.3 to 0.9.9 have a third number, which is not used
+      if (!(gp_list.length == 2 || gp_list.length == 3)) {
         throw ArgumentError("list of grid_position coordinates must be length 2 but this is the list: ${gp_list}");
       }
       helix_builder.grid_position = GridPosition.from_list(gp_list).toBuilder();
