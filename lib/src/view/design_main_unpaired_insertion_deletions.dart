@@ -47,7 +47,9 @@ class DesignMainUnpairedInsertionDeletionsComponent extends UiComponent2<DesignM
 
             bool is_insertion = domain.insertion_offset_to_length[unpaired.offset] != null;
 
-            String key = '${base_svg_pos};${domain.forward}';
+            // The helix index is part of the key because base_svg_pos is group-local,
+            // so helices in different groups can share one position.
+            String key = '${helix.idx};${base_svg_pos};${domain.forward}';
 
             if (!keys.contains(key)) {
               // otherwise, already rendered mismatch for this insertion
