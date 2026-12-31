@@ -46,8 +46,9 @@ class DesignMainDNAMismatchesComponent extends UiComponent2<DesignMainDNAMismatc
             var base_svg_pos = helix.svg_base_pos(mismatch.offset, domain.forward, svg_position_y, geometry);
             // For now, if there is a mismatch in an insertion we simply display it for the whole insertion,
             // not for a specific base. We maintain React keys to agree on any mismatches in the same
-            // insertion, and we only render one of them.
-            String key = '${base_svg_pos};${domain.forward}';
+            // insertion, and we only render one of them. The helix index is part of the key because
+            // base_svg_pos is group-local, so helices in different groups can share one position.
+            String key = '${helix.idx};${base_svg_pos};${domain.forward}';
             if (!keys.contains(key)) {
               // otherwise, already rendered mismatch for this insertion
               keys.add(key);
