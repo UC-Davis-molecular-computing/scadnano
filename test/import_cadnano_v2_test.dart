@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:scadnano_state_actions/src/constants.dart' as constants;
+import 'package:scadnano_state_actions/src/state/helix.dart';
+import 'package:color/color.dart';
 import 'package:scadnano_state_actions/src/state/design.dart';
 import 'package:scadnano_state_actions/src/state/domain.dart';
 import 'package:scadnano_state_actions/src/state/grid.dart';
@@ -319,6 +322,45 @@ main() {
       );
       Strand scaf = recolor_strand(Strand([scaf_ss1_left, scaf_ss0, scaf_ss1_right], is_scaffold: true));
       expect(design.strands.contains(scaf), true);
+    });
+  });
+
+  group('Colors in cadnano v2 files', () {
+    Design two_helices() => Design(
+      helices: [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 32, grid: Grid.square)],
+      grid: Grid.square,
+    );
+    Design export_and_import(Design design) => Design.from_cadnano_v2_json_str(to_cadnano_v2_json(design));
+    var color = Color.rgb(170, 0, 187);
+
+    // issues #1282 and #1292; where the strand starts determines where the export writes its color
+    for (bool is_scaffold in [false, true]) {
+      test('circular_strands_keep_color__is_scaffold_${is_scaffold}', () {
+        for (int start = 6; start < 23; start++) {
+          // cadnano scaffolds go forward on even helices, and here staples go the other way
+          var (first, second) = is_scaffold ? (24, 4) : (4, 24);
+          var maker = two_helices().draw_strand(0, start).to(first).cross(1).to(second).cross(0).to(start);
+          if (is_scaffold) maker = maker.as_scaffold();
+          var strands = export_and_import(maker.as_circular().with_color(color).commit()).strands;
+          expect(strands.length, 1);
+          expect(strands[0].circular, true);
+          expect(strands[0].color.toHexColor().toString(), color.toHexColor().toString(), reason: 'start = $start');
+        }
+      });
+    }
+
+    test('linear_scaffolds_keep_color', () {
+      var design = two_helices().draw_strand(0, 0).move(16).as_scaffold().with_color(color).commit();
+      design = design.draw_strand(1, 16).move(-16).as_scaffold().with_color(constants.default_scaffold_color).commit();
+      var exported = to_cadnano_v2_serializable(design);
+      expect(exported['vstrands'][0]['scaf_colors'], [
+        [0, 0xaa00bb],
+      ]);
+      expect(exported['vstrands'][1].containsKey('scaf_colors'), false);
+      expect(export_and_import(design).strands.map((s) => s.color.toHexColor().toString()), [
+        color.toHexColor().toString(),
+        constants.default_scaffold_color.toHexColor().toString(),
+      ]);
     });
   });
 }

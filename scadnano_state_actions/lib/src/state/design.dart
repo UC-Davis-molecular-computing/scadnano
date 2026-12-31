@@ -1037,6 +1037,20 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     return num_groups_used;
   }
 
+  /// Returns the grid field of the design. If it is missing, this is [constants.default_grid], except in files from
+  /// before version 0.7.0, which left it out if it was [Grid.square].
+  static Grid _grid_from_json(Map<String, dynamic> json_map) {
+    Grid default_grid = constants.default_grid;
+    var version = json_map[constants.version_key];
+    if (!json_map.containsKey(constants.groups_key) && version != null && util.version_precedes(version, '0.7.0')) {
+      List<dynamic> helices_json = json_map[constants.helices_key];
+      if (helices_json.any((helix_json) => helix_json.containsKey(constants.grid_position_key))) {
+        default_grid = Grid.square;
+      }
+    }
+    return util.optional_field(json_map, constants.grid_key, default_grid, transformer: Grid.valueOf);
+  }
+
   /// Returns list of helices as well as two maps, group_to_pitch_yaw, and pitch_yaw_to_helices
   ///
   /// group_to_pitch_yaw is filled if multiple helix groups are used
@@ -1057,7 +1071,7 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     Map<HelixPitchYaw, List<HelixBuilder>> pitch_yaw_to_helices = {};
 
     // Useful booleans
-    var grid = util.optional_field(json_map, constants.grid_key, constants.default_grid, transformer: Grid.valueOf);
+    var grid = _grid_from_json(json_map);
     bool grid_is_none = grid == Grid.none;
     bool using_groups = json_map.containsKey(constants.groups_key);
     bool multiple_groups_used = Design._num_helix_groups(json_map) > 1;
@@ -1168,7 +1182,7 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     Map<String, HelixPitchYaw> group_to_pitch_yaw,
     Map<HelixPitchYaw, List<HelixBuilder>> pitch_yaw_to_helices,
   ) {
-    var grid = util.optional_field(json_map, constants.grid_key, constants.default_grid, transformer: Grid.valueOf);
+    var grid = _grid_from_json(json_map);
     bool using_groups = json_map.containsKey(constants.groups_key);
 
     // helix groups; populate with grids, but not helices_view_order yet
@@ -1257,7 +1271,7 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     bool position_x_z_should_swap,
     Geometry geometry,
   ) {
-    var grid = util.optional_field(json_map, constants.grid_key, constants.default_grid, transformer: Grid.valueOf);
+    var grid = _grid_from_json(json_map);
     bool grid_is_none = grid == Grid.none;
     bool using_groups = json_map.containsKey(constants.groups_key);
 
@@ -2490,12 +2504,6 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
       base_from,
     );
 
-    Color strand_color = Design._cadnano_v2_import_find_strand_color(
-      vstrands,
-      strand_type,
-      strand_5_end_base,
-      strand_5_end_helix,
-    );
     List<Domain> domains = Design._cadnano_v2_import_explore_domains(
       vstrands,
       seen,
@@ -2505,6 +2513,14 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     );
     // merge first and last domain if circular
     if (is_circular) Design._cadnano_v2_import_circular_strands_merge_first_last_domains(domains);
+    Color strand_color = Design._cadnano_v2_import_find_strand_color(
+      vstrands,
+      strand_type,
+      strand_5_end_base,
+      strand_5_end_helix,
+      domains,
+      is_circular,
+    );
     List<Substrand> domains_loopouts = domains;
 
     Strand strand = Strand(
@@ -2547,31 +2563,33 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     return (id_from_before, base_from_before, is_circular);
   }
 
-  /// Routine that finds the color of a cadnano v2 strand."""
+  /// Routine that finds the color of a cadnano v2 strand.
   static Color _cadnano_v2_import_find_strand_color(
     Map<int, Map<String, dynamic>> vstrands,
     String strand_type,
     int strand_5_end_base,
     int strand_5_end_helix,
+    List<Domain> domains,
+    bool is_circular,
   ) {
-    Color color = constants.default_cadnano_strand_color;
+    // older versions of cadnano do not write scaf_colors
+    String colors_key = strand_type == 'scaf' ? 'scaf_colors' : 'stap_colors';
 
-    if (strand_type == 'scaf') return constants.default_scaffold_color;
-
-    if (strand_type == 'stap') {
-      int base_id;
-      int stap_color;
-
-      for (List tmp in vstrands[strand_5_end_helix]!['stap_colors']!) {
-        base_id = tmp[0];
-        stap_color = tmp[1];
-        if (base_id == strand_5_end_base) {
-          color = from_cadnano_v2_int_hex(stap_color);
-          break;
+    if (is_circular) {
+      // A circular strand has no 5' end, so its color can be at any of its bases.
+      for (var domain in domains) {
+        for (List base_and_color in vstrands[domain.helix]![colors_key] ?? []) {
+          int base_id = base_and_color[0];
+          if (domain.start <= base_id && base_id < domain.end) return from_cadnano_v2_int_hex(base_and_color[1]);
         }
       }
+    } else {
+      for (List base_and_color in vstrands[strand_5_end_helix]![colors_key] ?? []) {
+        if (base_and_color[0] == strand_5_end_base) return from_cadnano_v2_int_hex(base_and_color[1]);
+      }
     }
-    return color;
+
+    return strand_type == 'scaf' ? constants.default_scaffold_color : constants.default_cadnano_strand_color;
   }
 
   static Color from_cadnano_v2_int_hex(int hex) {

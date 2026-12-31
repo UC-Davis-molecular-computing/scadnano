@@ -237,7 +237,10 @@ void _cadnano_v2_place_strand(Strand strand, Map<String, dynamic> dct, Map<int, 
     Map<String, dynamic> which_helix = dct['vstrands'][which_helix_id];
 
     if (strand_type == 'stap') {
-      which_helix['stap_colors'].add(_cadnano_v2_color_of_stap(strand.color, domain));
+      which_helix['stap_colors'].add(_cadnano_v2_color_of_domain(strand.color, domain));
+    } else if (to_cadnano_v2_int_hex(strand.color) != to_cadnano_v2_int_hex(constants.default_scaffold_color)) {
+      // Only cadnano 2.4.11 and later have scaf_colors, and there it is optional.
+      which_helix.putIfAbsent('scaf_colors', () => []).add(_cadnano_v2_color_of_domain(strand.color, domain));
     }
 
     _cadnano_v2_place_strand_segment(which_helix, domain, strand_type);
@@ -292,7 +295,7 @@ void _cadnano_v2_place_strand(Strand strand, Map<String, dynamic> dct, Map<int, 
   }
 }
 
-List<int> _cadnano_v2_color_of_stap(Color color, Domain domain) {
+List<int> _cadnano_v2_color_of_domain(Color color, Domain domain) {
   int base_id = domain.forward ? domain.start : domain.end - 1;
   int cadnano_color = to_cadnano_v2_int_hex(color);
   return [base_id, cadnano_color];

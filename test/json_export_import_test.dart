@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:scadnano_state_actions/src/state/grid_position.dart';
 import 'package:color/color.dart';
 import 'package:scadnano_state_actions/src/actions/actions.dart';
 import 'package:scadnano_state_actions/src/json_serializable.dart';
@@ -105,6 +106,51 @@ main() {
       expect(loop.name, 'loop');
       expect(loop.label, 'loop label');
       expect(dom2.name, 'dom2');
+    });
+  });
+
+  // issue #1291: before version 0.7.0, the default grid was square
+  group('files_without_grid', () {
+    Map<String, dynamic> json_map(String? version, {List<int>? grid_position = const [0, 1], String? grid}) => {
+      if (version != null) 'version': version,
+      if (grid != null) 'grid': grid,
+      'helices': [
+        {
+          'max_offset': 16,
+          if (grid_position != null) 'grid_position': grid_position else 'position': {'x': 0, 'y': 0, 'z': 0},
+        },
+      ],
+      'strands': [
+        {
+          'color': '#f74308',
+          'domains': [
+            {'helix': 0, 'forward': true, 'start': 0, 'end': 8},
+          ],
+        },
+      ],
+    };
+
+    test('grid_is_square_before_version_0_7_0', () {
+      for (var version in ['0.0.1', '0.6.7']) {
+        expect(Design.from_json(json_map(version)).grid, Grid.square);
+      }
+    });
+
+    test('grid_is_none_since_version_0_7_0', () {
+      for (var version in ['0.7.0', '0.19.4', '1.0.0', null]) {
+        expect(() => Design.from_json(json_map(version)), throwsA(isA<IllegalDesignError>()));
+        expect(Design.from_json(json_map(version, grid_position: null)).grid, Grid.none);
+      }
+    });
+
+    test('grid_in_old_file_is_used', () {
+      expect(Design.from_json(json_map('0.6.7', grid: 'honeycomb')).grid, Grid.honeycomb);
+      expect(Design.from_json(json_map('0.6.7', grid_position: null)).grid, Grid.none);
+    });
+
+    test('third_number_in_grid_position_is_ignored', () {
+      var helix = Design.from_json(json_map('0.9.0', grid: 'square', grid_position: [2, 3, 0])).helices[0]!;
+      expect(helix.grid_position, GridPosition(2, 3));
     });
   });
 }

@@ -966,4 +966,51 @@ main() {
       }
     }
   });
+
+  // issue #1255
+  test('oxdna_export_unknown_bases_are_T', () {
+    var design = Design(
+      helices: [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 20, grid: Grid.square)],
+      grid: Grid.square,
+    );
+    design = design
+        .draw_strand(0, 0)
+        .extension_5p(2)
+        .move(4)
+        .loopout(1, 2)
+        .move(-4)
+        .extension_3p(2)
+        .with_sequence('C?A?GT?GAC?G?A')
+        .commit();
+    var nucleotides = convert_design_to_oxdna_system(design).strands[0].nucleotides;
+    expect(nucleotides.map((nuc) => nuc.base).join(), 'CTATGTTGACTGTA');
+  });
+
+  // issue #1283
+  test('oxdna_export_a3_points_from_3p_to_5p', () {
+    for (var forward in [true, false]) {
+      int sign = forward ? 1 : -1;
+      var design = Design(
+        helices: [for (int i = 0; i < 2; i++) Helix(idx: i, max_offset: 32, grid: Grid.square)],
+        grid: Grid.square,
+      );
+      design = design
+          .draw_strand(0, 16)
+          .extension_5p(3)
+          .move(8 * sign)
+          .loopout(1, 4)
+          .move(-8 * sign)
+          .extension_3p(3)
+          .commit();
+      var nucleotides = convert_design_to_oxdna_system(design).strands[0].nucleotides;
+      expect(nucleotides.length, 26);
+      // pairs of neighbors in the 5' extension, first domain, loopout, second domain, and 3' extension
+      for (var (start, end) in [(0, 3), (3, 11), (11, 15), (15, 23), (23, 26)]) {
+        for (int i = start; i < end - 1; i++) {
+          var step = (nucleotides[i + 1].center - nucleotides[i].center).normalize();
+          expect(nucleotides[i].n.dot(step), closeTo(-1, 0.0000001), reason: 'forward = $forward, i = $i');
+        }
+      }
+    }
+  });
 }
