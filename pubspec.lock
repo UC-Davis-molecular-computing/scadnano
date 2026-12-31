@@ -117,10 +117,10 @@ packages:
     dependency: "direct dev"
     description:
       name: build_web_compilers
-      sha256: c99a9a9b0bbad90a8c957e4f5b048f5d6f4c46510fa4c799c205d024bca40d45
+      sha256: f96edadeda5c87d08f1fa2f3c42894a873c376045c80ead61b52041a37a311f5
       url: "https://pub.dev"
     source: hosted
-    version: "4.9.0"
+    version: "4.10.0"
   built_collection:
     dependency: "direct main"
     description:
