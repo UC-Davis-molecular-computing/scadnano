@@ -119,6 +119,11 @@ abstract class Extension
   static Extension from_json(Map<String, dynamic> json_map) {
     var class_name = 'Extension';
     var num_bases = util.mandatory_field(json_map, constants.extension_key, class_name);
+    if (num_bases < 0) {
+      throw IllegalDesignError(
+        'number of bases of an extension cannot be negative, but it is ${num_bases}: ${json_map}',
+      );
+    }
     double display_length = util.optional_field(
       json_map,
       constants.display_length_key,

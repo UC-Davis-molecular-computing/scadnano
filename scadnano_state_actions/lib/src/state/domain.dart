@@ -275,6 +275,13 @@ abstract class Domain
 
     var unused_fields = util.unused_fields_map(json_map, constants.domain_keys);
 
+    if (start >= end) {
+      throw IllegalDesignError(
+        'start offset ${start} of a domain must be less than its end offset ${end}.\n'
+        '\n${pre_domain_description(helix, forward, start, end)}',
+      );
+    }
+
     deletions = util.remove_duplicates(deletions);
     insertions = util.remove_duplicates(insertions);
     for (int i = 0; i < insertions.length; i++) {

@@ -1464,132 +1464,58 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
       // legacy code for when modifications were stored in a single dict
       assert(mods_5p.isEmpty && mods_3p.isEmpty && mods_int.isEmpty);
       legacy = true;
-    } else if (mods_5p.isNotEmpty || mods_3p.isNotEmpty || mods_int.isNotEmpty) {
-      assert(all_mods.isEmpty);
-      legacy = false;
     } else {
-      // no modifications
-      return;
+      legacy = false;
     }
 
-    // lots of ugly checks below for backwards compatibility since we used to write
+    // Finds modification named mod_name, which is of type M and listed in mods (or in all_mods if legacy).
+    // For backwards compatibility, also looks for the name with prefix added or removed, since we used to write
     // "5'-" or "3'-" or "internal-" at the start of keys in the modifications map
+    M find_mod<M extends Modification>(String mod_name, Map<String, Modification> mods, String prefix, String type) {
+      if (legacy) {
+        mods = all_mods;
+      }
+      String key = mod_name;
+      if (!mods.containsKey(key)) {
+        key = mod_name.startsWith(prefix) ? mod_name.substring(prefix.length) : '${prefix}${mod_name}';
+      }
+      var mod = mods[key];
+      if (mod == null) {
+        throw IllegalDesignError(
+          'modification ${mod_name} of a strand not found in ${type} modifications of the design',
+        );
+      }
+      if (mod is! M) {
+        throw IllegalDesignError('modification ${mod_name} is not a ${type} modification');
+      }
+      return mod;
+    }
+
     for (int i = 0; i < strands.length; i++) {
       var strand = strands[i];
       var strand_json = strand_jsons[i];
       if (strand_json.containsKey(constants.modification_5p_key)) {
-        var mod_name = strand_json[constants.modification_5p_key];
-        Modification5Prime mod;
-        if (legacy) {
-          var key = mod_name;
-          if (!all_mods.containsKey(mod_name)) {
-            if (key.substring(0, 3) == "5'-") {
-              key = mod_name.substring(3);
-            } else {
-              key = "5'-${mod_name}";
-            }
-          }
-          if (!all_mods.containsKey(key)) {
-            throw IllegalDesignError('modification ${mod_name} not found in modifications');
-          }
-          if (all_mods[key] is! Modification5Prime) {
-            throw IllegalDesignError('modification ${mod_name} is not a 5\' modification');
-          }
-          mod = all_mods[key] as Modification5Prime;
-        } else {
-          var key = mod_name;
-          if (!mods_5p.containsKey(mod_name)) {
-            if (key.substring(0, 3) == "5'-") {
-              key = mod_name.substring(3);
-            } else {
-              key = "5'-${mod_name}";
-            }
-          }
-          if (!mods_5p.containsKey(key)) {
-            throw IllegalDesignError('modification ${mod_name} not found in modifications');
-          }
-          if (mods_5p[key] is! Modification5Prime) {
-            throw IllegalDesignError('modification ${mod_name} is not a 5\' modification');
-          }
-          mod = mods_5p[key] as Modification5Prime;
-        }
+        var mod = find_mod<Modification5Prime>(strand_json[constants.modification_5p_key], mods_5p, "5'-", "5'");
         strand = strand.rebuild((b) => b..modification_5p.replace(mod));
       }
       if (strand_json.containsKey(constants.modification_3p_key)) {
-        var mod_name = strand_json[constants.modification_3p_key];
-        Modification3Prime mod;
-        if (legacy) {
-          var key = mod_name;
-          if (!all_mods.containsKey(mod_name)) {
-            if (key.substring(0, 3) == "3'-") {
-              key = mod_name.substring(3);
-            } else {
-              key = "3'-${mod_name}";
-            }
-          }
-          if (!all_mods.containsKey(key)) {
-            throw IllegalDesignError('modification ${mod_name} not found in modifications');
-          }
-          if (all_mods[key] is! Modification3Prime) {
-            throw IllegalDesignError('modification ${mod_name} is not a 3\' modification');
-          }
-          mod = all_mods[key] as Modification3Prime;
-        } else {
-          var key = mod_name;
-          if (!mods_3p.containsKey(mod_name)) {
-            if (key.substring(0, 3) == "3'-") {
-              key = mod_name.substring(3);
-            } else {
-              key = "3'-${mod_name}";
-            }
-          }
-          if (!mods_3p.containsKey(key)) {
-            throw IllegalDesignError('modification ${mod_name} not found in modifications');
-          }
-          if (mods_3p[key] is! Modification3Prime) {
-            throw IllegalDesignError('modification ${mod_name} is not a 3\' modification');
-          }
-          mod = mods_3p[key] as Modification3Prime;
-        }
+        var mod = find_mod<Modification3Prime>(strand_json[constants.modification_3p_key], mods_3p, "3'-", "3'");
         strand = strand.rebuild((b) => b..modification_3p.replace(mod));
       }
       if (strand_json.containsKey(constants.modifications_int_key)) {
         Map<int, ModificationInternal> mods_by_idx = {};
         var mod_names_by_idx_json = strand_json[constants.modifications_int_key];
         for (var idx_str in mod_names_by_idx_json.keys) {
-          int offset = int.parse(idx_str);
+          int idx = int.parse(idx_str);
           String mod_name = mod_names_by_idx_json[idx_str];
-          ModificationInternal mod;
-          if (legacy) {
-            var key = mod_name;
-            if (!all_mods.containsKey(mod_name)) {
-              if (key.substring(0, 9) == "internal-") {
-                key = mod_name.substring(9);
-              } else {
-                key = "internal-${mod_name}";
-              }
-            }
-            if (!all_mods.containsKey(key)) {
-              throw IllegalDesignError('modification ${mod_name} not found in modifications');
-            }
-            if (all_mods[key] is! ModificationInternal) {
-              throw IllegalDesignError('modification ${mod_name} is not an internal modification');
-            }
-            mod = all_mods[key] as ModificationInternal;
-          } else {
-            var key = mod_name;
-            if (!mods_int.containsKey(mod_name)) {
-              key = "internal-${mod_name}";
-            }
-            if (!mods_int.containsKey(key)) {
-              throw IllegalDesignError('modification ${mod_name} not found in modifications');
-            }
-            if (mods_int[key] is! ModificationInternal) {
-              throw IllegalDesignError('modification ${mod_name} is not an internal modification');
-            }
-            mod = mods_int[key] as ModificationInternal;
+          if (idx < 0 || idx >= strand.dna_length) {
+            throw StrandError(
+              strand,
+              'internal modification ${mod_name} is at index ${idx}, but the index must be at least 0 and '
+              'less than the length of the strand, which is ${strand.dna_length}',
+            );
           }
-          mods_by_idx[offset] = mod;
+          mods_by_idx[idx] = find_mod<ModificationInternal>(mod_name, mods_int, 'internal-', 'internal');
         }
         strand = strand.rebuild((b) => b..modifications_int.replace(mods_by_idx));
       }
