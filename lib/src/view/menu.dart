@@ -1442,12 +1442,12 @@ the .sc file in a .zip file, then it can be uploaded.''',
         ..id_ = "older-version-dropdown"
         ..disallow_overflow = true
         ..tooltip = '''\
-Older versions of scadnano, as well as the newest development version.
+Other versions of scadnano.
 
-Starting from v0.12.1, every released (master branch) version of scadnano 
-is deployed to https://scadnano.org/{version}. 
+https://scadnano.org/2/ is a beta of version 2, a rewrite that is faster on 
+large designs.
 
-https://scadnano.org/dev is the newest version, containing newer features 
+https://scadnano.org/dev is the development version, containing newer features 
 (those marked "closed in dev" on the scadnano issues page: 
 https://github.com/UC-Davis-molecular-computing/scadnano/issues), 
 but it may be less stable than the current version.''')([
@@ -1465,6 +1465,19 @@ https://github.com/UC-Davis-molecular-computing/scadnano/labels/closed%20in%20de
 
 However, it may be less stable than the main site.''',
         }, 'dev'),
+        DropdownItem({
+          'href': 'https://scadnano.org/2/',
+          'target': '_blank',
+          'key': '2',
+          'title': '''\
+Beta of version 2 of scadnano, located at https://scadnano.org/2/.
+
+It is a rewrite of scadnano that is faster on large designs. It opens and saves the same .sc files, 
+but it does not share the design and settings stored in your browser with this version.
+
+Please report problems with it at 
+https://github.com/UC-Davis-molecular-computing/scadnano2/issues''',
+        }, 'version 2 (beta)'),
         // version_dropdown_items,  // older-versions-deploy feature removed 2026-04-14
       ]),
       (MenuDropdownItem()
