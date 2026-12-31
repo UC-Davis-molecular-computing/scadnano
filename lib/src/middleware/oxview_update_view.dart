@@ -36,6 +36,11 @@ oxview_update_view_middleware(Store<AppState> store, dynamic action, NextDispatc
   if (action is actions.OxviewShowSet) {
     app.view.update_showing_oxview();
 
+    // The design is not sent to oxView while it is hidden, so send the current design now.
+    if (action.show && store.state.maybe_design != null) {
+      update_oxview_view(store.state.design, null, store.state.ui_state.warn_about_unassigned_dna_and_oxview_open);
+    }
+
     // Show warning when user opens oxView (not when closing it)
     if (action.show && store.state.ui_state.warn_about_unassigned_dna_and_oxview_open) {
       if (store.state.maybe_design != null) {
