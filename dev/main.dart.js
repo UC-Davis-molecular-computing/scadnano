@@ -8474,6 +8474,11 @@
       }
       return result;
     },
+    File_File(fileBits, fileName, options) {
+      var t1 = new File(fileBits, fileName, A.convertDartToNative_Dictionary(options));
+      t1.toString;
+      return t1;
+    },
     HttpRequest_getString(url) {
       return A.HttpRequest_request(url, null, null, null).then$1$1(0, new A.HttpRequest_getString_closure(), type$.String);
     },
@@ -42638,7 +42643,19 @@
         t1 = $.__app._readField$0().__App_view_F;
         t1 === $ && A.throwLateFieldNI("view");
         t1.update_showing_oxview$0();
-        if (action.show) {
+        t1 = action.show;
+        if (t1) {
+          t2 = store.__Store__state_A;
+          t2 === $ && A.throwLateFieldNI(_s6_);
+          t2 = t2.maybe_design != null;
+        } else
+          t2 = false;
+        if (t2) {
+          t2 = store.__Store__state_A;
+          t2 === $ && A.throwLateFieldNI(_s6_);
+          A.update_oxview_view(t2.get$design(), null, t2.ui_state.storables.warn_about_unassigned_dna_and_oxview_open);
+        }
+        if (t1) {
           t1 = store.__Store__state_A;
           t1 === $ && A.throwLateFieldNI(_s6_);
           t1 = t1.ui_state.storables.warn_about_unassigned_dna_and_oxview_open;
@@ -42660,8 +42677,7 @@
         A.update_oxview_view(t1.get$design(), null, t2.warn_about_unassigned_dna_and_oxview_open);
     },
     update_oxview_view(design, frame, warn_enabled) {
-      var t1, t2, t3, t4, message, t5,
-        _s41_ = string$.https_;
+      var t1;
       if (frame == null) {
         t1 = $.__app._readField$0().__App_view_F;
         t1 === $ && A.throwLateFieldNI("view");
@@ -42671,19 +42687,22 @@
         t1 === $ && A.throwLateFieldNI("frame");
         frame = t1;
       }
-      t1 = type$.JSArray_Blob;
-      t2 = type$.JSArray_String;
-      t3 = type$.String;
-      t4 = type$.dynamic;
-      message = A.LinkedHashMap_LinkedHashMap$_literal(["message", "iframe_drop", "files", A._setArrayType([A.Blob_Blob(["resetScene(resetCamera = false);"], A.blob_type_to_string(B.BlobType_0))], t1), "ext", A._setArrayType(["js"], t2)], t3, t4);
-      t5 = A._convertNativeToDart_Window(frame.contentWindow);
-      if (t5 != null)
-        J.postMessage$2$x(t5, message, _s41_);
-      t5 = design.strands;
-      message = A.LinkedHashMap_LinkedHashMap$_literal(["message", "iframe_drop", "files", A._setArrayType([A.Blob_Blob([A.to_oxview_format(design, new A.CopyOnWriteList(true, t5._list, t5.$ti._eval$1("CopyOnWriteList<1>")))], A.blob_type_to_string(B.BlobType_0))], t1), "ext", A._setArrayType(["oxview"], t2), "inbox_settings", A._setArrayType(["Monomer", "Origin"], t2)], t3, t4);
-      t4 = A._convertNativeToDart_Window(frame.contentWindow);
-      if (t4 != null)
-        J.postMessage$2$x(t4, message, _s41_);
+      A._send_file_to_oxview(frame, "resetScene(resetCamera = false);", "js", B.Map_empty1);
+      t1 = design.strands;
+      A._send_file_to_oxview(frame, A.to_oxview_format(design, new A.CopyOnWriteList(true, t1._list, t1.$ti._eval$1("CopyOnWriteList<1>"))), "oxview", A.LinkedHashMap_LinkedHashMap$_literal(["inbox_settings", A._setArrayType(["Monomer", "Origin"], type$.JSArray_String)], type$.String, type$.dynamic));
+    },
+    _send_file_to_oxview(frame, $content, extension, settings) {
+      var t2,
+        t1 = type$.dynamic,
+        file = A.File_File(A._setArrayType([$content], type$.JSArray_Object), "scadnano." + extension, A.LinkedHashMap_LinkedHashMap$_literal(["type", A.blob_type_to_string(B.BlobType_0)], t1, t1));
+      t1 = A.LinkedHashMap_LinkedHashMap$_empty(type$.String, t1);
+      t1.$indexSet(0, "message", "iframe_drop");
+      t1.$indexSet(0, "files", A._setArrayType([file], type$.JSArray_File));
+      t1.$indexSet(0, "ext", A._setArrayType([extension], type$.JSArray_String));
+      t1.addAll$1(0, settings);
+      t2 = A._convertNativeToDart_Window(frame.contentWindow);
+      if (t2 != null)
+        J.postMessage$2$x(t2, t1, string$.https_);
     },
     _check_and_show_unassigned_dna_warning(strands_to_export) {
       var t1, t2, t3, t4,
@@ -120871,16 +120890,13 @@
       var t2, should_warn,
         _s11_ = "oxview_view",
         _s5_ = "store", _s6_ = "_state",
-        message = A.LinkedHashMap_LinkedHashMap$_literal(["message", "iframe_drop", "files", A._setArrayType([A.Blob_Blob(["camera.up.multiplyScalar(-1)"], A.blob_type_to_string(B.BlobType_0))], type$.JSArray_Blob), "ext", A._setArrayType(["js"], type$.JSArray_String)], type$.String, type$.dynamic),
         t1 = this.$this.__App_view_F;
       t1 === $ && A.throwLateFieldNI("view");
       t2 = t1.__View_oxview_view_A;
       t2 === $ && A.throwLateFieldNI(_s11_);
       t2 = t2.__OxviewViewComponent_frame_A;
       t2 === $ && A.throwLateFieldNI("frame");
-      t2 = A._convertNativeToDart_Window(t2.contentWindow);
-      if (t2 != null)
-        J.postMessage$2$x(t2, message, string$.https_);
+      A._send_file_to_oxview(t2, "camera.up.multiplyScalar(-1)", "js", B.Map_empty1);
       t2 = $.__app._readField$0().__App_store_F;
       t2 === $ && A.throwLateFieldNI(_s5_);
       t2 = t2.__Store__state_A;
@@ -128986,7 +129002,7 @@
   };
   A.DesignMainStrandComponent_context_menu_strand_closure0.prototype = {
     call$0() {
-      var t2, message_js_commands,
+      var t2, strand_idx, nt_idx_in_strand,
         t1 = this.$this.___$DesignMainStrandComponent__cachedTypedProps_A;
       t1 === $ && A.throwLateFieldNI("_cachedTypedProps");
       t1 = t1.get$strand();
@@ -128995,16 +129011,15 @@
       t2 = t2.__Store__state_A;
       t2 === $ && A.throwLateFieldNI("_state");
       t2 = t2.get$design().strands;
-      message_js_commands = A.LinkedHashMap_LinkedHashMap$_literal(["message", "iframe_drop", "files", A._setArrayType([A.Blob_Blob(["let base = systems[0].strands[" + B.JSArray_methods.indexOf$2(t2._list, t2.$ti._precomputed1._as(t1), 0) + "].getMonomers()[" + A.clicked_strand_dna_idx(this.domain, this.address, t1) + "];\napi.findElement(base);\napi.selectElements([base]);"], A.blob_type_to_string(B.BlobType_0))], type$.JSArray_Blob), "ext", A._setArrayType(["js"], type$.JSArray_String)], type$.String, type$.dynamic);
+      strand_idx = B.JSArray_methods.indexOf$2(t2._list, t2.$ti._precomputed1._as(t1), 0);
+      nt_idx_in_strand = A.clicked_strand_dna_idx(this.domain, this.address, t1);
       t1 = $.__app._readField$0().__App_view_F;
       t1 === $ && A.throwLateFieldNI("view");
       t1 = t1.__View_oxview_view_A;
       t1 === $ && A.throwLateFieldNI("oxview_view");
       t1 = t1.__OxviewViewComponent_frame_A;
       t1 === $ && A.throwLateFieldNI("frame");
-      t1 = A._convertNativeToDart_Window(t1.contentWindow);
-      if (t1 != null)
-        J.postMessage$2$x(t1, message_js_commands, string$.https_);
+      A._send_file_to_oxview(t1, "let base = systems[0].strands[" + strand_idx + "].getMonomers()[" + nt_idx_in_strand + "];\napi.findElement(base);\napi.selectElements([base]);", "js", B.Map_empty1);
       return null;
     },
     $signature: 0
@@ -149436,7 +149451,6 @@
       Iterable_nullable_Object: findType("Iterable<Object?>"),
       JSArray_Address: findType("JSArray<Address>"),
       JSArray_ArchiveFile: findType("JSArray<ArchiveFile>"),
-      JSArray_Blob: findType("JSArray<Blob>"),
       JSArray_BuiltList_int: findType("JSArray<BuiltList<int>>"),
       JSArray_BuiltMap_int_ModificationInternal: findType("JSArray<BuiltMap<int,ModificationInternal>>"),
       JSArray_ConsumedProps: findType("JSArray<ConsumedProps>"),
@@ -149453,6 +149467,7 @@
       JSArray_EditModeChoice: findType("JSArray<EditModeChoice>"),
       JSArray_Element: findType("JSArray<Element>"),
       JSArray_Extension: findType("JSArray<Extension>"),
+      JSArray_File: findType("JSArray<File>"),
       JSArray_FullType: findType("JSArray<FullType>"),
       JSArray_GraphicsElement: findType("JSArray<GraphicsElement>"),
       JSArray_Helix: findType("JSArray<Helix>"),
