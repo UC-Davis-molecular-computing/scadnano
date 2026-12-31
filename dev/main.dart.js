@@ -452,15 +452,6 @@
         return receiver;
       return J.getNativeInterceptor(receiver);
     },
-    getInterceptor$n(receiver) {
-      if (typeof receiver == "number")
-        return J.JSNumber.prototype;
-      if (receiver == null)
-        return receiver;
-      if (!(receiver instanceof A.Object))
-        return J.UnknownJavaScriptObject.prototype;
-      return receiver;
-    },
     getInterceptor$ns(receiver) {
       if (typeof receiver == "number")
         return J.JSNumber.prototype;
@@ -690,9 +681,6 @@
     },
     $indexSet$ax(receiver, a0, a1) {
       return J.getInterceptor$ax(receiver).$indexSet(receiver, a0, a1);
-    },
-    $mod$n(receiver, a0) {
-      return J.getInterceptor$n(receiver).$mod(receiver, a0);
     },
     _replaceChild$2$x(receiver, a0, a1) {
       return J.getInterceptor$x(receiver)._replaceChild$2(receiver, a0, a1);
@@ -10928,91 +10916,6 @@
         diff1 = a1 - b1 - (B.JSInt_methods._shrOtherPositive$1(diff0, 22) & 1);
       return new A.Int64(diff0 & 4194303, diff1 & 4194303, a2 - b2 - (B.JSInt_methods._shrOtherPositive$1(diff1, 22) & 1) & 1048575);
     },
-    Int64__divide(a, other, what) {
-      var t1, aNeg, t2, bNeg,
-        b = A.Int64__promote(other);
-      if (b.get$isZero())
-        throw A.wrapException(A.UnsupportedError$("Division by zero"));
-      if (a.get$isZero())
-        return B.Int64_0_0_0;
-      t1 = a._int64$_h;
-      aNeg = (t1 & 524288) !== 0;
-      t2 = b._int64$_h;
-      bNeg = (t2 & 524288) !== 0;
-      if (aNeg)
-        a = A.Int64__sub(0, 0, 0, a._l, a._m, t1);
-      if (bNeg)
-        b = A.Int64__sub(0, 0, 0, b._l, b._m, t2);
-      return A.Int64__divideHelper(a._l, a._m, a._int64$_h, aNeg, b._l, b._m, b._int64$_h, bNeg, what);
-    },
-    Int64__divideHelper(a0, a1, a2, aNeg, b0, b1, b2, bNeg, what) {
-      var q2, d1, q1, d0, q0, r0, r1, r2, qd, q2d, q1d, q0d, p0d, p0carry, p1d, p1carry, diff0, diff1, t1, m;
-      if (b2 === 0 && b1 === 0 && b0 < 256) {
-        q2 = B.JSInt_methods.$tdiv(a2, b0);
-        d1 = a1 + (a2 - q2 * b0 << 22 >>> 0);
-        q1 = B.JSInt_methods.$tdiv(d1, b0);
-        d0 = a0 + (d1 - q1 * b0 << 22 >>> 0);
-        q0 = B.JSInt_methods.$tdiv(d0, b0);
-        r0 = d0 - q0 * b0;
-        r1 = 0;
-        r2 = 0;
-      } else {
-        qd = Math.floor((a0 + 4194304 * a1 + 17592186044416 * a2) / (b0 + 4194304 * b1 + 17592186044416 * b2));
-        q2d = Math.floor(qd / 17592186044416);
-        qd -= 17592186044416 * q2d;
-        q1d = Math.floor(qd / 4194304);
-        q0d = qd - 4194304 * q1d;
-        q2 = B.JSNumber_methods.toInt$0(q2d);
-        q1 = B.JSNumber_methods.toInt$0(q1d);
-        q0 = B.JSNumber_methods.toInt$0(q0d);
-        p0d = q0d * b0;
-        p0carry = Math.floor(p0d / 4194304);
-        p1d = q1d * b0 + q0d * b1 + p0carry;
-        p1carry = Math.floor(p1d / 4194304);
-        diff0 = a0 - B.JSNumber_methods.toInt$0(p0d - p0carry * 4194304);
-        diff1 = a1 - B.JSNumber_methods.toInt$0(p1d - p1carry * 4194304) - (B.JSInt_methods._shrOtherPositive$1(diff0, 22) & 1);
-        r0 = diff0 & 4194303;
-        r1 = diff1 & 4194303;
-        r2 = a2 - B.JSNumber_methods.toInt$0(q2d * b0 + q1d * b1 + q0d * b2 + p1carry) - (B.JSInt_methods._shrOtherPositive$1(diff1, 22) & 1) & 1048575;
-        for (;;) {
-          t1 = true;
-          if (r2 < 524288)
-            if (r2 <= b2)
-              if (r2 === b2) {
-                if (r1 <= b1)
-                  t1 = r1 === b1 && r0 >= b0;
-              } else
-                t1 = false;
-          if (!t1)
-            break;
-          m = (r2 & 524288) === 0 ? 1 : -1;
-          d0 = r0 - m * b0;
-          d1 = r1 - m * (b1 + (B.JSInt_methods._shrOtherPositive$1(d0, 22) & 1));
-          r0 = d0 & 4194303;
-          r1 = d1 & 4194303;
-          r2 = r2 - m * (b2 + (B.JSInt_methods._shrOtherPositive$1(d1, 22) & 1)) & 1048575;
-          d0 = q0 + m;
-          d1 = q1 + m * (B.JSInt_methods._shrOtherPositive$1(d0, 22) & 1);
-          q0 = d0 & 4194303;
-          q1 = d1 & 4194303;
-          q2 = q2 + m * (B.JSInt_methods._shrOtherPositive$1(d1, 22) & 1) & 1048575;
-        }
-      }
-      if (what === 1) {
-        if (aNeg !== bNeg)
-          return A.Int64__sub(0, 0, 0, q0, q1, q2);
-        return new A.Int64(q0 & 4194303, q1 & 4194303, q2 & 1048575);
-      }
-      if (!aNeg)
-        return new A.Int64(r0 & 4194303, r1 & 4194303, r2 & 1048575);
-      if (what === 3)
-        if (r0 === 0 && r1 === 0 && r2 === 0)
-          return B.Int64_0_0_0;
-        else
-          return A.Int64__sub(b0, b1, b2, r0, r1, r2);
-      else
-        return A.Int64__sub(0, 0, 0, r0, r1, r2);
-    },
     Int64: function Int64(t0, t1, t2) {
       this._l = t0;
       this._m = t1;
@@ -14044,45 +13947,67 @@
       return A.BuiltList_BuiltList$of(strands_builder, type$.Strand);
     },
     assign_dna_reducer_complement_from_bound_strands(strands, state, action) {
-      var t1, t2, all_strands, t3, t4, t5, strand_to_assign, strand_to_assign_idx, t6, strand_changed, t7;
+      var t1, t2, all_strands, t3, t4, i, t5, t6, t7, selected_strands, strand_to_assign, t8, t9, strand_changed, t10, new_dna, old_dna, keep_bases;
       type$.BuiltList_Strand._as(strands);
       type$.AppState._as(state);
+      type$.AssignDNAComplementFromBoundStrands._as(action);
       t1 = strands._list;
       t2 = strands.$ti;
       all_strands = new A.CopyOnWriteList(true, t1, t2._eval$1("CopyOnWriteList<1>"));
-      for (t3 = type$.AssignDNAComplementFromBoundStrands._as(action).strands._list, t4 = A._arrayInstanceType(t3), t3 = new J.ArrayIterator(t3, t3.length, t4._eval$1("ArrayIterator<1>")), t2 = t2._precomputed1, t4 = t4._precomputed1; t3.moveNext$0();) {
-        t5 = t3.__interceptors$_current;
-        strand_to_assign = t5 == null ? t4._as(t5) : t5;
-        strand_to_assign_idx = B.JSArray_methods.indexOf$2(t1, t2._as(strand_to_assign), 0);
-        t5 = state.get$design();
-        t6 = t5.__strands_overlapping;
-        t5 = (t6 == null ? t5.__strands_overlapping = A.Design.prototype.get$strands_overlapping.call(t5) : t6)._map$_map.$index(0, strand_to_assign)._list;
-        t6 = A._arrayInstanceType(t5);
-        t5 = new J.ArrayIterator(t5, t5.length, t6._eval$1("ArrayIterator<1>"));
-        t6 = t6._precomputed1;
+      t3 = type$.Strand;
+      t4 = A.LinkedHashMap_LinkedHashMap$_empty(t3, type$.int);
+      for (i = 0; i < t1.length; ++i)
+        t4.$indexSet(0, t1[i], i);
+      t5 = action.strands._list;
+      t6 = A._arrayInstanceType(t5);
+      t7 = t6._precomputed1;
+      selected_strands = A.LinkedHashSet_LinkedHashSet$from(t5, t7);
+      for (t5 = new J.ArrayIterator(t5, t5.length, t6._eval$1("ArrayIterator<1>")), t2 = t2._precomputed1; t5.moveNext$0();) {
+        t6 = t5.__interceptors$_current;
+        strand_to_assign = t6 == null ? t7._as(t6) : t6;
+        t6 = t4.$index(0, strand_to_assign);
+        t6.toString;
+        t8 = state.get$design();
+        t9 = t8.__strands_overlapping;
+        t8 = (t9 == null ? t8.__strands_overlapping = A.Design.prototype.get$strands_overlapping.call(t8) : t9)._map$_map.$index(0, strand_to_assign)._list;
+        t9 = A._arrayInstanceType(t8);
+        t8 = new J.ArrayIterator(t8, t8.length, t9._eval$1("ArrayIterator<1>"));
+        t9 = t9._precomputed1;
         strand_changed = false;
-        while (t5.moveNext$0()) {
-          t7 = t5.__interceptors$_current;
-          if (t7 == null)
-            t7 = t6._as(t7);
-          if (!t7.___dna_sequence) {
-            t7.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(t7);
-            t7.___dna_sequence = true;
+        while (t8.moveNext$0()) {
+          t10 = t8.__interceptors$_current;
+          if (t10 == null)
+            t10 = t9._as(t10);
+          if (!t10.___dna_sequence) {
+            t10.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(t10);
+            t10.___dna_sequence = true;
           }
-          if (t7.__dna_sequence != null) {
-            if (!(strand_to_assign_idx >= 0 && strand_to_assign_idx < t1.length))
-              return A.ioore(t1, strand_to_assign_idx);
-            strand_to_assign = strand_to_assign.set_dna_sequence$1(t7.$eq(0, t1[strand_to_assign_idx]) ? A.compute_dna_complement_from_itself(state.get$design(), strand_to_assign) : A.compute_dna_complement_from(state.get$design(), strand_to_assign, t7, false, null));
+          if (t10.__dna_sequence != null) {
+            if (!(t6 < t1.length))
+              return A.ioore(t1, t6);
+            new_dna = t10.$eq(0, t1[t6]) ? A.compute_dna_complement_from_itself(state.get$design(), strand_to_assign) : A.compute_dna_complement_from(state.get$design(), strand_to_assign, t10, false, null);
+            if (!strand_to_assign.___dna_sequence) {
+              strand_to_assign.__dna_sequence = A.Strand.prototype.get$dna_sequence.call(strand_to_assign);
+              strand_to_assign.___dna_sequence = true;
+            }
+            old_dna = strand_to_assign.__dna_sequence;
+            if (selected_strands.contains$1(0, t10)) {
+              t10 = t4.$index(0, t10);
+              t10.toString;
+              keep_bases = t6 < t10;
+            } else
+              keep_bases = false;
+            strand_to_assign = strand_to_assign.set_dna_sequence$1(keep_bases && old_dna != null ? A.merge_wildcards_favor_first(old_dna, new_dna, "?") : new_dna);
             strand_changed = true;
           }
         }
         if (strand_changed) {
           t2._as(strand_to_assign);
           all_strands._copy_on_write_list$_maybeCopyBeforeWrite$0();
-          J.$indexSet$ax(all_strands._copy_on_write_list$_list, strand_to_assign_idx, strand_to_assign);
+          J.$indexSet$ax(all_strands._copy_on_write_list$_list, t6, strand_to_assign);
         }
       }
-      return A._BuiltList$of(all_strands, type$.Strand);
+      return A._BuiltList$of(all_strands, t3);
     },
     assign_dna_reducer(strands, state, action) {
       var strand, t1, t2, t3, strand_idx, t4, t5, seq, t6, sequence, strands_builder, strand_with_new_sequence, i, other_strand, new_dna;
@@ -26590,7 +26515,7 @@
       return color;
     },
     Design__cadnano_v2_import_explore_domains(vstrands, seen, strand_type, strand_5_end_base, strand_5_end_helix) {
-      var direction_forward, start, end, circular_seen, t2, t3, t4, curr_base, curr_helix, t5, t6, t7, t8, t9, t10,
+      var direction_forward, start, end, circular_seen, t2, t3, t4, curr_base, curr_helix, t5, t6, t7, t8, t9, t10, t11,
         domains = A._setArrayType([], type$.JSArray_Domain),
         t1 = strand_type === "scaf";
       if (!(t1 && B.JSInt_methods.$mod(strand_5_end_helix, 2) === 0))
@@ -26650,10 +26575,11 @@
           t8 = Math.max(start, end);
           t9 = vstrands.$index(0, curr_helix);
           t9.toString;
-          t9 = A.Design__cadnano_v2_import_extract_deletions(t3._as(J.$index$asx(t9, "skip")), start, end);
-          t10 = vstrands.$index(0, curr_helix);
-          t10.toString;
-          B.JSArray_methods.add$1(domains, A.Domain_Domain(t9, null, t8 + 1, direction_forward, curr_helix, A.Design__cadnano_v2_import_extract_insertions(t3._as(J.$index$asx(t10, "loop")), start, end), false, false, t1, t7));
+          t10 = end + 1;
+          t9 = A.Design__cadnano_v2_import_extract_deletions(t3._as(J.$index$asx(t9, "skip")), start, t10);
+          t11 = vstrands.$index(0, curr_helix);
+          t11.toString;
+          B.JSArray_methods.add$1(domains, A.Domain_Domain(t9, null, t8 + 1, direction_forward, curr_helix, A.Design__cadnano_v2_import_extract_insertions(t3._as(J.$index$asx(t11, "loop")), start, t10), false, false, t1, t7));
           if (!(t1 && B.JSInt_methods.$mod(t5, 2) === 0))
             direction_forward = t4 && B.JSInt_methods.$mod(t5, 2) === 1;
           else
@@ -26672,11 +26598,20 @@
       return domains;
     },
     Design__cadnano_v2_import_circular_strands_merge_first_last_domains(domains) {
-      if (B.JSArray_methods.get$first(domains).helix !== B.JSArray_methods.get$last(domains).helix)
+      var _0_0, left, right, t1 = {},
+        first = B.JSArray_methods.get$first(domains),
+        last = B.JSArray_methods.get$last(domains);
+      if (domains.length === 1 || first.helix !== last.helix || first.forward !== last.forward)
         return;
-      if (0 >= domains.length)
-        return A.ioore(domains, 0);
-      B.JSArray_methods.$indexSet(domains, 0, domains[0].rebuild$1(new A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure(domains)));
+      t1.right = t1.left = null;
+      _0_0 = first.forward ? new A._Record_2(last, first) : new A._Record_2(first, last);
+      left = _0_0._0;
+      t1.left = left;
+      right = _0_0._1;
+      t1.right = right;
+      if (left.end !== right.start)
+        return;
+      B.JSArray_methods.$indexSet(domains, 0, first.rebuild$1(new A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure(t1)));
       if (0 >= domains.length)
         return A.ioore(domains, -1);
       domains.pop();
@@ -27047,7 +26982,7 @@
     Design_find_overlapping_domains_on_helix_closure0: function Design_find_overlapping_domains_on_helix_closure0() {
     },
     Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure: function Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure(t0) {
-      this.domains = t0;
+      this._box_0 = t0;
     },
     Design__get_strand_sets_for_helix_closure: function Design__get_strand_sets_for_helix_closure(t0) {
       this.helix = t0;
@@ -41958,12 +41893,36 @@
             throw A.wrapException(A.IllegalCadnanoDesignError$("We can only convert designs where even helices have the scaffold going forward and odd helices have the scaffold going backward see the spec v2.txt Note 4. " + t9.toString$0(0)));
         }
       }
+      for (t4 = new J.ArrayIterator(t1, t1.length, t3); t4.moveNext$0();) {
+        t5 = t4.__interceptors$_current;
+        A._check_paranemic_crossovers(design, t5 == null ? t2._as(t5) : t5);
+      }
       helices_ids_reverse = A._cadnano_v2_fill_blank(design, dct, num_bases, design_grid);
       for (t1 = new J.ArrayIterator(t1, t1.length, t3); t1.moveNext$0();) {
         t3 = t1.__interceptors$_current;
         A._cadnano_v2_place_strand(t3 == null ? t2._as(t3) : t3, dct, helices_ids_reverse);
       }
       return dct;
+    },
+    _check_paranemic_crossovers(design, strand) {
+      var t1, t2, t3, i, t4, domain, next_domain, t5, t6, _i, helix_idx, grid_position, t7, t8;
+      for (t1 = strand.get$domains()._list, t2 = design.helices._map$_map, t3 = !strand.circular, i = 0; t4 = t1.length, i < t4;) {
+        if (i === t4 - 1 && t3)
+          break;
+        domain = t1[i];
+        ++i;
+        next_domain = t1[i % t4];
+        if (domain.forward !== next_domain.forward || domain.helix === next_domain.helix)
+          continue;
+        for (t4 = domain.helix, t5 = next_domain.helix, t6 = [t4, t5], _i = 0; _i < 2; ++_i) {
+          helix_idx = t6[_i];
+          grid_position = t2.$index(0, helix_idx).grid_position;
+          t7 = grid_position.h;
+          t8 = grid_position.v;
+          if (B.JSInt_methods.$mod(t7 + t8, 2) !== B.JSInt_methods.$mod(helix_idx, 2))
+            throw A.wrapException(A.IllegalCadnanoDesignError$("Cannot export the crossover between helices " + t4 + " and " + t5 + " to cadnano v2.\nThe domains before and after it have the same direction (a paranemic crossover).\nFor this, cadnano requires the index of each of the two helices to be even if the sum h + v of \nits grid position is even, and odd if h + v is odd, but helix " + helix_idx + " has grid position \nh = " + t7 + ", v = " + t8 + "."));
+        }
+      }
     },
     _get_multiple_of_x_sup_closest_to_y(x, y) {
       var t1 = B.JSInt_methods.$mod(y, x);
@@ -42004,9 +41963,7 @@
     _cadnano_v2_place_strand(strand, dct, helices_ids_reverse) {
       var t6, t7, domain, which_helix, base_id, next_domain, next_helix, helix_from, start_from, end_from, forward_from, helix_to, start_to, end_to, forward_to, t8, t9, first_domain, first_helix, first_start, last_domain, last_helix, last_start, the_base_from, the_base_to, temp1, temp3, temp2, temp4,
         _s8_ = "vstrands",
-        _s3_ = "num", _s3_0 = "row",
-        _s111_ = "Paranemic crossovers are only allowed between helices that have the same parity of \nrow number, here helix num ",
-        _s52_ = " \nhave different parity of row number: respectively ",
+        _s3_ = "num",
         strand_type = strand.is_scaffold ? "scaf" : "stap",
         t1 = strand_type === "stap",
         t2 = type$.Map_String_dynamic,
@@ -42074,15 +42031,11 @@
             } else if (forward_from && forward_to) {
               t8 = end_from - 1;
               J.setRange$3$ax(J.$index$asx(t6.$index(which_helix, strand_type), t8), 2, J.get$length$asx(J.$index$asx(t6.$index(which_helix, strand_type), t8)), A._setArrayType([helix_to, start_to], t3));
-              J.setRange$3$ax(J.$index$asx(t7.$index(next_helix, strand_type), end_to - 1), 0, 2, A._setArrayType([helix_from, start_from], t3));
-              if (!J.$eq$(J.$mod$n(t6.$index(which_helix, _s3_0), 2), J.$mod$n(t7.$index(next_helix, _s3_0), 2)))
-                A.throwExpression(A.IllegalCadnanoDesignError$(_s111_ + A.S(t6.$index(which_helix, _s3_)) + " and helix num " + A.S(t7.$index(next_helix, _s3_)) + _s52_ + A.S(t6.$index(which_helix, _s3_0)) + " and " + A.S(t7.$index(next_helix, _s3_0))));
+              J.setRange$3$ax(J.$index$asx(t7.$index(next_helix, strand_type), start_to), 0, 2, A._setArrayType([helix_from, t8], t3));
             } else if (t8 && !forward_to) {
               t8 = end_to - 1;
               J.setRange$3$ax(J.$index$asx(t6.$index(which_helix, strand_type), start_from), 2, J.get$length$asx(J.$index$asx(t6.$index(which_helix, strand_type), start_from)), A._setArrayType([helix_to, t8], t3));
               J.setRange$3$ax(J.$index$asx(t7.$index(next_helix, strand_type), t8), 0, 2, A._setArrayType([helix_from, start_from], t3));
-              if (!J.$eq$(J.$mod$n(t6.$index(which_helix, _s3_0), 2), J.$mod$n(t7.$index(next_helix, _s3_0), 2)))
-                A.throwExpression(A.IllegalCadnanoDesignError$(_s111_ + A.S(t6.$index(which_helix, _s3_)) + " and helix num " + A.S(t7.$index(next_helix, _s3_)) + _s52_ + A.S(t6.$index(which_helix, _s3_0)) + " and " + A.S(t7.$index(next_helix, _s3_0))));
             }
           }
         }
@@ -42090,10 +42043,16 @@
       }
       if (strand.circular) {
         first_domain = strand.get$first_domain();
-        first_helix = t2._as(J.$index$asx(dct.$index(0, _s8_), first_domain.helix));
+        t1 = dct.$index(0, _s8_);
+        t4 = helices_ids_reverse.$index(0, first_domain.helix);
+        t4.toString;
+        first_helix = t2._as(J.$index$asx(t1, t4));
         first_start = first_domain.start;
         last_domain = strand.get$last_domain();
-        last_helix = t2._as(J.$index$asx(dct.$index(0, _s8_), last_domain.helix));
+        t4 = dct.$index(0, _s8_);
+        t1 = helices_ids_reverse.$index(0, last_domain.helix);
+        t1.toString;
+        last_helix = t2._as(J.$index$asx(t4, t1));
         last_start = last_domain.start;
         the_base_from = last_domain.end - 1;
         if (!last_domain.forward)
@@ -52123,15 +52082,6 @@
       if (other == null)
         return false;
       return other instanceof A._BigIntImpl && this.compareTo$1(0, other) === 0;
-    },
-    $mod(_, other) {
-      var result;
-      type$._BigIntImpl._as(other);
-      other.get$_used();
-      result = this._rem$1(other);
-      if (result._isNegative)
-        result = other.get$_isNegative() ? result.$sub(0, other) : result.$add(0, other);
-      return result;
     },
     toString$0(_) {
       var decimalDigitChunks, rest, t2, digits4, t3, _this = this,
@@ -67461,10 +67411,6 @@
         return val;
       throw A.wrapException(A.ArgumentError$value(val, "other", "Not an int, Int32 or Int64"));
     },
-    $mod(_, other) {
-      var t1 = B.JSInt_methods.$mod(this._i, this._toInt$1(other));
-      return new A.Int32((t1 & 2147483647) - ((t1 & 2147483648) >>> 0));
-    },
     $eq(_, other) {
       if (other == null)
         return false;
@@ -67490,9 +67436,6 @@
     $isComparable: 1
   };
   A.Int64.prototype = {
-    $mod(_, other) {
-      return A.Int64__divide(this, other, 3);
-    },
     $eq(_, other) {
       var o, _this = this;
       if (other == null)
@@ -67538,9 +67481,6 @@
       else if (t1 < t2)
         return -1;
       return 0;
-    },
-    get$isZero() {
-      return this._int64$_h === 0 && this._m === 0 && this._l === 0;
     },
     get$hashCode(_) {
       var t1 = this._m;
@@ -105824,16 +105764,20 @@
   };
   A.Design__cadnano_v2_import_circular_strands_merge_first_last_domains_closure.prototype = {
     call$1(b) {
-      var t2,
-        t1 = this.domains;
-      if (0 >= t1.length)
-        return A.ioore(t1, 0);
-      t2 = A._asIntQ(Math.min(t1[0].start, B.JSArray_methods.get$last(t1).start));
-      b.get$_domain$_$this()._start = t2;
-      if (0 >= t1.length)
-        return A.ioore(t1, 0);
-      t1 = A._asIntQ(Math.max(t1[0].end, B.JSArray_methods.get$last(t1).end));
-      b.get$_domain$_$this()._end = t1;
+      var t3, t4,
+        t1 = this._box_0,
+        t2 = t1.left;
+      b.get$_domain$_$this()._start = t2.start;
+      t2 = t1.right;
+      b.get$_domain$_$this()._end = t2.end;
+      t2 = b.get$deletions();
+      t3 = t1.left.deletions;
+      t4 = t3.$ti;
+      t2.replace$1(0, new A._BuiltList(B.JSArray_methods.$add(t3._list, t4._eval$1("BuiltList<1>")._as(t1.right.deletions)._list), t4._eval$1("_BuiltList<1>")));
+      t4 = b.get$insertions();
+      t3 = t1.left.insertions;
+      t2 = t3.$ti;
+      t4.replace$1(0, new A._BuiltList(B.JSArray_methods.$add(t3._list, t2._eval$1("BuiltList<1>")._as(t1.right.insertions)._list), t2._eval$1("_BuiltList<1>")));
       return b;
     },
     $signature: 6
@@ -128354,7 +128298,7 @@
       type$.Address._as(address);
       type$.ModificationType._as(modification_type);
       t1 = type$.JSArray_ContextMenuItem;
-      t2 = A._setArrayType([A.ContextMenuItem_ContextMenuItem(false, _null, _this.get$assign_dna(), "assign DNA", "Assign a specific DNA sequence to this strand (and optionally assign complementary\nsequence to strands bound to it).\n"), A.ContextMenuItem_ContextMenuItem(false, _null, _this.get$assign_dna_complement_from_bound_strands(), "assign DNA complement from bound strands", "If other strands bound to this strand (or the selected strands) have DNA already \nassigned, assign the complementary DNA sequence to this strand.\n")], t1);
+      t2 = A._setArrayType([A.ContextMenuItem_ContextMenuItem(false, _null, _this.get$assign_dna(), "assign DNA", "Assign a specific DNA sequence to this strand (and optionally assign complementary\nsequence to strands bound to it).\n"), A.ContextMenuItem_ContextMenuItem(false, _null, _this.get$assign_dna_complement_from_bound_strands(), "assign DNA complement from bound strands", "If other strands bound to this strand (or the selected strands) have DNA already \nassigned, assign the complementary DNA sequence to this strand.\n\nIf two selected strands are bound to each other and have mismatches, the bases of one \nof them are kept, and the other is changed.\n")], t1);
       if (strand.get$dna_sequence() != null)
         t2.push(A.ContextMenuItem_ContextMenuItem(false, _null, _this.get$remove_dna(), "remove DNA", ""));
       t3 = type$.ContextMenuItem;
@@ -151108,7 +151052,6 @@
     B.HexGridCoordinateSystem_0 = new A.HexGridCoordinateSystem(0, "odd_r");
     B.HexGridCoordinateSystem_2 = new A.HexGridCoordinateSystem(2, "odd_q");
     B.HexGridCoordinateSystem_3 = new A.HexGridCoordinateSystem(3, "even_q");
-    B.Int64_0_0_0 = new A.Int64(0, 0, 0);
     B.IterableEquality_DefaultEquality = new A.IterableEquality(B.C_DefaultEquality, A.findType("IterableEquality<Object>"));
     B.JsonDecoder_null = new A.JsonDecoder(null);
     B.JsonEncoder_null_null = new A.JsonEncoder(null, null);
