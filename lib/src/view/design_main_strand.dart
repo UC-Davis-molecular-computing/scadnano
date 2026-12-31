@@ -29,6 +29,7 @@ import 'package:scadnano_state_actions/src/state/context_menu.dart';
 import 'package:scadnano_state_actions/src/state/crossover.dart';
 import 'package:scadnano_state_actions/src/state/loopout.dart';
 import '../app.dart';
+import '../middleware/oxview_update_view.dart';
 import 'package:scadnano_state_actions/src/state/strand.dart';
 import 'package:scadnano_state_actions/src/state/domain.dart';
 import 'package:scadnano_state_actions/src/state/extension.dart';
@@ -288,15 +289,7 @@ class DesignMainStrandComponent extends UiComponent2<DesignMainStrandProps> with
 let base = systems[0].strands[${strand_idx}].getMonomers()[${nt_idx_in_strand}];
 api.findElement(base);
 api.selectElements([base]);''';
-    Blob blob_js_highlight_base = new Blob([
-      js_highlight_base,
-    ], util_state.blob_type_to_string(util_state.BlobType.text));
-    Map<String, dynamic> message_js_commands = {
-      'message': 'iframe_drop',
-      'files': [blob_js_highlight_base],
-      'ext': ['js'],
-    };
-    app.view.oxview_view.frame.contentWindow?.postMessage(message_js_commands, constants.OXVIEW_URL);
+    send_script_to_oxview(app.view.oxview_view.frame, js_highlight_base);
   }
 
   assign_scale_purification_fields() => app.disable_keyboard_shortcuts_while(ask_for_assign_scale_purification_fields);
