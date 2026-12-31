@@ -455,6 +455,9 @@ sequence to strands bound to it).
             tooltip: '''\
 If other strands bound to this strand (or the selected strands) have DNA already 
 assigned, assign the complementary DNA sequence to this strand.
+
+If two selected strands are bound to each other and have mismatches, the bases of one 
+of them are kept, and the other is changed.
 ''',
             on_click: assign_dna_complement_from_bound_strands,
           ),

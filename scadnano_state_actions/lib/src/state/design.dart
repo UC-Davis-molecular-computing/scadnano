@@ -2641,8 +2641,8 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
             forward: direction_forward,
             start: min(start, end),
             end: max(start, end) + 1,
-            deletions: Design._cadnano_v2_import_extract_deletions(vstrands[old_helix]!['skip'], start, end),
-            insertions: Design._cadnano_v2_import_extract_insertions(vstrands[old_helix]!['loop'], start, end),
+            deletions: Design._cadnano_v2_import_extract_deletions(vstrands[old_helix]!['skip'], start, end + 1),
+            insertions: Design._cadnano_v2_import_extract_insertions(vstrands[old_helix]!['loop'], start, end + 1),
           ),
         );
 
@@ -2660,23 +2660,30 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     return domains;
   }
 
-  /// When we create domains for circular strands in the cadnano import routine, we may end up
-  /// with a fake crossover if first and last domain are on same helix, we have to merge them
-  /// if it is the case.
+  /// When we create domains for circular strands in the cadnano import routine, we may start in the
+  /// middle of a domain. Then its two parts are the first and last domain, and we have to merge them.
+  /// The first and last domain can also be on the same helix but not adjacent, if there is a crossover
+  /// between them, or be the same one if there is only one.
   static void _cadnano_v2_import_circular_strands_merge_first_last_domains(List<Domain> domains) {
-    if (domains.first.helix != domains.last.helix) return;
+    Domain first = domains.first, last = domains.last;
+    if (domains.length == 1 || first.helix != last.helix || first.forward != last.forward) return;
 
-    Domain new_domain_0 = domains[0].rebuild(
+    // the 3' end of last must be next to the 5' end of first
+    var (left, right) = first.forward ? (last, first) : (first, last);
+    if (left.end != right.start) return;
+
+    domains[0] = first.rebuild(
       (b) => b
-        ..start = min(domains[0].start, domains.last.start)
-        ..end = max(domains[0].end, domains.last.end),
+        ..start = left.start
+        ..end = right.end
+        ..deletions.replace(left.deletions + right.deletions)
+        ..insertions.replace(left.insertions + right.insertions),
     );
-    domains[0] = new_domain_0;
 
     domains.removeLast();
   }
 
-  /// Routines which converts cadnano skips to scadnano deletions
+  /// Routine which converts cadnano skips to scadnano deletions, from [start] to [end], EXCLUSIVE
   static List<int> _cadnano_v2_import_extract_deletions(List<dynamic> skip_table, int start, int end) {
     List<int> to_return = [];
     for (int base_id = start; base_id < end; base_id++) {
@@ -2687,7 +2694,7 @@ abstract class Design with UnusedFields implements Built<Design, DesignBuilder>,
     return to_return;
   }
 
-  /// Routines which converts cadnano skips to scadnano insertions
+  /// Routine which converts cadnano loops to scadnano insertions, from [start] to [end], EXCLUSIVE
   static List<Insertion> _cadnano_v2_import_extract_insertions(List<dynamic> loop_table, int start, int end) {
     List<Insertion> to_return = [];
     for (int base_id = start; base_id < end; base_id++) {

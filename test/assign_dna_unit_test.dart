@@ -116,6 +116,56 @@ main() {
     });
   });
 
+  group('Assign DNA complement from bound strands when both are selected (issue #1249): ', () {
+    // forward strand 0 and reverse strand 1 from 0 to 8, and reverse strand 2 from 8 to 12 if
+    // seq2 is given (strand 0 is then from 0 to 12)
+    Design design_with(String? seq0, String? seq1, [String? seq2]) {
+      var design = Design(
+        helices: [Helix(idx: 0, max_offset: 20, grid: Grid.square)],
+        grid: Grid.square,
+      );
+      var maker = design.draw_strand(0, 0).move(seq2 == null ? 8 : 12);
+      design = (seq0 == null ? maker : maker.with_sequence(seq0)).commit();
+      maker = design.draw_strand(0, 8).move(-8);
+      design = (seq1 == null ? maker : maker.with_sequence(seq1)).commit();
+      if (seq2 != null) {
+        design = design.draw_strand(0, 12).move(-4).with_sequence(seq2).commit();
+      }
+      return design;
+    }
+
+    List<String?> assign(Design design, List<int> selected) => app_state_reducer(
+      app_state_from_design(design),
+      AssignDNAComplementFromBoundStrands([for (int i in selected) design.strands[i]]),
+    ).design.strands.map((s) => s.dna_sequence).toList();
+
+    for (var selected in [
+      [0, 1],
+      [1, 0],
+    ]) {
+      test('mismatches_are_fixed_by_changing_second_strand__selected_${selected}', () {
+        expect(assign(design_with('AAAAAAAA', 'CCCCCCCC'), selected), ['AAAAAAAA', 'TTTTTTTT']);
+        expect(assign(design_with('ACGTTGCA', 'TGCACCGT'), selected), ['ACGTTGCA', 'TGCAACGT']);
+      });
+
+      test('wildcards_are_filled_from_either_strand__selected_${selected}', () {
+        // offset 0 is a mismatch
+        expect(assign(design_with('ACGT????', 'TGCA???C'), selected), ['ACGTTGCA', 'TGCAACGT']);
+        expect(assign(design_with('ACGTTGCA', null), selected), ['ACGTTGCA', 'TGCAACGT']);
+        expect(assign(design_with(null, 'TGCAACGT'), selected), ['ACGTTGCA', 'TGCAACGT']);
+        expect(assign(design_with(null, null), selected), [null, null]);
+      });
+    }
+
+    test('strands_that_are_not_selected_are_still_complemented', () {
+      var design = design_with('AAAAAAAACCCC', 'CCCCCCCC', 'ACGT');
+      expect(assign(design, [0, 1]), ['AAAAAAAAACGT', 'TTTTTTTT', 'ACGT']);
+      expect(assign(design, [0]), ['GGGGGGGGACGT', 'CCCCCCCC', 'ACGT']);
+      expect(assign(design, [1]), ['AAAAAAAACCCC', 'TTTTTTTT', 'ACGT']);
+      expect(assign(design, [1, 2, 0]), ['AAAAAAAACCCC', 'TTTTTTTT', 'GGGG']);
+    });
+  });
+
   group('Assign/remove dna test: ', () {
     test('AssignDNA', () {
       //     0               16
