@@ -74,15 +74,15 @@ or the
 [Python scripting library](https://github.com/UC-Davis-molecular-computing/scadnano-python-package/issues).
 
 We will try to announce breaking changes (and possibly new features) under
-the [GitHub releases page](https://github.com/UC-Davis-molecular-computing/scadnano/releases). The version
-numbers in this web interface repo and
-the [Python library repo](https://github.com/UC-Davis-molecular-computing/scadnano-python-package/releases)
-won't always advance at the same time, and sometimes a feature is supported in one before the other.
+the [GitHub releases page](https://github.com/UC-Davis-molecular-computing/scadnano/releases).
 
-Following [semantic versioning](https://semver.org/), version numbers are major.minor.patch, i.e., version
-0.9.2 has minor version number 9. Prior to version 1.0.0, when a breaking change is made, this will increment
-the minor version (for example, going from 0.9.4 to 0.10.0). After version 1.0.0, breaking changes will
-increment the major version.
+The version numbers of this web interface and of
+the [Python library](https://github.com/UC-Davis-molecular-computing/scadnano-python-package/releases)
+are independent of each other, so having the same version number does not mean that they support the same
+features. The web interface is an application, not a library that other software depends on, so it does not
+follow semantic versioning: its major version changes only for a major new version of the application, and a
+breaking change does not necessarily change it. (The Python library does follow
+[semantic versioning](https://semver.org/).)
 
 ## Reporting issues
 

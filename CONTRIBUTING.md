@@ -1369,26 +1369,21 @@ So the steps are:
    documentation such as the README.md file).
 
 2. Bump the version number on `dev`. This is **required** before every merge into `main`; the release
-   workflow fails if the version was not bumped. We follow [semantic versioning](https://semver.org/): a
-   string of the form `"MAJOR.MINOR.PATCH"`, e.g., `"0.9.3"`. Bump PATCH for bug fixes only, and MINOR for
-   backwards-compatible feature additions.
-    - For the web interface repo scadnano, there is a single source of truth: the `CURRENT_VERSION` line near
-      the top of
-      [scadnano_state_actions/lib/src/constants.dart](scadnano_state_actions/lib/src/constants.dart) (as
-      `const String CURRENT_VERSION = "0.9.3";` or something similar). Keep the
-      `// WARNING: Do not modify line below` comment and the line's exact shape intact — the release workflow
-      finds the version by matching that line.
-    - For the Python library repo scadnano-python-package, the corresponding single source of truth is the
-      `__version__` line near the top of the
-      file https://github.com/UC-Davis-molecular-computing/scadnano-python-package/blob/main/scadnano/scadnano.py (
-      as `__version__ = "0.9.3"` or something similar).
+   workflow fails if the version was not bumped. The version is a string of the form `"MAJOR.MINOR.PATCH"`,
+   e.g., `"1.2.3"`. Bump PATCH for bug fixes only, and MINOR for other changes, including breaking changes.
+   Bump MAJOR only for a major new version of the application. (The web interface does not follow
+   [semantic versioning](https://semver.org/), since no other software depends on it as a library.)
 
-   The PATCH version numbers are not always synced between the two repos, but, they should stay synced on
-   MAJOR and MINOR versions. **Note:** right now this isn't quite true since MINOR versions deal with
-   backwards-compatible feature additions, and some features are supported on one but not the other; e.g.,
-   modifications can be made in the Python package but not the web interface, and calculating helix
-   rolls/positions from crossovers can be done in the web interface but not the Python package. But
-   post-version-1.0.0, the major and minor versions of the should be enforced.
+   There is a single source of truth for the version: the `CURRENT_VERSION` line near the top of
+   [scadnano_state_actions/lib/src/constants.dart](scadnano_state_actions/lib/src/constants.dart) (as
+   `const String CURRENT_VERSION = "1.2.3";` or something similar). Keep the
+   `// WARNING: Do not modify line below` comment and the line's exact shape intact — the release workflow
+   finds the version by matching that line.
+
+   The version numbers of the web interface and the
+   [Python package](https://github.com/UC-Davis-molecular-computing/scadnano-python-package) are independent
+   of each other. The Python package does follow semantic versioning, and has its own release process,
+   described in its CONTRIBUTING document.
 
 3. Ensure all unit tests pass.
 
