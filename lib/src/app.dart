@@ -44,9 +44,7 @@ import 'package:scadnano_reducers/src/reducers/app_state_reducer.dart';
 import 'middleware/local_storage.dart';
 import 'package:scadnano_state_actions/src/state/storable.dart';
 import 'package:scadnano_state_actions/src/actions/actions.dart' as actions;
-import 'package:scadnano_state_actions/src/constants.dart' as constants;
 import 'dart:js' as js;
-import 'package:scadnano_state_actions/src/util_state.dart' as util_state;
 
 // global variable for whole program
 late App app;
@@ -269,15 +267,7 @@ class App {
     // Each time the oxView frame loads, tell it to adjust the camera to be the same angle as the
     // main view in scadnano: y down, z right, x out of the screen.
     this.view.oxview_view.frame.onLoad.listen((event) {
-      Blob blob_js_camera_commands = new Blob([
-        'camera.up.multiplyScalar(-1)',
-      ], util_state.blob_type_to_string(util_state.BlobType.text));
-      Map<String, dynamic> message = {
-        'message': 'iframe_drop',
-        'files': [blob_js_camera_commands],
-        'ext': ['js'],
-      };
-      this.view.oxview_view.frame.contentWindow?.postMessage(message, constants.OXVIEW_URL);
+      send_script_to_oxview(this.view.oxview_view.frame, 'camera.up.multiplyScalar(-1)');
       if (app.state.maybe_design != null) {
         // Only show warnings if oxView is actually visible to the user
         bool should_warn =

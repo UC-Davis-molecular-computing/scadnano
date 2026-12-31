@@ -59,15 +59,7 @@ void update_oxview_view(Design design, IFrameElement? frame, bool warn_enabled) 
   }
 
   // reset oxview in case it has nucleotides already
-  Blob blob_js_reset_commands = new Blob([
-    'resetScene(resetCamera = false);',
-  ], util_state.blob_type_to_string(util_state.BlobType.text));
-  Map<String, dynamic> message = {
-    'message': 'iframe_drop',
-    'files': [blob_js_reset_commands],
-    'ext': ['js'],
-  };
-  frame.contentWindow?.postMessage(message, constants.OXVIEW_URL);
+  send_script_to_oxview(frame, 'resetScene(resetCamera = false);');
 
   // send current exported design
   List<Strand> strands_to_export = design.strands.toList();
@@ -83,7 +75,7 @@ void update_oxview_view(Design design, IFrameElement? frame, bool warn_enabled) 
   // Blob blob_dat = new Blob([dat], util_state.blob_type_to_string(util_state.BlobType.text));
   // Blob blob_top = new Blob([top], util_state.blob_type_to_string(util_state.BlobType.text));
   //
-  // message = {
+  // Map<String, dynamic> message = {
   //   'message': 'iframe_drop',
   //   'files': [blob_top, blob_dat],
   //   'ext': ['top', 'dat'],
@@ -95,15 +87,32 @@ void update_oxview_view(Design design, IFrameElement? frame, bool warn_enabled) 
 
   String oxview_content = to_oxview_format(design, strands_to_export);
 
-  Blob blob_oxview_content = new Blob([oxview_content], util_state.blob_type_to_string(util_state.BlobType.text));
-
-  message = {
-    'message': 'iframe_drop',
-    'files': [blob_oxview_content],
-    'ext': ['oxview'],
+  _send_file_to_oxview(frame, oxview_content, 'oxview', {
     'inbox_settings': ["Monomer", "Origin"],
-  };
+  });
+}
 
+/// Runs the JavaScript code [script] in the oxView window in [frame].
+void send_script_to_oxview(IFrameElement frame, String script) {
+  _send_file_to_oxview(frame, script, 'js');
+}
+
+// This must send a File, not a Blob: oxView ignores a script that is not a File (see issue #1265).
+// oxView decides how to read a file from the extension in its name. It tries to set the name itself, using 'ext',
+// but that works only for a Blob, since the name of a File is read-only. So the name must have the right extension.
+void _send_file_to_oxview(
+  IFrameElement frame,
+  String content,
+  String extension, [
+  Map<String, dynamic> settings = const {},
+]) {
+  var file = File([content], 'scadnano.$extension', {'type': util_state.blob_type_to_string(util_state.BlobType.text)});
+  Map<String, dynamic> message = {
+    'message': 'iframe_drop',
+    'files': [file],
+    'ext': [extension],
+    ...settings,
+  };
   frame.contentWindow?.postMessage(message, constants.OXVIEW_URL);
 }
 
