@@ -145,7 +145,7 @@ Map<String, dynamic> to_cadnano_v2_serializable(Design design, [String name = ""
   }
 
   for (Strand strand in design.strands) {
-    _check_more_than_one_base(strand);
+    _check_more_than_one_offset(strand);
     _check_paranemic_crossovers(design, strand);
   }
 
@@ -159,14 +159,14 @@ Map<String, dynamic> to_cadnano_v2_serializable(Design design, [String name = ""
   return dct;
 }
 
-/// The cadnano v2 format describes a strand by the links between its bases, so it has no way to describe a
-/// strand of only one base.
-void _check_more_than_one_base(Strand strand) {
+/// The cadnano v2 format describes a strand by the links between its offsets, so it has no way to describe a
+/// strand at only one offset.
+void _check_more_than_one_offset(Strand strand) {
   Domain domain = strand.first_domain;
   if (strand.domains.length == 1 && domain.visual_length == 1 && !strand.circular) {
     throw new IllegalCadnanoDesignError(
       'Cannot export the strand at offset ${domain.start} of helix ${domain.helix} to cadnano v2, '
-      'since it has only one base. The cadnano v2 format describes a strand by the links between its bases, '
+      'since it is at only one offset. The cadnano v2 format describes a strand by the links between its offsets, '
       'so a strand needs at least two.',
     );
   }

@@ -444,7 +444,7 @@ main() {
         design = design.draw_strand(helix, 10).move(helix == 1 ? 1 : -1).commit();
         expect(
           () => to_cadnano_v2_json(design),
-          throwsA(isA<IllegalCadnanoDesignError>().having((e) => e.cause, 'cause', contains('only one base'))),
+          throwsA(isA<IllegalCadnanoDesignError>().having((e) => e.cause, 'cause', contains('only one offset'))),
         );
       });
     }
