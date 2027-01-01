@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:built_collection/built_collection.dart';
 import 'package:scadnano_state_actions/src/actions/actions.dart';
 import 'package:scadnano_state_actions/src/json_serializable.dart';
@@ -350,6 +353,100 @@ main() {
           expect(output_design.strands[0].substrands, design.strands[0].substrands);
         });
       }
+    }
+
+    // https://github.com/UC-Davis-molecular-computing/scadnano/issues/1248
+    // each path is the (helix, 5' offset, 3' offset) of each domain of a scaffold or staple
+    for (var (name, strand_type, path) in [
+      ('first', 'scaf', [(0, 10, 10), (1, 10, 5)]),
+      ('first_reverse', 'scaf', [(1, 10, 10), (0, 10, 15)]),
+      ('middle', 'scaf', [(0, 5, 10), (1, 10, 10), (2, 10, 15)]),
+      ('middle_reverse', 'stap', [(1, 5, 10), (2, 10, 10), (3, 10, 15)]),
+      ('last', 'scaf', [(1, 15, 10), (0, 10, 10)]),
+      ('last_reverse', 'scaf', [(0, 5, 10), (1, 10, 10)]),
+      ('all', 'stap', [(0, 10, 10), (1, 10, 10), (2, 10, 10), (3, 10, 10)]),
+    ]) {
+      for (bool circular in [false, true]) {
+        test('one_base_domain_${name}_circular_${circular}', () {
+          bool is_scaffold = strand_type == 'scaf';
+          var domains = [
+            for (var (helix, p5, p3) in path)
+              Domain(
+                helix: helix,
+                forward: (helix % 2 == 0) == is_scaffold,
+                start: min(p5, p3),
+                end: max(p5, p3) + 1,
+                is_scaffold: is_scaffold,
+              ),
+          ];
+          var design = Design(
+            helices: [
+              for (int i = 0; i < 4; i++)
+                Helix(idx: i, max_offset: 32, grid_position: GridPosition(0, i), grid: Grid.square),
+            ],
+            strands: [Strand(domains, is_scaffold: is_scaffold, circular: circular)],
+            grid: Grid.square,
+          );
+          String exported = to_cadnano_v2_json(design);
+
+          var bases = [
+            for (var (helix, p5, p3) in path)
+              for (int i = 0; i <= (p3 - p5).abs(); i++) (helix, p5 + i * (p3 - p5).sign),
+          ];
+          var expected = [
+            for (int helix = 0; helix < 4; helix++)
+              [
+                for (int i = 0; i < 32; i++) [-1, -1, -1, -1],
+              ],
+          ];
+          for (int i = 0; i < (circular ? bases.length : bases.length - 1); i++) {
+            var (helix_from, base_from) = bases[i];
+            var (helix_to, base_to) = bases[(i + 1) % bases.length];
+            expected[helix_from][base_from].setRange(2, 4, [helix_to, base_to]);
+            expected[helix_to][base_to].setRange(0, 2, [helix_from, base_from]);
+          }
+          expect([for (var vstrand in jsonDecode(exported)['vstrands']) vstrand[strand_type]], expected);
+
+          var output_design = Design.from_cadnano_v2_json_str(exported);
+          expect(output_design.strands.length, 1);
+          expect(output_design.strands[0].circular, circular);
+          // the domains can be in a different order if circular
+          offsets(Design d) => d.strands[0].domains.map((d) => (d.helix, d.forward, d.start, d.end));
+          expect(offsets(output_design), unorderedEquals(offsets(design)));
+        });
+      }
+    }
+
+    // The one-base domain at offset 10 was linked to the base at offset 11, in the other strand.
+    test('one_base_domain_next_to_another_strand', () {
+      var design = Design(
+        helices: [
+          for (int i = 0; i < 2; i++)
+            Helix(idx: i, max_offset: 32, grid_position: GridPosition(0, i), grid: Grid.square),
+        ],
+        grid: Grid.square,
+      );
+      design = design.draw_strand(1, 16).to(10).cross(0).to(11).as_scaffold().commit();
+      design = design.draw_strand(0, 11).to(16).as_scaffold().commit();
+      var output_design = Design.from_cadnano_v2_json_str(to_cadnano_v2_json(design));
+      expect(output_design.strands.map((s) => s.substrands), unorderedEquals(design.strands.map((s) => s.substrands)));
+    });
+
+    for (int helix in [0, 1]) {
+      test('strand_of_one_base_on_helix_${helix}_cannot_be_exported', () {
+        var design = Design(
+          helices: [
+            for (int i = 0; i < 2; i++)
+              Helix(idx: i, max_offset: 32, grid_position: GridPosition(0, i), grid: Grid.square),
+          ],
+          grid: Grid.square,
+        );
+        design = design.draw_strand(helix, 10).move(helix == 1 ? 1 : -1).commit();
+        expect(
+          () => to_cadnano_v2_json(design),
+          throwsA(isA<IllegalCadnanoDesignError>().having((e) => e.cause, 'cause', contains('only one base'))),
+        );
+      });
     }
 
     test('crossover_to_same_helix_does_not_require_parity_of_grid_position', () {
