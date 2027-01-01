@@ -31867,7 +31867,7 @@
       return A._asyncStartSync($async$_save_file_cadnano, $async$completer);
     },
     to_cadnano_v2_serializable(design, $name) {
-      var design_grid, grid_used, t2, t3, grid_type, num_bases, t4, t5, t6, t7, t8, t9, cadnano_expected_direction, helices_ids_reverse, _null = null,
+      var design_grid, grid_used, t2, t3, grid_type, num_bases, t4, t5, t6, t7, t8, t9, cadnano_expected_direction, domain, helices_ids_reverse, _null = null,
         t1 = type$.dynamic,
         dct = A.LinkedHashMap_LinkedHashMap(_null, _null, type$.String, t1);
       if ($name !== "")
@@ -31919,7 +31919,15 @@
       }
       for (t4 = new J.ArrayIterator(t1, t1.length, t3); t4.moveNext$0();) {
         t5 = t4.__interceptors$_current;
-        A._check_paranemic_crossovers(design, t5 == null ? t2._as(t5) : t5);
+        if (t5 == null)
+          t5 = t2._as(t5);
+        domain = t5.__first_domain;
+        if (domain == null)
+          domain = t5.__first_domain = A.Strand.prototype.get$first_domain.call(t5);
+        t6 = t5.__domains;
+        if ((t6 == null ? t5.__domains = A.Strand.prototype.get$domains.call(t5) : t6)._list.length === 1 && domain.end - domain.start === 1 && !t5.circular)
+          A.throwExpression(A.IllegalCadnanoDesignError$("Cannot export the strand at offset " + domain.start + " of helix " + domain.helix + " to cadnano v2, since it is at only one offset. The cadnano v2 format describes a strand by the links between its offsets, so a strand needs at least two."));
+        A._check_paranemic_crossovers(design, t5);
       }
       helices_ids_reverse = A._cadnano_v2_fill_blank(design, dct, num_bases, design_grid);
       for (t1 = new J.ArrayIterator(t1, t1.length, t3); t1.moveNext$0();) {
@@ -31985,131 +31993,76 @@
       return helices_ids_reverse;
     },
     _cadnano_v2_place_strand(strand, dct, helices_ids_reverse) {
-      var t6, t7, domain, which_helix, base_id, next_domain, next_helix, helix_from, start_from, end_from, forward_from, helix_to, start_to, end_to, forward_to, t8, t9, first_domain, first_helix, first_start, last_domain, last_helix, last_start, the_base_from, the_base_to, temp1, temp3, temp2, temp4,
+      var t5, t6, domain, which_helix, base_id, next_domain, first_domain, last_domain, first_helix,
         _s8_ = "vstrands",
-        _s3_ = "num",
         strand_type = strand.is_scaffold ? "scaf" : "stap",
         t1 = strand.color,
         t2 = strand_type === "stap",
         t3 = type$.Map_String_dynamic,
         t4 = type$.JSArray_int,
-        t5 = type$.List_int,
         i = 0;
       for (;;) {
-        t6 = strand.__domains;
-        if (t6 == null) {
-          t6 = strand.__domains = A.Strand.prototype.get$domains.call(strand);
-          t7 = t6;
+        t5 = strand.__domains;
+        if (t5 == null) {
+          t5 = strand.__domains = A.Strand.prototype.get$domains.call(strand);
+          t6 = t5;
         } else
-          t7 = t6;
-        if (!(i < t6._list.length))
+          t6 = t5;
+        if (!(i < t5._list.length))
           break;
-        t6 = t7._list;
-        if (!(i < t6.length))
-          return A.ioore(t6, i);
-        domain = t6[i];
-        t6 = helices_ids_reverse.$index(0, domain.helix);
-        t6.toString;
-        which_helix = t3._as(J.$index$asx(dct.$index(0, _s8_), t6));
+        t5 = t6._list;
+        if (!(i < t5.length))
+          return A.ioore(t5, i);
+        domain = t5[i];
+        t5 = helices_ids_reverse.$index(0, domain.helix);
+        t5.toString;
+        which_helix = t3._as(J.$index$asx(dct.$index(0, _s8_), t5));
         if (t2) {
-          t6 = J.$index$asx(which_helix, "stap_colors");
+          t5 = J.$index$asx(which_helix, "stap_colors");
           base_id = domain.forward ? domain.start : domain.end - 1;
-          J.add$1$ax(t6, A._setArrayType([base_id, A.to_cadnano_v2_int_hex(t1)], t4));
+          J.add$1$ax(t5, A._setArrayType([base_id, A.to_cadnano_v2_int_hex(t1)], t4));
         } else if (A.to_cadnano_v2_int_hex(t1) !== A.to_cadnano_v2_int_hex($.$get$default_scaffold_color())) {
-          t6 = J.putIfAbsent$2$x(which_helix, "scaf_colors", new A._cadnano_v2_place_strand_closure());
+          t5 = J.putIfAbsent$2$x(which_helix, "scaf_colors", new A._cadnano_v2_place_strand_closure());
           base_id = domain.forward ? domain.start : domain.end - 1;
-          J.add$1$ax(t6, A._setArrayType([base_id, A.to_cadnano_v2_int_hex(t1)], t4));
+          J.add$1$ax(t5, A._setArrayType([base_id, A.to_cadnano_v2_int_hex(t1)], t4));
         }
         A._cadnano_v2_place_strand_segment(which_helix, domain, strand_type);
-        t6 = strand.__domains;
-        if (t6 == null) {
-          t6 = strand.__domains = A.Strand.prototype.get$domains.call(strand);
-          t7 = t6;
+        t5 = strand.__domains;
+        if (t5 == null) {
+          t5 = strand.__domains = A.Strand.prototype.get$domains.call(strand);
+          t6 = t5;
         } else
-          t7 = t6;
-        if (i !== t6._list.length - 1) {
-          t6 = i + 1;
-          t7 = t7._list;
-          if (!(t6 < t7.length))
-            return A.ioore(t7, t6);
-          next_domain = t7[t6];
-          t6 = helices_ids_reverse.$index(0, next_domain.helix);
-          t6.toString;
-          next_helix = t3._as(J.$index$asx(dct.$index(0, _s8_), t6));
-          t6 = J.getInterceptor$asx(which_helix);
-          helix_from = A._asInt(t6.$index(which_helix, _s3_));
-          start_from = domain.start;
-          end_from = domain.end;
-          forward_from = domain.forward;
-          t7 = J.getInterceptor$asx(next_helix);
-          helix_to = A._asInt(t7.$index(next_helix, _s3_));
-          start_to = next_domain.start;
-          end_to = next_domain.end;
-          forward_to = next_domain.forward;
-          if (forward_from && !forward_to) {
-            t8 = end_from - 1;
-            t9 = end_to - 1;
-            J.setRange$3$ax(t5._as(J.$index$asx(t6.$index(which_helix, strand_type), t8)), 2, J.get$length$asx(t5._as(J.$index$asx(t6.$index(which_helix, strand_type), t8))), A._setArrayType([helix_to, t9], t4));
-            J.setRange$3$ax(t5._as(J.$index$asx(t7.$index(next_helix, strand_type), t9)), 0, 2, A._setArrayType([helix_from, t8], t4));
-          } else {
-            t8 = !forward_from;
-            if (t8 && forward_to) {
-              J.setRange$3$ax(t5._as(J.$index$asx(t6.$index(which_helix, strand_type), start_from)), 2, J.get$length$asx(t5._as(J.$index$asx(t6.$index(which_helix, strand_type), start_from))), A._setArrayType([helix_to, start_to], t4));
-              J.setRange$3$ax(t5._as(J.$index$asx(t7.$index(next_helix, strand_type), start_to)), 0, 2, A._setArrayType([helix_from, start_from], t4));
-            } else if (forward_from && forward_to) {
-              t8 = end_from - 1;
-              J.setRange$3$ax(J.$index$asx(t6.$index(which_helix, strand_type), t8), 2, J.get$length$asx(J.$index$asx(t6.$index(which_helix, strand_type), t8)), A._setArrayType([helix_to, start_to], t4));
-              J.setRange$3$ax(J.$index$asx(t7.$index(next_helix, strand_type), start_to), 0, 2, A._setArrayType([helix_from, t8], t4));
-            } else if (t8 && !forward_to) {
-              t8 = end_to - 1;
-              J.setRange$3$ax(J.$index$asx(t6.$index(which_helix, strand_type), start_from), 2, J.get$length$asx(J.$index$asx(t6.$index(which_helix, strand_type), start_from)), A._setArrayType([helix_to, t8], t4));
-              J.setRange$3$ax(J.$index$asx(t7.$index(next_helix, strand_type), t8), 0, 2, A._setArrayType([helix_from, start_from], t4));
-            }
-          }
+          t6 = t5;
+        if (i !== t5._list.length - 1) {
+          t5 = i + 1;
+          t6 = t6._list;
+          if (!(t5 < t6.length))
+            return A.ioore(t6, t5);
+          next_domain = t6[t5];
+          t5 = helices_ids_reverse.$index(0, next_domain.helix);
+          t5.toString;
+          A._cadnano_v2_place_crossover(which_helix, t3._as(J.$index$asx(dct.$index(0, _s8_), t5)), domain, next_domain, strand_type);
         }
         ++i;
       }
       if (strand.circular) {
         first_domain = strand.get$first_domain();
+        last_domain = strand.get$last_domain();
         t1 = dct.$index(0, _s8_);
         t2 = helices_ids_reverse.$index(0, first_domain.helix);
         t2.toString;
         first_helix = t3._as(J.$index$asx(t1, t2));
-        first_start = first_domain.start;
-        last_domain = strand.get$last_domain();
         t2 = dct.$index(0, _s8_);
         t1 = helices_ids_reverse.$index(0, last_domain.helix);
         t1.toString;
-        last_helix = t3._as(J.$index$asx(t2, t1));
-        last_start = last_domain.start;
-        the_base_from = last_domain.end - 1;
-        if (!last_domain.forward)
-          the_base_from = last_start;
-        the_base_to = !first_domain.forward ? first_domain.end - 1 : first_start;
-        t1 = J.getInterceptor$asx(last_helix);
-        temp1 = A._setArrayType([A._asInt(t1.$index(last_helix, _s3_)), the_base_from], t4);
-        t2 = J.getInterceptor$asx(first_helix);
-        t3 = type$.List_dynamic;
-        temp3 = t3._as(J.$index$asx(t2.$index(first_helix, strand_type), the_base_to));
-        t5 = J.getInterceptor$asx(temp3);
-        if (J.$eq$(t5.$index(temp3, 0), -1) && J.$eq$(t5.$index(temp3, 1), -1))
-          t5.setRange$3(temp3, 0, 2, temp1);
-        else
-          t5.setRange$3(temp3, 2, 4, temp1);
-        temp2 = A._setArrayType([A._asInt(t2.$index(first_helix, _s3_)), the_base_to], t4);
-        temp4 = t3._as(J.$index$asx(t1.$index(last_helix, strand_type), the_base_from));
-        t1 = J.getInterceptor$asx(temp4);
-        if (J.$eq$(t1.$index(temp4, 0), -1) && J.$eq$(t1.$index(temp4, 1), -1))
-          t1.setRange$3(temp4, 0, 2, temp2);
-        else
-          t1.setRange$3(temp4, 2, 4, temp2);
+        A._cadnano_v2_place_crossover(t3._as(J.$index$asx(t2, t1)), first_helix, last_domain, first_domain, strand_type);
       }
     },
     to_cadnano_v2_int_hex(color) {
       return 65536 * B.JSInt_methods.toInt$0(color.r) + 256 * B.JSInt_methods.toInt$0(color.g) + B.JSInt_methods.toInt$0(color.b);
     },
     _cadnano_v2_place_strand_segment(helix_dct, domain, strand_type) {
-      var t1, t2, t3, t4, start, end, $forward, strand_helix, i_base, from_base, to_base, to_base0;
+      var t1, t2, t3, t4, start, end, $forward, strand_helix, i_base, base, _0_0, base_from, base_to;
       for (t1 = domain.deletions._list, t2 = A._arrayInstanceType(t1), t1 = new J.ArrayIterator(t1, t1.length, t2._eval$1("ArrayIterator<1>")), t3 = J.getInterceptor$asx(helix_dct), t2 = t2._precomputed1; t1.moveNext$0();) {
         t4 = t1.__interceptors$_current;
         if (t4 == null)
@@ -32126,26 +32079,56 @@
       end = domain.end;
       $forward = domain.forward;
       strand_helix = A._asInt(t3.$index(helix_dct, "num"));
-      for (t1 = type$.List_int, t2 = type$.JSArray_int, t4 = end - 1, i_base = start; i_base < end; i_base = to_base) {
-        from_base = i_base - 1;
-        to_base = i_base + 1;
-        if ($forward)
-          to_base0 = to_base;
-        else {
-          to_base0 = from_base;
-          from_base = to_base;
+      for (t1 = type$.List_int, t2 = type$.JSArray_int, i_base = start; i_base < end;) {
+        base = t1._as(J.$index$asx(t3.$index(helix_dct, strand_type), i_base));
+        t4 = i_base - 1;
+        ++i_base;
+        _0_0 = $forward ? new A._Record_2(t4, i_base) : new A._Record_2(i_base, t4);
+        base_from = _0_0._0;
+        base_to = _0_0._1;
+        if (start <= base_from && base_from < end)
+          J.setRange$3$ax(base, 0, 2, A._setArrayType([strand_helix, base_from], t2));
+        if (start <= base_to && base_to < end)
+          J.setRange$3$ax(base, 2, 4, A._setArrayType([strand_helix, base_to], t2));
+      }
+    },
+    _cadnano_v2_place_crossover(helix_from_dct, helix_to_dct, domain_from, domain_to, strand_type) {
+      var t3, t4, t5, t6,
+        t1 = J.getInterceptor$asx(helix_from_dct),
+        helix_from = A._asInt(t1.$index(helix_from_dct, "num")),
+        start_from = domain_from.start,
+        end_from = domain_from.end,
+        forward_from = domain_from.forward,
+        t2 = J.getInterceptor$asx(helix_to_dct),
+        helix_to = A._asInt(t2.$index(helix_to_dct, "num")),
+        start_to = domain_to.start,
+        end_to = domain_to.end,
+        forward_to = domain_to.forward;
+      if (forward_from && !forward_to) {
+        t3 = end_from - 1;
+        t4 = type$.List_int;
+        t5 = end_to - 1;
+        t6 = type$.JSArray_int;
+        J.setRange$3$ax(t4._as(J.$index$asx(t1.$index(helix_from_dct, strand_type), t3)), 2, J.get$length$asx(t4._as(J.$index$asx(t1.$index(helix_from_dct, strand_type), t3))), A._setArrayType([helix_to, t5], t6));
+        J.setRange$3$ax(t4._as(J.$index$asx(t2.$index(helix_to_dct, strand_type), t5)), 0, 2, A._setArrayType([helix_from, t3], t6));
+      } else {
+        t3 = !forward_from;
+        if (t3 && forward_to) {
+          t3 = type$.List_int;
+          t4 = type$.JSArray_int;
+          J.setRange$3$ax(t3._as(J.$index$asx(t1.$index(helix_from_dct, strand_type), start_from)), 2, J.get$length$asx(t3._as(J.$index$asx(t1.$index(helix_from_dct, strand_type), start_from))), A._setArrayType([helix_to, start_to], t4));
+          J.setRange$3$ax(t3._as(J.$index$asx(t2.$index(helix_to_dct, strand_type), start_to)), 0, 2, A._setArrayType([helix_from, start_from], t4));
+        } else if (forward_from && forward_to) {
+          t3 = end_from - 1;
+          t4 = type$.JSArray_int;
+          J.setRange$3$ax(J.$index$asx(t1.$index(helix_from_dct, strand_type), t3), 2, J.get$length$asx(J.$index$asx(t1.$index(helix_from_dct, strand_type), t3)), A._setArrayType([helix_to, start_to], t4));
+          J.setRange$3$ax(J.$index$asx(t2.$index(helix_to_dct, strand_type), start_to), 0, 2, A._setArrayType([helix_from, t3], t4));
+        } else if (t3 && !forward_to) {
+          t3 = end_to - 1;
+          t4 = type$.JSArray_int;
+          J.setRange$3$ax(J.$index$asx(t1.$index(helix_from_dct, strand_type), start_from), 2, J.get$length$asx(J.$index$asx(t1.$index(helix_from_dct, strand_type), start_from)), A._setArrayType([helix_to, t3], t4));
+          J.setRange$3$ax(J.$index$asx(t2.$index(helix_to_dct, strand_type), t3), 0, 2, A._setArrayType([helix_from, start_from], t4));
         }
-        if (i_base === start)
-          if ($forward)
-            J.setRange$3$ax(t1._as(J.$index$asx(t3.$index(helix_dct, strand_type), i_base)), 2, J.get$length$asx(t1._as(J.$index$asx(t3.$index(helix_dct, strand_type), i_base))), A._setArrayType([strand_helix, to_base0], t2));
-          else
-            J.setRange$3$ax(t1._as(J.$index$asx(t3.$index(helix_dct, strand_type), i_base)), 0, 2, A._setArrayType([strand_helix, from_base], t2));
-        else if (i_base < t4)
-          J.$indexSet$ax(t3.$index(helix_dct, strand_type), i_base, A._setArrayType([strand_helix, from_base, strand_helix, to_base0], t2));
-        else if ($forward)
-          J.setRange$3$ax(J.$index$asx(t3.$index(helix_dct, strand_type), i_base), 0, 2, A._setArrayType([strand_helix, from_base], t2));
-        else
-          J.setRange$3$ax(J.$index$asx(t3.$index(helix_dct, strand_type), i_base), 2, J.get$length$asx(t1._as(J.$index$asx(t3.$index(helix_dct, strand_type), i_base))), A._setArrayType([strand_helix, to_base0], t2));
       }
     },
     _cadnano_v2_place_strand_closure: function _cadnano_v2_place_strand_closure() {
