@@ -145,6 +145,7 @@ Map<String, dynamic> to_cadnano_v2_serializable(Design design, [String name = ""
   }
 
   for (Strand strand in design.strands) {
+    _check_more_than_one_offset(strand);
     _check_paranemic_crossovers(design, strand);
   }
 
@@ -156,6 +157,19 @@ Map<String, dynamic> to_cadnano_v2_serializable(Design design, [String name = ""
   }
 
   return dct;
+}
+
+/// The cadnano v2 format describes a strand by the links between its offsets, so it has no way to describe a
+/// strand at only one offset.
+void _check_more_than_one_offset(Strand strand) {
+  Domain domain = strand.first_domain;
+  if (strand.domains.length == 1 && domain.visual_length == 1 && !strand.circular) {
+    throw new IllegalCadnanoDesignError(
+      'Cannot export the strand at offset ${domain.start} of helix ${domain.helix} to cadnano v2, '
+      'since it is at only one offset. The cadnano v2 format describes a strand by the links between its offsets, '
+      'so a strand needs at least two.',
+    );
+  }
 }
 
 /// cadnano takes the direction of the strands on a helix from its row and column: the scaffold goes forward if
@@ -261,37 +275,10 @@ void _cadnano_v2_place_strand(Strand strand, Map<String, dynamic> dct, Map<int, 
 
   // if the strand is circular, we need to close the loop
   if (strand.circular) {
-    Domain first_domain = strand.first_domain;
+    Domain first_domain = strand.first_domain, last_domain = strand.last_domain;
     Map<String, dynamic> first_helix = dct['vstrands'][helices_ids_reverse[first_domain.helix]!];
-    int first_start = first_domain.start, first_end = first_domain.end;
-    bool first_forward = first_domain.forward;
-
-    Domain last_domain = strand.last_domain;
     Map<String, dynamic> last_helix = dct['vstrands'][helices_ids_reverse[last_domain.helix]!];
-    int last_start = last_domain.start, last_end = last_domain.end;
-    bool last_forward = last_domain.forward;
-
-    int the_base_from = last_end - 1;
-    int the_base_to = first_start;
-
-    if (!last_forward) the_base_from = last_start;
-
-    if (!first_forward) the_base_to = first_end - 1;
-
-    Iterable<int> temp1 = [last_helix['num'], the_base_from];
-    List temp3 = first_helix[strand_type][the_base_to] as List;
-    if (temp3[0] == -1 && temp3[1] == -1) {
-      temp3.setRange(0, 2, temp1);
-    } else {
-      temp3.setRange(2, 4, temp1);
-    }
-
-    Iterable<int> temp2 = [first_helix['num'], the_base_to];
-    List temp4 = last_helix[strand_type][the_base_from];
-    if (temp4[0] == -1 && temp4[1] == -1)
-      temp4.setRange(0, 2, temp2);
-    else
-      temp4.setRange(2, 4, temp2);
+    _cadnano_v2_place_crossover(last_helix, first_helix, last_domain, first_domain, strand_type);
   }
 }
 
@@ -320,40 +307,14 @@ void _cadnano_v2_place_strand_segment(Map<String, dynamic> helix_dct, Domain dom
   bool forward = domain.forward;
   int strand_helix = helix_dct['num'];
 
+  // Link each base to the previous and next base of the domain. The first and last base of the domain
+  // (the same one if the domain has only one base) have only one of them or none;
+  // _cadnano_v2_place_crossover links them to the other domains of the strand.
   for (int i_base = start; i_base < end; i_base++) {
-    int from_helix, from_base, to_helix, to_base;
-    if (forward) {
-      from_helix = strand_helix;
-      from_base = i_base - 1;
-      to_helix = strand_helix;
-      to_base = i_base + 1;
-    } else {
-      from_helix = strand_helix;
-      from_base = i_base + 1;
-      to_helix = strand_helix;
-      to_base = i_base - 1;
-    }
-
-    if (i_base == start) {
-      if (forward)
-        (helix_dct[strand_type][i_base] as List<int>).setRange(
-          2,
-          (helix_dct[strand_type][i_base] as List<int>).length,
-          [to_helix, to_base],
-        );
-      else
-        (helix_dct[strand_type][i_base] as List<int>).setRange(0, 2, [from_helix, from_base]);
-    } else if (i_base < end - 1) {
-      helix_dct[strand_type][i_base] = [from_helix, from_base, to_helix, to_base];
-    } else {
-      if (forward)
-        helix_dct[strand_type][i_base].setRange(0, 2, [from_helix, from_base]);
-      else
-        helix_dct[strand_type][i_base].setRange(2, (helix_dct[strand_type][i_base] as List<int>).length, [
-          to_helix,
-          to_base,
-        ]);
-    }
+    List<int> base = helix_dct[strand_type][i_base];
+    var (base_from, base_to) = forward ? (i_base - 1, i_base + 1) : (i_base + 1, i_base - 1);
+    if (start <= base_from && base_from < end) base.setRange(0, 2, [strand_helix, base_from]);
+    if (start <= base_to && base_to < end) base.setRange(2, 4, [strand_helix, base_to]);
   }
 }
 
