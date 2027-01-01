@@ -1108,14 +1108,14 @@ String merge_wildcards_favor_first(String s1, String s2, String wildcard) {
 }
 
 /// Ensure is a valid DNA sequence.
-/// Throw [FormatException] if it contains symbols other than base symbols a c g t A C G T and whitespace,
-/// and if it does not have at least one base symbol.
+/// Throw [FormatException] if it contains symbols other than base symbols a c g t A C G T,
+/// the wildcard ?, and whitespace, and if it does not have at least one base symbol.
 check_dna_sequence(String seq) {
   var seq_no_spaces = seq.replaceAll(RegExp(r'\s+'), '');
   if (seq_no_spaces.isEmpty) {
     throw FormatException('"${seq}" is not a valid DNA sequence; it cannot be empty');
   }
-  RegExp regex = RegExp(r'^([acgtACGT])+$');
+  RegExp regex = RegExp('^([acgtACGT${constants.DNA_BASE_WILDCARD}])+\$');
   if (regex.hasMatch(seq_no_spaces)) {
     return true;
   } else {
@@ -1129,17 +1129,16 @@ check_dna_sequence(String seq) {
           counter_example != 'a' &&
           counter_example != 'c' &&
           counter_example != 'g' &&
-          counter_example != 't') {
+          counter_example != 't' &&
+          counter_example != constants.DNA_BASE_WILDCARD) {
         break;
       }
     }
     String seq_with_newlines = with_newlines(seq, 100);
     throw FormatException(
-      r'<pre>' +
-          seq_with_newlines +
-          r'</pre>' +
-          'is not a valid DNA sequence; it can only contain the symbols a c g t A C G T '
-              'but it contains the symbol ${counter_example}',
+      '${seq_with_newlines} is not a valid DNA sequence; it can only contain the symbols '
+      'a c g t A C G T ${constants.DNA_BASE_WILDCARD} '
+      'but it contains the symbol ${counter_example}',
     );
   }
 }
