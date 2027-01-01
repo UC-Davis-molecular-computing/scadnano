@@ -212,6 +212,7 @@ abstract class Strand
     check_at_least_one_domain();
     check_only_at_ends();
     check_not_adjacent_to_loopout();
+    check_no_extensions_if_circular();
   }
 
   check_at_least_one_domain() {
@@ -257,6 +258,12 @@ abstract class Strand
           '${substrands[second_last_idx]}',
         );
       }
+    }
+  }
+
+  check_no_extensions_if_circular() {
+    if (circular && (substrands.first is Extension || substrands.last is Extension)) {
+      throw StrandError(this, 'cannot have an extension on a circular strand; here are all substrands:\n${substrands}');
     }
   }
 

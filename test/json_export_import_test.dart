@@ -153,4 +153,146 @@ main() {
       expect(helix.grid_position, GridPosition(2, 3));
     });
   });
+
+  // issues #1301, #1302, #1303
+  group('illegal_strands_in_files', () {
+    const domain = {'helix': 0, 'forward': true, 'start': 0, 'end': 8};
+    const mod_5p = {'display_text': 'B', 'vendor_code': '/5Biosg/', 'location': "5'"};
+    const mod_3p = {'display_text': 'B', 'vendor_code': '/3Bio/', 'location': "3'"};
+    const mod_int = {'display_text': 'B', 'vendor_code': '/iBiodT/', 'location': 'internal'};
+    const mods_in_design = {
+      'modifications_5p_in_design': {'/5Biosg/': mod_5p},
+      'modifications_3p_in_design': {'/3Bio/': mod_3p},
+      'modifications_int_in_design': {'/iBiodT/': mod_int},
+    };
+
+    Strand read(Map<String, dynamic> strand, [Map<String, dynamic> design_fields = const {}]) {
+      // encode and decode, so that types are as when reading a file
+      var json_str = jsonEncode({
+        'version': '1.0.0',
+        'grid': 'square',
+        'helices': [
+          {
+            'max_offset': 32,
+            'grid_position': [0, 0],
+          },
+        ],
+        ...design_fields,
+        'strands': [
+          {
+            'color': '#f74308',
+            'domains': [domain],
+            ...strand,
+          },
+        ],
+      });
+      return Design.from_json_str(json_str)!.strands[0];
+    }
+
+    Matcher throws_with(String text) =>
+        throwsA(isA<IllegalDesignError>().having((error) => error.cause, 'cause', contains(text)));
+
+    test('domain_length', () {
+      Map<String, dynamic> strand(int start, int end) => {
+        'domains': [
+          {...domain, 'start': start, 'end': end},
+        ],
+      };
+      expect(() => read(strand(8, 8)), throws_with('start offset 8'));
+      expect(() => read(strand(9, 8)), throws_with('start offset 9'));
+      expect(read(strand(7, 8)).dna_length, 1);
+    });
+
+    test('extension_on_circular_strand', () {
+      const extension = {'extension_num_bases': 4};
+      for (var domains in [
+        [extension, domain],
+        [domain, extension],
+      ]) {
+        expect(read({'domains': domains}).dna_length, 12);
+        expect(() => read({'circular': true, 'domains': domains}), throws_with('circular'));
+      }
+      expect(read({'circular': true}).circular, true);
+    });
+
+    test('extension_of_negative_length', () {
+      for (var domains in [
+        [
+          {'extension_num_bases': -3},
+          domain,
+        ],
+        [
+          domain,
+          {'extension_num_bases': -3},
+        ],
+      ]) {
+        expect(() => read({'domains': domains}), throws_with('negative'));
+      }
+    });
+
+    test('index_of_internal_modification', () {
+      for (var sequence in [
+        {},
+        {'sequence': 'AAAACCCC'},
+      ]) {
+        Map<String, dynamic> strand(int idx) => {
+          ...sequence,
+          'internal_modifications': {'$idx': '/iBiodT/'},
+        };
+        for (int idx in [0, 7]) {
+          expect(read(strand(idx), mods_in_design).modifications_int.keys, [idx]);
+        }
+        for (int idx in [-1, 8, 20]) {
+          expect(() => read(strand(idx), mods_in_design), throws_with('index $idx'));
+        }
+      }
+    });
+
+    test('modification_missing_from_design', () {
+      const other = {'display_text': 'X', 'vendor_code': '/other/', 'location': "5'"};
+      for (var (strand, code) in [
+        ({'5prime_modification': '/5Biosg/'}, '/5Biosg/'),
+        ({'3prime_modification': '/3Bio/'}, '/3Bio/'),
+        (
+          {
+            'internal_modifications': {'3': '/iBiodT/'},
+          },
+          '/iBiodT/',
+        ),
+        ({'5prime_modification': 'B'}, 'B'), // shorter than the prefix that old files have
+      ]) {
+        for (var design_fields in [
+          <String, dynamic>{},
+          {
+            'modifications_5p_in_design': {'/other/': other},
+          },
+          {
+            'modifications_in_design': {'/other/': other},
+          },
+        ]) {
+          expect(() => read(strand, design_fields), throws_with('modification $code of a strand not found'));
+        }
+      }
+    });
+
+    test('modifications_are_read', () {
+      Map<String, dynamic> strand(String prefix_5p, String prefix_3p, String prefix_int) => {
+        '5prime_modification': '$prefix_5p/5Biosg/',
+        '3prime_modification': '$prefix_3p/3Bio/',
+        'internal_modifications': {'3': '$prefix_int/iBiodT/'},
+      };
+      const all_mods = {
+        'modifications_in_design': {'/5Biosg/': mod_5p, '/3Bio/': mod_3p, '/iBiodT/': mod_int},
+      };
+      for (var design_fields in [mods_in_design, all_mods]) {
+        // old files have these prefixes
+        for (var strand_json in [strand('', '', ''), strand("5'-", "3'-", 'internal-')]) {
+          var read_strand = read(strand_json, design_fields);
+          expect(read_strand.modification_5p!.vendor_code, '/5Biosg/');
+          expect(read_strand.modification_3p!.vendor_code, '/3Bio/');
+          expect(read_strand.modifications_int[3]!.vendor_code, '/iBiodT/');
+        }
+      }
+    });
+  });
 }

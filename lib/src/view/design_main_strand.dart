@@ -661,7 +661,7 @@ after:
         on_click: () => app.disable_keyboard_shortcuts_while(
           () => ask_for_add_extension(strand, (modification_type == ModificationType.five_prime)),
         ),
-        disabled: strand.has_5p_extension && strand.has_3p_extension,
+        disabled: strand.circular || (strand.has_5p_extension && strand.has_3p_extension),
       ),
     ];
 
@@ -725,6 +725,10 @@ after:
       return;
     }
     int num_bases = (results[num_bases_idx] as DialogInteger).value;
+    if (num_bases < 1) {
+      window.alert('number of bases must be at least 1, but you entered $num_bases');
+      return;
+    }
 
     actions.UndoableAction action = actions.ExtensionAdd(strand: props.strand, is_5p: is_5p, num_bases: num_bases);
     app.dispatch(action);
