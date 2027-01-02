@@ -4573,7 +4573,7 @@ ${e.join(`
 
 If it is a bug report, please include as much detailed information as possible, including ${t}a copy of the .sc file that caused the error, and an exact description of the steps needed to help us reproduce the error.
 
-Note that you cannot upload a .sc file directly to GitHub, but if you put the .sc file in a .zip file, then it can be uploaded.`,jL=()=>alert(`scadnano version 2.0.0-beta (commit ba44983, 2027-01-02)
+Note that you cannot upload a .sc file directly to GitHub, but if you put the .sc file in a .zip file, then it can be uploaded.`,jL=()=>alert(`scadnano version 2.0.0-beta (commit 4f8693a, 2027-01-02)
 
 scadnano is a program for designing synthetic DNA structures such as DNA origami.
 
