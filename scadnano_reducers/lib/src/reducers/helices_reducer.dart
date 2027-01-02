@@ -554,7 +554,17 @@ Design? helix_add_design_reducer(Design? design, AppState state, actions.HelixAd
   }
 
   // add helix's review order entry
-  var group = design.groups[state.ui_state.displayed_group_name]!;
+  var group_name = state.ui_state.displayed_group_name;
+  var group = design.groups[group_name]!;
+
+  // A group cannot hold two helices at one grid position (Design._check_grid_positions_disjoint),
+  // so adding one at a position already taken in the displayed group would make a design that
+  // cannot be loaded again. Leave the design as it is instead (issue #1300).
+  if (action.grid_position != null &&
+      design.helices.values.any((h) => h.group == group_name && h.grid_position == action.grid_position)) {
+    return design;
+  }
+
   var new_helices_view_order = group.helices_view_order.toList();
   new_helices_view_order.add(new_idx);
   var new_group = group.rebuild((b) => b..helices_view_order.replace(new_helices_view_order));
